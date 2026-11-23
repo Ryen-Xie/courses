@@ -1,0 +1,610 @@
+<section class="chapter" id="ch13" data-title="13 · Transformer">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 13 · 原 PPT 共 41 页</div>
+    <h2>Transformer<span class="en">Transformers</span></h2>
+    <p class="ch-lead">这一讲干一件事：把 RNN 那条必须从头走到尾的串行链条剪断，只用注意力（attention）来搭序列模型，然后看它为什么又准又快、还能一直往大里堆。</p>
+  </div>
+
+  <div class="slide" id="s13-1">
+    <div class="slide-hd"><span class="sno">P1</span><span class="stitle">封面：Topic 13 Transformers</span><span class="smeta">原 PPT 第 1 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>就一行标题，告诉你接下来四十页要啃的是 Transformer 这个模型，以及它为什么会取代 RNN。</p>
+      <p>名字听着玄，其实就是 2017 年谷歌那篇论文《Attention Is All You Need》里提出的一套网络结构。论文标题是很挑衅的：注意力就够了，别的都不需要。这句话针对的就是前面几讲讲过的循环神经网络。</p>
+      <p>我们这门课的顺序是先讲词的表示、再讲 RNN 和 seq2seq、再讲 attention，最后落到这一讲。所以 Transformer 不是天上掉下来的，它是把前面所有零件的“缺点”一个个补掉之后剩下的那个最简骨架。</p>
+      <p class="plain"><b>说白了</b>这一讲要回答一个问题：把 RNN 整个删掉，只留下注意力，一个模型还能不能读懂句子？答案是能，而且读得更好。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补一点背景。这篇论文 2017 年 6 月挂在 arXiv 上，作者八个人，第一作者 Ashish Vaswani，当时都在 Google Brain 和 Google Research。它在 WMT 2014 英德翻译上做到 28.4 BLEU，比之前最好的结果高出两个点以上，而训练只用了 8 块 P100 跑三到四天。这个“用更少的算力打出更好的成绩”是它爆红的直接原因。更重要的后果是：2018 年的 BERT 和 GPT 都直接建在它上面，今天你听说的所有大模型，骨子里都是这一讲的这套东西。所以这讲不是“又一个模型”，而是整个现代深度学习的底座。学不透这一讲，后面讲预训练、讲大语言模型，你只能背结论。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-2">
+    <div class="slide-hd"><span class="sno">P2</span><span class="stitle">Issues with Recurrence（一）：没法并行</span><span class="smeta">原 PPT 第 2 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>开始算 RNN 的第一笔旧账——它是天生串行的，未来的隐藏状态在过去的隐藏状态算完之前根本算不出来。</p>
+      <p>图上画了两排方块，一排是 encoder states、一排是 decoder states，中间用等号连着，意思是一步一步往前推。第 t 步的 h_t 要吃第 t−1 步的 h_{t−1}，所以一句话有二十个词，你就得老老实实串行二十轮，一轮也省不掉。</p>
+      <p>注意这不是“实现得不够好”，而是数学定义决定的。循环这个词本身就意味着“后一个依赖前一个”，你想并行也没有地方插进去。</p>
+      <p class="plain"><b>说白了</b>RNN 像一条必须按顺序盖章的流水线，前一个章没盖完，后面所有人都只能干等着。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个“等”到底有多贵？训练时我们要对整句话做反向传播，梯度得沿着时间一步步往回传（BPTT），所以不光前向串行，反向也得串行，整条计算图必须完整存在显存里。序列长度翻倍，串行步数翻倍，显存里的中间状态也翻倍。而 GPU 有几千个核心，它最喜欢的事情是“一次丢给它一个巨大的矩阵乘法”，最讨厌的事情是“算一个很小的矩阵，然后等结果，再算下一个”。RNN 恰好把 GPU 逼成了后者，一大半算力就这么空转掉了。这就是为什么当年训练一个翻译模型要按周算。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-3">
+    <div class="slide-hd"><span class="sno">P3</span><span class="stitle">Issues with Recurrence（二）：GPU 在干等着</span><span class="smeta">原 PPT 第 3 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>接着上一页说：现代 GPU 明明能同时做很多互不依赖的矩阵运算，RNN 却让它闲着。</p>
+      <p>页面上那句话是整个 Transformer 的灵感来源，值得逐字读：“If the decoder hidden states can be accessed all at once, the attention scores can be computed in parallel in one go.” 翻译过来就是：只要 decoder 的隐藏状态能一次性全部拿到，注意力分数就能一把算完。</p>
+      <p>换句话说，注意力这一步本身压根不需要排队，是 RNN 硬把它按在了队伍里。瓶颈不在注意力，在“生成隐藏状态”这件事上。</p>
+      <p class="plain"><b>说白了</b>注意力本来就不用人排队，是 RNN 逼着它排队；那把排队的原因拆掉不就行了？</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有一步很容易被跳过的推理，我补上。在 seq2seq + attention 里，decoder 第 t 步的注意力要用第 t 步的隐藏状态当 query，所以 query 是“长出来”的，只能等。可是如果 query 不再依赖前一步的输出，而是直接由输入本身变换得到，那么所有 query 在第一步就全都齐了，注意力立刻退化成一个 <i>n×n</i> 的矩阵乘法。这正是 Transformer 干的事：它不给每个词“算”一个隐藏状态，而是把词向量乘三个矩阵“投影”成 query、key、value。给你一个数量感：对 <i>n=50</i>、<i>d=512</i> 的输入，一次批量矩阵乘在 GPU 上几十微秒；串行五十步，光是 kernel 启动的固定开销就要乘以五十。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-4">
+    <div class="slide-hd"><span class="sno">P4</span><span class="stitle">Issues with Recurrence（三）：线性距离</span><span class="smeta">原 PPT 第 4 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二条旧账比第一条更致命——RNN 里两个词之间的“距离”被拉成了一根线，隔得越远越难建立联系。</p>
+      <p>页面上的词是 linear interaction distance。第 1 个词的信息要传到第 20 个词，中间要经过十九次变换；每次变换都是一次矩阵乘加一个非线性，梯度往回传的时候就是十九个雅可比矩阵连乘。乘着乘着，不是缩到零（梯度消失）就是炸到无穷（梯度爆炸）。</p>
+      <p>第二个 bullet 更微妙：“线性顺序被烤进模型里了，但线性顺序并不是理解句子的正确方式。”它给的那个例子特别妙——“I grew up in France but now live in Hong Kong. I speak fluent French.” 你要判断最后那个 French 指的是什么语言，得回头看隔了十几个词的 France。这种依赖跟“相邻”没关系，跟“语义相关”有关系。</p>
+      <p class="plain"><b>说白了</b>RNN 让远房亲戚只能靠一层层传话来联系，传话的人越多，话就越容易走样；而句子里的关系往往恰恰发生在隔得最远的两个词之间。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这件事说得更技术一点：两个位置之间信息要走的最短路径长度，叫路径长度（path length）。RNN 里是 <i>O(n)</i>，而且这条路径上的每一步都要经过非线性挤压；self-attention 里任意两个位置直接相连，路径长度是 <i>O(1)</i>，一步到位。这就是为什么 Transformer 在长距离依赖上天然占优，也是为什么后来的长文本模型都往这个方向走。但要注意，天下没有免费的午餐：RNN 把“顺序”当成了结构先验，白送给模型；self-attention 是个集合运算，把顺序彻底丢了，所以必须靠位置编码再补回来（P21 会讲）。丢掉先验换来了并行和短路径，补回先验要额外花一笔，这笔账后面要算清楚。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>“self-attention 解决了长距离依赖”这句话只对一半。它解决的是“路径太长导致梯度传不回去”，但并没有解决“模型怎么知道谁在前谁在后”。前者靠结构，后者得靠位置编码另外喂进去。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-5">
+    <div class="slide-hd"><span class="sno">P5</span><span class="stitle">If not recurrence, then what?</span><span class="smeta">原 PPT 第 5 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把循环判了死刑之后，这页提出替代方案：既然注意力能访问任意一个状态，那干脆只用注意力。</p>
+      <p>页面先给了一句铺垫：“Attention mechanism gives us access to any state.” 意思是注意力这个东西本来就能越过距离直接取到任何一个位置的信息，那还要循环干什么？</p>
+      <p>然后它给出正式定义：self-attention 就是 encoder-encoder 或者 decoder-decoder 的注意力，句子里的每个词去 attend 同一句话里的每一个词（包括它自己）。注意括号里那句“within a single sentence”——这是它和 cross-attention 的分水岭，query、key、value 全部来自同一个序列。</p>
+      <p>最后一行是目标：identify and attend to most important features within each part，找出每一部分里最重要的特征并且重点关注它。</p>
+      <p class="plain"><b>说白了</b>让一句话内部自己开个会，每个词都听一圈其他词的意见，再决定自己到底是什么意思。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三种 attention 的关系值得在这里一次说清，因为考试特别爱混。第一种，encoder-decoder attention，也叫 cross-attention：query 来自 decoder，key 和 value 来自 encoder，它是“翻译”这个动作的载体，问的是“我下一个词该看源句的哪里”。第二种，encoder-encoder self-attention：三者全来自源句，问的是“源句内部谁跟谁有关系”。第三种，decoder-decoder self-attention：三者全来自已经生成的目标句，问的是“我前面写了什么”。Transformer 的 encoder 只用第二种，decoder 两种都用。还有一个坑：self-attention 是置换等变的（permutation equivariant），你把句子里的词打乱，输出也只是跟着打乱，模型完全感觉不到顺序变了。这不是 bug，是设计，但必须靠位置编码补救。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-6">
+    <div class="slide-hd"><span class="sno">P6</span><span class="stitle">Self-attention：给 students 算出“意思”</span><span class="smeta">原 PPT 第 6 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>拿一句具体的句子，让你看见 self-attention 到底在干什么——它给每个词算出一个跟上下文有关的表示。</p>
+      <p>句子是 “the students opened their exams”。页面把 students 圈出来，写了一句 “Learn the ‘meaning’ of students”。为什么偏偏挑它？因为这句话里 their 到底指谁，得靠 students 才能定；反过来，students 的“意思”里也吸收了 their 和 exams 的信息——它是“参加考试的那群学生”，不是“随便一群学生”。</p>
+      <p>下面那句是精髓：“Extract the representation for each word by attending to all the surrounding words differently.” 关键词是 differently，不是平均地看所有词，而是按重要性分配不同的权重。</p>
+      <p class="plain"><b>说白了</b>一个词的含义不是查字典查出来的，而是看它在这句话里跟谁关系好、关系有多好，然后按关系的亲疏把周围词的信息按比例混进来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里要跟前面讲过的静态词向量做个对照，否则你体会不到这一步的价值。word2vec 或者 GloVe 给每个词一个固定的向量，“bank” 在“河岸”和“银行”两个句子里拿到的是同一个向量，模型只能靠后面的层去猜。self-attention 的输出是上下文相关的（contextualized）：同一个 students，在不同的句子里会得到不同的向量。补一个权重直觉：在算 students 的表示时，它给 their 的权重会比较大（因为 their 是它的“照应词”），给 the 的权重很小（the 只是冠词，几乎不携带内容）。这种“谁重要”的判断不是人写规则写进去的，是从数据里学出来的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-7">
+    <div class="slide-hd"><span class="sno">P7</span><span class="stitle">Self-attention：这些表示是并行算出来的</span><span class="smeta">原 PPT 第 7 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个句子的另一半重点——所有位置的表示是同时算出来的，不是一个接一个算出来的。</p>
+      <p>页面换了个词圈出来：“Learn the ‘meaning’ of opened”。为什么要换？因为 opened 这个词最吃上下文：它前面是 students（谁开的），后面是 their exams（开了什么）。你光看 opened 一个词，根本不知道是“打开”还是“开业”。</p>
+      <p>换词的用意还有一层：如果每个词都得等前一个词算完才能算，你不可能同时得到 students、opened、their 三个表示。这页能同时算出来，恰好说明它们之间没有先后依赖。</p>
+      <p>页面上那句 “All representations are computed in parallel rather than in a sequential fashion”，讲的就是这一点。</p>
+      <p class="plain"><b>说白了</b>全班同学同时互相打分，谁也不用等谁；而 RNN 是排队交作业，第一个不交，第二个没法写。</p>
+      <div class="anno"><b>PPT 没写出来的</b>“并行”这两个字一定要说清楚是在哪个阶段并行，很多人在这一步就开始糊涂了。训练阶段：整句话的输入是已知的，n 个位置可以一次算出 n 个表示，完全并行。推理阶段（生成式模型）：decoder 得一个词一个词往外蹦，第 t 个词要用到前 t−1 个词，这仍然是串行的。那 Transformer 推理时跟 RNN 一样慢？不是。RNN 串行是因为隐藏状态必须递推；Transformer 串行只是生成顺序的要求，而且每一步里，前面所有位置的 key 和 value 都已经算好了、可以缓存起来（这就是 KV cache）。所以 Transformer 推理一步的计算量是固定的，不像 RNN 那样要把历史重新压一遍。这个区别在讲大模型推理成本的时候会反复出现。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-8">
+    <div class="slide-hd"><span class="sno">P8</span><span class="stitle">The Rise of Transformers</span><span class="smeta">原 PPT 第 8 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用三条理由总结 Transformer 为什么崛起，也顺便给这一讲画了个提纲。</p>
+      <p>第一条，Attention to input meaning：注意力直接对着输入，理解上下文语义。第二条，Parallel process：整句并行，训练快。第三条，Scale efficiently：能有效地扩大规模。</p>
+      <p>三条里第三条是最狠的。前两条是“好用”，第三条是“能一直变强”。这几年大模型的整个故事，就是在这第三条上不断加注——参数从一亿加到一千亿，数据从几十 G 加到几十 T，loss 还在稳稳地往下掉。</p>
+      <p>页面右下角挂了个论文链接，就是 1706.03762，那篇《Attention Is All You Need》。</p>
+      <p class="plain"><b>说白了</b>它又懂上下文、又快、还能越堆越大，三样全占了，这就是它把前辈们拍在沙滩上的原因。</p>
+      <div class="anno"><b>PPT 没写出来的</b>“Scale efficiently”有两层意思，都很实在。第一层是硬件层面：整个前向过程几乎是清一色的大矩阵乘法，GPU 和 TPU 的利用率能拉到很高，同样的算力买到更多的有效计算。第二层是统计层面：模型变大、数据变多的时候，测试损失按幂律下降（scaling law），而且下降得可预测——这意味着你可以先在小模型上做实验，再按比例放大，不用每次都瞎猜。这是 RNN 时代做不到的，因为 RNN 一大就训不动，堆参数只会换来梯度爆炸。也要说句公道话：Transformer 的软肋是 <i>O(n²)</i> 的复杂度，上下文一长就算不动，所以后来才有了一堆“高效注意力”的工作。它的胜利不是没有代价，只是代价暂时可以接受。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-9">
+    <div class="slide-hd"><span class="sno">P9</span><span class="stitle">Recall：Attention 是一个检索问题</span><span class="smeta">原 PPT 第 9 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上一讲学过的 attention 重新讲一遍，但换了个视角——把它看成数据库里的“检索”。</p>
+      <p>页面上画了一个 Query 向量，四个 Key 向量（Key 1 到 Key 4），四个 Value 向量（Value 1 到 Value 4）。然后标了两步：Step 1，算 query 和每个 key 的注意力分数，判断该关注谁；Step 2，根据这些分数把 value 取出来。</p>
+      <p>这个比喻值得认真对待，因为它把“模型在干嘛”翻译成了人话。你手里有一个查询（query），索引库里有若干条记录的标签（key），每条记录还挂着内容（value）。你先拿查询去跟每个标签比对，算出相关度，再按相关度把内容按比例取回来。</p>
+      <p class="plain"><b>说白了</b>你拿着问题去图书馆，先看书名（key）挑出最相关的几本，再把那几本的内容（value）摘出来拼成答案。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 key 和 value 要分成两套，不能合成一套？这是初学者最常见的困惑。因为“被找到”和“被取走”是两件事：key 决定“这条记录跟我的问题像不像”，value 决定“如果像，我该拿走什么内容”。举个具体例子，查“苹果公司的市值”，key 可能是“公司名：苹果”，value 可能是“市值：三万亿”。你用来匹配的是名字，你要拿走的是数字，两者显然不该是同一个向量。再补一层：注意力分数一般用点积算，因为点积同时编码了“方向一致”和“长度”两件事；分数算完必须过 softmax，因为我们要的是一组“和为 1 的分配比例”，不是一堆原始分数。softmax 还有个副作用——它会把差距放大，最大的那个更容易独占权重，这既是好事（聚焦）也是坏事（容易过拟合到单个位置）。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-10">
+    <div class="slide-hd"><span class="sno">P10</span><span class="stitle">But How? 只有一组输入，哪来三套东西</span><span class="smeta">原 PPT 第 10 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上一页的检索比喻往前推一步，立刻撞上一个硬问题——我们手上只有一组输入向量，query、key、value 从哪来？</p>
+      <p>页面上就停在这个问题：the students opened their exams，五个词，五个向量。做检索得有“查询”和“索引”，可这里只有一摞词向量，难道让每个词拿自己跟自己比？</p>
+      <p>这正是 self-attention 和 cross-attention 最不一样的地方。cross-attention 里 query 来自 decoder、key/value 来自 encoder，天生是两套东西，不需要额外解释。self-attention 里三者同源，你就必须自己想办法造出差异来。</p>
+      <p class="plain"><b>说白了</b>同一本书既当目录又当正文，你怎么查？答案是：把它复印三份，用三种不同的方式重新排一遍版。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页故意停在问题处，下一页才给答案，这个节奏在课上是为了让你先感到“卡住了”。我先把答案的逻辑说透：既然输入只有一份，那就让同一份输入经过三个不同的线性变换，得到三个不同的向量。关键在于这三个变换的参数是各自独立学习的，所以同一句话里的同一个词，投影出来的 q、k、v 会落在三个不同的空间里。为什么必须不同？因为如果 <i>W<sub>Q</sub>=W<sub>K</sub></i>，那么 <i>q<sub>i</sub>· k<sub>j</sub> = x<sub>i</sub>ᵀ Wᵀ W x<sub>j</sub></i>，当 <i>i=j</i> 时自己跟自己永远最大，模型就只会“关注自己”，学不到任何跨词关系。三个矩阵的独立，正是让“我该关注谁”和“我是谁”解耦的机制。再补一句：这一步没有任何非线性，纯粹是三个矩阵乘，所以它非常便宜，也正因如此后面必须补 FFN。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-11">
+    <div class="slide-hd"><span class="sno">P11</span><span class="stitle">Extracting Queries, Keys, &amp; Values</span><span class="smeta">原 PPT 第 11 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给出答案：每个输入向量分别乘三个权重矩阵，投影出 query、key、value。</p>
+      <p>三个式子并排写：<i>q<sub>t</sub> = x<sub>t</sub> W<sub>Q</sub></i>，<i>k<sub>t</sub> = x<sub>t</sub> W<sub>K</sub></i>，<i>v<sub>t</sub> = x<sub>t</sub> W<sub>V</sub></i>。<i>W<sub>Q</sub></i>、<i>W<sub>K</sub></i>、<i>W<sub>V</sub></i> 都是可学习的参数，图里在右边标了 “Learnable model parameters”。</p>
+      <p>页面还给了一组论文里的具体数字：输入维度 <i>d<sub>model</sub>=512</i>，而 <i>d<sub>q</sub>=d<sub>k</sub>=d<sub>v</sub>=64</i>。这组数字不是随手写的，后面讲多头的时候你就知道 512 除以 8 正好是 64。</p>
+      <p>图里 Q、K、V 三列竖着排，行数是“输入个数”——这句话很重要，它说的是：不管怎么变换，序列长度 <i>n</i> 是不变的，变的只是每个位置的向量维度。</p>
+      <p class="plain"><b>说白了</b>同一个词换三副眼镜来看：一副用来发问，一副用来被检索，一副用来提供内容。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把形状彻底算一遍，这是必考的东西。设输入矩阵 <i>X</i> 的形状是 <i>n×512</i>（<i>n</i> 是词数），那么 <i>W<sub>Q</sub></i> 的形状必须是 <i>512×64</i>，乘出来 <i>Q</i> 是 <i>n×64</i>；同理 <i>K</i>、<i>V</i> 都是 <i>n×64</i>。三个矩阵的参数量是 <i>3×512×64 = 98304</i>（不算 bias），十万个参数，在 Transformer 里算很小的开销。为什么 <i>d<sub>k</sub></i> 要设成 64 而不是 512？一是多头需要“分家”，8 个头每头 64 维，拼回来正好 512，总计算量跟单头 512 维基本持平；二是控制点积的方差（P15 会细讲）。还有一个容易忽略的点：这三个矩阵是所有位置共享的，句子里的 5 个词用的是同一组 <i>W<sub>Q</sub></i>、<i>W<sub>K</sub></i>、<i>W<sub>V</sub></i>。这叫参数共享，是它参数量小、能处理任意长度输入的根本原因。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>q<sub>t</sub> = x<sub>t</sub> W<sub>Q</sub>,  k<sub>t</sub> = x<sub>t</sub> W<sub>K</sub>,  v<sub>t</sub> = x<sub>t</sub> W<sub>V</sub></i>，其中 <i>x<sub>t</sub>∈ℝ<sup>1×512</sup></i>，<i>W<sub>Q</sub>,W<sub>K</sub>,W<sub>V</sub>∈ℝ<sup>512×64</sup></i>。</p></div>
+      <p>这行式子其实在说：同一份输入，用三套不同的参数各投影一次，就得到了“我是谁”（key）、“我在找什么”（query）、“我能提供什么”（value）三种角色。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-12">
+    <div class="slide-hd"><span class="sno">P12</span><span class="stitle">Computing Attention Scores</span><span class="smeta">原 PPT 第 12 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>检索的第一步落地：拿一个词的 query 去点乘全句所有词的 key，得到一组分数，再过 softmax 变成权重。</p>
+      <p>页面以第 3 个词为例，画了 <i>q<sub>3</sub></i> 分别去点乘 <i>k<sub>1</sub></i>、<i>k<sub>2</sub></i>、<i>k<sub>3</sub></i>、<i>k<sub>4</sub></i>、<i>k<sub>5</sub></i>，得到五个标量。这一步的意思是：第 3 个词在问“我跟全句每个词有多相关”。</p>
+      <p>然后这五个标量过 softmax，变成五个非负、加起来等于 1 的数，记作 <i>α<sub>3</sub></i>。公式写成 <i>α<sub>3</sub> = softmax(q<sub>3</sub> Kᵀ)</i>。注意 <i>Kᵀ</i> 是把所有 key 竖着叠起来再转置，这样一次矩阵乘就把五个分数全算出来了。</p>
+      <p class="plain"><b>说白了</b>给第 3 个词发一张评分表，让它给全句每个词打一个分，再把分数折算成百分比，加起来正好一百。</p>
+      <div class="anno"><b>PPT 没写出来的</b>形状：<i>q<sub>3</sub></i> 是 <i>1×64</i>，<i>Kᵀ</i> 是 <i>64× 5</i>，乘出来 <i>1× 5</i>。这里有个细节课件没写但面试常问：softmax 之前一般会先减去这一行的最大值，叫 max-subtraction，纯粹是为了数值稳定——指数函数涨得太快，<i>e<sup>100</sup></i> 直接溢出成 inf，减掉最大值之后最大的那项变成 <i>e⁰ = 1</i>，结果完全等价但不会炸。还有一个直觉：点积衡量的是“两个向量方向有多一致”，同向为正、垂直为零、反向为负。所以分数高不代表“这个词重要”，只代表“这个词跟我在这个投影空间里像”。最后提醒：softmax 不改变大小顺序，但它会把差距放大，<i>α</i> 里最大的那个往往吃掉大半权重，这就是“注意力”这个名字的由来，也是它容易只盯一个位置的毛病。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>α<sub>t</sub> = softmax(q<sub>t</sub> Kᵀ)</i>，其中 <i>q<sub>t</sub>∈ℝ<sup>1× d<sub>k</sub></sup></i>，<i>K∈ℝ<sup>n× d<sub>k</sub></sup></i>，故 <i>α<sub>t</sub>∈ℝ<sup>1×n</sup></i>，且 <i>Σ<sub>j</sub> α<sub>tj</sub> = 1</i>。</p></div>
+      <p>这行式子其实在说：把“我跟每个词有多像”这组原始分数，换算成一组加起来等于 1 的分配比例。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-13">
+    <div class="slide-hd"><span class="sno">P13</span><span class="stitle">Extracting Representations</span><span class="smeta">原 PPT 第 13 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>检索的第二步：拿着算好的权重，把全句的 value 加权求和，得到这个词的新表示。</p>
+      <p>页面上一排箭头从 <i>α<sub>3</sub></i> 指到 <i>v<sub>1</sub></i> 到 <i>v<sub>5</sub></i>，然后是一串乘加：<i>a<sub>3</sub> = α<sub>31</sub>v<sub>1</sub> + α<sub>32</sub>v<sub>2</sub> + α<sub>33</sub>v<sub>3</sub> + α<sub>34</sub>v<sub>4</sub> + α<sub>35</sub>v<sub>5</sub></i>。这就是“按比例混合”。</p>
+      <p>注意输出的维度：<i>v<sub>i</sub></i> 是 64 维，加权和还是 64 维。所以这个模块的输入输出形状完全一样（都是 <i>n×64</i>），可以像积木一样一层层往上叠——这一点对后面搭整个 Transformer 至关重要。</p>
+      <p class="plain"><b>说白了</b>按评分表的百分比，把全句每个词的“内容”各舀一勺倒进杯子，搅匀了就是这个词的新意思。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一步在数学上叫凸组合：权重非负、和为 1，所以输出一定落在所有 value 张成的凸包里面。直觉上就是“新表示不会跑到数据分布外面去”，比较安全。权重 <i>α<sub>3j</sub></i> 越大，新表示就越像 <i>v<sub>j</sub></i>——如果模型觉得 their 对第 3 个词最重要，那第 3 个词的输出就基本上是 <i>v<sub>their</sub></i> 了。形状上：<i>1× 5</i> 乘 <i>5×64</i> 得 <i>1×64</i>，五次乘加就是 320 次标量运算，很便宜。但要特别注意：这一步是纯线性的！加权求和没有任何非线性，如果整个模型只由这一层堆起来，堆一百层也等价于一层，表达能力被卡死。这就是 P23 一定要插一个前馈网络的原因，不是“锦上添花”，是“非它不可”。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>a<sub>t</sub> = Σ<sub>j</sub> α<sub>tj</sub> v<sub>j</sub> = α<sub>t</sub> V</i>，其中 <i>α<sub>t</sub>∈ℝ<sup>1×n</sup></i>，<i>V∈ℝ<sup>n× d<sub>v</sub></sup></i>，故 <i>a<sub>t</sub>∈ℝ<sup>1× d<sub>v</sub></sup></i>。</p></div>
+      <p>这行式子其实在说：按权重把全句的 value 混成一杯，混出来的这杯就是第 <i>t</i> 个词看过上下文之后的新表示。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-14">
+    <div class="slide-hd"><span class="sno">P14</span><span class="stitle">Parallel Computing：一把算完全部</span><span class="smeta">原 PPT 第 14 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前面五个词逐个做的动作，一次性堆成矩阵运算，写成 self-attention 的完整式子。</p>
+      <p>页面列了三件事都是“in parallel”：并行地抽出所有位置的 q/k/v；并行地算所有 query 和所有 key 的两两分数；并行地 self-attend 出所有表示。然后给了那个你一定会背的式子：<i>A = softmax(QKᵀ)V</i>。</p>
+      <p>形状走一遍：<i>Q</i> 是 <i>n× d<sub>k</sub></i>，<i>Kᵀ</i> 是 <i>d<sub>k</sub>×n</i>，<i>QKᵀ</i> 是 <i>n×n</i>——这张 <i>n×n</i> 的表就是“全班的评分表”，第 <i>i</i> 行第 <i>j</i> 列是“第 <i>i</i> 个词给第 <i>j</i> 个词打的分”。softmax 按行归一化（每个词的分加起来是 1），再乘 <i>V</i>（<i>n× d<sub>v</sub></i>），输出 <i>n× d<sub>v</sub></i>。</p>
+      <p>页面上还画了 <i>a<sub>1</sub></i> 到 <i>a<sub>5</sub></i> 五个输出排成一排，对应的正是这五行。</p>
+      <p class="plain"><b>说白了</b>把全班的评分表一次算完，得到一张 <i>n</i> 乘 <i>n</i> 的大表，再一次性把内容按表兑出来——这就是“并行”的全部含义。</p>
+      <div class="anno"><b>PPT 没写出来的</b>复杂度账必须自己会算，这是考点。<i>QKᵀ</i> 要做 <i>n²</i> 个点积，每个点积 <i>d</i> 次乘加，代价 <i>O(n² d)</i>；softmax 处理 <i>n²</i> 个数，<i>O(n²)</i>；再乘 <i>V</i> 又是 <i>n² d</i>。所以总复杂度 <i>O(n² d)</i>，把序列长度平方挂在头上。给你数量感：<i>n=1000</i>、<i>d=64</i> 时约 6400 万次乘加，GPU 一秒能做几十次这种规模的乘法，毫无压力；<i>n=100000</i> 时就是 6400 亿次，直接算不动。更要命的是显存：那张 <i>n×n</i> 的注意力矩阵本身要存下来做反向传播，<i>n=8192</i> 时单头单层就要 <i>8192²× 4</i> 字节 ≈ 256MB，32 层 32 头就是天文数字。FlashAttention 这类工作的全部意义，就是不算出并存储整张表、分块流式计算，把显存从 <i>O(n²)</i> 压到 <i>O(n)</i>。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>)V</i>，形状流：<i>(n× d<sub>k</sub>)(d<sub>k</sub>×n)→(n×n)→(n×n)(n× d<sub>v</sub>)→(n× d<sub>v</sub>)</i>，时间与空间复杂度 <i>O(n² d)</i>。</p></div>
+      <p>这行式子其实在说：把“每个词挨个去问全句”这件重复劳动，改写成一次矩阵乘法，让 GPU 一口气算完——代价是要付出一个 <i>n×n</i> 的表格。</p>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>给你 <i>n</i>、<i>d<sub>model</sub></i>、<i>h</i> 三个数，让你算 self-attention 的参数量、计算量、注意力矩阵大小。记住三件事：参数量只看 <i>W<sub>Q</sub>,W<sub>K</sub>,W<sub>V</sub></i>（<i>3× d<sub>model</sub>× d<sub>k</sub></i>，多头是 <i>3 d<sub>model</sub>²</i>）；计算量 <i>O(n² d)</i>；注意力矩阵 <i>n×n</i> 个元素，每个头各一张。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-15">
+    <div class="slide-hd"><span class="sno">P15</span><span class="stitle">Scaled Self-attention：那个 √d 是怎么来的</span><span class="smeta">原 PPT 第 15 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给 self-attention 加上一个不起眼、但少了它训练就会崩的分母：√d<sub>k</sub>。</p>
+      <p>页面写得很直白：在过 softmax 之前，把 query 和 key 的点积除以 √d。图上并排画了两种：Dot Product Attention 和 Scaled Dot Product Attention，区别就在这一步缩放。</p>
+      <p>为什么是除以 √d<sub>k</sub> 而不是 d<sub>k</sub>？因为点积是 d<sub>k</sub> 项相乘再相加，每一项可正可负，量级会随维度“像随机游走一样”长起来，标准差的量级是 √d<sub>k</sub>，不是 d<sub>k</sub>。所以要抵消这个增长，得除以 √d<sub>k</sub>。</p>
+      <p class="plain"><b>说白了</b>维度一高，分数的“音量”会自动变大，得先把它拧小，不然 softmax 一进场就饱和，什么都学不动。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把方差推导补全，这是它最值得考的地方。假设 q 和 k 的每个分量相互独立、均值 0、方差 1，那么 q·k = Σ q<sub>i</sub>k<sub>i</sub>，每一项的期望是 0，方差是 1，d<sub>k</sub> 项加起来方差就是 d<sub>k</sub>，标准差 √d<sub>k</sub>。d<sub>k</sub>=64 时标准差是 8，也就是说分数会散落在 −24 到 24 这个范围里。你把一堆 24 喂给 softmax，最大的那个几乎拿走全部权重，输出接近 one-hot。而 softmax 一旦饱和，梯度就几乎为零（softmax 的雅可比里有 p(1−p) 这个因子，p 接近 1 时它趋近 0），反向传播传不回去，模型就卡死在随机初始化的状态。除以 √d<sub>k</sub> 把方差拉回 1，分数回到 2、3 这个量级，softmax 处于“有区分度但不饱和”的甜区，梯度才流得动。那为什么不是除以 d<sub>k</sub>？那样方差变成 1/d<sub>k</sub>，分数全部挤在 0 附近，softmax 输出接近均匀分布，等于没在区分谁更重要，一样学不出来。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>) V</i>，论文里 d<sub>k</sub>=64，所以分母是 8。</p></div>
+      <p>这行式子其实在说：先按维度的平方根把相似度“音量”调回正常，再交给 softmax 分配比例——这就是 scaled dot-product attention 里 scaled 的全部含义。</p>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>不是除以 √d<sub>model</sub>，也不是除以 √n。分母跟 key 的维度 d<sub>k</sub> 绑定。多头的时候每个头用它自己的 d<sub>k</sub>（论文里是 64，不是 512）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-16">
+    <div class="slide-hd"><span class="sno">P16</span><span class="stitle">Multi-head Self-attention</span><span class="smeta">原 PPT 第 16 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个头只能学一种“谁看谁”的模式，那就同时开好几个头，各看各的，最后拼起来。</p>
+      <p>页面上并排画了三组 Queries/Keys/Values 加 Scaled Dot Product Attention，标着 Head 1、Head i、Head h，然后 Concat 再 Linear。每头有自己独立的 W<sub>i</sub><sup>Q</sup>、W<sub>i</sub><sup>K</sup>、W<sub>i</sub><sup>V</sup>，i 从 1 到 h，论文里 h=8。</p>
+      <p>流程是：每头各自做一次完整的 scaled dot-product attention，得到 h 个 n×d<sub>v</sub> 的输出；把这 h 个输出在特征维度上并排拼成 n×(h·d<sub>v</sub>)；最后乘一个可学的 W<sup>O</sup>，压回 n×d<sub>model</sub>。</p>
+      <p class="plain"><b>说白了</b>请八个专家从不同角度读同一句话，每人写一份意见，再请一个人把八份意见汇总成一份。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三件事必须补。第一，形状：W<sub>i</sub><sup>Q</sup> 是 512×64，八头拼起来正好是 n×512，W<sup>O</sup> 是 512×512。第二，参数量：每头三个 512×64 的矩阵，八头是 786432 个参数，加上 W<sup>O</sup> 的 262144，一共约 105 万。注意这个数字跟“单头 512 维”的三个矩阵（3×512×512 = 786432）几乎一样——多头的总计算量和总参数量跟单头差不多，只是把钱分成了八份来花，这才是它“便宜”的原因。第三，为什么最后要 W<sup>O</sup>：concat 只是把八份意见并排摆着，彼此不交流；W<sup>O</sup> 是一个线性混合层，让“第 1 个头说的”和“第 5 个头说的”能够组合起来。没有 W<sup>O</sup>，多头就只是八个各说各话的人。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>head<sub>i</sub> = Attention(XW<sub>i</sub><sup>Q</sup>, XW<sub>i</sub><sup>K</sup>, XW<sub>i</sub><sup>V</sup>)</i>，<i>MultiHead(X) = Concat(head<sub>1</sub>,…,head<sub>h</sub>) W<sup>O</sup></i>，其中 <i>W<sub>i</sub><sup>Q</sup>,W<sub>i</sub><sup>K</sup>,W<sub>i</sub><sup>V</sup> ∈ ℝ<sup>512×64</sup></i>，<i>W<sup>O</sup> ∈ ℝ<sup>512×512</sup></i>，h=8。</p></div>
+      <p>这行式子其实在说：八个人各用一套自己的投影去看同一句话，各自得出一个结论，最后拼起来再混一次——这样一句话里同时被看见的“关系种类”就从一种变成了八种。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-17">
+    <div class="slide-hd"><span class="sno">P17</span><span class="stitle">The Effect of A Single Self-attention Head</span><span class="smeta">原 PPT 第 17 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把单个头的内部摊开给你看，左半是权重、右半是输出，让你知道一个头到底“看见了什么”。</p>
+      <p>页面上两个大词：Attention Weighting 和 Attention Output。前者是那张 n×n 的权重矩阵——第 i 行第 j 列告诉你“第 i 个词花了多少注意力在第 j 个词上”。后者是加权求和之后的输出向量。</p>
+      <p>单头的问题就在这：一张权重表只能表达一种“看法”。如果这句话里同时有指代关系、有修饰关系、有主谓关系，一个头只能挑一种来编码，剩下的信息被挤掉了。</p>
+      <p class="plain"><b>说白了</b>一个头就是一张“谁看谁”的关系表，颜色越深关系越重；但一张表只能记一件事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>教你怎么读这张图，考试和作业里都会用。横轴是 key（被看的词），纵轴是 query（在看的词），每一行加起来是 1，所以整张表是一个“行随机矩阵”。几个常见现象：对角线往往很亮，因为词多少要看自己；句首那个 token 经常被所有词都分到一点权重，成了“垃圾桶”；冠词、标点所在的行很平，因为它本身没什么信息，看谁都一样。为什么会冒出“垃圾桶”位置？因为 softmax 必须把 100% 的权重分完，如果一个词对谁都不相关，模型就得找个地方把多余的概率倒掉，第一个 token 通常最好欺负。这个现象在可视化论文里被反复提到，也解释了为什么有些模型删掉第一个 token 会影响性能。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-18">
+    <div class="slide-hd"><span class="sno">P18</span><span class="stitle">Applying Multiple Self-attention Heads</span><span class="smeta">原 PPT 第 18 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张图放三个头的输出，让你亲眼看到它们关注的位置确实不一样。</p>
+      <p>页面把 head 1、head 2、head 3 的输出并排放在同一张图上，配了一句 “Learn to attend to different things in this image”。虽然这是图像，但机制完全一样：每个图像块（patch）就是一个 token，每个头学一套自己的关注模式。</p>
+      <p>这说明多头不是“把同一个东西算八遍求平均”，而是真的在做分工：有的头盯主体，有的头盯动作，有的头盯背景或者边界。</p>
+      <p class="plain"><b>说白了</b>三个头就是三双眼睛，一双看人、一双看动作、一双看环境，最后把三份观察拼成对这张图的完整理解。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个分工是哪儿来的？没有人告诉模型“第 3 个头负责句法”。它是训练自发形成的：初始化时每个头的参数不同，梯度下降会让它们朝不同方向分化。如果有人问“为什么不干脆让所有头学一样的”，答案是冗余的头对 loss 没有额外贡献，梯度会自然把它们推开——这叫打破对称性。更狠的证据是剪枝实验：Voita 等人在 2019 年发现，训练好的 Transformer 里相当一部分头可以直接删掉而性能几乎不掉（有的模型能砍掉三四成），剩下的少数头才是真正干活的，比如专门盯句法依存、专门盯罕见词、专门盯相邻位置。所以“多头”的价值不完全是“每个头都必不可少”，而是给优化过程提供了冗余和多样性，让它更容易找到好的解。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-19">
+    <div class="slide-hd"><span class="sno">P19</span><span class="stitle">两个头学到的真实注意力分布</span><span class="smeta">原 PPT 第 19 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用 Jay Alammar 那篇著名图解里的两张真实热力图，证明不同的头确实学到了不同的语言现象。</p>
+      <p>这种图的做法是：拿一句真实的话过模型，把某一层某个头的注意力权重画成热力图，深色表示权重大。你会看到有的头在追踪指代——编码 it 的时候，大部分权重压在 animal 上。</p>
+      <p>另一些头在追踪句法或者介词关系，比如某个头专门把动词和它的宾语连起来，某个头专门盯相邻的两个词。</p>
+      <p class="plain"><b>说白了</b>一个头自己学会了“它到底指谁”，另一个头学会了“谁修饰谁”，这些规则谁都没教它。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补上那个经典例子的细节，因为它是理解“注意力=指代消解”的最好证据。句子是 “The animal didn’t cross the street because it was too tired.” 编码 it 的时候，某个头给了 animal 很大的权重；把后半句换成 “because it was too wide”，同一个头就把权重挪到了 street 上。模型没有任何显式的指代标注，它靠“猜下一个词”这个目标就把这件事学出来了。再补一层很多人不知道的：不同深度的层关注的东西不一样——浅层的注意力偏向局部、相邻、位置性的模式，越往深走越抽象、越语义化。所以做可视化的论文一般会挑中间层，那里的图最好看也最有解释性。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-20">
+    <div class="slide-hd"><span class="sno">P20</span><span class="stitle">Transformer: Incomplete（半成品）</span><span class="smeta">原 PPT 第 20 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把目前拼好的骨架摆出来，同时老实承认：还差三块拼图没装。</p>
+      <p>已经有的部分：encoder 是 Input Embedding + Multi-Head Self-Attention；decoder 是 Output Embedding + Masked Multi-Head Self-Attention + Multi-Head Cross-Attention。页面特别说明 cross-attention 也叫 encoder-decoder attention，运作方式和 seq2seq 里的注意力一样——它的 query 来自 decoder，key 和 value 来自 encoder。</p>
+      <p>缺的三块写在下面：position representations（位置表示）、nonlinearities（非线性）、masking（遮罩）。接下来四页就是按这个清单一个个补。</p>
+      <p class="plain"><b>说白了</b>主干搭好了，还差三根螺丝：位置、非线性、遮罩。不装这三根，模型跑起来结果会很荒诞。</p>
+      <div class="anno"><b>PPT 没写出来的</b>“半成品”这个说法特别准确，值得停下来想两秒：如果现在就把这个结构拿去训练，会发生什么？没有位置编码，模型把句子当词袋，“狗咬人”和“人咬狗”对它来说是同一句话。没有 FFN，整个网络就是一堆线性变换加 softmax，堆一百层等价于一层，表达能力被锁死。没有 mask，decoder 在预测第 3 个词的时候能直接看到第 4 个词，训练 loss 会漂亮得不像话，一上测试集就原形毕露。这三个缺口的共同点是：它们都不改变“注意力”这个核心机制，但任何一个缺失都会让整个系统失效。这也是为什么面试喜欢问“如果去掉 XX 会怎样”——考的是你有没有真的理解每个部件在防什么。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-21">
+    <div class="slide-hd"><span class="sno">P21</span><span class="stitle">位置编码：把顺序塞回去</span><span class="smeta">原 PPT 第 21 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>补第一根螺丝。self-attention 天生不知道词的先后，得额外把位置信息喂进去。</p>
+      <p>页面先给了一个让人心里一紧的例子：“a man eats a small dinosaur.” 这句话里 a man 和 a small dinosaur 谁吃谁，全靠词序。可 self-attention 看到的是一堆向量，谁在前谁在后它完全无感。</p>
+      <p>方案分三步：给每个序列位置 t 造一个唯一的向量 p<sub>t</sub>；用 e<sub>t</sub> + p<sub>t</sub> 代替原来的 e<sub>t</sub> 当输入；这个 p<sub>t</sub> 可以是从数据里学出来的，也可以是事先用公式定死的。</p>
+      <p>页面下半部分画了一个查找表：行是 token 位置（1、2、3……），列是编码维度，行数取“最长可能序列长度”，列数和词向量维度一样。</p>
+      <p class="plain"><b>说白了</b>给每个座位贴个号码牌，词一坐上去就带着号码，模型这才知道谁先谁后。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么用加法而不是拼接？拼接（concat）会让维度从 512 变成 1024，后面所有矩阵的形状都得跟着改，参数量平白翻倍，而且位置信息和词信息被硬隔在两个通道里，交互起来很别扭。加法相当于在 512 维空间里给每个位置一个固定的“偏移方向”：只要不同位置的偏移方向不重合，模型就能从“向量落在哪个方向附近”反推出位置。这要求 p<sub>t</sub> 和 e<sub>t</sub> 维度必须一样（这也是图里标注 “the same as word vectors” 的原因）。还有个更深的理由：加法让“平移一个固定向量”这个操作变得有意义，模型只要学一个线性变换就能实现“往前看 k 个位置”，这正是相对位置可表达的前提。要注意的是，加法会带来一点信息混淆——词向量本身也有“方向”，可能跟位置编码撞车，但实践中 512 维空间足够大，这个干扰可以忽略。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>输入 = <i>e<sub>t</sub> + p<sub>t</sub></i>，其中 <i>e<sub>t</sub> ∈ ℝ<sup>d<sub>model</sub></sup></i> 是词向量，<i>p<sub>t</sub> ∈ ℝ<sup>d<sub>model</sub></sup></i> 是第 t 个位置的编码。</p></div>
+      <p>这行式子其实在说：词的“身份”和词的“座位号”直接相加，合成一个既知道自己是谁、又知道自己坐哪儿的向量。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-22">
+    <div class="slide-hd"><span class="sno">P22</span><span class="stitle">正弦位置编码（可选）</span><span class="smeta">原 PPT 第 22 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给位置编码一个不用学、纯靠公式算的具体方案：正弦编码。</p>
+      <p>做法是拿一堆正弦和余弦函数来生成位置向量：偶数维用 sin，奇数维用 cos，频率按几何级数递减。页面配了一张热力图，横轴是编码维度、纵轴是 token 位置，看起来像一条条疏密不同的条纹，第 80 行就是第 80 个位置的编码。</p>
+      <p>页面给了两个好处：能同时捕捉绝对位置和相对位置；而且因为是公式算的，不需要训练参数。</p>
+      <p class="plain"><b>说白了</b>每个位置拿到一串不同频率的“正弦指纹”，像钟表上的时针分针秒针，位置一变，三个针的组合就变，而且永远不会重复。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把公式写全，这是这页唯一真正的干货。<i>p<sub>t,2i</sub> = sin(t / 10000<sup>2i/d</sup>)</i>，<i>p<sub>t,2i+1</sub> = cos(t / 10000<sup>2i/d</sup>)</i>，i 从 0 到 d/2−1。波长从 2π 开始，按 10000<sup>2/d</sup> 的比例一路变长，最后一条波长是 10000·2π，覆盖几万个位置，所以最慢的那几维基本上是在“数大数”。为什么这种设计能表达相对位置？因为对固定的偏移 k，p<sub>t+k</sub> 可以写成 p<sub>t</sub> 乘一个只依赖 k 的旋转矩阵——也就是说“往后走 k 步”在编码空间里是一个固定的线性变换，模型学一个矩阵就能掌握“看前面第 k 个词”。为什么选 10000 这个数？它决定了最长能覆盖多少位置，也决定了频率跨度有多宽；太小了远处位置分不开，太大了近距离分辨率不够。补一句现状：原始 Transformer 用正弦编码，但 BERT 和 GPT 实际用的是可学习的位置嵌入，长度固定（512 或 1024），没法外推到更长的序列；后来 RoPE、ALiBi 这些方法就是专门来解决“长度外推”的。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>p<sub>t,2i</sub> = sin(t / 10000<sup>2i/d</sup>)</i>，<i>p<sub>t,2i+1</sub> = cos(t / 10000<sup>2i/d</sup>)</i>。</p></div>
+      <p>这行式子其实在说：用一串频率成等比数列的正余弦波给每个位置刻一道独一无二的“条纹”，位置近的条纹像，位置远的条纹差得远，而且这个差法可以线性换算。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-23">
+    <div class="slide-hd"><span class="sno">P23</span><span class="stitle">补非线性：给每个位置加一个 FFN</span><span class="smeta">原 PPT 第 23 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>补第二根螺丝。注意力只是加权平均，纯线性，得多加一个前馈网络才有“加工”能力。</p>
+      <p>页面的问题陈述非常到位：因为没有非线性，self-attention 本质上只是在做 value 向量的重新平均（re-averaging）。你把一句话里所有词的内容按权重混一混，混出来的还是那几杯水的混合物，不会产生新的东西。</p>
+      <p>修法很直接：在每个位置的输出后面接一个小的前馈网络，两层，第一层 ReLU，把每个向量单独“过一遍”。页面下方画了一排 FF，每个位置一个，彼此独立。旁边标注：中间层通常是 d<sub>model</sub> 的 4 倍。</p>
+      <p>页面还提了一句很有意思的话：有研究认为 Transformer 就是用这些 MLP 来记现实世界的事实。</p>
+      <p class="plain"><b>说白了</b>注意力负责“把相关信息搬到一起”，FFN 负责“搬来之后就地把这些东西加工一遍”，一个管物流，一个管加工。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个点。第一，公式和参数量：<i>FFN(x) = max(0, xW<sub>1</sub> + b<sub>1</sub>)W<sub>2</sub> + b<sub>2</sub></i>，W<sub>1</sub> 是 d×4d，W<sub>2</sub> 是 4d×d，参数量 4d² + 4d² = 8d²。d=512 时是 210 万，而整个注意力层才 105 万——FFN 占了 Transformer 参数量的三分之二。这一点很多人不知道，以为注意力是大头，其实 FFN 才是。第二，position-wise 的含义：每个位置各自过同一个 FFN，位置之间不交流。所以它在“特征维度”上做混合，不做“位置维度”上的混合，跟注意力的分工正好互补。第三，为什么说 MLP 是记忆库：把 W<sub>1</sub> 的每一行看成一个“键”，W<sub>2</sub> 的每一列看成一个“值”，前馈层就是一个 key-value 查找表——输入向量跟某个键匹配上，就把对应的值加进输出。这解释了为什么模型能记住“巴黎是法国的首都”这种事实，也解释了为什么知识编辑（改模型里的某个事实）往往就是去改 FFN 的权重。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>FFN(x) = max(0, xW<sub>1</sub> + b<sub>1</sub>)W<sub>2</sub> + b<sub>2</sub></i>，<i>W<sub>1</sub> ∈ ℝ<sup>d×4d</sup></i>，<i>W<sub>2</sub> ∈ ℝ<sup>4d×d</sup></i>。</p></div>
+      <p>这行式子其实在说：先把每个词向量撑大四倍、砍掉负的部分，再压回原来的维度——一撑一压之间，模型就有了做非线性变换、往里面塞知识的地方。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-24">
+    <div class="slide-hd"><span class="sno">P24</span><span class="stitle">Masking the Future：别让 decoder 偷看</span><span class="smeta">原 PPT 第 24 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>补第三根螺丝。decoder 在预测下一个词时不能看见后面的词，得用 mask 把未来挡住。</p>
+      <p>页面把问题问得很直白：怎么防止 decoder 作弊？如果训练目标是语言模型（预测下一个词），那网络完全可以往后瞟一眼，直接“看到”答案，然后假装自己预测对了。</p>
+      <p>解法叫 masked attention，也叫 causal attention（因果注意力）：在 self-attention 里把未来步骤的位置遮住，让第 t 个位置只能看到 1 到 t，看不到 t+1 往后。</p>
+      <p>页面右下角对比了两边：encoder 输入是完整的法语句 “Jane visite l’Afrique en septembre”，五个位置互相都能看；decoder 输入是 “&lt;start&gt; Jane is visiting African in September”，每个位置只能看自己和左边。</p>
+      <p class="plain"><b>说白了</b>考试的时候把后面的答案页粘起来，只准看已经写完的部分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>两个技术要点，考试很爱问。第一，为什么填 −∞ 而不是 0？因为 softmax 是 e 的指数，e<sup>−∞</sup> = 0 正好把概率清零；你要是填 0，e<sup>0</sup>=1 反而给了它权重，越遮越亮。第二，mask 必须在 softmax 之前加。softmax 是按行归一化的，如果先归一化再清零，剩下的那些权重加起来就不等于 1 了，输出尺度会变小，训练会抖。还有一层价值很多人没意识到：mask 正是训练能并行的前提。整句话一次性喂进去，靠 mask 让每个位置只看到自己左边，一次前向就同时得到 n 个位置的预测，这就是 teacher forcing 的并行版。如果不做 mask，你要么只能一次喂一个词（回到 RNN 的老路），要么就是在作弊。另外别忘了还有 padding mask——那是用来遮住补齐用的空位的，跟 causal mask 是两回事，见下一页。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>对分数矩阵 S = QKᵀ/√d<sub>k</sub>，令 <i>S<sub>ij</sub> = −∞</i>（当 j &gt; i），再 <i>softmax</i> 按行归一化。等价地写：<i>Attention = softmax(S + M)V</i>，M 是上三角为 −∞、其余为 0 的掩码矩阵。</p></div>
+      <p>这行式子其实在说：在算完分数之后、分配权重之前，先把“未来”那半张表涂成负无穷，softmax 一过就变成零，等于那些位置根本不存在。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-25">
+    <div class="slide-hd"><span class="sno">P25</span><span class="stitle">Masked Attention 的具体实现</span><span class="smeta">原 PPT 第 25 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用一个 5×5 的小矩阵，把 mask 这一步掰开揉碎给你看每个数字怎么变。</p>
+      <p>左边是原始的注意力分数（Attention Scores），五行五列，值在 0.1 到 0.9 之间。中间那一步把右上三角（不含对角线）全部改成 −∞，得到 Masked Scores。右边是 softmax 之后的结果，被遮住的位置变成 0，每一行剩下的有效项重新归一化。</p>
+      <p>看第三行最直观：原来是 0.65、0.65、0.65、0.14、0.72，遮掉后两项之后只剩 0.65、0.65、0.65，三者相等，softmax 出来就是 0.33、0.33、0.33。第一行更极端：只剩一个有效项，softmax 后必然是 1，意思是“第一个词只能看自己”。</p>
+      <p>页面右下角那句注释是关键：“Set future attention scores to −∞；Recall e<sup>−∞</sup> = 0”。</p>
+      <p class="plain"><b>说白了</b>拿一张三角形纸片盖住矩阵的右上角，被盖住的地方分数变成负无穷，softmax 一算自动归零，剩下的再按比例分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三件事。第一，逐行验证一下第四行：0.81、0.86、0.38、0.90、−∞，softmax 之后是 0.30、0.33、0.12、0.25、0，四个数加起来正好 1，遮掉的那项确实是 0，不是“很小的数”。第二，工程实现上通常填 −1e9 而不是真的 −inf。为什么？因为如果某一行全被 mask（比如 padding 位置），−inf 减 −inf 会算出 nan，整个训练直接废掉；−1e9 过 softmax 之后在 float32 下也下溢成 0，效果一样但不会出 nan。Keras 里更省事，直接 use_causal_mask=True，内部帮你建这个上三角。第三，这个“上三角遮罩”在训练时是一次性对所有位置生效的，不需要循环，所以前面说的“一次前向拿到 n 个预测”才能成立。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-26">
+    <div class="slide-hd"><span class="sno">P26</span><span class="stitle">优化技巧一：残差连接</span><span class="smeta">原 PPT 第 26 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>螺丝补完了，开始讲让深层网络训得动的两个技巧。第一个是残差连接。</p>
+      <p>页面先抛出一个反直觉的事实：深网络居然连“恒等映射”都学不好，也就是说让它学 h<sup>[l]</sup> = h<sup>[l−1]</sup> 这种“什么都不做”，它都做不到。层数加上去，训练误差反而变大，这叫退化问题。</p>
+      <p>解法是不让它从零学整个变换，而是学“增量”：h<sup>[l]</sup> = h<sup>[l−1]</sup> + layer(h<sup>[l−1]</sup>)。页面说得很形象：这样我们只需要学“残差”——上一层的不足部分。</p>
+      <p>图里把 Multi-Head Self-Attention、Input Embedding、Feed Forward、Positional Encoding 和 Add 都画在一起，Add 就是那个加号，Keras 里对应 tf.keras.layers.Add。</p>
+      <p class="plain"><b>说白了</b>与其让新层从零重建整个表示，不如让它只负责修补上一层的不足，改不动就交白卷（输出 0），至少不会把原来好的东西搞坏。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这样就有效？看反向传播。原来 h<sup>[l]</sup> = f(h<sup>[l−1]</sup>)，梯度是 ∂f/∂h 连乘，几十层下来不是消失就是爆炸。加了残差之后梯度变成 I + ∂f/∂h，那个单位矩阵 I 提供了一条“高速公路”——不管 ∂f/∂h 多小，梯度至少能原样传回上一层，深层网络终于训得动了。再补一个重要区分：退化问题（degradation）不是过拟合。过拟合是训练误差小、测试误差大；退化是训练误差本身就变大了，说明它是优化问题，不是容量问题。ResNet 那篇论文就是为了解决这个才提出残差的。在 Transformer 里，每一个子层（注意力和 FFN）外面都包一层残差，所以一个 block 的输出是 x + Attention(x)，再进 FFN 变成 x' + FFN(x')。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>不用残差：<i>h<sup>[l]</sup> = f(h<sup>[l−1]</sup>)</i>；用残差：<i>h<sup>[l]</sup> = h<sup>[l−1]</sup> + f(h<sup>[l−1]</sup>)</i>。</p></div>
+      <p>这行式子其实在说：让网络学“要改动多少”，而不是学“改成什么”——前者容易得多，因为“不改”就是输出 0，而“改成什么”得从头重建。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-27">
+    <div class="slide-hd"><span class="sno">P27</span><span class="stitle">优化技巧二：Layer Normalization</span><span class="smeta">原 PPT 第 27 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二个技巧：层归一化。解决的是“每层输入分布一直在漂移，参数不好训”的问题。</p>
+      <p>页面的问题陈述是：某一层的输入来自下面一层，而下面那层一直在变，导致这一层的参数总在追一个移动的靶子（这叫 internal covariate shift）。</p>
+      <p>解法是 layer normalization：和 BatchNorm 很像，但“不是跨 batch 做的”。页面给的理由很关键——这样就不依赖 batch 大小，也不依赖变长序列里那些补齐的空位。</p>
+      <p>图里在 Multi-Head Self-Attention 和 Feed Forward 后面各加了一个 Layer Norm，Keras 里对应 tf.keras.layers.LayerNormalization。</p>
+      <p class="plain"><b>说白了</b>BatchNorm 是拿你跟全班同学比，LayerNorm 是拿你自己的各科成绩互相比，跟班里坐了多少人、有多少人是来凑数的，一点关系都没有。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么序列模型不能用 BatchNorm？三个理由，都挺致命。第一，同一个 batch 里句子长度不一样，短的补了一堆 pad，这些 pad 位置的统计量会把均值方差带偏。第二，batch 大小一变，统计量的噪声就变，训练不稳定；推理时 batch=1 根本算不了。第三，序列的“同一维度”在不同位置上含义不同，跨 batch 求平均本身就没有物理意义。LayerNorm 是每个 token 自己算：对 d 个特征求均值方差，然后标准化，再乘一个可学的 γ 加一个可学的 β。公式：μ = (1/d)Σx<sub>i</sub>，σ² = (1/d)Σ(x<sub>i</sub>−μ)²，输出 = γ ⊙ (x−μ)/√(σ²+ε) + β。注意 γ 和 β 是可学的、每个特征一个，初始化为 1 和 0，保证一开始这一层是恒等映射，不会破坏预训练权重。还有个细节：ε 是防止除零的小常数，一般取 1e-5 到 1e-6。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p><i>LN(x) = γ ⊙ (x − μ)/√(σ² + ε) + β</i>，其中 <i>μ = (1/d)Σ<sub>i</sub>x<sub>i</sub></i>，<i>σ² = (1/d)Σ<sub>i</sub>(x<sub>i</sub> − μ)²</i>，统计只在单个 token 的 d 个特征上做。</p></div>
+      <p>这行式子其实在说：把每个词自己的那 512 个数字拉回均值 0、方差 1 的标准尺度，再让模型自己学一个缩放和偏移，免得标准得太狠把信息压没了。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-28">
+    <div class="slide-hd"><span class="sno">P28</span><span class="stitle">Pre-norm 还是 Post-norm</span><span class="smeta">原 PPT 第 28 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>LayerNorm 本身定了，还有个位置问题：放在残差相加之前还是之后？这页给结论。</p>
+      <p>两种画法。Post-LN：x → LayerNorm → Attention → 加回 x → LayerNorm → FFN → 加回 x，归一化挡在残差主路上。Pre-LN：x → LayerNorm → Attention → 加回 x，归一化放在子层入口，主路是一根干净的直线。</p>
+      <p>页面的原则一句话：别让归一化层影响主残差通路。结论也很干脆：几乎所有现代语言模型都用 pre-norm。</p>
+      <p>右下角引了一篇论文（2002.04745，On Layer Normalization in the Transformer Architecture），图里画了两条验证损失曲线，post-LN 训到一半就崩了，pre-LN 稳稳下降。</p>
+      <p class="plain"><b>说白了</b>post-LN 是在高速公路出口设检查站，pre-LN 是让车先检查完再上匝道，主路始终畅通无阻。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个“为什么”值得说透。post-LN 的写法是 x = LN(x + F(x))，注意主路上每一层都被重新缩放了一次，深度一上去，信号在初期会剧烈放大，梯度也跟着爆，所以原始 Transformer 必须配 learning rate warmup——前几千步把学习率从很小慢慢升上来，等模型稳定了再加满，否则一上来就发散。pre-LN 的写法是 x = x + F(LN(x))，主路是纯恒等映射，梯度可以一路直达最底层，所以不需要 warmup、能训得更深、对超参也没那么敏感。代价是什么？同等深度下 pre-LN 的最终效果常常比 post-LN 略差一点点，因为它对每一层的表达能力“约束”更松。所以后来出现了各种折中方案（比如把最后一个 LN 加回来、DeepNorm 之类）。今天的大模型基本都是 pre-LN 或 RMSNorm（把 LN 的减均值去掉，只做缩放，更省算力）。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>Post-LN：<i>x<sup>[l+1]</sup> = LN(x<sup>[l]</sup> + F(x<sup>[l]</sup>))</i>；Pre-LN：<i>x<sup>[l+1]</sup> = x<sup>[l]</sup> + F(LN(x<sup>[l]</sup>))</i>。</p></div>
+      <p>这行式子其实在说：归一化到底挡在残差主干道上（post），还是躲在旁支里（pre）——差别看着只有一个括号的位置，实际决定了这个网络能训多深、要不要 warmup。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-29">
+    <div class="slide-hd"><span class="sno">P29</span><span class="stitle">Transformer 全貌：encoder + decoder</span><span class="smeta">原 PPT 第 29 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前面所有零件装到一起，给出完整的 Transformer 结构图：encoder 堆 6 层，decoder 堆 6 层。</p>
+      <p>左边 encoder：Input Embedding → 加 Positional Encoding → 进一个 block（Multi-Head Self-Attention → Add &amp; Norm → Feed Forward → Add &amp; Norm），这个 block 重复 N 次（论文里 N=6）。右边 decoder 结构类似，但多一层：Masked Multi-Head Self-Attention → Add &amp; Norm → Multi-Head Cross-Attention → Add &amp; Norm → Feed Forward → Add &amp; Norm，同样重复 6 次。最后接一个 Linear + Softmax 输出词表上的概率。</p>
+      <p>页面还有一句容易被忽略但很关键的话：cross attention 只 attend 到 encoder 最后一层的输出。也就是说 encoder 的六层是“串行加工”，decoder 每层拿到的 key/value 都是同一份——encoder 顶层那 n 个向量。</p>
+      <p class="plain"><b>说白了</b>encoder 是一摞六层的“阅读理解”，把源句读透；decoder 是一摞六层的“边写边回头看原文”，写完一个词再看一眼原文下一句该写什么。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页最该补的是“同一个架构其实能拆成三种形态”，考试和实际应用都绕不开：
+      <div class="table-wrap"><table><thead><tr><th>形态</th><th>结构</th><th>注意力</th><th>代表</th><th>擅长</th></tr></thead><tbody>
+      <tr><td>encoder-only</td><td>只有 encoder 堆</td><td>双向，每个词能看全句</td><td>BERT</td><td>分类、抽取、句子匹配</td></tr>
+      <tr><td>decoder-only</td><td>只有 decoder 堆，去掉 cross-attention</td><td>单向 causal，只能看左边</td><td>GPT 系列</td><td>开放式生成、对话</td></tr>
+      <tr><td>encoder-decoder</td><td>完整两半</td><td>encoder 双向 + decoder 单向 + cross</td><td>原始 Transformer、T5、BART</td><td>翻译、摘要、语音识别</td></tr>
+      </tbody></table></div>
+      怎么记？看“输入要不要被完整看见”。输入是一整句现成的话、任务是要理解它，用 encoder-only；任务是接着往下写、而且推理时必须一个词一个词来，用 decoder-only；输入是一句、输出是另一句，用 encoder-decoder。今天的大语言模型几乎全是 decoder-only，原因不完全是效果好，而是它一个模型能兼容“理解”和“生成”两种用法，工程上最省事。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>一个 Transformer block = 注意力（跨位置混信息）+ FFN（每个位置独立加工）+ 两条残差 + 两次 LayerNorm。encoder block 一条注意力，decoder block 两条（一条带 mask 看自己，一条不带 mask 看 encoder）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-30">
+    <div class="slide-hd"><span class="sno">P30</span><span class="stitle">Keras 里的多头注意力</span><span class="smeta">原 PPT 第 30 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把多头注意力落到代码上，就一行 Keras，重点是搞清那三个参数是什么意思。</p>
+      <p>代码是 layers.MultiHeadAttention(num_heads=2, key_dim=16, use_bias=False)。注释说得很清楚：num_heads 是头数；key_dim 是 key 和 query 向量的维度；value_dim 是 value 的维度，默认跟 key_dim 一样。</p>
+      <p>图里把数据流又画了一遍：词向量 → 每头各自投影出 q/k/v（每头 16 维）→ 各自做 scaled dot-product attention → concat → linear。注意图里特别标了 “Queries 16 elements”，提醒你 key_dim 是“每个头”的维度，不是总维度。</p>
+      <p class="plain"><b>说白了</b>三个参数就是：开几个头、每个头的 q/k 多少维、要不要截距项。剩下的投影矩阵 Keras 全帮你建好了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>几个实战要点。第一，这里的 key_dim 对应论文里的 d<sub>k</sub>，注意它不是 d<sub>model</sub>。如果你输入是 512 维、开 8 个头、key_dim=64，那总输出维度是 512；如果 key_dim 设成 16，每头只有 16 维，8 头拼起来才 128 维，输出维度就变成 128，后面接 FFN 时得留意形状。第二，use_bias=False 是为了跟论文对齐，注意力里的投影一般不加 bias（加了也行，影响很小），但现代实现里 QKV 投影常常还是带 bias 的。第三，参数量怎么估：三个投影各是 d<sub>model</sub>×(h·key_dim)，输出投影是 (h·key_dim)×d<sub>model</sub>。你可以用 model.count_params() 验证，别手算错。第四，Keras 的这层默认返回的是“已经过 W<sup>O</sup>”的结果，形状是 (batch, n, d<sub>model</sub>)，不需要你再 concat。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-31">
+    <div class="slide-hd"><span class="sno">P31</span><span class="stitle">同一层，三种用法</span><span class="smeta">原 PPT 第 31 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个 MultiHeadAttention 层，只改传什么参数，就能变成三种不同的注意力。</p>
+      <p>第一种，全局自注意力：mha(query=x, value=x)。注释说 keys 和 values 默认由同一份输入生成，所以只传 query 和 value 就够了。第二种，因果自注意力：mha(query=x, value=x, use_causal_mask=True)，加了 mask，只能看左边。第三种，交叉注意力：mha(query=x, value=context)，query 来自输入，key/value 来自另一段上下文。</p>
+      <p>页面右边配了三张小图，分别标 Global self-attention、Causal self-attention、Cross attention，让你看 query 和 key/value 是不是同一份东西。</p>
+      <p class="plain"><b>说白了</b>就三个开关：自己看自己（全局）、自己只看左边（因果）、自己去看别人（交叉）。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个关键理解：三种用法的区别不在层的实现，只在“你喂什么进去”。这也解释了为什么 Transformer 这么灵活——一个模块，换个输入就换了个功能。再补两点工程细节：第一，交叉注意力的形状要求是 query 的 batch 和 key/value 的 batch 一致，但序列长度可以不同（decoder 长度 m，encoder 长度 n），所以算出来的分数矩阵是 m×n，不是方阵；这是它和自注意力在形状上最明显的区别。第二，全局自注意力在 encoder 里用，因果自注意力在 decoder 里用，交叉注意力在 decoder 的第二层用——把这三句和第 29 页的图对上，整个结构就通了。还有个小坑：use_causal_mask=True 时如果输入带 padding，还得另外处理 padding mask，否则 pad 位置会分到注意力。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-32">
+    <div class="slide-hd"><span class="sno">P32</span><span class="stitle">Transformers are now everywhere</span><span class="smeta">原 PPT 第 32 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这页是个“炫耀页”：Transformer 早就不只做翻译了，生物、视觉、生成模型全被它占了。</p>
+      <p>页面列了三个方向：生物序列（AlphaFold 2，2021，预测蛋白质结构）；计算机视觉（Vision Transformer，2021）；多模态加扩散模型（DALL·E-X 2021–2024，Sora 2024，给一句话生成图或视频）。</p>
+      <p>为什么会这样？因为这些任务本质上都能写成“一串东西进、一串东西出”，而 Transformer 不关心“串”里到底是什么——词、像素块、氨基酸、音频帧，全都变成向量序列，剩下的流程一模一样。</p>
+      <p class="plain"><b>说白了</b>它其实不是“语言模型”，而是“处理序列的通用机器”，把任何东西切成块、变成向量，它都能吃。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么它换个领域就能用？关键在于它几乎没有“领域假设”。CNN 假设局部性和平移不变，RNN 假设顺序递推，这些假设在语言上成立，换到蛋白质或者音频上就未必。Transformer 只假设“元素之间两两可以有关系”，这个假设太弱了，所以哪都能套。代价也很明显：假设越弱，需要的先验就得靠数据补，所以 ViT 在 ImageNet 上从零训练打不过 CNN，得先在超大数据上预训练才行。这条规律贯穿整个深度学习：归纳偏置少 + 数据多 = 上限高；归纳偏置多 + 数据少 = 收敛快。补一句 AlphaFold 2 的细节：它用的叫 Evoformer，本质上是带三角更新约束的注意力，把氨基酸对之间的几何关系编码进注意力里，这已经是“给 Transformer 加领域先验”的典型做法了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-33">
+    <div class="slide-hd"><span class="sno">P33</span><span class="stitle">语音识别：OpenAI Whisper</span><span class="smeta">原 PPT 第 33 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>拿 Whisper 当案例，看 encoder-decoder 结构的 Transformer 怎么干语音识别和翻译。</p>
+      <p>页面给了两个数字：训练用了 68 万小时的多语言、多任务语音数据；能力是多语言转写加“翻译成英文”。</p>
+      <p>数据是怎么组织的？页面写得很清楚：把音频切成 30 秒一段，每一段配“在这 30 秒内出现的那段文字”。这个配对方式非常粗糙——它不要求精确到词级对齐，只要大致对上就行。</p>
+      <p class="plain"><b>说白了</b>就是拿网上现成的“视频 + 字幕”硬凑了 68 万小时，用最粗糙的标注喂出一个很强的模型。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页真正的启发不是“Whisper 很强”，而是“数据策略比模型结构更关键”。68 万小时是什么概念？传统语音识别数据集（比如 LibriSpeech）只有一千小时，而且是人工精标的。Whisper 走的是弱监督路线：网络上的字幕跟音频本来就有几分钟的错位、有错字、有漏句，但量足够大，噪声被平均掉了。这跟这一讲的主题是呼应的——Transformer 的结构优势之一就是“能吃得下大数据”：参数多、并行快、扩展性好，你给多少数据它都能消化。补一个规模感：680000 小时相当于连续听 77 年。另外要注意它其实是多任务模型，同一个模型同时学转写、翻译、语种识别、时间戳预测，这靠的是后面两页要讲的特殊 token。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-34">
+    <div class="slide-hd"><span class="sno">P34</span><span class="stitle">音频输入怎么变成 Transformer 能吃的东西</span><span class="smeta">原 PPT 第 34 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>声音是一串波形，Transformer 要的是向量序列，中间得做一步转换：切成 30 秒、转成频谱图。</p>
+      <p>流程三步：输入音频 → 切成 30 秒一段 → 把波形转成频谱图（spectrogram）。页面还画了一个示意图：横轴时间、纵轴频率，颜色深浅表示能量。</p>
+      <p>页面那句比喻很到位：“频谱图就是音频波的一个快照，我们可以干脆把音频当成图像来处理。”所以 Whisper 的 encoder 其实是在“看图片”，只是这张图片的内容是声音。</p>
+      <p>图里还标了一个数字：80 个频率通道（80 frequency channels）。也就是说每一帧音频被压成 80 个数字。</p>
+      <p class="plain"><b>说白了</b>把声音拍成一张“时间 × 频率”的热力图，然后当成黑白照片喂给模型，剩下的跟图像识别没区别。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补技术细节。频谱图是短时傅里叶变换（STFT）算出来的：把音频切成很短的窗（比如 25 毫秒），对每一窗做傅里叶变换，看里面有哪些频率、各有多强，然后沿时间排开。所谓 mel 频谱，是把频率轴按人耳的感知重新划分成 80 个不等宽的格子——人对低频更敏感，所以低频格子密、高频格子疏。所以一张 30 秒音频的频谱图，形状大约 3000 帧 × 80 通道（Whisper 用的是 10 毫秒一帧的 hop）。补一个你可能会问的问题：为什么不用原始波形？因为波形是 44100 个点每秒的高频振荡，直接建模的话序列长度爆炸，而且相位信息对识别几乎没用。频谱图把“这段声音有什么频率成分”显式地摆出来，等于帮模型做了一个很强的特征工程。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-35">
+    <div class="slide-hd"><span class="sno">P35</span><span class="stitle">用卷积层处理音频输入</span><span class="smeta">原 PPT 第 35 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>频谱图不能直接扔进 Transformer，序列太长了，先用卷积层把时间轴压一压，顺便把特征维度对齐。</p>
+      <p>页面列了四条：用卷积层处理音频输入；一个卷积层由一组滤波器组成；每个滤波器学一个不同的输出特征维度；滤波器的个数就是 embedding 的维度。</p>
+      <p>图里标了每个滤波器的形状是 3×80——3 是时间方向上的窗宽，80 是频率通道数（上一页那个数）。经过这一层，输出的每个位置就是一个 embedding 向量 e<sub>1</sub>……e<sub>T</sub>，可以直接喂进 encoder 了。</p>
+      <p class="plain"><b>说白了</b>先拿几个“小刷子”在频谱图上沿时间刷过去，每个刷子负责提取一种特征，刷出来的结果就是词向量，然后交给 Transformer。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么需要这一步？算一下长度就明白了。30 秒音频按 10 毫秒一帧是 3000 帧，如果每帧当一个 token，序列长度 3000，注意力矩阵是 3000×3000 = 900 万个元素，一层就吃掉几十兆显存。卷积层的作用是把时间轴下采样两倍（stride=2），3000 帧变 1500 个 token，注意力矩阵立刻缩到四分之一。这就是 P14 讲的 O(n²) 复杂度在现实中的直接体现——所有处理长序列的技巧，本质都是在想办法把 n 压下去。再补两点：滤波器个数决定了输出维度（比如 384、512，就是 d<sub>model</sub>），所以“卷积层”在这里同时干了三件事——提特征、降采样、对齐维度。这也是视觉 Transformer 里 “patch embedding” 的同一招：先卷积/线性投影把原始信号变成 token 序列，再交给注意力。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-36">
+    <div class="slide-hd"><span class="sno">P36</span><span class="stitle">训练数据是四种任务混在一起</span><span class="smeta">原 PPT 第 36 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Whisper 不是只学“转写”，它的训练集是四类不同的数据混在一起的。</p>
+      <p>页面上四行：Raw Audio-text Pairs（原始音频配文字，最常见）、Transcription only（只有转写，没有翻译标注）、To-English Speech Translation（语音翻译成英文）、No speech（没有语音，纯文本数据）。</p>
+      <p>前两类占大头，第三类是“把非英语语音翻译成英文文本”，第四类是用来防止模型“忘了怎么写字”的纯文本。</p>
+      <p class="plain"><b>说白了</b>把四种不同的任务混在一个锅里炒，模型学会的是“看指令干活”，而不是只会一件事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要掺“没声音的纯文本”？这是个很实际的问题：如果模型只看过“音频到文字”的配对，它的语言能力会被限制在“能转写”这个范围里，写出来的句子可能语法没问题但用词很怪。掺入纯文本数据，相当于给它补语言模型的课，保持文本生成的质量，同时防止在微调阶段把原来的语言能力忘掉（灾难性遗忘）。这也是多任务学习的一般套路：主任务数据 + 辅助任务数据 + 通用数据，按比例混。再补一个代价：混任务会让训练目标变复杂，模型必须靠“指令”知道现在该干哪件事，否则同一段音频它不知道你要转写还是要翻译。这个“指令”就是下一页的特殊 token。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-37">
+    <div class="slide-hd"><span class="sno">P37</span><span class="stitle">特殊 token：把任务指令写进输入</span><span class="smeta">原 PPT 第 37 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>多任务怎么让模型知道现在干哪件？靠一串特殊 token，直接拼在文本序列里。</p>
+      <p>页面列了四类。边界标记：&lt;|startoftranscript|&gt; 和 &lt;|endoftext|&gt;。任务指定：&lt;|transcribe|&gt; 和 &lt;|translate|&gt;。语种标识：&lt;|en|&gt;、&lt;|zh|&gt;、&lt;|ko|&gt; 等。时间戳 token：格式是 &lt;|hh.mm|&gt;，比如 &lt;|12.34|&gt;，时间按 20 毫秒量化，一共 1500 个不同的时间戳 token。</p>
+      <p>页面最后一句是重点：特殊 token 是多任务学习能成立的关键积木。</p>
+      <p class="plain"><b>说白了</b>就是在输入开头贴几张标签：“开始录音”“这次是翻译”“源语言是中文”“第 12.34 秒”，模型看到标签就知道该怎么干。</p>
+      <div class="anno"><b>PPT 没写出来的</b>算一下那个 1500 是怎么回事，这是这页最容易考的计算：30 秒 ÷ 20 毫秒 = 1500。所以时间戳 token 的数量正好覆盖一整段音频，模型可以用“下一个 token 预测”的方式输出“这句话在 12.34 秒处结束”。这招非常聪明——它把“时间对齐”这种结构化输出，降维成了普通的文本生成问题，不需要额外的回归头。再补：这些特殊 token 在词表里是普通条目，有自己的 embedding，训练时跟别的词一起学。它们的作用机制跟 P37 说的“指令微调”是一脉相承的——后来 ChatGPT 那套“系统提示词”，本质上也是同一件事：把任务描述变成序列里的一段 token，让模型根据上下文切换行为。</div>
+      <div class="box formula"><div class="box-title">ƒ 算一下</div><p>30 秒 ÷ 20 毫秒 = 1500 个时间戳 token；反过来，第 k 个时间戳 token 对应的时刻是 k × 0.02 秒。</p></div>
+      <p>这行式子其实在说：20 毫秒这个刻度把 30 秒正好切成 1500 格，模型只要输出一个 token 编号，就等于报出了一个精确到 0.02 秒的时间点。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-38">
+    <div class="slide-hd"><span class="sno">P38</span><span class="stitle">Whisper 的词表长什么样</span><span class="smeta">原 PPT 第 38 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>对比传统机器翻译的词表设计，说明 Whisper 为什么只用一个共享词表。</p>
+      <p>页面先回忆：典型的机器翻译（比如法译英）用两个语言专属的词表，一个法语、一个英语。为什么？因为编码器和解码器各管一种语言，各用各的词表最直接。</p>
+      <p>但 Whisper 只用一个词表，里面装着所有语言的文本 token 加上全部特殊 token。页面给了两条理由：encoder 处理的是语音特征而不是文本 token；decoder 要做多语言文本预测，所以它需要一个共享词表，而不是在不同词表之间来回切。</p>
+      <p class="plain"><b>说白了</b>一个词表管所有语言，模型就不会因为“换语言”而精神分裂，也不用在推理时切来切去。</p>
+      <div class="anno"><b>PPT 没写出来的</b>共享词表还有个隐性好处：跨语言的迁移。英语和中文里意思相近的词，如果在训练中经常出现在相似的上下文里，它们的 embedding 会被拉到相近的位置，模型就自动学到了一点“翻译”的对应关系。如果两个语言各用各的词表，这种共享就无从发生。补一个工程细节：这么大的多语言词表一般用 BPE（字节对编码）构建，把高频的字符组合合成一个 token，这样既控制了词表大小（几万到十几万），又能表示任何语言的任何词（最差也能退回字符级）。代价是：词表越大，最后的输出层（Linear + Softmax）越大，这个矩阵往往是模型里参数最多的单层之一。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-39">
+    <div class="slide-hd"><span class="sno">P39</span><span class="stitle">音频与词的自动对齐</span><span class="smeta">原 PPT 第 39 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 cross-attention 的权重画出来，你就能看到每个词对应到音频的哪一段——时间戳是这么来的。</p>
+      <p>页面左边是输入频谱图，右边是 cross-attention map（交叉注意力图）。横轴是音频的时间帧，纵轴是输出的词，每个点亮表示“这个 token 在生成时主要看了这段音频”。</p>
+      <p>把每一行的最大权重对应的时刻取出来，就得到了这个词的时间戳。这就是那个在 GitHub 上很火的“歌词逐字对齐”“视频字幕自动打轴”的实现原理。</p>
+      <p class="plain"><b>说白了</b>模型在写每个词的时候眼睛盯着音频的某一小段，我们把“眼睛盯哪儿”记下来，就自动得到了字幕时间轴。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个技巧叫“注意力对齐”，是 Transformer 可解释性最实用的一个副产品。要注意它并不是永远准：cross-attention 会出现“注意力漂移”——有的头盯着正确位置，有的头盯着句首，得做规整化处理（比如对多头取平均、做单调性约束、用动态规划找一条单调对齐路径）。工程上还要保证时间戳单调递增，因为语音是按顺序说的。补一层联系：这页和第 19 页是同一件事的两种用法——P19 用注意力图看“模型学到了什么语言知识”，这页用注意力图直接产出“工程上能用的时间戳”。同一张矩阵，一个用来解释，一个用来干活。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-40">
+    <div class="slide-hd"><span class="sno">P40</span><span class="stitle">Vision Transformer：把图片切成词</span><span class="smeta">原 PPT 第 40 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>ViT 的全部魔法就一句话：把图片切成小块，每块当一个词，剩下的照搬 Transformer encoder。</p>
+      <p>流程：图片切成固定大小的 patch → 每块拉平后做线性投影（Linear Projection of Flattened Patches）→ 加上位置编码 → 在最前面拼一个可学习的 class embedding（就是那个标着 Class 的星号位置）→ 进 N 层 Transformer Encoder（每层是 Multi-Head Self-Attention + Feed Forward + Add &amp; Norm）→ 最后只取 class token 的输出，接一个 MLP Head 做分类。</p>
+      <p>页面标了 “Extra learnable class embedding”，这就是 BERT 里 [CLS] 那个东西的图像版。</p>
+      <p class="plain"><b>说白了</b>把一张图剪成九宫格、十六宫格，每格当成一个“词”，然后跟处理句子一模一样地处理它。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补几个具体数字，考试爱考。224×224 的图，patch 取 16×16，就有 (224/16)² = 196 个 patch，序列长度 196；每个 patch 拉平是 16×16×3 = 768 维，正好投影到 d<sub>model</sub>=768。这就是 ViT-Base 的配置。class token 为什么需要？因为分类要一个“整张图的总结”，而 196 个 patch 各自只代表局部，得有个位置专门负责汇总——它通过注意力从所有 patch 收集信息，最后拿它的输出去分类。注意它本身没有任何图像内容，是一个纯学出来的“查询向量”。还有个关键点：ViT 在 ImageNet 上从零训练是打不过 ResNet 的，得先在 JFT-300M 这种超大数据上预训练，再微调才行。这印证了 P32 说的：Transformer 归纳偏置弱，必须靠数据补。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s13-41">
+    <div class="slide-hd"><span class="sno">P41</span><span class="stitle">Audio Spectrogram Transformer</span><span class="smeta">原 PPT 第 41 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 ViT 那套流程原封不动搬到音频上——频谱图就是图，切 patch、投影、进 encoder、出分类。</p>
+      <p>结构和 ViT 一模一样：Linear Projection of Flattened Patches → Transformer Encoder → MLP Head → Class。唯一的区别是输入从“图片像素”换成了“频谱图的值”。</p>
+      <p>训练数据写在右下角：AudioSet，超过 200 万个 10 秒的音频片段，从 YouTube 视频里扒的，标注了 527 个声音事件类别（狗叫、玻璃碎、吉他、警笛……）。左边那个图展示的是各类别的样本数量分布，非常不均衡。</p>
+      <p class="plain"><b>说白了</b>既然频谱图长得像图片，那把图像 Transformer 直接搬过来用就行了，连代码都不用大改。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页是整个 Topic 13 的收尾，也是最有“元知识”的一页。它想让你看到的是：Transformer 的迁移成本极低——换领域时你几乎不用改模型，只要改“怎么把原始数据变成一串向量”这一步（叫 tokenization）。文本用 BPE 切词，图像切 patch，音频切频谱 patch，蛋白质切氨基酸，全都是同一件事。补一个细节：AST 这篇论文的诀窍不是结构，而是“初始化”——它拿在 ImageNet 上预训练好的 ViT 权重来初始化，再把频谱图当成单通道图像去适配。因为频谱图的纹理统计跟自然图像有相似之处，这个迁移很有效，收敛快很多。最后留个思考题：既然什么都行，那 Transformer 的极限在哪？答案还是回到 P14 那个 O(n²)：序列一长就算不动，所以视频、长文档、高分辨率图像这些场景，真正的瓶颈不是模型结构，而是怎么把 n 压下去。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>RNN 的两宗罪：不能并行（隐藏状态必须递推）、长距离依赖要经过 O(n) 步（梯度消失/爆炸）。Transformer 用 self-attention 把这两个问题一起解决了。</li>
+      <li>self-attention 的全部内容是：每个词用三个可学矩阵投影出 query、key、value；用 query 和所有 key 做点积算相似度，softmax 归一化成权重；再用权重把 value 加权求和。</li>
+      <li>完整公式是 Attention(Q,K,V) = softmax(QKᵀ/√d<sub>k</sub>)V。除以 √d<sub>k</sub> 是因为点积的方差随 d<sub>k</sub> 线性增长（标准差 √d<sub>k</sub>），不缩放会让 softmax 饱和、梯度消失。</li>
+      <li>形状必须背下来：X 是 n×d<sub>model</sub>，Q/K/V 是 n×d<sub>k</sub>，QKᵀ 是 n×n，输出是 n×d<sub>v</sub>。那个 n×n 矩阵就是复杂度 O(n²d) 和显存爆掉的根源。</li>
+      <li>多头不是把同一个东西算八遍，而是八个头各用一套投影看不同的关系，拼起来再用 W<sup>O</sup> 混合。总参数量跟单头 d<sub>model</sub> 差不多。</li>
+      <li>self-attention 对顺序无感，必须加位置编码（正弦公式或可学习）。加不是拼，因为要同维度、且加法让“平移”变成线性变换。</li>
+      <li>纯注意力是线性的，所以每个位置后面必须接 FFN（两层、中间 4d、ReLU）。FFN 占了模型参数的三分之二，也是模型存事实的地方。</li>
+      <li>decoder 必须用 causal mask 把未来位置的分数设成 −∞（在 softmax 之前），否则训练时直接抄答案。mask 也是训练能并行的前提。</li>
+      <li>残差让网络只学“增量”，给梯度修了条高速公路；LayerNorm 对每个 token 自己归一化，不依赖 batch；现代模型几乎都用 pre-LN，因为它不用 warmup、能训更深。</li>
+      <li>一套架构三种形态：encoder-only（BERT，理解）、decoder-only（GPT，生成）、encoder-decoder（T5/原始 Transformer，序列到序列）。换领域时只需要换 tokenization，模型本身不用动。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch13">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>关于 scaled dot-product attention 里除以 √d<sub>k</sub> 这个操作，下面哪个说法是对的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为 d<sub>k</sub> 太大，显存装不下，所以要缩小数值</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>点积的方差随 d<sub>k</sub> 线性增长（标准差是 √d<sub>k</sub>），不缩放会让 softmax 饱和、梯度趋近于零</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>为了让注意力权重加起来等于 1，这一步是归一化的一部分</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>为了把分数压到 0 到 1 之间，方便当成概率解释</button>
+      <div class="explain"><b>B。</b>归一化到“和为 1”是 softmax 干的，不是除法干的，所以 C 错。D 也错，缩放不负责把值压进 [0,1]。A 是瞎猜。真正的理由是方差：q 和 k 的每个分量若独立同分布、方差为 1，那么 d<sub>k</sub> 项点积的方差就是 d<sub>k</sub>，标准差 √d<sub>k</sub>；d<sub>k</sub>=64 时标准差是 8，分数会散到 ±24，softmax 直接饱和成 one-hot，梯度里的 p(1−p) 因子趋近 0，训练卡死。除以 √d<sub>k</sub> 把方差拉回 1。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>设序列长度 n = 10，d<sub>model</sub> = 512，开 h = 8 个头，每头 d<sub>k</sub> = d<sub>v</sub> = 64。在不加 mask 的情况下，<b>单个头</b>算出来的 QKᵀ 分数矩阵是什么形状？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>10 × 512</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>10 × 64</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>10 × 10</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>8 × 10 × 10 的单张</button>
+      <div class="explain"><b>C。</b>Q 是 n×d<sub>k</sub> = 10×64，Kᵀ 是 64×10，乘出来必然是 10×10，跟 d<sub>model</sub> 无关。这正是“每个词给每个词打分”那张表。D 是总数（八个头各一张 10×10），题目问的是单张。B 是 Q 或 K 本身的形状，A 是输入 X 的形状，都是常见的混淆项。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>还是上题设置（d<sub>model</sub> = 512，h = 8，d<sub>k</sub> = d<sub>v</sub> = 64），多头自注意力里 W<sup>Q</sup>、W<sup>K</sup>、W<sup>V</sup>、W<sup>O</sup> 四个矩阵的可学参数一共多少个（不计 bias）？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>3 × 512 × 64 = 98,304</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>4 × 512 × 512 = 1,048,576</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>8 × 512 × 64 = 262,144</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>512 × 512 + 64 × 64 = 266,240</button>
+      <div class="explain"><b>B。</b>算账：八个头，每头三个 512×64 的矩阵，8 × 3 × 512 × 64 = 3 × 512 × 512 = 786,432；输出投影 W<sup>O</sup> 是 512×512 = 262,144；加起来 1,048,576，正好等于 4 × 512²。A 只算了“单头”的三个矩阵（而且漏了 W<sup>O</sup>）。这里最值得记住的结论是：多头的参数量和单头 512 维几乎一样，钱只是被分成了八份来花。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q4</span>八个头各自输出 10×64 的张量，把它们在特征维度上 concat 之后，送进 W<sup>O</sup>（512×512）之前，这个张量是什么形状？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>10 × 64</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>10 × 512</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>80 × 64</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>10 × 8</button>
+      <div class="explain"><b>B。</b>concat 是在“特征维度”上拼接，不是往序列方向堆，所以序列长度 10 不变，特征维度 8 × 64 = 512，结果是 10×512。这样 W<sup>O</sup> 才能直接乘上去，把 512 维再混合一次。C 是错误地沿序列方向拼（那会变成 80 个词，语义全乱）。D 完全不对。记住一句话：concat 拼的是 d 维，不是 n 维。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>关于 decoder 里的 causal mask，下面哪个做法是对的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>先对分数做 softmax，再把未来位置的概率置零，然后重新归一化</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>在 softmax 之前，把未来位置的分数设成 −∞，softmax 之后这些位置自然就是 0</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把未来位置的输入词直接从序列里删掉</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>只在推理时用，训练时可以不用，因为训练时答案本来就知道</button>
+      <div class="explain"><b>B。</b>核心是 e<sup>−∞</sup> = 0，所以设 −∞ 之后 softmax 自动把这些位置清零，剩下的有效项重新归一化，加起来仍然是 1。A 麻烦且容易出错：先归一化再清零会破坏“和为 1”，得再归一化一次，数值上也不稳定。C 错得离谱：删掉词等于改变了输入，而且训练时你也没法对每个位置都删一遍。D 正好反了：训练时最需要 mask，因为整句话是一次性喂进去并行的，没有 mask 就等于把答案摆在眼前。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>单头自注意力，n = 2000，d<sub>k</sub> = 64。光算 QKᵀ 这一步，大约需要多少次乘加？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>2000 × 64 = 128,000</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>2000² × 64 = 256,000,000</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>2000² = 4,000,000</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>2000 × 64² = 8,192,000</button>
+      <div class="explain"><b>B。</b>分数矩阵有 n² = 4,000,000 个格子，每个格子是一次长度为 d<sub>k</sub> = 64 的点积，也就是 64 次乘加，所以总共 2000² × 64 ≈ 2.56 亿次，即 O(n²d)。C 漏了每个点积的 d 次运算。A 是 Q 本身的元素个数。D 是另一种常见的算错方式。这个式子还解释了为什么长上下文这么贵：n 翻倍，计算量翻四倍。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q7</span>关于位置编码，下面哪个说法是对的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>位置编码只能和词向量拼接，不能相加，否则两种信息会混在一起</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>正弦编码因为用的是 sin 和 cos，所以只能表达绝对位置，表达不了相对位置</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>位置编码要加到词向量上，所以维度必须和词向量相同；而且不同位置的编码必须互不相同</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>self-attention 本身已经含了顺序信息，位置编码只是起正则化作用</button>
+      <div class="explain"><b>C。</b>位置编码和词向量维度一致才能相加，这也是 PPT 里标 “the same as word vectors” 的原因；如果两个位置的编码相同，模型就无法区分它们，等于没加。A 错，相加是标准做法，好处是不增维、且让“平移一个位置”变成线性变换。B 正好相反：正弦编码恰恰能表达相对位置，因为 p<sub>t+k</sub> 可以写成 p<sub>t</sub> 乘一个只依赖 k 的旋转矩阵。D 错，self-attention 是置换等变的，把词序打乱输出只会跟着打乱，它对顺序完全无感。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q8</span>pre-norm 和 post-norm 的区别，下面哪句说对了？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>pre-norm 是把 LayerNorm 放在残差相加之后，post-norm 放在之前</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>post-norm 训练更稳定，所以不需要 learning rate warmup</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>pre-norm 让残差主路保持恒等映射，梯度能直达底层，训练更稳，现代大模型普遍采用</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>两者数学上完全等价，只是代码写法不同</button>
+      <div class="explain"><b>C。</b>pre-norm 写的是 x = x + F(LN(x))，主路是干净的恒等映射，梯度里始终有个单位矩阵在兜底。A 说反了。B 也反了：post-norm 恰恰需要 warmup，因为每层都重新缩放主路信号，初期梯度容易爆。D 错，位置一换，训练动态就完全不同——这正是那篇 2002.04745 论文的主题。代价也要知道：同等深度下 pre-norm 的最终效果常常略差一点。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q9</span>关于 encoder-only、decoder-only、encoder-decoder 三种形态，哪个说法是对的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>BERT 是 decoder-only 结构，所以它擅长生成</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>GPT 用的是双向注意力，每个词都能看到全句</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>原始 Transformer 是 encoder-decoder，其中 cross-attention 的 query 来自 decoder，key 和 value 来自 encoder 最后一层</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>encoder-only 天生适合开放式生成，因为它看得最全</button>
+      <div class="explain"><b>C。</b>这正是 PPT 里反复强调的那句“cross attention 只 attend 到 encoder 最后一层的输出”。A 错，BERT 是 encoder-only，双向、擅长理解类任务。B 错，GPT 是 decoder-only，用的是单向 causal 注意力。D 错得刚好相反：看得最全适合“理解”，不适合“生成”，因为生成要求你写第 t 个词时不能知道后面是什么。</div>
+    </div>
+  </div>
+</section>

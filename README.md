@@ -12,6 +12,22 @@
 | [SOSC1859](./SOSC1859) | SOSC1859 (L1) - Exploring Society | 35 | 56.3 MB |
 | **合计** | | **275** | **379.4 MB** |
 
+
+## 复习教材（2026-11-23 新增）
+
+依据本仓库课件整理的两套复习教材，共 12 本单文件 HTML（零外部依赖，可离线打开）：
+
+| 课程 | 交互版 | 逐页精读本 |
+|---|---|---|
+| ISOM3210 | [isom3210.html](./docs/isom3210.html) | [isom3210-detail.html](./docs/isom3210-detail.html) · 212 页 |
+| ISOM3310 | [isom3310.html](./docs/isom3310.html) | [isom3310-detail.html](./docs/isom3310-detail.html) · 439 页 |
+| ISOM4030 | [isom4030.html](./docs/isom4030.html) | [isom4030-detail.html](./docs/isom4030-detail.html) · 513 页 |
+| ISOM4040 | [isom4040.html](./docs/isom4040.html) | [isom4040-detail.html](./docs/isom4040-detail.html) · 456 页 |
+| MGMT2130 | [mgmt2130.html](./docs/mgmt2130.html) | [mgmt2130-detail.html](./docs/mgmt2130-detail.html) · 273 页 |
+| SOSC1859 | [sosc1859.html](./docs/sosc1859.html) | [sosc1859-detail.html](./docs/sosc1859-detail.html) · 459 页 |
+
+入口页：[docs/index.html](./docs/index.html)　｜　说明：[docs/README.md](./docs/README.md)　｜　可编辑源码：[textbooks-src/](./textbooks-src)
+
 ## 目录结构
 
 ```
@@ -22,6 +38,8 @@ courses/
 ├── ISOM4040/
 ├── MGMT2130/
 ├── SOSC1859/
+├── docs/            # 复习教材（GitHub Pages 站点）
+├── textbooks-src/   # 教材的分章源码与构建脚本
 └── README.md
 ```
 

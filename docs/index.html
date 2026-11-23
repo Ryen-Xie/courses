@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-course="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISOM · 六门课 · 两套教材</title>
+<style>
+:root{
+  --accent:#4f46e5; --accent-soft:#eef2ff; --accent-2:#0ea5e9;
+  --bg:#faf8f4; --surface:#fff; --surface-2:#f5f2ec;
+  --ink:#1b1a18; --ink-2:#57534e; --ink-3:#8a857e;
+  --line:#e6e1d8; --line-2:#d6cfc2;
+  --shadow:0 1px 2px rgba(28,25,23,.05),0 10px 30px -18px rgba(28,25,23,.35);
+  --shadow-lg:0 2px 4px rgba(28,25,23,.06),0 24px 50px -24px rgba(28,25,23,.4);
+  --serif:"Iowan Old Style","Source Serif 4","Charter",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --accent:#8b8cf7; --accent-soft:#1e1b3a; --accent-2:#38bdf8;
+  --bg:#0d0f13; --surface:#15181e; --surface-2:#1b1f27;
+  --ink:#e9e6e1; --ink-2:#a8a29a; --ink-3:#7c766e;
+  --line:#252a33; --line-2:#333945;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.8);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 24px 50px -24px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--sans);letter-spacing:-.012em;margin:0}
+[data-theme="light"]{--c3210:#3f51b5;--c3310:#0f766e;--c4030:#7c3aed;--c4040:#1d4ed8;--c2130:#9a3412;--c1859:#166534}
+[data-theme="dark"]{--c3210:#8e9bff;--c3310:#2dd4bf;--c4030:#c084fc;--c4040:#93b4ff;--c2130:#f0a37c;--c1859:#66c98d}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.4rem)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.7rem;padding:.65rem clamp(1rem,3vw,2.6rem);background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.8rem;color:var(--ink-3)}
+.topbar .sp{margin-left:auto}
+.icon-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:.9rem}
+.icon-btn:hover{background:var(--surface-2)}
+.hero{padding:4rem 0 2.4rem}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.9rem}
+.hero h1{font-size:clamp(2rem,5.2vw,3rem);line-height:1.16;font-weight:750;max-width:22ch}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,transparent 64%,color-mix(in oklab,var(--accent) 26%,transparent) 0)}
+.hero p{font-size:1.05rem;color:var(--ink-2);max-width:64ch;margin:1.1rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5rem;font-family:var(--sans)}
+.chip{font-size:.755rem;padding:.24rem .62rem;border-radius:99px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface)}
+.chip.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sect-title{display:flex;align-items:baseline;gap:.7rem;margin:3rem 0 1.1rem;font-family:var(--sans)}
+.sect-title h2{font-size:1.26rem;font-weight:700}
+.sect-title span{font-size:.79rem;color:var(--ink-3)}
+.explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;margin-top:.4rem}
+.exp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
+.exp.b{border-top-color:var(--accent-2)}
+.exp h4{font-size:.95rem;margin:.1rem 0 .4rem}
+.exp p{font-size:.86rem;color:var(--ink-2);margin:0;line-height:1.62}
+.exp ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.84rem;color:var(--ink-2);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1rem}
+.ccard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;color:inherit}
+.ccard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--cc)}
+.ccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.ccode{font-family:var(--mono);font-size:.71rem;letter-spacing:.1em;color:var(--cc);font-weight:700}
+.ccard h3{font-size:1.02rem;margin:.45rem 0 .15rem}
+.cen{font-family:var(--sans);font-size:.75rem;color:var(--ink-3);min-height:2.1em;line-height:1.45}
+.cdesc{font-size:.86rem;color:var(--ink-2);margin:.75rem 0 0;line-height:1.6;flex:1}
+.cexam{display:flex;flex-wrap:wrap;gap:.28rem;margin:.85rem 0 0;font-family:var(--sans)}
+.cexam span{font-size:.68rem;padding:.14rem .44rem;border-radius:5px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.cexam b{color:var(--cc);font-family:var(--mono)}
+.cbtns{display:flex;gap:.5rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line);font-family:var(--sans)}
+.cbtns a{flex:1;text-align:center;font-size:.79rem;font-weight:650;padding:.44rem .5rem;border-radius:8px;border:1px solid var(--line-2);color:var(--ink-2);transition:.15s}
+.cbtns a:hover{border-color:var(--cc);color:var(--cc)}
+.cbtns a.main{background:var(--cc);border-color:var(--cc);color:#fff}
+.cbtns a.main:hover{filter:brightness(1.08);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem;box-shadow:var(--shadow)}
+.step .n{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:.1rem .45rem;border-radius:5px}
+.step h4{font-size:.92rem;margin:.5rem 0 .3rem}
+.step p{font-size:.84rem;color:var(--ink-2);margin:0;line-height:1.6}
+.footer{margin:3.6rem 0 3rem;padding-top:1.3rem;border-top:1px solid var(--line);font-family:var(--sans);font-size:.78rem;color:var(--ink-3);line-height:1.8}
+@media(max-width:640px){.hero{padding:2.6rem 0 1.8rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span style="font-weight:700;color:var(--ink)">ISOM · 六门课</span>
+  <span>2026-27 Fall</span>
+  <span class="sp"></span>
+  <button class="icon-btn" id="theme" aria-label="切换主题">◐</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Study Desk · 两套教材</div>
+    <h1>同一批课件，<em>两种读法</em></h1>
+    <p>一套用来「先建框架」——交互式统领教材，三层阅读、能动手拖的模型；一套用来「逐页抠细节」——精读本，课件有几页就有几块，把 PPT 省掉的话全补上。</p>
+    <div class="meta">
+      <span class="chip solid">6 门课</span>
+      <span class="chip">12 本书</span>
+      <span class="chip">精读 2352 页</span>
+      <span class="chip">约 120 万字</span>
+      <span class="chip">零外链 · 可离线</span>
+    </div>
+  </section>
+
+  <div class="sect-title"><h2>两套书有什么不一样</h2><span>先用 A，再用 B</span></div>
+  <div class="explain-grid">
+    <div class="exp">
+      <h4>A · 交互式统领教材</h4>
+      <p>每章分三层：大意 / 深挖 / 应试，顶部一个开关切换。</p>
+      <ul>
+        <li>适合：第一次接触、考前一周建框架</li>
+        <li>特点：交互模型、考点地图、自测、速查页</li>
+        <li>篇幅：每本约 4–5 万字</li>
+        <li>读法：先用「大意」一小时过一遍</li>
+      </ul>
+    </div>
+    <div class="exp b">
+      <h4>B · 逐页精读本</h4>
+      <p>课件每一页对应书里一块，左上角就是原页页码。</p>
+      <ul>
+        <li>适合：听不懂某几页、想彻底搞懂、要写作业</li>
+        <li>特点：每块含「这页在说什么 / 说白了 / PPT 没写出来的」</li>
+        <li>篇幅：每本 212–513 页，10–30 万字</li>
+        <li>读法：左边开课件，右边开书，对照同一页</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sect-title"><h2>六门课</h2><span>点按钮进对应版本</span></div>
+  <div class="grid">
+
+    <div class="ccard" style="--cc:var(--c3210)">
+      <div class="ccode">ISOM 3210</div>
+      <h3>信息系统分析与设计</h3>
+      <div class="cen">Information Systems Analysis and Design</div>
+      <p class="cdesc">全部是 UML 画图题。从一句业务叙述出发，判断可行性、写用例、画类图、画顺序图、画状态机。</p>
+      <div class="cexam"><span>Midterm <b>20%</b></span><span>Final <b>25%</b></span><span>Project <b>35%</b></span></div>
+      <div class="cbtns"><a class="main" href="isom3210.html">交互版 · 11 章</a><a href="isom3210-detail.html">精读 · 212 页</a></div>
+    </div>
+
+    <div class="ccard" style="--cc:var(--c3310)">
+      <div class="ccode">ISOM 3310</div>
+      <h3>电商管理与网络分析</h3>
+      <div class="cen">e-Business Management and Web Analytics</div>
+      <p class="cdesc">三场闭卷考试。选择题考「选对工具」，计算题考「算准 + 说清含义」。</p>
+      <div class="cexam"><span>Digital Mkt <b>20%</b></span><span>Analytics <b>25%</b></span><span>RecSys <b>15%</b></span></div>
+      <div class="cbtns"><a class="main" href="isom3310.html">交互版 · 12 章</a><a href="isom3310-detail.html">精读 · 439 页</a></div>
+    </div>
+
+    <div class="ccard" style="--cc:var(--c4030)">
+      <div class="ccode">ISOM 4030</div>
+      <h3>商业深度学习应用</h3>
+      <div class="cen">Deep Learning for Business Applications</div>
+      <p class="cdesc">期末分 Concepts 与 Applications 两卷。前者考「为什么」，后者考「该上什么架构、什么损失、什么指标」。</p>
+      <div class="cexam"><span>Assignments <b>45%</b></span><span>Concepts <b>25%</b></span><span>App <b>20%</b></span></div>
+      <div class="cbtns"><a class="main" href="isom4030.html">交互版 · 15 章</a><a href="isom4030-detail.html">精读 · 513 页</a></div>
+    </div>
+
+    <div class="ccard" style="--cc:var(--c4040)">
+      <div class="ccode">ISOM 4040</div>
+      <h3>数字战略与转型</h3>
+      <div class="cen">Digital Strategy and Transformation</div>
+      <p class="cdesc">期末闭卷 MCQ + 简答，重概念辨析。全书围着一家公司的 AI 转型走，最后两讲是新增的人机协作与前沿趋势。</p>
+      <div class="cexam"><span>Final <b>40%</b></span><span>模拟 <b>30%</b></span><span>参与+互评 <b>30%</b></span></div>
+      <div class="cbtns"><a class="main" href="isom4040.html">交互版 · 15 章</a><a href="isom4040-detail.html">精读 · 456 页</a></div>
+    </div>
+
+    <div class="ccard" style="--cc:var(--c2130)">
+      <div class="ccode">MGMT 2130</div>
+      <h3>商业伦理与社会责任</h3>
+      <div class="cen">Business Ethics and Social Responsibility</div>
+      <p class="cdesc">没有期末大考，分数在参与、Insight Quiz 和团队项目里。答题要「给立场 + 给理由 + 给反驳 + 给条件」。</p>
+      <div class="cexam"><span>参与 <b>40%</b></span><span>Insight Quiz <b>29%</b></span><span>项目 <b>21%</b></span></div>
+      <div class="cbtns"><a class="main" href="mgmt2130.html">交互版 · 10 章</a><a href="mgmt2130-detail.html">精读 · 273 页</a></div>
+    </div>
+
+    <div class="ccard" style="--cc:var(--c1859)">
+      <div class="ccode">SOSC 1859</div>
+      <h3>探索社会</h3>
+      <div class="cen">Exploring Society</div>
+      <p class="cdesc">两次闭卷 quiz 加期末，考法是「用理论解释现象」。全书最有价值的是那张四大理论对照表。</p>
+      <div class="cexam"><span>Quiz 1 <b>25%</b></span><span>Quiz 2 <b>25%</b></span><span>Exam <b>40%</b></span></div>
+      <div class="cbtns"><a class="main" href="sosc1859.html">交互版 · 10 章</a><a href="sosc1859-detail.html">精读 · 459 页</a></div>
+    </div>
+
+  </div>
+
+  <div class="sect-title"><h2>建议路线</h2><span>按剩余时间选</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h4>还有两周以上</h4><p>先读精读本的「这一讲记住这几条」，再用交互版的大意模式建框架，最后回到精读本抠卡住的页。</p></div>
+    <div class="step"><span class="n">02</span><h4>只剩一周</h4><p>直接读交互版，切「标准」或「全解」，把每章应试层的题做一遍，速查页背下来。</p></div>
+    <div class="step"><span class="n">03</span><h4>考前一夜</h4><p>只看两样：交互版的「考前速查」+ 精读本每讲末尾的 recap 列表。</p></div>
+  </div>
+
+  <div class="footer">
+    两套书都依据 2026-27 Fall Canvas 课件整理。若与课堂讲授冲突，以课堂为准。<br>
+    交互版：isom3210 · isom3310 · isom4030 · isom4040 · mgmt2130 · sosc1859　｜　精读本：同名 <code>-detail</code>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var html = document.documentElement;
+  try { var t = localStorage.getItem("kit:index:theme"); if (t) html.dataset.theme = JSON.parse(t); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("kit:index:theme", JSON.stringify(html.dataset.theme)); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

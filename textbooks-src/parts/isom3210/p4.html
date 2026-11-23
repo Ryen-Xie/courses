@@ -1,0 +1,890 @@
+<section class="chapter" id="ch10" data-title="10 · 行为状态机图 BSM：一个对象的一生">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 10 · 原 PPT 共 19 页（11-1 共 11 页 + 11-2 共 8 页）</div>
+    <h2>行为状态机图 BSM：一个对象的一生<span class="en">Behavioral State Machine Diagram</span></h2>
+    <p class="ch-lead">前面三张图都在画"看得见的东西"：谁在用系统、系统里有哪些类、对象之间发什么消息。BSM 画的是"看不见的东西"——同一个对象，在不同时刻处在什么身份，能做什么、不能做什么。这一讲老师用一个"航空公司会员升级"的故事，把这张图从零画到完整，中间只加了四五个符号，但每一步都在教你一件事：状态是从哪来的。</p>
+  </div>
+
+  <div class="slide" id="s10-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Behavioral State Machine Diagram (1)</span>
+      <span class="smeta">原 PPT 第 1 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面。课程进入最后一张 UML 图：行为状态机图，简称 <span class="term" data-def="Behavioral State Machine Diagram，行为状态机图，描述单个对象的状态与状态之间的迁移">BSM</span>。</p>
+      <p>标题后面那个 "(1)" 说明这是两段式讲解的第一段。第二段（11-2）叫 Key Concepts，讲符号和规则。所以这一段的重点不是记符号，而是建立"这个东西为什么要画"的直觉。</p>
+      <p>到这一页为止，你手里的四张图已经齐了。缺的这块拼图很特别：前四张图都假设"对象是同一个东西"，而 BSM 承认"对象会变"——今天的金牌会员和明天的停用账户，是同一条数据库记录，但它们是两个完全不同的东西。</p>
+      <p class="plain"><b>说白了</b>前三张图是"地图"，这张图是"人生轨迹"。地图告诉你世界长什么样，轨迹告诉你这个人这一辈子会经过哪几个阶段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把四张图的分工一次说清，考试时你才不会画错图：用例图回答"谁能用系统做什么"；类图回答"系统里有哪些东西、它们怎么连"；顺序图回答"一次具体操作里，几个对象按什么顺序互相发消息"；BSM 回答"一个对象自己，随着时间会经历哪几种状态"。注意最后一句里的"一个对象自己"——这是 BSM 和顺序图最容易混的地方。顺序图里有很多条生命线，BSM 里只有一条命。考试出现 BSM 的典型问法是："Draw a behavioral state machine diagram showing the life of an Appointment object."（这是 Dr Chris 那道真题的原话，第 11 讲会完整拆）。看到 showing the life of 这几个字，就是在要 BSM。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Agenda</span>
+      <span class="smeta">原 PPT 第 2 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>议程页，两站：Introduction（建立直觉）、Key Concepts（给符号和规则）。</p>
+      <p>这个分法是有讲究的。Introduction 用的是"航空公司会员等级"这一条线，从头走到尾，你会看到一张图是怎么一页一页长出来的。</p>
+      <p>Key Concepts 才回头补定义：什么叫 start state、什么叫 end state、什么叫 transition、event 和 transition 谁是谁。</p>
+      <p class="plain"><b>说白了</b>先看你画一遍，再告诉你刚才画的每一笔叫什么名字。顺序反了会很痛苦——先背符号表的人，往往不知道什么时候该用这张图。</p>
+      <div class="anno"><b>PPT 没写出来的</b>议程页在这种两段式讲义里其实是"承诺"：老师承诺 Introduction 不考定义，只讲故事；Key Concepts 才开始有考点。你可以据此分配注意力——第一段专心看懂"为什么这个类需要状态机"，第二段再回去抄符号。另外一个细节：这两份讲义（11-1 和 11-2）加起来只有 19 页，是整门课最短的一讲。短不等于简单，恰恰因为符号少，评分点就集中在"你有没有漏状态"和"你的状态名对不对"上，容错率反而更低。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Introduction (1)：And more….</span>
+      <span class="smeta">原 PPT 第 3 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>只有三个词 "And more…."，配一堆图。这页在说：状态机不是你课本里的东西，它在你生活里到处都是。</p>
+      <div class="imgonly">原页为图片拼贴，文字信息只有 "And more…."；按上下文推断这页在罗列现实世界里的状态机例子（自动贩卖机、电梯、交通灯、订单、打印机之类）。</div>
+      <p>你想想这些例子有什么共同点：自动贩卖机在"待投币"的时候按出货键没反应，投够钱了才出货；电梯在"检修"状态不响应外呼；交通灯在"黄灯"时既不能闯也不能停。</p>
+      <p>共同点是：<b>同一个动作，在不同状态下结果不同。</b>这就是状态机要表达的全部内容。</p>
+      <p class="plain"><b>说白了</b>状态机就是"这个东西现在处在哪个阶段，以及这个阶段允许发生什么"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么软件工程里到处是状态机？因为绝大多数业务对象天生就有"生命周期"。订单会从"待付款"走到"已发货"；账号会从"待验证"走到"已验证"；合同会从"草稿"走到"已签署"。这些东西的共同特征是：一段时间内只可能处在一种状态（不可能同时"已发货"又"待付款"），而状态之间的切换必须由某个事件触发。只要你的业务对象同时满足这两条，BSM 就是对的工具。反过来说，如果对象只是"有一堆属性可以随便改"，比如一个通讯录联系人，改个电话、改个邮箱，谁也不觉得它"升级"了——那它就不需要 BSM。这个判断标准，第 11 讲画 DAH 的 MEMBER 和 ORDER 时会再用一次。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Introduction (1)：把其中一个例子放大</span>
+      <span class="smeta">原 PPT 第 4 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一页标题、同样几乎没有文字，是上一页拼贴里某一台的放大版——老师准备拿一个具体例子走一遍。</p>
+      <div class="imgonly">原页为图片，文字信息有限；按上下文推断这页是把上一页的某个日常状态机（多半是自动贩卖机或订单）放大，用来做第一次"逐状态"的拆解。</div>
+      <p>我们就用自动贩卖机走一遍，因为这个例子最干净：</p>
+      <ul>
+        <li><b>待机</b>（Idle）：屏幕显示欢迎语，投币口亮着。</li>
+        <li><b>已投币</b>（Paid）：显示金额，出货键亮起。</li>
+        <li><b>出货中</b>（Dispensing）：锁定按键，防止连按。</li>
+        <li><b>找零 / 完成</b>：退币后回到待机。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>注意看"出货中"这个状态：它存在的唯一理由是"这半秒内不许别人再按"。状态不只是描述，它还是一种"上锁"机制。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么老师要花两页放图片而不是直接讲会员？因为在画 BSM 时，新手最常犯的错是"把流程当状态"。你看上面四步，很容易画成一条直线：待机 → 投币 → 选货 → 出货 → 找零。如果画成直线，那它其实是流程图（activity diagram），不是状态机。真正的状态机里必须允许"回头"和"分叉"：投了币又想退币，回到待机；选中的货卖完了，回到已投币等重选。所以判断你画的是不是状态机，有个很粗暴的办法——<b>图里有没有一条箭头指回去？有没有一条箭头指向另一个状态而不是下一步？</b>一条都没有，那你画的是流程图。这张"回到待机"的箭头，就是状态机和流程图的分水岭。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Introduction (2)：Member 类与会员等级</span>
+      <span class="smeta">原 PPT 第 5 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>正式例子登场。一个航空公司的 Member 类，右边是它的四个等级：Silver、Gold、Platinum、Diamond，还有一个"Deactivates account"通向停用。</p>
+      <p>左边你能看到类的结构：CUS_ID、CUS_LName、CUS_FName、CUS_Tel，加上稍后会出现的 CUS_MembershipTier，还有三个方法：Update_MembershipTier()、Calculate_BonusMiles()、Register_Member()。</p>
+      <p>中间那排 "Flies up to 25,000 / 50,000 / 75,000 / 125,000 miles" 是升级门槛。注意它是"累计飞行里程"，一个会慢慢变大的数字。</p>
+      <p class="plain"><b>说白了</b>这页在给你看一件事：这个类里藏着一个"身份字段"，而身份是会变的。会变的身份，就是状态。</p>
+      <div class="anno"><b>PPT 没写出来的</b>关键概念在这里：<b>不是所有属性都能当状态用。</b>看这几个属性——CUS_LName 改了，这个人还是同一个人；CUS_Tel 换了，也不算"变了身份"。但 CUS_MembershipTier 从 Regular 变成 Silver，这个对象的"待遇"就变了：能多带一件行李、能进贵宾室、积分倍率不一样。区别在哪？在于这个属性的取值会<b>改变对象的行为</b>。这就是判断"状态型属性"的三条标准，你可以直接背：一、取值范围是有限的几个（Regular / Silver / Gold / Platinum / Diamond / Deactivated）；二、只能通过事件改变，不能随便写；三、不同的取值下，对象对外表现不同。三条都满足，它就值得画状态机；只满足第一条，那只是个下拉选单。考试里你拿到一个类，先扫它的属性列表，找这种"枚举型 + 影响行为"的字段，状态就藏在那儿。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>四个等级和 "Deactivated" 不是同一个维度的事。等级说的是"你有多重要"，停用说的是"你还算不算客户"。把它们画成一条直线（Silver → Gold → Platinum → Diamond → Deactivated）是错的，因为任何人都可能被停用，不管他是什么等级。第 10 页会讲这张图正确的画法。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Introduction (2)：对象刚被创建——Regular</span>
+      <span class="smeta">原 PPT 第 6 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>图上多了一个黑点和一条箭头，标签是 "Register as a member"，对象落在 "(Regular)" 上。这是起点。</p>
+      <p>仔细读标签的位置：箭头是从黑点出发的，事件写在箭头上，状态是箭头指向的那个圆角框。所以"注册"不是一个状态，它是"让对象诞生"这件事。</p>
+      <p>下方那行数据 C008 Lai Samuel 123456 Regular 是实例的样子：C008 是 CUS_ID，Lai 是姓，Samuel 是名，123456 是电话，最后一列 Regular 就是此刻的状态。</p>
+      <p class="plain"><b>说白了</b>一个新会员注册完，他不会立刻是 Silver，他是"普通会员"。状态机的起点，就是这个"最朴素的身份"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页埋了一个非常重要的定义，第 13 页会正式说，但你现在就该记住：<b>start state 是"对象第一次被创建时进入的状态"，不是"用户第一次操作系统"。</b>区别在哪？举个反例：一栋大楼的门禁系统，刷卡记录对象是"刷卡那一刻"创建的，这跟用户第一次走进大厅没关系。再举个更狠的：有些对象是系统启动时批量创建的（比如每天凌晨生成当天的"营业日"对象），根本没有用户参与，但它有 start state。所以判断 start state 的唯一依据是"对象被 new 出来的那一瞬间"，跟谁触发、什么时候触发无关。这一点在 11-2 的选择题里会直接考，选项 A 就是拿"use case 被触发"来骗你。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>start state 只有一个，因为对象只能被创建一次。这条"只有一个"的规则不是人为规定，是从"创建"这件事的物理性质推出来的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Introduction (2)：事件 "Update membership tier"</span>
+      <span class="smeta">原 PPT 第 7 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>从 Regular 伸出一条箭头到 Silver，箭头上写着 "Update membership tier"。第一条真正的迁移出现了。</p>
+      <p>请把这条箭头拆成三块来看，这是全讲最值钱的一页：</p>
+      <ul>
+        <li><b>事件</b>（写在箭头上）：Update membership tier。它是"外面发生了什么"，是别人发来的信号。</li>
+        <li><b>守卫</b>（方括号里的条件，这页省略了）：[累计里程 ≥ 25,000]。不满足就走不了这条线。</li>
+        <li><b>动作</b>（斜杠后面，这页也省略了）：/ Update_MembershipTier()。迁移发生时顺手执行的方法。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>箭头 = 事件 + 条件 + 动作。事件是"因为什么"，条件是"够不够格"，动作是"顺便做什么"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这页把守卫和动作都省了？因为老师在控制认知负荷——先把"线"这件事讲通，再往上加料。但你考试不能省。真实业务里，"会员升级"这个事件几乎不可能是人手动点的，它通常是"每月结算时系统跑批"或者"航班落地后累计里程"。所以更准确的写法是：事件 = 里程结算完成（time event 或 signal），守卫 = [总里程 ≥ 25,000]，动作 = / Update_MembershipTier()。这里还有一个经常被忽略的现象：<b>升级是可跳级的。</b>一个客户一次飞了 60,000 英里，他从 Regular 直接进 Gold，不经过 Silver。如果你的图上只画了"上一级到下一级"的箭头，就漏了这种情况。正确做法有两种：要么每个等级都画一条从 Regular 出发的箭头（带不同守卫），要么加一条"任意等级 → 目标等级"的通用迁移。这一点是拿高分和拿及格的分界线。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Introduction (2)：Silver → Gold</span>
+      <span class="smeta">原 PPT 第 8 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同样的画法再来一次，Silver 之后接 Gold。老师在用"重复"告诉你：状态机就是这样一格一格接起来的。</p>
+      <p>注意每次只多一个状态、一条箭头。这不是偷懒，这是正确的作图顺序：<b>先把状态清单列全，再一条一条连箭头。</b></p>
+      <p>如果你一上来就想"从起点画到终点"，画到一半就会发现自己漏了状态，只能擦掉重画。专业做法是先在草稿上竖着写一列状态名，再想"哪些事件能让它从 A 跳到 B"。</p>
+      <p class="plain"><b>说白了</b>画状态机像搭地铁线路图：先把站名列出来，再决定哪几站之间通车。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里讲状态命名，这是评分表上最容易被扣分、也最容易改的一项。规则很简单：<b>状态名是名词或形容词（表示"处于什么状况"），事件名是动词短语（表示"发生了什么"）。</b>所以 "Silver"、"Confirmed"、"Paid"、"Ready for pick-up" 是状态；"Update membership tier"、"Confirm order"、"Pay" 是事件。新手最爱写的是把事件当状态："状态：已更新等级"——这就不对了，因为"已更新"是个动作的完成，不是一种持续的状况。再补一条：状态名最好用过去分词或形容词，因为它描述的是"结果"，比如 Approved 而不是 Approve，Closed 而不是 Close。你在第 11 讲看 Dr Chris 的官方答案时会发现，那位老师的四个状态名是 Confirmed、Closed、Not contactable——全是形容词/过去分词，这就是专业习惯。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目给一段叙述，让你画 BSM。评分通常按点给：状态找齐（每个 1 分）、迁移方向对（每条 1 分）、事件标签写上（每条 1 分）、有起止状态（1 分）。所以"漏一个状态"和"少写一个事件标签"是同等的失分，很多人图看着漂亮却只拿一半分，就是因为箭头上没写字。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Introduction (2)：Gold → Platinum，以及被省略的 Diamond</span>
+      <span class="smeta">原 PPT 第 9 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>再上一级，到 Platinum。到这里，四个等级里已经画了三个，Diamond 一直挂在图右边没被连上。</p>
+      <p>这个"没连上"很有意思。是老师忘了，还是在暗示什么？我的判断是：<b>他在压缩。</b>四个等级的画面长得一模一样，全画出来会占掉半页，而教学目的已经达到了。</p>
+      <p>但考试不许这样压缩。你漏一个状态，就是漏一个得分点。</p>
+      <p class="plain"><b>说白了</b>PPT 可以省略，你的答卷不行。看到讲义里"等等"、"以此类推"，脑子里要自动补全。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补一个进阶技巧，这个技巧能把这张图从"能看"提升到"专业"：<b>复合状态</b>（composite state / superstate）。你注意到没有，Silver、Gold、Platinum、Diamond 这四个状态，其实共享一大堆行为——都能买票、都能积里程、都能用 App。如果每个状态都画一遍这些迁移，图会爆炸。做法是把四个等级圈进一个大框，叫 "Active Member"，框里面再画四个子状态。这样"买票"这条箭头只需要从大框上出去一次。更妙的是 Deactivated：它在大框外面，从大框指向 Deactivated 一条箭头就够了，不用从四个等级各画一条。这就是"状态爆炸"问题的标准解法，也是分层状态机的意义——把共同的部分提上去，把差异的部分留在里面。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>复合状态就像文件夹。你可以对整个文件夹操作（"把这个文件夹删了"），也可以点进去操作某个文件。图上一条箭头指向文件夹边框，意思就是"里面任何一个文件都会受影响"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Behavioral State Machine Diagram：整图揭晓</span>
+      <span class="smeta">原 PPT 第 10 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>最后一页，标题终于变成了 "Behavioral State Machine Diagram"。图完整了：从黑点出发，经过 Regular 和各等级，最后一条 "Deactivates account" 指向 Deactivated。</p>
+      <p>你现在回头看这十页，会发现它其实是一张图被拆成十帧播放。第一帧只有类，最后一帧才是状态机。</p>
+      <p>所以整张图的骨架是：一个起点、五个状态、一条主干、一条出口。</p>
+      <p class="plain"><b>说白了</b>会员这一辈子就两件事：升级，或者被停用。状态机就是把这两件事画出来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页有个必须掰扯清楚的建模问题：<b>Deactivated 是终态吗？</b>答案是：不是。终态（final state，那个牛眼符号）的含义是"对象被销毁、从系统里消失"。而"停用"的账户还在数据库里，CUS_ID 还在，历史里程还在，只是不能用了——它是一个普通状态，只不过通常没有出边（或者只有一条"重新激活"的边）。真正到终态的应该是"账户被注销、记录被物理删除"那一刻。所以完整画法应该是：Deactivated 这个圆角框，再画一条箭头指向终态符号，箭头上写 "Account deleted"。这个区分看起来很学究，但在考试里是明确的加分点，因为它在考你"到底懂不懂终态的含义"。同理，第 11 讲里 Appointment 的 "Closed" 也不是终态——Dr Chris 的答案里，"Doctor deletes patient" 才是通向终态的那一步。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>完整 BSM ≈（1 个 start state）+（n 个状态框）+（若干条 transition，每条写成 event [guard] / action）+（0..m 个 end state）。四个零件，缺一个就不完整。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Concept Check：BSM 是用来建模什么的</span>
+      <span class="smeta">原 PPT 第 11 页（11-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一道选择题。"A BSM is developed to model…" 四个选项，考的是这张图到底在建模什么。</p>
+      <p>题目原文：A. the behavioral sequence of an object；B. how an object of a class interacts with an object of another class；C. various states of an object；D. how the information in a system is stored。</p>
+      <p>答案：<b>C</b>。BSM 建模的是"一个对象的各种状态"。</p>
+      <p class="plain"><b>说白了</b>B 说的是顺序图，D 说的是类图/数据库，都在考你会不会认图。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这道题真正难的不是选 C，而是<b>为什么不选 A</b>。因为 A 的描述"an object's behavioral sequence"听起来也对——BSM 确实描述了一个对象行为的时间序列。区别在两句话的落脚点：A 落在 "sequence"（顺序、时序），这是顺序图的专长；C 落在 "states"（状态），这才是 BSM 的专长。出题人埋这个陷阱，是因为很多同学学完顺序图之后，把所有"随时间变化"的图都归成一类。你可以这样记：<b>顺序图看"横向"——不同对象之间来回发消息；BSM 看"纵向"——同一个对象自己一路往下走。</b>另外 B 这个选项描述的是"两个类的对象怎么交互"，这是顺序图/通信图；D 描述的是"信息怎么存"，这是类图加数据库设计。四个选项恰好对应四张图，这种"一题考四张图边界"的题目，期末很常见。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Agenda（11-2）：进入 Key Concepts</span>
+      <span class="smeta">原 PPT 第 1 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二份讲义的第一页，还是那张议程。同一个导航，但这次要走的是第二条路：Key Concepts。</p>
+      <p>从这里开始，符号正式登场。讲义只剩 8 页，节奏会快很多。</p>
+      <p class="plain"><b>说白了</b>前半场是"看故事"，后半场是"背工具箱"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意 11-2 的第一页不是封面而是议程——这是个信号：讲义的封面页被老师省了，说明他把这两份文件当成一次课的两个 part，而不是两堂课。所以你在复习的时候也应该连着看，不要以为 11-2 是新内容。从考试角度，11-2 才是"能直接变成得分点"的部分：start state 唯一、end state 可以多个、状态迁移线的名字、事件与守卫的区别，这些全是选择题的原题素材。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Key Concepts (1)：Start State 只有一个</span>
+      <span class="smeta">原 PPT 第 2 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张会员图，但这次加了批注：Start state、Object first created、"Only one start state in a BSM"。</p>
+      <p>三个批注连起来就是一句完整的定义：起点的黑点代表"对象第一次被创建"的那一刻，而且这样的点<b>只能有一个</b>。</p>
+      <p>为什么只能有一个？因为一个对象只能被创建一次。这是语言层面的约束，不是画图习惯。</p>
+      <p class="plain"><b>说白了</b>你不可能"出生两次"。所以状态机也只给你一个出生点。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把 BSM 的全部符号在这页一次性列清，你抄下来就能画图了：<b>实心黑圆点</b>=起点（start state）；<b>圆角矩形</b>=状态（state）；<b>牛眼（实心圆加外圈）</b>=终态（end state / final state）；<b>带箭头的实线</b>=迁移（transition）；<b>箭头上的文字</b>=事件（event），方括号里是守卫（guard），斜杠后是动作（action / effect）；<b>状态框里还可以写 entry / do / exit 三个内部活动</b>。最后那个 entry/do/exit 是加分项：entry 写"进入这个状态时自动做什么"，比如进入 Confirmed 时 / Notify_Chris()；do 写"待在这个状态时持续做什么"，比如"出货中"；exit 写"离开时做什么"。用它可以把上面那些"迁移上的动作"整理得更干净。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"起点"画成一个小圆圈里写个 start，也别画成圆角矩形。UML 的约定是实心黑点。同样，终态必须是"实心圆外面套一个圈"，画成一个空心圆或者写个 end 都不算规范。这些符号分不扣在内容上，但会扣在"图是否规范"上。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Key Concepts (1)：End State、Intermediary State、Transition、Event</span>
+      <span class="smeta">原 PPT 第 3 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张图标了五个词：Start state、End state、Intermediary state、Transition、Event。这是整讲的术语总表。</p>
+      <p>其中一句批注特别重要："Multiple end states in a BSM are allowed"——终态可以有多个。</p>
+      <p>为什么起点只能一个、终点可以多个？因为结束的方式有很多种：被删除、被合并、超时作废，都可能让对象消失，它们的终点是同一个"消失"，但路径不同。而出生只有一种。</p>
+      <p class="plain"><b>说白了</b>人生只有一种开始，但可以有几种结束。状态机也是这么设计的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页的四个术语里，"intermediary state"（中间状态）最容易被误解。它不是一个特殊符号，它只是"除了起点状态和终态之外的所有状态"的统称。也就是说，你画的所有圆角框，绝大多数都是中间状态。真正的考点在<b>transition 和 event 的区别</b>：transition 是那条"线"（从状态 A 到状态 B 的路径），event 是"线上的字"（触发这条线的原因）。很多同学把这两个词混着用，说"这条 event 从 Confirmed 指向 Closed"——这是错的，应该讲"这个 event 触发了从 Confirmed 到 Closed 的 transition"。下一道选择题就是专门考这个区分的，选项里同时放了 transition、trigger、association，你要能一眼把线、字、类图的线分开。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"The line that connects two states in a BSM is ___" —— 答案永远是 transition。看到 "line that connects"，就是在问线本身，不是线上的字。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Concept Check：连接两个状态的那条线</span>
+      <span class="smeta">原 PPT 第 4 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>"The line that connects two states in a BSM is…" 选项：intermediary state / association / trigger / transition / none of the above。</p>
+      <p>答案：<b>D，transition</b>。</p>
+      <p>三个干扰项各有来头：intermediary state 是"状态"（是框不是线），association 是类图里的"关联"（连的是类），trigger 是"触发器"——它指的是线上那个事件，是线的一部分，不是线本身。</p>
+      <p class="plain"><b>说白了</b>问的是那根线叫什么，答案就是"迁移"。trigger 是线上的字，不是线。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把 transition 的完整语法背下来，因为它同时也是答题格式：<b>event [guard] / action</b>。举例：<span class="term" data-def="guard，守卫条件，方括号内，表示迁移只在条件成立时发生">[guard]</span> <code>Flies 50,000 miles [total ≥ 50,000] / Update_MembershipTier()</code>。这三个成分不是必须全写——只有事件时写事件，只有条件时写条件，都可以。但有一个细节要注意：斜杠后面的 action 是"迁移发生时执行"，而状态框里的 entry 动作是"进入状态时执行"。两者效果常常一样，但语义不同：如果一条迁移有多个来源（比如"任何等级 → Deactivated"），把 Notify_Chris() 写在迁移上会重复三次，写在 Deactivated 的 entry 里只写一次。这就是"迁移动作 vs 状态动作"的选择原则：<b>看这个动作是为这条路径服务，还是为这个状态服务。</b></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">Concept Check：Start state 到底是什么</span>
+      <span class="smeta">原 PPT 第 5 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>"A start state in a BSM is…" 选项里有"actor 第一次和系统交互"、"一个类第一次给另一个类发消息"、"对象被创建时的状态"、"第一个被创建的对象"。</p>
+      <p>答案：<b>C，the state of the object when it is first created</b>。</p>
+      <p>注意 C 的措辞：它说的是"对象被创建时的<b>状态</b>"，不是"对象被创建这个动作"。这一点很关键——起点是一个状态，只是这个状态比较特殊，它没有入边。</p>
+      <p class="plain"><b>说白了</b>问的是"这个对象一出生是什么身份"，答案是那个身份，不是出生这件事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>四个选项我们逐个拆，因为期末很可能换个壳再考一次。A 错在把"用户的第一次"当成"对象的第一次"——这两件事经常同时发生（比如会员注册），所以特别容易骗到人；但只要有一个反例就破了：系统预置的管理员账户，是安装时创建的，没有 actor 参与。B 错得更明显，那是顺序图/通信图的内容。D 错在"the first object being created"——它说的是"第一个对象"，好像在比较对象之间的先后，而 BSM 只关心一个对象，根本没有"第几个"的概念。这种选项是典型的"偷换主语"。C 对，而且它顺便告诉你一个答题技巧：<b>BSM 的开头永远是"对象被创建"那件事，所以你在图上一定要画那个黑点，并且最好在箭头旁标一下创建事件</b>（例如 "Register as a member"、"Order created"、"Appointment created"）。不标事件、只有一个孤零零的黑点，也是扣分项。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Key Concepts (2)：Event 与 Transition，以及"红利里程"这个例子</span>
+      <span class="smeta">原 PPT 第 6 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>左下角加了两个箭头标注：Event、Transition。右边出现一段文字：红利里程的计算基于两件事——(1) 会员等级 (2) 飞行里程。</p>
+      <p>这页是全讲最"有内涵"的一页。它在回答一个问题：<b>画这张图到底有什么用？</b></p>
+      <p>答案就在那段文字里。Calculate_BonusMiles() 这个方法，在 Regular 状态下按 1 倍算，Silver 按 1.25 倍，Gold 按 1.5 倍，Platinum 按 2 倍。同一个方法，行为随状态变化。</p>
+      <p class="plain"><b>说白了</b>如果不用状态机，你只能在一个方法里写五个 if-else。用了状态机，"不同状态不同算法"这件事就被画出来了，而且一眼能看出漏了哪种情况。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这就是面向对象里著名的 <b>State Pattern</b>（状态模式）的雏形，也是"BSM 能帮助定义方法逻辑"这句话的真正含义（下一道多选题的 B 选项就在考这个）。你想想：如果不画状态机，需求方说"等级越高红利越多"，程序员就写一串 if；三个月后需求方又说"Platinum 用户生日当月双倍"，那串 if 会变成怪物。<b>把状态画出来之后，每一个状态就是一个"插槽"</b>：你只要往每个状态里填这个状态的算法，逻辑就不会串。更实际的用处是测试：状态机上有 5 个状态、8 条迁移，你就知道至少要写 8 个测试用例——每条迁移一个。这是 BSM 在工业界最被低估的价值：它不是文档，它是<b>测试用例的生成器</b>。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>红利里程 = 飞行里程 × 等级倍率(state)。倍率不是常量，它是当前状态的函数——所以它写在状态里，不写在方法里。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Concept Check：多选题，选出所有正确说法</span>
+      <span class="smeta">原 PPT 第 7 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>多选题，四个说法选正确的（可多选）：A 起点在 use case 被触发时创建；B BSM 能帮助定义方法的逻辑；C 一个 BSM 至少要有一个中间状态；D 事件可以触发对象从一个状态变到另一个状态。</p>
+      <p>答案：<b>B 和 D</b>。</p>
+      <p>A 错——对象创建跟 use case 触发是两件事，只是常常同时发生。C 错——起点可以直接连到终点，中间一个状态都不需要。</p>
+      <p class="plain"><b>说白了</b>B 和 D 是这张图存在的理由；A 和 C 是听起来很像、但都能举出反例的话。</p>
+      <div class="anno"><b>PPT 没写出来的</b>C 这个选项值得多讲两句，因为它是"绝对化表述"的典型。什么样的 BSM 会没有中间状态？一个"一次性记录"对象：比如系统里的"登录日志"对象，创建时写入、写完就销毁，从起点直奔终点，零个中间状态。这种图虽然没啥信息量，但语法上完全合法。所以在多选题里，凡是出现 "must have at least one…"、"always"、"only if" 这种绝对词的选项，八成是错的——除非你百分百确定有硬约束（比如"只能有一个 start state"就是硬约束，"至少一个中间状态"就不是）。再说 D：它是全讲的核心句，"事件触发状态变化"。注意 D 用的是 "can trigger"，不是 "always triggers"——一个事件在某些状态下能触发迁移，在另一些状态下可能什么也不做（比如"确认预约"这个事件，对已经 Closed 的预约就无效）。这个细节在画图时很重要：不要为了"每个状态都要有出边"而硬画箭头。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>多选题判分通常是"全对才给分"或"漏选给一半、错选零分"。所以策略是：只选你能举出正面例子的，看到绝对化措辞一律先怀疑。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s10-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Summary</span>
+      <span class="smeta">原 PPT 第 8 页（11-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>总结页，还是那个两栏导航：Introduction、Key Concepts。两边都打上了勾。</p>
+      <p>这页几乎没字，所以它真正的用处是让你自己在纸上默写一遍：BSM 有几个零件？起点能几个？终点能几个？迁移线上写什么？</p>
+      <p class="plain"><b>说白了</b>合上讲义，能不能在三十秒内画出一个"会员升级"的状态机，是检验这一讲有没有学会的唯一标准。</p>
+      <div class="anno"><b>PPT 没写出来的</b>给你一份"BSM 自检清单"，考试前照着过一遍，能挡掉九成的失分：<b>一、</b>有没有实心黑点做起点，且只有它一个？<b>二、</b>状态是不是都用了名词/形容词，有没有混进动词短语？<b>三、</b>每条迁移上有没有写事件？有没有该有条件的地方空着？<b>四、</b>有没有该有却漏掉的状态（尤其"失败/取消/超时"这类反向路径）？<b>五、</b>终态是牛眼符号吗？"关闭/停用"这类状态是不是被错画成终态了？<b>六、</b>整张图里有没有至少一条"回头箭头"，证明它不是流程图？六条全过，这张图至少 80 分。另外提醒一句：BSM 和顺序图之间是有对应关系的——顺序图里的每一条消息，往往就是 BSM 里的一个事件。第 11 讲拆那道真题时，你会看到这两张图是怎么互相验证的。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>BSM = 一个对象 + 有限个状态 + 事件驱动的迁移。它不描述"系统怎么运作"，只描述"这个对象这一辈子怎么过"。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>BSM 建模的是<b>一个对象</b>的各种状态（不是对象之间的交互，也不是数据的存储方式）。四个选项对应四张图，别认错。</li>
+      <li>状态的来源是类里那种"枚举型 + 会改变对象行为"的属性，比如 CUS_MembershipTier。姓名电话变了不算状态变化。</li>
+      <li>start state 只有一个，含义是<b>对象第一次被创建时进入的状态</b>，跟 actor 第一次操作、跟 use case 触发都没有必然关系。</li>
+      <li>end state 可以有多个。"停用/关闭"不等于终态——终态是对象被销毁，通常还要再画一条"删除"的迁移指向牛眼。</li>
+      <li>连接两个状态的那条线叫 transition；线上的字叫 event；方括号里是 guard；斜杠后面是 action。写成 event [guard] / action。</li>
+      <li>状态名用名词或形容词（Confirmed、Closed、Paid），事件名用动词短语（Confirm、Close、Pay）。写混了就是概念不清。</li>
+      <li>BSM 的现实价值：它能定义方法在不同状态下的逻辑（红利里程按等级算倍率），也能告诉你该写几个测试用例（几条迁移就几个）。</li>
+      <li>看见"must have at least one / always"这类绝对化选项，先找反例；一个"一次性记录"对象就能推翻"必须有中间状态"。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch10">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>一个 BSM 是用来建模什么的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>一个对象的行为序列（behavioral sequence）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>一个类的对象如何与另一个类的对象交互</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>一个对象的各种状态</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>系统中的信息如何被存储</button>
+      <div class="explain"><b>C。</b>"behavioral sequence"听起来对，但顺序图才是画序列的；B 是顺序图/通信图；D 是类图加数据库设计。BSM 的落脚点是 states。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q2</span>BSM 里连接两个状态的那条线叫什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>intermediary state</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>association</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>trigger</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>transition</button>
+      <div class="explain"><b>D。</b>线本身是 transition；线上的字才是 event/trigger；intermediary state 是状态框；association 是类图里的关联。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>关于 start state，下列说法正确的是：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>一个 BSM 最多可以有两个 start state</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>一个 BSM 只能有一个 start state，它表示对象第一次被创建时进入的状态</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>start state 在 actor 第一次使用系统时被创建</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>start state 必须是第一个被创建的那个对象</button>
+      <div class="explain"><b>B。</b>对象只能被创建一次，所以起点唯一。C 把"actor 的第一次"和"对象的第一次"混了；D 偷换了主语，BSM 里根本不存在"第几个对象"。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q4</span>会员例子里，哪个属性最适合驱动这台状态机？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>CUS_LName</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>CUS_Tel</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>CUS_MembershipTier</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>CUS_ID</button>
+      <div class="explain"><b>C。</b>判断标准是"取值有限 + 由事件改变 + 改变后对象行为不同"。改姓、换电话、改 ID 都不改变这个对象的待遇，只有等级会。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>迁移标签写成 "Flies 50,000 miles [total ≥ 50,000] / Update_MembershipTier()"，其中方括号里的部分是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>事件（event）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>守卫条件（guard condition）</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>动作（action）</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>终态（final state）</button>
+      <div class="explain"><b>B。</b>语法是 event [guard] / action。方括号只放条件，斜杠后面才是迁移发生时执行的动作。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q6</span>某系统的非功能需求写着"交易闲置 10 分钟就自动终止"。在 BSM 里这通常怎么表达？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>增加一个叫"闲置"的状态</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>在这个状态的 entry 动作里写个死循环</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>画一条以时间事件 after(10 min) 为标签的迁移，指向终止状态</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>这是非功能需求，BSM 无法表达</button>
+      <div class="explain"><b>C。</b>时间事件是 UML 里合法的迁移触发方式，写作 after(10 min)。它跟"用户点取消"是同一层级的东西，都是事件。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q7</span>关于"停用/关闭"这类状态，下面哪个说法正确？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它们一定就是终态，画成牛眼符号</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它们不能出现在 BSM 里</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它们是普通状态，通常还要再从它们画一条"删除/注销"的迁移指向终态</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它们只能有一个</button>
+      <div class="explain"><b>C。</b>终态的含义是对象被销毁、记录消失。"停用"的账户记录还在，所以是普通状态；真正的终态是记录被删掉那一步。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q8</span>下面哪一句最能说明"画 BSM 不只是画给人看"？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>BSM 能替代类图，因为状态就是属性</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>BSM 能帮助定义方法内部的逻辑，比如红利里程按当前等级的倍率计算</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>BSM 能显示对象之间按时间发送的消息</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>BSM 能确定数据库的表结构</button>
+      <div class="explain"><b>B。</b>Calculate_BonusMiles() 在不同状态下行为不同，这正是 BSM 的价值，也是多选题里 B 选项的出处。C 说的是顺序图。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch11" data-title="11 · 综合实战：把四张图串起来">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 11 · 原课件共 21 页（Dr Chris 题面 3 页 + 参考答案 11 页 + Lab 8 共 7 页）</div>
+    <h2>综合实战：把四张图串起来<span class="en">Integrated Practice: From Narrative to Four Diagrams</span></h2>
+    <p class="ch-lead">这一讲没有新知识，全是"怎么用"。两套材料——Dr Chris 的诊所预约系统、Green Forest 的 DAH 外卖系统——都是期末那种"一段叙述，让你画类图 + 顺序图 + 状态机图"的大题。我把它们拆成一条可以照做的流水线：先圈词，再建类，再排消息，最后挑一个对象画它的一生，然后回头用四张图互相校验。你照着走一遍，考场上就不会盯着题面发呆。</p>
+  </div>
+
+  <div class="slide" id="s11-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Dr Chris 题面：背景与三条指令</span>
+      <span class="smeta">原 PPT 第 1 页（Dr Chris）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一段诊所的业务叙述，加三条指令：画类图、画三张顺序图、画 Appointment 的状态机图。这就是期末题的完整形态。</p>
+      <p>故事很短：Chris 医生在鲗鱼涌开了家诊所，只有他一个医生。病人打电话来预约，前台要 HKID 查记录，查到了就用电话核实身份，再问就诊目的，然后找空档、确认、写进系统。</p>
+      <p>后半段才是重点：每天早上前台生成"次日预约"清单，逐个打电话。确认的标 Confirmed，要取消的标 Closed；第一次打不通标 Not Contactable，累计三次打不通就 Closed。每个月 Chris 清理三年没来过的病人，连同他们的预约记录一起删掉。</p>
+      <p class="plain"><b>说白了</b>这是一段"业务叙述"，你要把它翻译成四张标准图。翻译得好不好，全看你第一遍读的时候圈了什么。</p>
+      <div class="anno"><b>PPT 没写出来的</b>给你一套"三遍读法"，这是这一讲最重要的一条流程，后面每个案例都用它。<b>第一遍只圈名词</b>：patient、appointment、doctor、receptionist、special medical device、HKID、telephone、timeslot——圈完你就有了类图的候选清单。<b>第二遍只圈动词</b>：retrieve、insert、verify、generate、confirm、cancel、remove、delete、notify——圈完你就有了方法清单，也顺手有了顺序图的消息清单。<b>第三遍专门圈"状态词和形容词"</b>：found / not found、available、confirmed、closed、not contactable、removed——圈完你就有了 BSM 的全部素材。绝大多数人卡住，是因为他们只用一遍读、边读边画，结果画到一半发现漏了东西。三遍读法总共多花五分钟，能省你二十分钟的涂改。另外注意题面最后那句 Note："a patient will always show up for the appointment if it is confirmed"——这句话是出题人主动帮你砍掉一个分支（"病人爽约"这个状态不用画），看到这种"Assuming…"一定要当成礼物，它同时也在暗示：没被砍掉的分支，一个都不能少。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">UC-001 与 EUC-001：把表格一行一行翻成方法</span>
+      <span class="smeta">原 PPT 第 2 页（Dr Chris）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两张用例描述表：UC-001 预约时段（11 步），EUC-001 准备特殊医疗器械（4 步，扩展 UC-001 第 11 步）。</p>
+      <p>读这种表的正确姿势不是"看懂故事"，而是<b>一行一行地问：这一行是系统做的，还是人做的？如果是系统做的，它动了哪个数据？</b></p>
+      <p>比如第 1 步 "Receptionist retrieves patient's information from the system, based on patient's HKID"，翻成类图语言就是 Patient 类上有一个 Retrieve_Patient()，参数是 HKID。</p>
+      <p class="plain"><b>说白了</b>用例描述表的每一行，都是类图里一个方法或一条顺序图里的消息。这张表就是答案的原料单。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把 UC-001 逐行翻译给你看，你就有模板了：第 1 步 → <code>Patient.Retrieve_Patient(HKID)</code>；第 2.1 步 → <code>Patient.Insert_Patient()</code>；第 5 步 → 一次"验证"，可以放在 Retrieve 里，也可以单列 <code>Verify_Telephone()</code>（官方答案没单列，考试写不写都不扣分，但写了更完整）；第 6、7 步是人和人说话，不进系统，不要画成方法；第 8 步 → <code>Appointment.View_Timeslot()</code>（"查看已有预约找空档"）；第 9 步也是对话；第 10 步 → <code>Appointment.Insert_Appointment()</code>，而且这一行明确写了 status 是 "To be contacted"，这是整道题最值钱的信息，后面画 BSM 的起点就是它；第 11 步 → 扩展点，进 EUC-001。EUC-001 四步里，第 2 步 → <code>Special_Device.Retrieve_Device()</code>，第 4 步 → <code>Appointment.Insert_Device()</code>。注意最后这个方法为什么挂在 Appointment 上而不是 Special_Device 上：因为它写的是"the corresponding appointment record"，动的是预约那条记录。判断方法该放哪个类的口诀是：<b>看它最后改的是谁的数据。</b></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>千万别把 Receptionist 建成一个类。她是 actor（系统外的人），在顺序图里她是生命线的最左边，在类图里她根本不出现。同理 Patient 在类图里是类（有 ID、电话、姓名要存），但在顺序图里作为 actor 出现时只是生命线。这个"同一个人，两个身份"的错位，是这道题最常见的失分点。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">UC-002 与 UC-003：外部系统与"关联删除"</span>
+      <span class="smeta">原 PPT 第 3 页（Dr Chris）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>UC-002 确认预约（含 Hotmail 这个外部系统 actor），UC-003 移除病人（含"预约记录随后一起删"）。</p>
+      <p>UC-002 的 actors 一栏写的是 "Patient [P], Receptionist [S], Hotmail [S]"。Hotmail 居然是 actor，这不是开玩笑——因为系统真的要往它那儿发邮件，它是系统边界之外的一个参与者。</p>
+      <p>UC-003 第 3 步那句 "the records of the patients are removed and the associated appointment records are removed subsequently"，是整道题最容易画错的地方。</p>
+      <p class="plain"><b>说白了</b>一个是"系统还要跟谁说话"，一个是"删一个东西会连带删另一个"。这两件事都必须在图里体现出来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>先说 Hotmail。很多人第一反应是"建一个 Email 类"，错了：外部系统不是你要实现的东西，它在类图里不是类，在顺序图里是系统边界外的一条生命线（画成 actor 的样子，标 [S] 表示 secondary actor），而"发通知"这个动作是系统内部的一个方法 <code>Notify_Chris()</code>，挂在 Appointment 上。这条规则以后每道题都能用：<b>凡是 actor 名单里带 [S] 的外部系统（SMS System、Payment Gateway、Credit Card Clearing House），都不进类图，只在顺序图里当生命线。</b>再说 UC-003 的级联删除。Class diagram 里 Patient 和 Appointment 的关系是 "1 makes 1..*"，一对多。这个"1..*"不只是画着好看，它承载了一条业务规则：删掉一个 Patient，必须同时删掉它那一堆 Appointment，否则库里会留下没有主人的孤儿记录。所以类图上要出现 <code>Delete_Patient()</code> 和 <code>Delete_Appointment()</code> 两个方法，顺序图里要出现两条删除消息。还有一个小但致命的点：UC-003 说"三年没来过"，可 Patient 类上原来只有 HKID、电话、姓名，没有"最后一次就诊时间"。这就意味着类图要么给 Patient 加一个 PAT_LastVisit，要么给 Appointment 加一个 <code>Retrieve_Latest_Appointment()</code>——官方答案选了后者，第 12 页会专门讲这个选择为什么高级。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Practice Exercise for Final Exam（答案册封面）</span>
+      <span class="smeta">原 PPT 第 1 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>答案册封面。标题直接写了 "Practice Exercise for Final Exam"——这不是练习题，这是期末题的样卷。</p>
+      <p>接下来十页的结构，就是一份满分答卷的样子：封面、考试须知、三版类图、三张顺序图、一版"存疑"的类图和顺序图、一张状态机图。</p>
+      <p class="plain"><b>说白了</b>别把它当答案看，把它当"评分标准"看。它告诉你老师在乎什么：不是画得漂亮，是四张图能不能互相对上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里教你一个反着学的办法：<b>先盖住答案，自己画，再逐页比对。</b>比对的时候不要只看"像不像"，要抓三类差异——第一类，我漏了什么方法（说明我读漏了某一行）；第二类，我多画了什么方法（说明我把"人做的动作"错当成"系统功能"了）；第三类，我放错了位置（方法挂错类，说明我还没养成"谁的数据谁负责"的习惯）。这三类差异对应的正是三种能力：读需求、划边界、分职责。第三类最难改，也最值分。另外留意答案册里那两页标题带 "Solution???" 的——老师自己都打了问号，说明这道题在"删除该由谁发起"这一点上存在合理争议。考试遇到这种模糊地带，写一个自洽的版本、并在旁边用小字说明你的假设，比纠结哪个"标准答案"更有用。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">考试须知：一题四图</span>
+      <span class="smeta">原 PPT 第 2 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>考试信息。9-Dec-2026，下午 4:30–6:30，LG4，闭卷；题目只有<b>一个</b>业务场景，但要求一张类图、至少一张顺序图、至少一张状态机图，可能还有几道概念题。</p>
+      <p>两小时，一个场景，四张图。这个信息量很关键：它意味着"背图"没用，因为场景一定是新的；但"流程"有用，因为流程是通用的。</p>
+      <p class="plain"><b>说白了</b>这不是考你记住了几张图，是考你两个小时里能不能把一段陌生业务拆干净。</p>
+      <div class="anno"><b>PPT 没写出来的</b>给一个时间分配方案，你可以直接用：<b>0–15 分钟</b>三遍读题，在题面上圈名词、动词、状态词，并在草稿纸角落写出三个清单；<b>15–45 分钟</b>画类图（先三个核心类，再加属性和方法，最后补关系和多重性）；<b>45–80 分钟</b>画顺序图（挑最复杂的那条"晴天路径"，把用例描述的步骤按顺序变成消息）；<b>80–105 分钟</b>画状态机图（挑那个状态最多的对象，别挑错）；<b>105–120 分钟</b>做一致性检查。检查清单只有三条，但能救回十几分：<b>一、顺序图里出现的每一条消息，接收者类里必须有同名方法；二、状态机里每一个状态，必须能对应到某个属性的一组取值；三、类图里每一个方法，都必须能追溯到用例描述的某一步。</b>这三条是全套图的"内部审计"，也是阅卷老师唯一能快速验证的东西。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>闭卷意味着你不能查 UML 符号表。所以进考场前必须闭着眼能画出：实心圆点（起点）、圆角矩形（状态）、牛眼（终态）、带标签的箭头（迁移）、类框的三层结构（类名/属性/方法）、生命线的虚线、以及带箭头的实线消息。这七个符号画错一个，整张图就"不规范"，而"规范"是白送的分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">类图第一版：UC-001 + EUC-001</span>
+      <span class="smeta">原 PPT 第 3 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三个类：Patient、Appointment、Special_Device。每个属性和方法后面都标着它来自哪个用例，Patient 和 Appointment 之间是 1 对 1..*，标注 "makes"。</p>
+      <p>Patient 有 PAT_ID（HKID）、PAT_Tel、PAT_LName、PAT_FName，加上 Insert_Patient()、Retrieve_Patient()。Appointment 有 APT_ID、APT_Date、APT_StartTime、APT_Duration、APT_Status、APT_Purpose、APT_PAT_ID、APT_SPD_ID，加上 Insert_Appointment()、View_Timeslot()、Insert_Device()。Special_Device 有 SPD_ID、SPD_Name、SPD_Description、SPD_Condition、Retrieve_Device()。</p>
+      <p class="plain"><b>说白了</b>注意每个括号标签：<b>这就是"可追溯性"</b>。老师用 (UC-001)、(EUC-001) 告诉你，这个属性/方法是哪句话要来的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图里有三个值得学的细节。<b>第一，外键被显式画出来了。</b>APT_PAT_ID 和 APT_SPD_ID 就是数据库里的外键，很多同学画类图只画关联线、不画外键属性，结果一到顺序图就说不清"系统凭什么找到这个病人的预约"。外键属性写上去，一对多的关系就有了物理落点。<b>第二，Insert_Device() 放在 Appointment 上，而不是 Special_Device 上。</b>因为 EUC-001 第 4 步写的是"insert the device into the corresponding appointment record"——改的是预约记录。这就是"信息专家"（Information Expert）原则：方法应该放在拥有它所需数据的那个类上。Appointment 有 APT_SPD_ID，所以它有能力把设备的 ID 写进去。<b>第三，关系标注 "makes" 和多重的 1..*。</b>读法是"一个 Patient makes 多个 Appointment，一个 Appointment 只属于一个 Patient"。这三个细节合起来，就是类图从"及格"到"满分"的距离：有外键、有归属原则、有多重性。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>画类图三步走：先摆类（名词清单），再填属性（数据清单 + 外键），最后填方法（动词清单，按"谁的数据谁负责"分派）。顺序反了会反复擦改。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">顺序图 UC-001（含 EUC-001）：把 11 步搬上图</span>
+      <span class="smeta">原 PPT 第 4 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>五条生命线：Patient、Receptionist、Patient（类）、Appointment、Special_Device。消息从上到下依次是 Retrieve_Patient、Request of telephone、Telephone、Inquiry of purpose、Appointment purpose、View_Timeslot、Appointment confirmation、Insert_Appointment、Retrieve_Device、Insert_Device。</p>
+      <p>注意左边两条生命线都是人（病人和前台），右边三条是系统里的对象。中间那些 "Request of telephone"、"Inquiry of purpose" 是人和人之间的对话，不是系统消息。</p>
+      <p class="plain"><b>说白了</b>这张图的骨架就是：人跟人说话 → 前台让系统干活 → 系统内部转一圈 → 写库。你只要按用例描述的步号从上往下数，就不会乱。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个 UML 的规矩要讲清楚，因为它是评分点也是争议点：<b>严格来说，actor 和 actor 之间不发消息。</b>UML 里消息的一端必须是一个对象或一个 actor 与系统边界之间的交互。"前台问病人电话"这件事，发生在系统外面，理论上不该出现在顺序图里。但这位老师把它画进来了——为什么？因为面试/考试里更看重"业务可读性"，把对话画出来能说明"这一步为什么发生"。所以你的策略是：<b>画可以，但要让它看起来像对话，不要看起来像方法调用。</b>官方答案用纯文字标签（没有方法名那种下划线/括号），就是在暗示"这不是系统消息"。另外几个技术点：生命线要用虚线（表示时间轴），激活期（矩形条）可画可不画；返回消息用虚线开箭头；对象的写法有两种，<code>:Appointment</code>（匿名对象）或者 <code>a1:Appointment</code>（命名对象），这张图用的是类名，考试两种都收。最后注意 <code>View_Timeslot()</code> 的位置：它是前台向 Appointment 要的，因为"已有预约"这个信息在 Appointment 那边，Patient 那边只有病人资料。这个分派和类图是严格对应的。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>最常见的错是把 UC-001 画成一条直线：前台 → 系统 → 完成。顺序图的价值在于"谁向谁要数据"，所以每条消息都得有明确的<b>接收者</b>。如果一条消息你不知道该发给谁，说明你类图里的方法还没分派好。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">类图第二版：加上 UC-002 的三件套</span>
+      <span class="smeta">原 PPT 第 5 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同样的三个类，但 Appointment 上多了三个方法：Generate_Report()、Update_Status()、Notify_Chris()，全部标着 (UC-002)。</p>
+      <p>三个方法正好对应 UC-002 的三件事：生成次日预约报表、把状态改成 Confirmed、给 Chris 发邮件。</p>
+      <p class="plain"><b>说白了</b>这就是"增量建模"：每读一个用例，类图长大一点。不是一次画完，是长出来的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这三个方法都挂在 Appointment 上？我们一个一个问"谁的数据"：<code>Generate_Report()</code> 要读的是"次日所有预约"，数据在 Appointment；<code>Update_Status()</code> 改的是 APT_Status，这个属性在 Appointment；<code>Notify_Chris()</code> 发的是"哪些预约被确认了"，内容还是 Appointment 的数据。三个都指向同一个答案，所以都放这儿。这里有个思维陷阱值得点破：很多人觉得"发邮件"应该有一个 Email 类或者 Notification 类，于是凭空造一个类出来。但题面里根本没有"通知"这个业务对象——通知是一次性的动作，不是需要长期保存的数据。判断"要不要建类"的标准只有一个：<b>这东西有没有需要被存下来的属性和状态？</b>邮件内容不需要存，Hotmail 又是外部系统，所以不建类。同理，报表也不需要建类，它是查询结果，不是实体。这条"不建类"的判断比"建类"更难，因为人的本能是"看到名词就建类"。忍住。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>类图像一个衣柜：只挂"要长期放在这儿"的东西。报表是今天穿的衣服，邮件是出门前喷的香水，它们不进衣柜。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">顺序图 UC-002：一条链，三个对象</span>
+      <span class="smeta">原 PPT 第 6 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Receptionist → Appointment.Generate_Report()，Appointment → Patient.Retrieve_Patient()，然后 Call to patient、Notification_message、Confirmation of appointment，接着 Appointment.Update_Status()，最后 Appointment → Hotmail.Notify_Chris()。</p>
+      <p>一条很干净的链：前台要报表 → 预约对象去病人对象那儿取姓名电话 → 前台打电话 → 前台改状态 → 系统发邮件给 Hotmail。</p>
+      <p class="plain"><b>说白了</b>顺序图就是这样：一条消息引出下一条消息，像多米诺骨牌。谁推倒谁，就是"职责链"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>仔细看这条链的先后顺序，它包含一个隐含的因果：<b>先 Update_Status，再 Notify_Chris。</b>为什么不能反过来？因为邮件的内容是"已确认的预约信息"，如果状态还没改就发信，发出去的就是还没确认的清单。顺序图的价值有一半在这里——它强迫你想清楚"哪一步必须先发生"。这类顺序依赖在考试里是隐性评分点：你把两条消息画反了，图看着没错，但逻辑错了。再讲一个技术细节：<code>Generate_Report()</code> 是 Receptionist 直接发给 Appointment 的，但报表要显示病人姓名和电话，这些数据在 Patient 上。于是 Appointment 必须回头去问 Patient（也就是那条 Retrieve_Patient）。这就是"专家原则"在顺序图里的样子：<b>谁被要求做一件事，谁负责去凑齐做这件事需要的数据。</b>如果你把 Retrieve_Patient 画成 Receptionist 直接发给 Patient，图也能跑，但职责就乱了——前台不该知道报表内部要查哪张表。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>假如题目只让你画一张顺序图，你会挑哪个用例？挑<b>步骤最多、跨对象最多</b>的那个。UC-001 有 11 步、跨 5 条生命线，UC-002 只有 5 步。同样的分数，前者展示的能力多得多。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">类图第三版：UC-003 带来的删除与过滤</span>
+      <span class="smeta">原 PPT 第 7 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>又多了四个东西：Patient 上的 PAT_LastVisit、Filter_Patient()、Delete_Patient()，和 Appointment 上的 Delete_Appointment()。</p>
+      <p>到这一版，三个用例的全部内容都进类图了。这也解释了为什么答案册要放三版类图——它想让你看见"类图是随用例长大"的过程。</p>
+      <p class="plain"><b>说白了</b>每读一个用例，就问一句："它给类图添了什么？"添不出来，说明你没读懂。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一版最值得琢磨的是 <code>Filter_Patient()</code> 放在哪个类上。它是对"全体病人"做的筛选，不是对某一个病人做的操作。严格说，这类"集合级操作"在纯面向对象里很别扭（因为一个 Patient 对象不该知道自己之外的病人）。工程上的常见做法有两种：要么放在 Patient 上标成静态方法，要么单独引入一个 PatientList / PatientRepository 类。这门课选的是第一种（省事、够用），你照做就行，但脑子里要知道这是妥协。第二个看点是 <code>Delete_Appointment()</code> 挂在 Appointment 上——这很自然，因为它删的是预约。真正的问题是：<b>谁来调用它？</b>是 Doctor 越过 Patient 直接命令 Appointment 删自己，还是 Patient 在删除时"顺手"把自己的预约也删掉？这两种画法在 UML 上都合法，前者表达"外部统一协调"，后者表达"对象自治"。答案册在第 11 页给了前一种，在第 13 页又给了后一种，还打了个问号——这就是老师在说"这里没有唯一解，讲清你的理由就行"。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>PAT_LastVisit 这个属性是"补"出来的，不是叙述里明写的。叙述只说"三年没来过"，你要自己意识到：判断这件事需要一个"最后到访日期"。答案册第 7 页加了 PAT_LastVisit，第 9 页又换成 Retrieve_Latest_Appointment()——两种都能用，但含义不同：一个是冗余存一份，一个是每次去查。见下一页。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">顺序图 UC-003：三条消息的争议</span>
+      <span class="smeta">原 PPT 第 8 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Doctor → Patient.Filter_Patient() → Delete_Patient() → Delete_Appointment()。三条消息，一条生命线加两个对象。</p>
+      <p>看起来简单，但它是全套答案里最"不唯一"的一张。老师在下一页立刻给了另一个版本。</p>
+      <p class="plain"><b>说白了</b>这张图在回答一个问题：删病人和删预约，是一个动作还是两个动作？</p>
+      <div class="anno"><b>PPT 没写出来的</b>先讲这张图对不对。它对，因为：Doctor 是 actor（发起人），Filter 和 Delete 都由系统的 Patient 对象承接，Appointment 的删除由 Patient 或 Doctor 触发都可以。但它有两个可挑剔的地方。第一，<b>Filter 的语义有点怪</b>：Filter_Patient() 是"筛出三年没来的病人"，返回的是一批病人，Doctor 拿到结果后再决定删谁；可这张图上 Filter 和 Delete 都发给了同一个 Patient 对象——到底是筛一个还是筛一批？如果是一个 Patient 对象，它只能代表一个人，那"筛出一批"这件事就说不通。第二，<b>Delete_Appointment 是 Doctor 直接发给 Appointment 的</b>，跳过了 Patient。这等于说"医生亲自去删预约记录"，那 Patient 和 Appointment 之间的 1..* 关系就没被用上。所以第 13 页老师换了个版本：先让 Appointment 交出"最后一次预约"，Doctor 拿到这个信息判断"三年没来"，然后再删。这个改动看起来只是多了一条消息，实际上是把"判断依据"从 Patient 的一个字段，换成了"从预约历史里算出来"——数据的来源更正宗了。你考试遇到这种模糊点，记住一条：<b>宁可多画一条 Retrieve，也不要在图上留下"这条消息不知道该发给谁"的疑问。</b></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">类图第四版（Solution???）：Retrieve_Latest_Appointment 的深意</span>
+      <span class="smeta">原 PPT 第 9 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张类图，但 Appointment 上多了一个方法 Retrieve_Latest_Appointment()，标题后面跟着 "Solution???"。</p>
+      <p>那个问号是老师在跟你讨论，不是在给你标准答案。他在说：这样可能更好，你自己判断。</p>
+      <p class="plain"><b>说白了</b>判断"三年没来"，最靠得住的依据不是病人表上的一个日期字段，而是"这个人最后一次预约是哪天"——这个数据天生住在 Appointment 里。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个改动对应一个很硬的设计原则：<b>不要为了查询方便而冗余存储。</b>加一个 PAT_LastVisit 很省事，但它会带来一致性问题——万一某次就诊记录被删了，或者补录了一条旧记录，这个字段就过期了。而 Retrieve_Latest_Appointment() 每次现算，永远是对的，代价是慢一点。在真实系统里这是个权衡（读多写少就冗余，写多就现算），但在课堂作业里，"现算"往往被认为是更"干净"的设计，因为它没有引入新的真相来源。你可以这样记：<b>属性是"事实"，方法是"从事实算出来的东西"。</b>如果一个值能从别的数据推出来，它就应该是方法，不是属性。这条原则在第 11 讲最后画 DAH 的 BSM 时还会用一次——因为 Order 的总价也是"算出来的"（Order_Line 的 price × quantity 求和），但题面明确把它列成了 ORDER 的属性 "Order total"，说明这门课允许为了报表方便而冗余。所以你看，原则是原则，题目是题目，跟着题面走。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>如果阅卷老师给了标准答案，就别跟它较劲；如果题目留了开放空间，就在图旁边写一句话解释你的假设（例如 "assume patient deleted only if no appointment within 3 years, checked via Retrieve_Latest_Appointment"）。写这句话不花时间，但能证明你是想过的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">顺序图 UC-003（Solution???）：先查后删</span>
+      <span class="smeta">原 PPT 第 10 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Doctor → Appointment.Retrieve_Latest_Appointment()，然后 Doctor → Patient.Retrieve_Patient() / Delete_Patient()，最后 → Appointment.Delete_Appointment()。</p>
+      <p>顺序变了：先向 Appointment 问"这个人最后一次预约是什么时候"，再决定要不要删。</p>
+      <p class="plain"><b>说白了</b>这张图把"判断"放在了最前面：不看最后一次预约，就不知道要不要删。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把两版放在一起看，你会发现一个规律：<b>顺序图的消息顺序 = 业务判断的顺序。</b>叙述里说"Chris checks the last visit dates of patients. If a patient has not visited the clinic in the past three years, the patient is going to be removed"，这句话就是三步：查日期 → 判断 → 删除。顺序图上就应该是三条（或四条）消息，按这个次序排。很多同学画顺序图时按"类"来排（先把 Patient 的消息画完，再画 Appointment 的），结果图变成一坨，读不出业务。正确的排法是<b>按时间</b>，从上往下一路读下来应该像一句话。再提醒一个细节：这张图里没有 Filter_Patient()。为什么可以省？因为"筛选"在这个场景里其实是"人对着一张清单看"，属于界面行为，不一定要有独立的系统方法。删掉它，图更干净，而且不损失任何业务信息。这就是"能省则省"的边界：<b>省掉的是"人脑里的动作"，不能省的是"改数据的动作"。</b></div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>顺序图的三条自检：每条消息有明确接收者；接收者的类里有同名方法；从上往下读起来像一句业务话。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">BSM for an Appointment：全讲最核心的一页</span>
+      <span class="smeta">原 PPT 第 11 页（Sol）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>官方答案只有几个词：三个状态名 Closed、Confirmed、Not contactable，加四条事件标签（Patient confirms appointment、Not reachable for 3 times in total or patient cancels appointment、Doctor sees patient、Doctor deletes patient）。它用最少的字画出了预约的一生。</p>
+      <p>别看它简陋。这道题的四个状态、八条迁移（含创建的那一条），全部能从题面里一句一句抠出来，一个不多一个不少。这就是"读需求"的最高形态。</p>
+      <p class="plain"><b>说白了</b>预约这条记录，从"刚建好等前台打电话"开始，最后一定停在"关闭"。中间只有两种岔路：确认了，或者联系不上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>我们把它完整重建一遍。第一步找起点：UC-001 第 10 步写着"insert the appointment … with the status marked as <b>To be contacted</b>"——起点状态就是 To be contacted，创建事件是 "Appointment created"。第二步找终点：UC-003 说病人被删时"associated appointment records are removed subsequently"，所以 Appointment 最终会被销毁，这就是终态，触发事件是 "Doctor deletes patient"。第三步找中间状态：把题面里所有"状态词"列出来——confirmed、closed、not contactable（还有 cancel 之后也是 closed），于是得到 Confirmed、Not contactable、Closed 三个。第四步连箭头，一条一条问"什么事件能让它从 A 到 B"：To be contacted --[patient confirms]--> Confirmed；To be contacted --[patient cancels]--> Closed；To be contacted --[no answer, 1st/2nd time]--> Not contactable；Not contactable --[patient confirms on retry]--> Confirmed；Not contactable --[no answer 3 times in total]--> Closed；Confirmed --[doctor sees patient]--> Closed；Closed --[doctor deletes patient]--> 终态。</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>当前状态</th><th>事件</th><th>下一个状态</th></tr></thead>
+          <tbody>
+            <tr><td>（创建）</td><td>Appointment created</td><td>To be contacted</td></tr>
+            <tr><td>To be contacted</td><td>Patient confirms appointment</td><td>Confirmed</td></tr>
+            <tr><td>To be contacted</td><td>Patient cancels appointment</td><td>Closed</td></tr>
+            <tr><td>To be contacted</td><td>No answer（第 1、2 次）</td><td>Not contactable</td></tr>
+            <tr><td>Not contactable</td><td>Patient confirms appointment</td><td>Confirmed</td></tr>
+            <tr><td>Not contactable</td><td>No answer for 3 times in total</td><td>Closed</td></tr>
+            <tr><td>Confirmed</td><td>Doctor sees patient</td><td>Closed</td></tr>
+            <tr><td>Closed</td><td>Doctor deletes patient</td><td>终态（记录销毁）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 700 240" width="700" height="240" style="max-width:100%;height:auto" role="img" aria-label="Appointment 的行为状态机图重建">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="22" cy="63" r="9" fill="currentColor" stroke="none"></circle>
+            <rect x="48" y="40" width="152" height="46" rx="10"></rect>
+            <rect x="48" y="160" width="152" height="46" rx="10"></rect>
+            <rect x="284" y="40" width="112" height="46" rx="10"></rect>
+            <rect x="474" y="96" width="86" height="46" rx="10"></rect>
+            <circle cx="640" cy="119" r="12"></circle>
+            <circle cx="640" cy="119" r="6" fill="currentColor" stroke="none"></circle>
+            <path d="M 31 63 L 45 63" marker-end="url(#ar)"></path>
+            <path d="M 200 63 L 281 63" marker-end="url(#ar)"></path>
+            <path d="M 100 86 L 100 157" marker-end="url(#ar)"></path>
+            <path d="M 190 160 L 190 110 L 330 110 L 330 88" marker-end="url(#ar)"></path>
+            <path d="M 380 86 L 380 119 L 471 119" marker-end="url(#ar)"></path>
+            <path d="M 200 192 C 330 208 420 172 471 142" marker-end="url(#ar)"></path>
+            <path d="M 560 119 L 625 119" marker-end="url(#ar)"></path>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" text-anchor="middle">
+            <text x="124" y="68" font-size="12">To be contacted</text>
+            <text x="124" y="188" font-size="12">Not contactable</text>
+            <text x="340" y="68" font-size="12">Confirmed</text>
+            <text x="517" y="124" font-size="12">Closed</text>
+            <text x="242" y="53" font-size="10">confirmed</text>
+            <text x="106" y="128" font-size="9.5" text-anchor="start">no answer ×1/2</text>
+            <text x="200" y="104" font-size="9.5" text-anchor="start">confirms on retry</text>
+            <text x="425" y="110" font-size="9.5">doctor sees patient</text>
+            <text x="332" y="226" font-size="9.5">no answer ×3 / patient cancels</text>
+            <text x="592" y="110" font-size="9.5">deleted</text>
+            <text x="22" y="40" font-size="9.5">start</text>
+            <text x="640" y="150" font-size="9.5">end</text>
+          </g>
+        </svg>
+        <figcaption>Appointment 的 BSM 重建版（按题面与官方答案复原，非官方原图）。四个状态、八条迁移，起点是 "To be contacted"，终点是记录被删除。</figcaption>
+      </figure>
+      <p class="plain"><b>说白了</b>这张图讲了一件事：预约不会"自己变"，每一次变化背后都有人做了一件事——病人接电话、医生看病、医生删人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个高频错误，每个都能让你丢分。<b>错误一：把 "not reachable 3 times" 画成一个状态。</b>它不是状态，它是累计计数——第 1 次打不通进 Not contactable，第 2 次还在 Not contactable（自环），第 3 次才走 Closed。计数是"守卫条件"，不是"身份"。正确画法是在 Not contactable 上画一个自环（no answer），再画一条带 [count = 3] 守卫的箭头到 Closed。<b>错误二：把 Closed 画成终态。</b>Closed 之后还有一步"医生删病人"，那才是销毁。终态是牛眼，Closed 是圆角框。<b>错误三：忘了 "To be contacted → Closed" 这条边。</b>题面说"如果病人想取消，前台把状态更新为 Closed"，这个取消可能发生在第一次电话里，也就是病人还在 To be contacted 状态的时候就取消了。漏了这条边，等于说"取消只能在确认之后发生"，跟题面矛盾。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目问 "Draw a BSM showing the life of an X object"，你要做的第一件事不是画，是在草稿上列两列：左边状态，右边事件。列完再连线，连线时嘴上一句一句念"当…发生时，从…变到…"。念不顺的地方，就是你还缺一条边。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">DAH 系统（1）：注册与短信验证</span>
+      <span class="smeta">原 PPT 第 1 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>换一个场景。深水埗的甜品店 Green Forest 要做外卖系统 DAH：一个给客人的手机 App，一个给店员在 POS 机上用的程序。开头先讲客人注册。</p>
+      <p>注册流程很标准：填名字、手机号、密码 → 点 Register → 记录以 <b>Pending</b> 状态写入 Member 表 → 系统请 SMS 系统发验证码 → 客人输对了，状态更新为 <b>Verified</b>；输错了，还是 Pending，不能下单。</p>
+      <p class="plain"><b>说白了</b>这就是一个教科书级的"两状态对象"：没验证之前是 Pending，验证之后是 Verified。就这两下。</p>
+      <div class="anno"><b>PPT 没写出来的</b>请在这里养成一个动作：<b>读到状态词就停下来，把它记到草稿纸的"状态清单"里。</b>Pending 和 Verified 是两个状态，它们属于 MEMBER 这个对象。这一步花你十秒钟，但它是后面画 BSM 的全部原料。顺便说一句，这个场景里"手机号就是会员 ID"这个简化很重要——它意味着 MEMBER 的主键是手机号，那么"同一个人换手机号"这种情况在系统里就是"另一个人"，这个假设你应该在类图旁边写一句 "assume mobile number is the member ID, as stated"。写假设是专业习惯，也是这道题白送的分。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">DAH 系统（2）：浏览菜单、购物车、下单</span>
+      <span class="smeta">原 PPT 第 1–2 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>登录之后看分类、看甜品详情、加进 purchase list、随时改数量、输信用卡、确认下单。下单时系统先查库存，再找信用卡清算所验卡，然后写 Order 和 Order Line 两张表。</p>
+      <p>注意三个技术细节：<b>购物车里的东西不落库</b>（登出就没了）；下单成功状态是 <b>"Paid"</b>；订单信息展示要同时读 Order 和 Order Line 两个数据源。</p>
+      <p class="plain"><b>说白了</b>客人这一路做的事，最后都变成两条 INSERT：一条进订单表，一条进订单明细表。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有两个建模判断，考试很爱考。第一个：<b>购物车要不要建成类？</b>题面明确说"desserts in the purchase list will NOT be stored after member logs out"，也就是说它不持久。不持久的东西，在类图里通常不建实体类（可以建一个内存里的临时对象，但考试别画）。这条"不落库就不建类"的判断，跟前面 Dr Chris 那题"报表不建类"是同一个道理。第二个：<b>Order 和 Order Line 为什么必须分开？</b>因为一张订单可以有好几个甜品，每个甜品有数量。如果塞进一张表，你就得设计"甜品1/数量1/甜品2/数量2…"这种重复列，永远不够用。拆成主表 + 明细表（一对多），是关系数据库的标准做法，也是类图里 1 对 1..* 的经典例子。第三个细节容易被忽略：状态 "Paid" 是在"信用卡验过、两条 INSERT 完成"之后才写的，不是下单那一刻就写。所以 Order 的生命周期起点不是"客人点确认"，而是"付款通过"。这一点在第 21 页画 ORDER 的 BSM 时会用到。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>一张订单 4400110 里有四行明细：Oreo Tofu Pudding ×2、Mango Sago ×1、Red Bean Paste ×1、Almond Paste ×1。主表一行，明细表四行。这就是 1 对 1..*。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">DAH 系统（3）：POS 端、QR 码、取货、菜单维护</span>
+      <span class="smeta">原 PPT 第 2–3 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>店员那条线：开机 → 收到提醒 → 看订单 → 无效就取消（Cancelled）→ 有效就生成 QR 码打印、状态改 <b>In preparation</b> → 做好后扫码发短信、状态改 <b>Ready for pick-up</b> → 客人到店扫码、核实、交货、状态改 <b>Completed</b>。最后是店长维护菜单。</p>
+      <p>这一页是整份材料里状态词最密集的地方。数一数：Pending、Verified、Paid、Cancelled、In preparation、Ready for pick-up、Completed。</p>
+      <p class="plain"><b>说白了</b>七个状态词，就是两道 BSM 大题的答案原料。你要做的只是把它们分给对的对象。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页还有一个"重复使用同一个 QR 码"的细节，很值得注意：店员打印的 QR 码和客人 App 上生成的 QR 码是同一个。这在设计上意味着 QR 码的内容必须是"能从订单信息算出来的"，而不是随机生成的令牌——因为两边是各自独立生成的。这种"同一个东西在两个地方出现，怎么保证一致"的问题，在类图里表现为"这个属性到底存在哪"：QR 码不该存，它应该是 Order 的一个方法算出来的（类似前面的 Retrieve_Latest_Appointment）。这是同一个设计原则的第三次出现，你应该有感觉了：<b>能算出来的，就别存。</b>另外，这页把四张表的属性列出来了，这是出题人给的"抄答案"机会：MEMBER（Member ID / First name / Last name / Password / Status）、ORDER（Order ID / Order date / Order time / Order total / Credit card number / Status）、ORDER_LINE（Orderline ID / Order ID / Dessert ID / Quantity）、DESSERT（Dessert ID / Dessert name / Dessert price / Thumbnail / Category / Description / Availability）。注意 ORDER_LINE 里同时有 Order ID 和 Dessert ID——两个外键，这就是"关联表"的典型结构。</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>类</th><th>关键属性</th><th>为哪个用例服务</th></tr></thead>
+          <tbody>
+            <tr><td>MEMBER</td><td>Member ID（手机号）/ First name / Last name / Password / Status</td><td>注册、登录、下单</td></tr>
+            <tr><td>ORDER</td><td>Order ID / Date / Time / Total / Credit card no. / Status</td><td>下单、处理订单、取货</td></tr>
+            <tr><td>ORDER_LINE</td><td>Orderline ID / Order ID / Dessert ID / Quantity</td><td>下单、生成收据</td></tr>
+            <tr><td>DESSERT</td><td>Dessert ID / Name / Price / Thumbnail / Category / Description / Availability</td><td>浏览菜单、菜单维护</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">三张用例表：UC-002、IUC-001、EUC-001</span>
+      <span class="smeta">原 PPT 第 4 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>UC-002 看图下单（13 步，第 1 步 include 登录、第 12 步 extend 生成收据），IUC-001 会员登录，EUC-001 生成收据。</p>
+      <p>这三张表的关系不是并列的，是"套娃"：UC-002 一开头就 include 了登录，快结束时又可能 extend 出收据。</p>
+      <p class="plain"><b>说白了</b>include 是"必须要走的一步"，extend 是"看情况才走的一步"。这两个词在顺序图里的画法完全不同。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这层关系翻译成顺序图的语言：<b>include</b> 意味着 UC-002 的顺序图里必须出现登录那段交互——标准画法是画一个 <span class="term" data-def="ref，顺序图里的引用片段，表示此处复用另一张顺序图的内容">ref</span> 框，写 "ref: IUC-001 Login as member"，或者干脆把登录的几条消息平铺进来（考试更推荐平铺，因为老师要看到你真的会画）。<b>extend</b> 意味着那段交互是可选的——标准画法是画一个 <span class="term" data-def="opt，可选片段，条件成立时才执行">opt</span> 或 <span class="term" data-def="alt，分支片段，不同条件走不同分支">alt</span> 框，条件是 [member wants a receipt]。这道题的问法很刁：它要求"会员完成下单<b>并且</b>用 EUC-001 生成收据，然后登出"——也就是说 extend 那个分支被题目强制激活了，你必须画上 opt 框并且让它执行。读题时看到这种"并且"，一定要在题面上打个勾，因为它改变了图的形状。再补一句：IUC-001 的 include 关系在用例图里是三条虚线箭头（UC-002、UC-003、UC-006 都 include 登录），所以登录这套逻辑（含忘记密码）只画一次、复用三次——这就是 include 存在的全部意义：<b>别重复画同一段流程。</b></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>include 的方向别画反了：是"被包含者"指向包含者？不是。UML 里 include 箭头从<b>基础用例</b>指向<b>被包含用例</b>，标签写 «include»。extend 反过来，从<b>扩展用例</b>指向<b>基础用例</b>。画反了是概念性错误，比漏画严重。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">IUC-001 登录：分支怎么进顺序图</span>
+      <span class="smeta">原 PPT 第 5 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>登录的完整流程，含两条异常分支：密码错误（提示重试，回到第 1 步）、忘记密码（发验证码 → 验证 → 设新密码 → 用新密码登录）。</p>
+      <p>正常路径只有三步：输入手机号和密码 → 系统认证 → 提示登录成功。剩下的全是分支。</p>
+      <p class="plain"><b>说白了</b>这张表 90% 的篇幅在讲"出错了怎么办"。这就是真实需求的样子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三条实战经验。第一，<b>顺序图里怎么画分支</b>：用 alt 框，上半格写 [password correct]，下半格写 [password incorrect]，两格共用一个"系统认证"的入口。别画成两条并行的生命线，那是流程图思维。第二，<b>BSM 视角看登录</b>：登录成功/失败<b>不改变 MEMBER 的状态</b>。状态是持久的事实（Pending / Verified），登录是一次会话。很多同学会把"已登录"画成一个状态，这是错的——因为登出之后对象没有任何变化，它还是 Verified。判断标准很简单：这个变化要不要写进数据库？要，才是状态变化。第三，"忘记密码"这条分支在类图上需要一个 <code>Update_Password()</code> 或者 <code>Reset_Password()</code> 方法。题面没给，但逻辑上必须有。考试时你补上这个方法，并在旁边标 (IUC-001)，这叫"补全"，不叫"乱加"。老师看的是你能不能顺着需求想到该有的东西。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>如果题目说"assume the sunny-day scenario"，那所有异常分支都可以不画；但如果它像 Lab 8 第 7 页那样只说"member completes the ordering process"，你还是应该把登录画进去（因为第 1 步就是 include 登录），否则"completes"这个词就不成立。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">EUC-001 生成收据：用一张单据反查类图</span>
+      <span class="smeta">原 PPT 第 6 页（Lab 8）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>扩展用例：客人点"Generate receipt"，系统从各个数据源凑信息，生成一张收据。<b>下面就是一个真实的收据样例</b>：订单号 4400110、日期、会员名 Chris Tse、会员 ID 99988441、四行明细、总价 $110。</p>
+      <p>这张收据是整个 DAH 案例里最有用的东西——它不是流程，它是<b>数据清单</b>。</p>
+      <p class="plain"><b>说白了</b>收据上出现的每一个字段，你的类图里都必须有对应的属性。少一个，说明类图漏了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这是我最想让你学会的一招：<b>反向校验。</b>拿输出单据当检查表，一个字段一个字段去类图里找。收据上有 Order ID（→ ORDER.Order ID）、Order Date（→ ORDER.Order date）、Member Name（→ MEMBER.First name + Last name）、Member ID（→ ORDER.Member ID 外键）、明细里的 Dessert Name（→ DESSERT.Dessert name）、Category（→ DESSERT.Category）、Quantity（→ ORDER_LINE.Quantity）、Price（→ DESSERT.Dessert price 或 ORDER_LINE 里冗余的单价）、Order Line ID（→ ORDER_LINE.Orderline ID）、Order total（→ ORDER.Order total）。全部能找到，说明类图完整；找不到的那个，就是你漏的属性。这一招在考试里能救你：画完类图，翻回题面找所有"系统显示/打印/生成"的东西，它们都是字段清单。顺带说一个专业细节：收据里的 Order Line ID 长这样 "4400110-1"、"4400110-2"，是"订单号-行号"拼起来的。这说明 ORDER_LINE 的主键是复合键（Order ID + 行号），也说明类图里 Orderline ID 和 Order ID 两个属性都得有。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>类图完整性自检：把题面里所有"显示 / 打印 / 生成 / 通知"的内容列出来，逐项回到类图找字段。找不到就补，补完你的类图就比大多数人完整。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">大题拆解：从叙述到四张图的可照做流程</span>
+      <span class="smeta">原 PPT 第 7 页（Lab 8 + BSM 练习）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>最后一道指令："Draw a sequence diagram in which Member completes the ordering process and generates the receipt using EUC-001 before logout." 配套的 BSM 练习页还追加两问：画 ORDER 的状态机、画 MEMBER 的状态机，然后问"哪个更有意义，为什么"。</p>
+      <p>这就是期末题的标准结尾：一张顺序图 + 一张状态机图，都从同一段叙述里来。</p>
+      <p class="plain"><b>说白了</b>到这儿你要能闭着眼走完七步：圈词 → 建类 → 排消息 → 挑对象 → 画状态 → 交叉校验 → 写假设。</p>
+      <div class="anno"><b>PPT 没写出来的</b>七步流水线，照做即可。<b>①圈词</b>：三色笔，名词/动词/状态词各一色。<b>②建类</b>：名词里挑出"要长期存在的数据"，配上题面给的属性表，补外键。<b>③排消息</b>：拿最复杂的那条用例，按步号从上往下，一行一个消息，每条都问"接收者是谁"。<b>④挑对象画 BSM</b>：用三条标准筛——状态数≥3、状态由事件驱动、状态变化要落库。三个都满足才值得画。<b>⑤画状态</b>：先列状态清单，再列事件清单，最后连线，连完念一遍。<b>⑥交叉校验</b>：顺序图的消息 ↔ 类图的方法；BSM 的状态 ↔ 类图的属性；状态的事件 ↔ 顺序图的消息。三处对得上，这套图就自洽了。<b>⑦写假设</b>：所有你替出题人做的决定，用一句话写在图旁边。</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>候选对象</th><th>状态（能落库的）</th><th>事件</th><th>评价</th></tr></thead>
+          <tbody>
+            <tr><td>ORDER</td><td>Paid → In preparation → Ready for pick-up → Completed（+ Cancelled）</td><td>付款通过 / 店员确认 / 发短信通知 / 扫码交货 / 店员拒绝</td><td>值得画：5 个状态、每条状态都由不同的人触发</td></tr>
+            <tr><td>MEMBER</td><td>Pending → Verified</td><td>验证码正确</td><td>勉强：只有 2 个状态，画出来像一句话</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="anno"><b>PPT 没写出来的（续）</b>那道"哪个更有意义"的题，标准答法是：<b>ORDER 的更有意义。</b>理由分三层。第一层，信息量：ORDER 有五个状态、六七条迁移，能表达完整的履约过程；MEMBER 只有 Pending 和 Verified，画出来只有一条箭头。第二层，驱动者：ORDER 的每次状态变化都由不同的角色推动（客人付款、店员确认、店员发货、收银员交货），状态机正好表达了"谁在什么条件下能推进流程"——这是权限设计的依据。第三层，业务价值：订单状态直接对客户可见（App 上显示"准备中/可取货"），所以这张图是产品需求的一部分；而会员的"已验证"是一次性的，之后再也不会变，它更像一个布尔标记，用一个字段就够了。会答到第三层的人不多，但这正是"哪个更有意义"想问的东西——<b>BSM 的价值不在于能画，而在于画出来有人要看。</b>另外补一句：如果你真要给 MEMBER 画，可以加上"未验证 → 冻结（多次验证失败）"这类状态来增加信息量，但那已经是题面之外的设计了，考试别自己加戏。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>挑对象画 BSM 的三条标准：状态数 ≥ 3、状态由事件驱动、状态变化需要落库。三条缺一条，这对象就不值得画。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>拿到叙述先做三遍读：名词（类）、动词（方法/消息）、状态词（BSM 素材）。多花五分钟，省二十分钟涂改。</li>
+      <li>用例描述表是原料单，一行就是一个方法或一条消息。动的是谁的数据，方法就挂在谁身上（信息专家原则）。</li>
+      <li>外部系统（Hotmail、SMS System、信用卡清算所）不进类图，只在顺序图里当生命线；报表、购物车、通知这类"不落库"的东西也不建类。</li>
+      <li>类图是长出来的，不是一次画完的。每读一个用例就问：它给类图添了什么？</li>
+      <li>顺序图的顺序 = 业务判断的顺序。从上往下读，应该像一句人话。每条消息都要有接收者，接收者的类里必须有同名方法。</li>
+      <li>BSM 的起点从"对象被创建时的状态"里找（这里是 To be contacted），不是从"用户第一次操作"里找。</li>
+      <li>"联系不上三次"是计数和守卫，不是状态；自环加守卫才是正确画法。Closed 也不是终态，删除才是。</li>
+      <li>挑对象画 BSM：状态数 ≥ 3、事件驱动、需要落库。所以 ORDER 值得画，MEMBER 不值得——这就是"哪个更有意义"的标准答案。</li>
+      <li>四张图必须互相对得上：消息 ↔ 方法、状态 ↔ 属性、事件 ↔ 消息。对不上的地方就是你理解错的地方。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch11">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>拿到一段陌生的业务叙述，最该先做什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>立刻开始画类图，边读边画</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>三遍通读，分别圈出名词、动词、状态词</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>先画状态机，因为它最简单</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>先数一共有几个用例</button>
+      <div class="explain"><b>B。</b>三遍读法是为了让类图、顺序图、BSM 三张图共用一份"原料清单"，避免边读边画导致漏项和反复涂改。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>Dr Chris 那道题里，Appointment 的 BSM 起点状态是哪个？（提示：看 UC-001 第 10 步）</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Confirmed</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Idle</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>To be contacted</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Not contactable</button>
+      <div class="explain"><b>C。</b>插入预约时状态就标成 "To be contacted"，所以对象一诞生就在这个状态。起点是从"创建时写进去的值"推出来的。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>题面说"病人连续三次联系不上，就关闭预约"。在 BSM 里怎么表达最准确？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>画一个叫"三次联系不上"的状态</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>画三条平行的迁移，直接到 Closed</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>在 Closed 的 entry 动作里写个计数器</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>在 Not contactable 上画一个"再次联系不上"的自环，再加一条带守卫 [count = 3] 的迁移到 Closed</button>
+      <div class="explain"><b>D。</b>计数是守卫条件，不是状态。第 1、2 次都还停在 Not contactable（自环），第 3 次才满足守卫，走向 Closed。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q4</span>UC-002 的 actor 里有 Hotmail，它应该出现在哪里？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>类图里建一个 Hotmail 类，带 Send_Mail() 方法</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>类图里不出现；顺序图里作为系统边界外的一条生命线</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>只出现在状态机图里</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>两张图里都不能出现，因为它不是系统的一部分</button>
+      <div class="explain"><b>B。</b>带 [S] 的外部系统是 actor，不是你要实现的类；但"发邮件"这个动作必须体现在顺序图上，所以它作为生命线出现。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>Notify_Chris()（通知医生有新确认的预约）应该挂在哪个类上？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Patient，因为要通知的是病人相关的事</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Doctor，因为医生是接收者</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Appointment，因为要通知的内容是"哪些预约被确认了"</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>新建一个 Email 类</button>
+      <div class="explain"><b>C。</b>信息专家原则：方法放在拥有它所需数据的类上。确认状态和预约清单都在 Appointment 上，所以方法归它。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q6</span>要判断"病人三年没来过"，最干净的依据是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>由 Appointment 提供 Retrieve_Latest_Appointment()，每次现算</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>在 Patient 上冗余存一个 PAT_LastVisit，每次修改都同步</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>让医生凭记忆判断</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>把三年内所有预约都取出来数一遍</button>
+      <div class="explain"><b>A。</b>能算出来的就别存。冗余字段会过期，现算永远对。这也是答案册里那页 "Solution???" 想让你看到的点。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q7</span>DAH 系统里，ORDER 和 MEMBER 谁的状态机更有意义？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>MEMBER，因为会员是核心对象</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>ORDER，因为它有多个由不同角色推动的状态，且状态直接对客户可见</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两个一样，状态都很多</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>两个都没意义，应该画 DESSERT 的</button>
+      <div class="explain"><b>B。</b>MEMBER 只有 Pending → Verified 两个状态，一个布尔字段就够了。ORDER 有五个状态、跨多个角色，BSM 能表达履约过程和权限。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q8</span>交卷前的"一致性检查"，下面哪一条是必须做的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>确认所有图都用同一种字体和颜色</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>确认每个类都至少有两个方法</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>确认顺序图里每条消息的接收者类里都有同名方法，且每个方法都能追溯到用例描述的某一步</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>确认状态机里的状态数等于类图里的类数</button>
+      <div class="explain"><b>C。</b>这是四张图之间唯一的硬连接。不追溯就会出现"顺序图里有、类图里没有"的消息，那是阅卷老师最先抓的错。</div>
+    </div>
+  </div>
+</section>

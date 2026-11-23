@@ -1,0 +1,919 @@
+<section class="chapter" id="ch11" data-title="11 · 门控 RNN 与双向/多层序列模型">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 11 · 原 PPT 共 21 页</div>
+    <h2>门控 RNN 与双向/多层序列模型<span class="en">Gated RNNs &amp; Bidirectional / Multi-layer Sequence Models</span></h2>
+    <p class="ch-lead">上一讲的 RNN 有个致命短板：它记不住太远的事，大约 7 步就忘光。这一讲先解释「为什么会忘」——不是训练不够，是梯度在时间上被连乘给磨没了；然后给你两个工程补丁（LSTM、GRU）；最后解决另一个方向的问题：既然信息可以从左往右流，为什么不能同时从右往左流？</p>
+  </div>
+
+  <div class="slide" id="s11-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">封面：Gated RNNs &amp; Bidirectional / Multi-layer Sequence Models</span>
+      <span class="smeta">原 PPT 第 1 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>标题里三个词，正好是这一讲的三件事：<b>Gated</b>（加门）、<b>Bidirectional</b>（看两边）、<b>Multi-layer</b>（叠起来）。</p>
+      <p>先把位置找准。第 10 讲你学的是「循环」这个想法本身：同一个单元沿时间重复使用，把前文的信息一路带下去。这一讲不换想法，只换零件——把那个朴素的单元换成带门控的单元，再把单向的信息流改成双向，再把一层叠成多层。</p>
+      <p>为什么值得花一整讲？因为 2014 到 2017 年，几乎所有落地的序列任务（语音识别、机器翻译、手写识别、输入法联想）背后都是这套东西。今天你打开手机输入法，它不再用 LSTM 了，但 LSTM 当年解决的三个问题——记不住、看不全、学不深——今天一个都没消失，只是换了个形式被 Transformer 重新回答了一遍。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一讲在整门课里的作用是「承上启下」，但它的真正价值在于：<b>门控</b>这个想法是本课程里第一个「为了训练而改结构」的例子。前面几讲改的是损失函数（第 3 讲）、改的是正则化（第 5 讲）、改的是卷积核（第 8–9 讲）；这一次改的是「信息通道的形状」，目的是让梯度能流得动。你以后看任何新架构（ResNet 的残差、Transformer 的残差与 LayerNorm、甚至状态空间模型 Mamba），都可以问同一个问题：<b>它给梯度修了哪条高速公路？</b>学会问这句，比记住 LSTM 的三个公式有用得多。</div>
+      <p class="plain"><b>说白了</b>这一讲就是给「健忘的 RNN」装一个记事本、再给它配一双能前后看的眼睛。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Limitations of Vanilla RNNs：大约 7 步就忘光</span>
+      <span class="smeta">原 PPT 第 2 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>RNN 的初衷是「让上下文跨越很远的时间步传下去」，但实践中它做不到——有效记忆只有 7 步左右。</p>
+      <p>页面给的例子很经典：<i>"I grew up in France but now live in Hong Kong. I speak fluent French."</i> 要预测最后那个 "French"，模型必须回到 10 几个词之前去取 "France"。可是朴素 RNN 在这个距离上基本已经忘了前面说过什么，它更可能被近处的 "Hong Kong" 带跑，猜成 Cantonese。</p>
+      <p>「有效记忆约 7 步」这个数字不是定理，是经验观测（Bengio 等人早期的实验里，朴素 RNN 在依赖长度超过 10 左右时性能急剧下降；7 是人类短时记忆的著名数字，这里被借来做类比）。它的意思是：<b>超过这个距离，前文对当前预测的实际影响已经小到学不出来。</b></p>
+      <p>页面最后一行给了方向：<b>Solution: Engineer the network architecture to add direct connections</b>——不要指望靠调学习率、加数据来解决，得改结构，给信息（和梯度）修一条直通路。</p>
+      <div class="box formula"><div class="box-title">ƒ 为什么会忘：把连乘写出来</div><p>RNN 沿时间反传时，第 t 步的损失对第 k 步隐藏状态的梯度，要穿过 (t−k) 次雅可比矩阵相乘：</p><p>∂h⟨t⟩/∂h⟨k⟩ = ∏<sub>i=k+1…t</sub> diag(1 − tanh²(a⟨i⟩)) · W<sub>hh</sub></p><p>这行式子其实在说：<b>梯度不是「传」过去的，是被一层层「乘」过去的。</b>tanh 的导数最大只有 1（在 0 点取到），绝大多数时候远小于 1（饱和区接近 0）；再乘上权重矩阵 W<sub>hh</sub>，只要它的谱半径小于 1，这个连乘就按 λ<sup>t−k</sup> 指数衰减。距离 20 步，梯度可能只剩 10⁻⁶ 量级——对优化器来说等于 0，于是「远处的信息」从来没有被学进去过。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>很多人以为「记不住」是因为隐藏状态维度太小、容量不够。不是。你把 hidden size 从 64 加到 1024，7 步这个坎几乎不动——因为问题出在<b>梯度路径的长度</b>，不在<b>状态的大小</b>。加宽只让每一步的表示更丰富，不让梯度走得更远。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>反过来也要知道：连乘不只会「消失」，还会「爆炸」。如果 W<sub>hh</sub> 的谱半径大于 1，梯度按指数增长，几步之内就变成 NaN。工程上对爆炸有简单粗暴的解法——梯度裁剪（gradient clipping，把梯度范数限制在比如 5 以内），这也是当年训练 LSTM/seq2seq 的标配。但对消失没有这种万能药：裁剪只能压住大的，不能救活小的。所以<b>消失必须靠结构解决，爆炸可以靠工程手段压住</b>，这句话值得记。另外注意，7 步这个说法只适用于「朴素 RNN + tanh」；换成 ReLU 会好一些但会爆炸，换成门控直接跳到 100 步量级。</div>
+      <p class="plain"><b>说白了</b>信息不是没存进去，是取不出来了；取不出来的原因是回去的路太长、每一步都在打折。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Vanilla RNN Cell vs. LSTM Cell：加一条「传送带」</span>
+      <span class="smeta">原 PPT 第 3 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>LSTM 的全部创新就一句话——<b>在时间轴上多开一条几乎不带变换的通道</b>，再装三个阀门控制谁能进出。</p>
+      <p>左边是朴素 RNN 单元：h⟨t⟩ = tanh(W<sub>h</sub>[h⟨t−1⟩, x⟨t⟩] + b)。状态只有一个 h，每一步都要被矩阵乘一遍、被 tanh 压一遍。信息想活过 20 步，就得连续 20 次躲过矩阵乘和饱和压缩，几乎不可能。</p>
+      <p>右边是 LSTM 单元：多了一个向量 c⟨t⟩（cell state，细胞状态），以及三个 Γ（读作 Gamma，门）。关键在 c 的更新方式——它不是「c⟨t⟩ = f(c⟨t−1⟩)」，而是「c⟨t⟩ = 保留一部分旧的 + 写入一部分新的」。<b>加法，不是替换。</b>加法对梯度极其友好，因为导数是 1。</p>
+      <p>页面原话是 "provides a direct way for gradient signals to flow uninterruptedly"——给梯度信号一条不被打断的路。这就是那条传送带。</p>
+      <div class="table-wrap"><table>
+        <tr><th>对比项</th><th>Vanilla RNN Cell</th><th>LSTM Cell</th></tr>
+        <tr><td>状态</td><td>只有 h⟨t⟩</td><td>h⟨t⟩ 和 c⟨t⟩（c 不对外输出）</td></tr>
+        <tr><td>时间上的传播</td><td>h = tanh(W[h,x]+b)，每步全量变换</td><td>c = Γf∘c + Γi∘c̃，加性累加</td></tr>
+        <tr><td>门/权重矩阵</td><td>1 组</td><td>4 组（f、i、o、c̃）</td></tr>
+        <tr><td>参数量（hidden=d，输入=D）</td><td>d² + dD + d</td><td>4(d² + dD + d)</td></tr>
+        <tr><td>梯度路径</td><td>连乘，指数衰减</td><td>沿 c 直通，衰减由 Γf 单独控制</td></tr>
+      </table></div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>把 c 想成一条横贯整个句子的传送带，三个门是三个闸口：Γf 决定从传送带上拿走多少旧货，Γi 决定往上面放多少新货，Γo 决定这一刻从传送带上取多少货摆到台面上（h）。传送带本身不加工货物，所以东西放上去很久以后还是原样——这就是「长期记忆」。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>为什么参数是 4 倍？因为每次要算 Γf、Γi、Γo、c̃ 四个量，每个都是一次「[h,x] → d 维」的线性变换，各有自己的 W 和 b。工程上 Keras/PyTorch 会把四个 W 拼成一个大矩阵一次算完，所以速度不会差 4 倍，但<b>显存和参数量确实约等于 4 倍</b>——这是 LSTM 相对 GRU 的主要代价，也是第 11 页「什么时候换 GRU」的物理依据。顺便记住：门用 σ（sigmoid）输出 0~1 之间的数，作用是「按比例放行」；候选内容用 tanh 输出 −1~1，作用是「可以是负的」，让记忆能加减而不只是叠加。</div>
+      <p class="plain"><b>说白了</b>朴素 RNN 每步都把记忆「重写一遍」；LSTM 改成「在账本上划掉几笔、再添几笔」，账本自然能留很久。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Forget Gate：决定旧记忆留多少</span>
+      <span class="smeta">原 PPT 第 4 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第一个门管「删」——Γf 逐维度决定上一个 c 里哪些内容保留、哪些清空。</p>
+      <div class="box formula"><div class="box-title">ƒ forget gate</div><p>Γf⟨t⟩ = σ(W<sub>f</sub> [h⟨t−1⟩, x⟨t⟩] + b<sub>f</sub>)</p><p>这行式子其实在说：<b>拿「上一步的输出」加「这一步的输入」，一起投票决定旧记忆的去留。</b>σ 把结果压到 0~1：接近 1 表示「这条信息还要用，留着」；接近 0 表示「这条已经没用了，抹掉」。注意它是<b>逐维度</b>的——c 有 d 个数，就有 d 个独立的开关，可以只忘掉其中 3 个维度、保留其余 97 个。</p></div>
+      <p>为什么「忘」这么重要？因为记忆容量是有限的 d 维。如果什么都不忘，c 里会塞满越来越旧的信息，新信息挤不进去，而且噪声越积越多。真正有用的记忆管理不是「记得多」，而是「<b>知道什么时候该忘</b>」。</p>
+      <p>回到 P2 那句 "I grew up in France but now live in Hong Kong. I speak fluent French."：读到 "I speak fluent ___" 时，正确的动作是把 "France" 那一维的 Γf 保持在 1，同时把 "Hong Kong" 相关的维度清掉。这个「选择性清除」正是朴素 RNN 做不到的——它没有开关，只能整体覆盖。</p>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>恒裕零售的客服对话摘要模型要处理：「我上个月在旺角店买的那双鞋，尺码不对，想换成 42 码，订单号 A1234。」读到「换货」这个动作时，模型该保留的是「订单号 A1234」和「42 码」，该忘的是「上个月」「旺角店」这些对后续步骤无用的细节。Γf 学到的正是这种「按需清理」的策略。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>一个非常实用的工程细节：<b>b<sub>f</sub> 通常初始化为 1（而不是 0）</b>。因为训练刚开始时 σ(1) ≈ 0.73，模型默认倾向于「保留」而不是「遗忘」。这看起来反直觉——为什么要让一个随机初始化的网络先记住噪声？因为如果一开始就大量遗忘，梯度信号传不回早期时间步，模型根本学不会「该记什么」；先保留、再学怎么删，优化起来稳得多。这个技巧来自 Gers 等人的工作，被几乎所有框架沿用（PyTorch 的 `forget gate bias=1.0`）。这也是「易错题」最爱考的点：<b>默认行为是记住，不是忘记。</b></div>
+      <p class="plain"><b>说白了</b>Γf 就是橡皮擦的力度旋钮：拧到 1 完全不擦，拧到 0 擦得干干净净。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Update Part：写入新内容，c⟨t⟩ = Γf∘c⟨t−1⟩ + Γi∘c̃⟨t⟩</span>
+      <span class="smeta">原 PPT 第 5 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这是整讲最核心的一页——记忆的「写」怎么发生，以及那个加号为什么能救梯度。</p>
+      <p>三个量，两步走。第一步算「想写什么」：c̃⟨t⟩ = tanh(W<sub>c</sub>[h⟨t−1⟩, x⟨t⟩] + b<sub>c</sub>)，这是一个候选内容，取值 −1~1，可能是「加上一条新事实」，也可能是「把某个维度往负方向推」。第二步算「允许写多少」：Γi⟨t⟩ = σ(W<sub>i</sub>[h⟨t−1⟩, x⟨t⟩] + b<sub>i</sub>)。然后把旧记忆擦一部分、加一部分新的：</p>
+      <div class="box formula"><div class="box-title">ƒ cell state update（本讲第一公式）</div><p>c⟨t⟩ = Γf⟨t⟩ ∘ c⟨t−1⟩ + Γi⟨t⟩ ∘ c̃⟨t⟩</p><p>其中 ∘ 是逐元素相乘（Hadamard product），不是矩阵乘。这行式子其实在说：<b>新记忆 = 旧记忆打几折 + 新内容打几折。</b>两个折扣各自独立、逐维度决定。它不是「用新值覆盖旧值」，而是「在旧值上做加减」——这个「加」字，就是 LSTM 能记 100 步的全部秘密。</p></div>
+      <p>为什么「加」这么神？看梯度：∂c⟨t⟩/∂c⟨t−1⟩ = diag(Γf⟨t⟩)。这里<b>没有 W<sub>hh</sub>，没有 tanh 的导数</b>，只有门本身。如果模型学会让 Γf ≈ 1，梯度就原封不动地一路传回去，乘 100 次 1 还是 1。这条路径在文献里有个形象的名字：constant error carousel（常量误差旋转木马）。而朴素 RNN 的对应项是 diag(1−tanh²)·W<sub>hh</sub>，每一跳都在打折。</p>
+      <div class="box case"><div class="box-title">▣ 算一遍：d=3 的一步更新</div><p>设 c⟨t−1⟩ = [0.9, −0.5, 0.2]，Γf = [1.0, 0.0, 0.5]，Γi = [0.0, 1.0, 0.3]，c̃ = [0.1, 0.8, −0.6]。</p><p>第 1 维：1.0×0.9 + 0.0×0.1 = <b>0.90</b>（原样保留）<br>第 2 维：0.0×(−0.5) + 1.0×0.8 = <b>0.80</b>（完全替换）<br>第 3 维：0.5×0.2 + 0.3×(−0.6) = 0.10 − 0.18 = <b>−0.08</b>（混合，且被新内容拉成负数）</p><p>这三行就是「逐维度独立控制」的直观含义：同一时刻，有的维度在坚守，有的在重置，有的在融合。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>注意页面把这一节标成 "(Optional)"，意思是公式推导不考背诵，但<b>机制一定要懂</b>，因为它是后续所有「为什么 LSTM 能缓解梯度消失」题目的答案来源。还有一个常见误解：以为 Γi 和 Γf 是互补的（一个开另一个就关）。<b>并不是。</b>它们是两个独立的 sigmoid，可以同时为 1（既保留旧的又写入新的，c 的绝对值会变大），也可以同时为 0（这一步什么都不做，c 原样冻结）。这种「非互补」设计给了模型更大的自由度，也是 LSTM 比 GRU 表达力稍强的原因之一。实践中如果 Γf 和 Γi 学成了互补，说明任务可能比较简单。</div>
+      <p class="plain"><b>说白了</b>就是记账：先决定旧账划掉多少，再决定新账记多少，两笔独立。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Output Part：h⟨t⟩ = Γo ∘ tanh(c⟨t⟩)</span>
+      <span class="smeta">原 PPT 第 6 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第三个门管「读」——记忆里存的东西不必全说出来，h 只是 c 的一个受控投影。</p>
+      <div class="box formula"><div class="box-title">ƒ output gate 与 hidden state</div><p>Γo⟨t⟩ = σ(W<sub>o</sub>[h⟨t−1⟩, x⟨t⟩] + b<sub>o</sub>)<br>h⟨t⟩ = Γo⟨t⟩ ∘ tanh(c⟨t⟩)</p><p>这行式子其实在说：<b>先把记忆压缩到 −1~1（tanh），再用一个开关决定哪些维度这一刻要露出来。</b>Γo 接近 0 的维度，对下层和输出「装死」；接近 1 的维度，正常汇报。</p></div>
+      <p>为什么要有这一层？两个理由。第一，c 的数值可以无限增长（它是累加的），直接拿去做输出会让数值爆炸；tanh 把它压回有界区间。第二，也是更重要的：<b>「记住」和「说出」是两件事</b>。比如你在读一句话，读到「但是」时，你心里已经知道后面要转折，但你不必在「但是」这个位置上就输出转折的结论——你需要的是在下一次预测时才用它。Γo 就是「什么时候说」的开关。</p>
+      <div class="box case"><div class="box-title">▣ 接着算：从 c 到 h</div><p>接上页 c⟨t⟩ = [0.90, 0.80, −0.08]，设 Γo = [1.0, 0.0, 0.9]。</p><p>tanh(c) = [0.716, 0.664, −0.0798]<br>h⟨t⟩ = [1.0×0.716, 0.0×0.664, 0.9×(−0.0798)] = <b>[0.716, 0, −0.0718]</b></p><p>注意第 2 维：记忆里明明存着 0.80，但因为 Γo=0，这一步对外<b>一个字都不透露</b>，等以后需要时再放出来。这就是「记忆与输出解耦」。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>三个门的信息流整理一下，你会发现它们的输入完全一样：都是 [h⟨t−1⟩, x⟨t⟩]，只是权重矩阵不同。所以实现上就是「一次拼接、一个大矩阵乘、切四份」——这也是为什么 Keras 里 LSTM 的 kernel 形状是 (D+d, 4d)。另一个细节：<b>h 和 c 的生命周期不同</b>。h 每一步都被下一层消费、被输出层消费；c 只在 cell 内部流动，从不跨层。这意味着你把 LSTM 堆成多层时，传上去的是 h，c 每层各有一套。初学者常犯的错是把 c 也接到上层去，那维度对不上——上层 LSTM 会自己初始化自己的 c。</div>
+      <p class="plain"><b>说白了</b>c 是笔记本，h 是你在这一刻念出来的那句话；念什么、念多少，由 Γo 决定。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Implementation in Keras：tf.keras.layers.LSTM</span>
+      <span class="smeta">原 PPT 第 7 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上面三个门的所有公式，压缩成一行 <b>LSTM(units, return_sequences=True)</b>。</p>
+      <p>页面代码是：Sequential([Embedding(10000, 100), LSTM(units, return_sequences=True), Dense(units, activation='softmax')])。三层各管一件事：Embedding 把词 ID 变成 100 维向量；LSTM 沿时间读；Dense 在每个时间步上把 h 映射成词表上的概率分布。</p>
+      <p><b>return_sequences 是这一页唯一真正的坑。</b>LSTM 默认只返回最后一个时间步的 h（形状 (batch, units)），因为大多数任务是「读完再判断」。但这里下游是 Dense + softmax 做逐词预测，所以必须让 LSTM 把<b>每一步</b>的 h 都吐出来，形状变成 (batch, T, units)。如果不设这个参数，Dense 只会收到一个向量，输出一个词——整个序列就丢了。</p>
+      <div class="box formula"><div class="box-title">ƒ 这一行的参数量</div><p>LSTM 参数量 = 4 × (units² + units×100 + units)。以 units=128 为例：4 × (16384 + 12800 + 128) ≈ 4 × 29312 = <b>117,248</b>。</p><p>这行式子其实在说：<b>每个门都有自己的权重矩阵，所以要乘 4。</b>这也解释了为什么把 units 从 128 提到 256，参数量会变成约 4 倍（因为 units² 项主导）——调超参时心里要有这个平方关系。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>Dense(units, activation='softmax') 里的 units 在这里被复用了，但它的含义是「词表大小」而不是隐藏维度。如果词表是 10000 个词，这一层就必须是 Dense(10000)。名字相同、含义完全不同，是这份代码里最容易看错的地方。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>页面右侧那串 σ/tanh 的图示，是在画「沿时间展开」的 LSTM：三个格子横着排，每个格子共享同一组权重（这就是 recurrent 的含义），格子之间横向传 h 和 c，纵向接输入 x 和输出 ŷ。看懂这张图的关键是认出<b>权重是共享的</b>：序列长度 T=100 和一个 T=5 的句子，用的是同一个 LSTM 单元，参数完全一样。这带来两个后果：一是参数量与序列长度无关（好东西），二是长序列必须靠 BPTT 展开后反传，显存随 T 线性增长（麻烦事）。这也是为什么实践中要截断 BPTT（truncated BPTT）、按长度分桶。</div>
+      <p class="plain"><b>说白了</b>Keras 把这些门都封装好了，你只需要记住：要不要每一步都输出，看 return_sequences。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">LSTMs: Real-World Success：从 7 步到 100 步</span>
+      <span class="smeta">原 PPT 第 8 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一句话——有效记忆从约 7 步变成约 100 步，然后 LSTM 统治了 2013–2015 年的序列任务。</p>
+      <p>为什么是 100 而不是无限？因为门控只是<b>让梯度衰减得慢</b>，不是让它永不衰减。每个时间步仍然要过一个 σ，Γf 学不到精确的 1（sigmoid 永远到不了 1），所以还是有残余衰减，只是从 λ<sup>T</sup> 变成了慢得多的形式。100 步是个工程经验值：再长，梯度虽然不至于归零，但优化会变得很慢很不稳。</p>
+      <p>页面的成功清单值得逐条看：手写识别、语音识别、机器翻译、句法分析、图像描述、语言模型。这六项在 2015 年几乎等于「序列 AI 的全部」。最接地气的例子是 Apple QuickType——iPhone 键盘上方那三个联想词，当年就是 LSTM 算的。</p>
+      <p>最后一行很重要：<b>"Now, transformers have become dominant for many tasks."</b> 这句话是课程的时间坐标：LSTM 不是终点，是「被超越的经典」。但请注意，它被超越的原因不是「记不住」，而是「不能并行」——这个伏笔在第 13 讲揭。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 LSTM 在 2013–2015 突然爆发？三个条件同时到位：一是数据（WMT 翻译语料、大规模语音库），二是算力（GPU 训练变得可行），三是架构（LSTM 解决了梯度问题，让深层/长序列训练真的收敛）。缺一个都不行。这也解释了一个常见困惑：LSTM 是 1997 年发明的（Hochreiter &amp; Schmidhuber），为什么等到 2014 年才火？因为 1997 年没有数据也没有 GPU。这个规律在深度学习里反复出现：<b>一个想法要等它的时代</b>。顺带说，LSTM 的遗忘门其实是 2000 年 Gers 等人补上的，原始 LSTM 没有遗忘门——这个冷知识常被拿来出判断题。</div>
+      <p class="plain"><b>说白了</b>LSTM 把「记 7 步」提到了「记 100 步」，够用了十几年，直到有人嫌它太慢。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Gated Recurrent Units (GRUs)：砍掉 cell state 的简化版</span>
+      <span class="smeta">原 PPT 第 9 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>GRU 把 LSTM 的两个状态合并成一个——只有 h，没有 c；门也从三个减到两个。</p>
+      <p>页面写得很直白：<i>"A simplified version of the LSTM cell that performs just as well."</i> 每个时间步只有输入和隐藏状态。这一刀砍掉的正是 LSTM 里最「反直觉」的部分——那个从不对外输出的 c。GRU 的哲学是：既然 c 最终要通过 h 才能被使用，那何必留两份记忆？直接用 h 兼任两职。</p>
+      <p>剩下的两个门分工明确：<b>Γr（reset gate）</b>管「算新内容时要不要参考旧状态」，<b>Γu（update gate）</b>管「新旧状态各占多少」。看页面右下角那个 1−Γu 的标注——这是 GRU 最漂亮的设计：一个门同时控制「保留多少旧的」和「写入多少新的」，两者天然互补、加起来恒等于 1。而 LSTM 的 Γf 和 Γi 是两个独立开关，可以同时开也可以同时关。</p>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>LSTM 像有两个抽屉：一个私密笔记本 c（只在内部用），一个对外窗口 h。GRU 像把笔记本和窗口合成一块白板：你擦掉多少旧字，就空出多少地方写新字，擦和写是同一件事。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>那个 "concat" 标注出现了三次，值得说清：GRU 在算两个门时，都要把 h⟨t−1⟩ 和 x⟨t⟩ 拼起来再乘矩阵（和 LSTM 一样）；但在算新内容 h̃ 时，是先把 <b>Γr∘h⟨t−1⟩</b> 和 x⟨t⟩ 拼起来——注意是「先乘门、再拼接」，而不是像 LSTM 那样「先拼接、再过门」。这个顺序差别看着小，含义完全不同：它意味着 reset gate 可以直接把旧状态「清零」后再拿去算候选值，让模型在需要时可以完全忽略历史（比如遇到段落分隔、话题切换）。不少论文把这一点当成 GRU 在短文本上更灵活的原因。</div>
+      <p class="plain"><b>说白了</b>GRU 就是「一个状态、两个门、少一套参数」的 LSTM 精简版。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">GRUs in Equations：reset 与 update 两把开关</span>
+      <span class="smeta">原 PPT 第 10 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 GRU 的四条式子摆出来，你会发现它就是「插值 + 重置」两件事。</p>
+      <p>第一条，重置门：Γr⟨t⟩ = σ(W<sub>r</sub>[h⟨t−1⟩, x⟨t⟩] + b<sub>r</sub>)。它控制「算新内容时，旧状态哪些部分还值得参考」。</p>
+      <p>第二条，新内容：h̃⟨t⟩ = tanh(W<sub>h</sub>[Γr⟨t⟩ ∘ h⟨t−1⟩, x⟨t⟩] + b<sub>h</sub>)。注意 Γr 是在拼接<b>之前</b>乘到 h 上的——历史先被过滤，再参与计算。</p>
+      <p>第三条，更新门：Γu⟨t⟩ = σ(W<sub>u</sub>[h⟨t−1⟩, x⟨t⟩] + b<sub>u</sub>)。第四条，合成：</p>
+      <div class="box formula"><div class="box-title">ƒ GRU 的隐藏状态更新</div><p>h⟨t⟩ = (1 − Γu⟨t⟩) ∘ h⟨t−1⟩ + Γu⟨t⟩ ∘ h̃⟨t⟩</p><p>这行式子其实在说：<b>新状态是旧状态和新内容的一次加权平均，权重由 Γu 一个门决定，两边加起来正好是 1。</b>Γu≈0 就原地不动（记忆冻结），Γu≈1 就完全换成新内容（记忆重置）。因为 (1−Γu) 那一项是加法的、系数可以接近 1，梯度同样能沿着 h 直通回去——这就是 GRU 也能缓解梯度消失的原因。</p></div>
+      <div class="table-wrap"><table>
+        <tr><th>项目</th><th>LSTM</th><th>GRU</th></tr>
+        <tr><td>状态</td><td>h 和 c 两个</td><td>只有 h</td></tr>
+        <tr><td>门的数量</td><td>3（f、i、o）+ 1 个候选</td><td>2（r、u）+ 1 个候选</td></tr>
+        <tr><td>权重矩阵数</td><td>4 组</td><td>3 组</td></tr>
+        <tr><td>参数量比（同 d、D）</td><td>100%</td><td>约 75%</td></tr>
+        <tr><td>输出是否受门控</td><td>是（Γo 可屏蔽记忆）</td><td>否（记忆每次全暴露）</td></tr>
+      </table></div>
+      <div class="anno"><b>PPT 没写出来的</b>一个容易被考试抓住的对比：<b>LSTM 有输出门，GRU 没有。</b>这意味着 LSTM 可以把某条记忆藏起来不让人看见（P6 算例里第 2 维输出 0），而 GRU 的 h 既是记忆又是输出，藏不住。什么时候这个差别重要？当任务需要「先攒着、后爆发」——比如读到句尾才需要用到句首的主语、或者需要延迟输出（如对话中先听完再回应）——LSTM 更从容。反之，像短文本分类这种「读完立刻要结论」的任务，GRU 完全够用，还快 25%。另外记得：GRU 是 Cho 等人在 2014 年做机器翻译时提出的（正是第 12 讲的主角 seq2seq 论文），动机就是「LSTM 太贵，我要一个能塞进当时 GPU 的版本」。</div>
+      <p class="plain"><b>说白了</b>Γu 是一个滑动开关：往左拨保留旧记忆，往右拨换成新记忆，中间是混合。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">LSTM vs. GRU：默认选 LSTM，要快要省选 GRU</span>
+      <span class="smeta">原 PPT 第 11 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>没有谁绝对更好，只有一条 rule of thumb（经验法则）：LSTM 是稳妥的默认值，GRU 是省资源的替代。</p>
+      <p>页面给的判断标准有两条。选 LSTM：<b>依赖特别长</b>，或者<b>训练数据很多</b>。前一条好理解——LSTM 多一个 c 和输出门，理论上记忆管理更精细。后一条稍微反直觉：数据多的时候，LSTM 多出来的那 25% 参数不会过拟合，反而能学出更细的门控策略；数据少的时候，GRU 的归纳偏置（更简单）反而更抗过拟合。</p>
+      <p>选 GRU：<b>要速度快、参数少</b>。参数少 25% 意味着训练更快、显存更省、在边缘设备上更容易部署。很多工业场景（手机输入法、嵌入式语音唤醒）最后选的都是 GRU，不是因为效果更好，而是因为「效果差 0.3 个点、速度快 30%」这笔账划算。</p>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>常见问法：「LSTM 和 GRU 谁更好？」标准答案不是选边，而是分三层说：① 多数基准上两者差距在 1 个点以内，没有普适赢家（Jozefowicz 等人 2015 年扫了上万种门控变体，结论是「都能训好，没有哪个结构天生更优」）；② 工程上 LSTM 参数多、表达力略强、是稳妥默认；③ 约束条件下（延迟、显存、端侧）GRU 更实际。答出「取决于约束」比答出「LSTM 更好」得分高。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>页面说 "Researchers have proposed many gated RNN variants"，这句话背后是一场「架构搜索」的热潮：Peephole LSTM（让门能看到 c）、CIFG（couple input-forget，让 Γi=1−Γf，直接省掉一组参数）、SRU、QRNN、IndRNN……绝大多数都没能取代 LSTM/GRU。这段历史的教训对做业务的人特别有用：<b>绝大多数「新架构」的收益，小于「把数据清洗干净」的收益。</b>你在真实项目里不必追每个变体，先跑通 LSTM 基线，再决定要不要换。另外别忘了本页没提的第三条路：如果序列不长、或者你要的是「全局任意两点直接相连」，那答案根本不在 RNN 家族里——那是第 13 讲 Transformer 的地盘。</div>
+      <p class="plain"><b>说白了</b>拿不准就用 LSTM；资源紧张或者要上线到手机，就用 GRU。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">An Entity Recognition Problem：「Teddy bears」还是「Teddy Roosevelt」</span>
+      <span class="smeta">原 PPT 第 12 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这是本讲的转折点——从「怎么记」转向「信息该往哪个方向流」，用的例子是命名实体识别。</p>
+      <p>两句话，同一个词 "Teddy"：<i>"He said, 'Teddy bears are on sale!'"</i> 和 <i>"He said, 'Teddy Roosevelt was a great president!'"</i>。目标是判断每个词是不是人名的一部分。第一句的答案是全 0，第二句在 Teddy 和 Roosevelt 上是 1。</p>
+      <p>问题来了：模型处理到 "Teddy" 这个位置时，还没看到 "bears" 或 "Roosevelt"，它凭什么判断？<b>凭不了。</b>这就是这一页真正想让你看见的结构性缺陷——单向 RNN 在位置 t 的表示，只包含左边的内容。</p>
+      <p>页面最后一行说 "We have a binary classification objective at each time step"，也就是 T 个独立的二分类，每个位置一个 sigmoid 输出。这类任务叫 token classification（词级分类），是所有信息抽取任务的骨架。</p>
+      <div class="box formula"><div class="box-title">ƒ 每个时间步一个二分类</div><p>ŷ⟨t⟩ = σ(W<sub>y</sub> h⟨t⟩ + b<sub>y</sub>)，损失 L = −(1/T) Σ<sub>t</sub> [y⟨t⟩ log ŷ⟨t⟩ + (1−y⟨t⟩) log(1−ŷ⟨t⟩)]</p><p>这行式子其实在说：<b>序列分类 = 把每个位置当成一个独立的二分类样本，最后取平均。</b>每个位置的监督信号只来自该位置的标签，所以梯度会分别回传到各自的 h⟨t⟩——而 h⟨t⟩ 里能不能包含右边的信息，完全由网络结构决定。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>为什么用 NER 而不是别的例子？因为 NER 是「上下文决定标签」的最小案例，而且它有真实的商业价值：恒裕零售每天要读上千条财经新闻和研报，要自动抽出「公司名、人名、金额、日期、关键财务指标」——这正是 P17 要展开的。更妙的是，NER 的标签在文本里是<b>成段出现</b>的（"European Commission" 两个词都是 ORG），这引出 P18 的 BIO 编码。你可以把这一页当成一个「诊断题」：模型在 Teddy 上判断错，不是因为 LSTM 记性不好（右边的东西根本还没进来），而是因为信息流向被锁死了——所以解法不是换单元，是换方向。</div>
+      <p class="plain"><b>说白了</b>读到 "Teddy" 时还没读到 "Roosevelt"，你让模型怎么猜？它只能瞎猜。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Bidirectional RNNs：contextual representation 只含左边</span>
+      <span class="smeta">原 PPT 第 13 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给 h⟨t⟩ 一个正式名字——上下文表示（contextual representation），然后指出它先天只有半张脸。</p>
+      <p>页面那句话值得抄下来：<i>"This hidden state can be perceived as a representation of the word 'Teddy' in the context of this sentence (called a contextual representation)."</i> 关键词是 <b>contextual</b>：h⟨t⟩ 不是 "Teddy" 这个词本身的向量（那是 Embedding 给的、静态的），而是「Teddy 在这句话里的意思」。同一个词在不同句子里，h 不同。这是 RNN 相对词袋模型的根本优势。</p>
+      <p>但紧接着那句是暴击：<i>"But these contextual representations only contain information about the leftward context."</i> 箭头只往右指，所以 h⟨t⟩ 只见过 x⟨1⟩…x⟨t⟩。</p>
+      <p>用一句话检验你是否真懂：对第一句 "Teddy bears are on sale"，h 在 Teddy 位置上的向量里，"bears" 这个决定性证据<b>完全不存在</b>。无论你把 LSTM 训多久、加多少层，这个信息都进不来——因为它在时间上位于未来。</p>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>这就像你在考场上做阅读理解，但试卷是逐字从左边慢慢显示出来的。看到 "Teddy" 时你没法翻到右边看下一个词是什么。人类读句子其实也不是纯单向的——你会回看、会跳读、会先扫一眼整段。双向 RNN 就是把这个「先扫一眼」的动作做进了结构里。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「contextual representation」这个词是理解整个 NLP 演进史的钥匙。2013 年的 word2vec 给每个词一个固定向量（bank 在「银行」和「河岸」两个意思里是同一个向量）；2015 年的双向 LSTM 给每个词一个随句子变化的向量；2018 年的 ELMo 干脆把双向 LSTM 的每一层输出都拿出来加权；同年的 BERT 把双向改成了 Transformer 的双向。这条路线的终点是：<b>「词的意思」不是一个属性，而是一个函数——它是整句话的函数。</b>你今天用 ChatGPT 时感慨它「懂上下文」，源头就在这一页。</div>
+      <p class="plain"><b>说白了</b>h⟨t⟩ 是「读到这儿为止的理解」，所以它天然缺了后半句。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Bidirectional RNNs：两条相反方向的路，拼起来</span>
+      <span class="smeta">原 PPT 第 14 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>既然左边不够，那就再跑一个从右往左的 RNN，把两个 h 拼起来，一次拿全两边。</p>
+      <p>页面画了两个方向：底下是 Forward RNN（从左到右），上面是 Backward RNN（从右到左，输入是倒序的句子）。每个位置 t 于是得到两个表示：h→⟨t⟩（含左上下文）和 h←⟨t⟩（含右上下文）。把这两个向量<b>拼接</b>（concatenate）成 [h→⟨t⟩; h←⟨t⟩]，维度变成 2d，就同时包含了左右两侧。</p>
+      <p>关键细节，页面专门标了一句：<i>"Generally, these two RNNs have separate weights."</i> 两个方向的权重<b>不共享</b>——因为它们学的是不同的东西（一个学「往后预测」，一个学「往前回溯」）。所以参数量正好翻倍。</p>
+      <div class="box formula"><div class="box-title">ƒ 双向的拼接</div><p>h→⟨t⟩ = RNN<sub>fwd</sub>(x⟨1⟩…x⟨t⟩)，h←⟨t⟩ = RNN<sub>bwd</sub>(x⟨T⟩…x⟨t⟩)<br>h⟨t⟩ = [h→⟨t⟩ ; h←⟨t⟩] ∈ ℝ<sup>2d</sup>，ŷ⟨t⟩ = softmax(W<sub>y</sub> h⟨t⟩ + b<sub>y</sub>)</p><p>这行式子其实在说：<b>两个单向模型各看半张卷子，把答案并排放在一起交给分类器。</b>分类器看到的输入维度是 2d，权重矩阵相应变成 2d×K。</p></div>
+      <div class="box case"><div class="box-title">▣ 回到 Teddy</div><p>处理到 "Teddy" 时：h→ 里没有 "bears"，但 h← 是从句尾倒着读过来的，它已经读过了 "bears are on sale"。所以拼接后的 2d 向量里，"bears" 的信息就在场了。同理，第二句的 h← 见过 "Roosevelt was a great president"，模型立刻能分辨这是人名。同一个单元、同样的数据，只是多跑了一个反方向，问题就解决了。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>拼接不是唯一选择，还有求和、求平均、相乘（Keras 的 merge_mode 支持 concat/sum/mul/ave）。为什么默认用 concat？因为拼接<b>保留了两个方向各自的信息、不做任何混合</b>，让下游自己决定怎么用；而 sum 会立刻把两个向量搅在一起，容量更小（维度只有 d）、参数更少。实践中 99% 的情况用 concat。还有一个容易忽略的点：h← 在位置 t 是「从 T 读到 t」的结果，所以双向 RNN 必须先拿到<b>整句</b>才能算，这一点在 P15 会变成一个硬约束。</div>
+      <p class="plain"><b>说白了</b>一个从左读到右，一个从右读到左，两个人的笔记订在一起就是全文理解。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Bidirectional RNNs：什么时候不能用</span>
+      <span class="smeta">原 PPT 第 15 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>双向很强，但它有一个前提——你必须先拿到整条输入。这个前提直接排除了语言模型。</p>
+      <p>页面第二条说得很干脆：<i>"They are not applicable to language modeling, because in LM we only have leftward context available."</i> 训练语言模型时，你要预测下一个词；如果允许模型从右往左读，它就直接看到了答案——这是作弊，而且推理时根本没有右边的词给你读。</p>
+      <p>推而广之，三类场景不能用双向：① <b>自回归生成</b>（语言模型、机器翻译的 decoder、文本续写），因为未来还不存在；② <b>实时流式处理</b>（语音边说边转写、股票行情实时判断），因为你等不到整句；③ <b>在线预测的部署</b>，即使训练时能拿到全句，线上如果必须逐词到达就出结果，双向也用不了。</p>
+      <p>反过来说，只要你有整条输入，双向就几乎是免费的性能提升。页面的建议很实用：<i>"A bidirectional RNN with LSTM cells would be a reasonable first thing to try."</i>——拿到一个序列标注任务，第一版就上双向 LSTM，别犹豫。</p>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>「训练时用双向、推理时用单向」——这是很多人踩过的坑。如果你训练时用 BiLSTM 而线上只能拿到前缀，那么训练和推理的输入分布不一致，效果会崩。正确做法是：<b>要么训练推理都用单向，要么保证推理时也能拿到完整序列</b>（比如先收集整段文本再统一处理，而不是逐字流式）。这个「训练/推理一致性」的问题在第 12 讲还会以另一个名字出现：exposure bias。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 BERT 可以「双向」而 GPT 不行？因为 BERT 用的是「完形填空」目标（masked LM）：它挖掉一个词让模型猜，这时右边的词是可见的，训练和推理目标一致。GPT 用的是「预测下一个词」，未来必须遮住。所以「能不能双向」不是架构限制，而是<b>训练目标决定的</b>——这是第 14 讲的核心对比，你现在就可以先记住这个分类。另外，工业界的折中方案是「伪双向」或「分块双向」：把长文档切成有重叠的块，块内双向、块间单向，兼顾延迟与效果。</div>
+      <p class="plain"><b>说白了</b>能偷看答案的时候才用双向；要「边看边猜下一个词」的时候，只能单向。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">Implementing Bidirectional RNNs in Keras</span>
+      <span class="smeta">原 PPT 第 16 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一行 <b>Bidirectional(LSTM(units), merge_mode='concat')</b>，把两个方向的 RNN 包成一个层。</p>
+      <p>页面给的签名是 Bidirectional(layer, merge_mode='concat', ...)。它的用法是「包装器」：你把任何一个 RNN 层塞进去，它自动帮你建正向和反向两份，跑完再按 merge_mode 合并。代码里出现在 Sequential 的最后，后面接 Dense + softmax。</p>
+      <div class="box formula"><div class="box-title">ƒ 维度怎么变的</div><p>输入 (batch, T, D) → Bidirectional(LSTM(128), merge_mode='concat') → 输出 (batch, T, 256)；merge_mode='sum' 则输出 (batch, T, 128)。</p><p>这行式子其实在说：<b>concat 让维度翻倍，sum 保持原样。</b>所以你后面那层 Dense 的输入维度必须跟着改：concat 时是 2×units，sum 时是 units。忘了改，就是经典维度报错。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>两个高频坑：① 忘了 merge_mode 默认就是 'concat'，但下游 Dense 按 units 写，运行时 shape 不匹配；② 双向层默认 <b>return_sequences=False</b>，如果你要堆第二层或者做逐词分类，必须显式写 return_sequences=True，否则只拿到最后一个时间步的合并结果——做 NER 时表现为「整句只输出一个标签」。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>一个实现细节值得知道：反向那一半在底层是把输入序列 flip 过来、跑普通 RNN、再把输出 flip 回来。所以时间步的对齐是自动的，你不需要手动倒序。但这也意味着<b>反向 RNN 必须等整个序列到齐</b>——在 Keras 里如果你用 padding，反向层会先读到一堆 pad，这就是为什么 mask 很重要（Embedding(mask_zero=True)）。不 mask 的话，反向 RNN 的第一个输入全是 0，隐藏状态会被污染，短句效果明显变差。这一点 PPT 完全没提，但它是实践中 BiLSTM 效果不如预期的头号原因。</div>
+      <p class="plain"><b>说白了</b>Bidirectional 是个包装壳，套上去就自动多一个反向的副本，维度记得翻倍。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Problem Solving: Named Entity Recognition：两个问题</span>
+      <span class="smeta">原 PPT 第 17 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 NER 拆成两个业务问题——「是不是实体」和「是哪类实体」，拆法不同，模型设计就不同。</p>
+      <p>页面列出了关心的实体类型：公司名、人名、金额、关键财务数据、时间日期，以及 "More..."。这个清单本身就有信息量——它全是<b>结构化抽取</b>的目标。恒裕零售如果要把一篇财报新闻变成一张表（哪家公司、什么指标、多少钱、什么时候），需要的正是这几类。</p>
+      <p>然后是页面的核心：<b>Two questions to ask</b>。第一问「这个词是不是命名实体的一部分」，第二问「如果是，属于哪一类」。这两问对应两种建模选择：</p>
+      <div class="table-wrap"><table>
+        <tr><th>建模方式</th><th>输出</th><th>适用</th></tr>
+        <tr><td>每个类型一个二分类</td><td>K 个独立的 sigmoid</td><td>一个词可能同时属于多类（少见），或只关心某一类</td></tr>
+        <tr><td>多类单标签（softmax）</td><td>K+1 类上的一个分布</td><td>标准 NER，一个词只能有一个标签（含 O）</td></tr>
+      </table></div>
+      <div class="anno"><b>PPT 没写出来的</b>这两问看着像废话，其实决定了损失函数和评估指标。如果按「每个类型一个二分类」做，各类独立，用 binary cross-entropy，评估可以逐类算 P/R；如果按多类 softmax 做，用 categorical cross-entropy，评估通常算整体 micro-F1。更实际的一点：<b>这两个问题的难度完全不同。</b>「是不是实体」相对容易（看词形、看大小写、看前后缀），「是哪一类」难得多（"Apple" 是公司还是水果？要靠上下文）。所以有些系统分成两级：先做实体边界检测，再对实体片段做分类——这就是 P18 的 BIO 编码要解决的问题。</div>
+      <p class="plain"><b>说白了</b>先圈出哪些词是「专有名词块」，再给这个块贴标签。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Encoding Labels：BIO 标注法</span>
+      <span class="smeta">原 PPT 第 18 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>实体经常是多个词组成的（"European Commission"），所以标签不能只标「类型」，还要标「在片段里的位置」。</p>
+      <p>页面先给了类别：PER、ORG、LOC、MISC。然后给出 BIO 方案：<b>B</b> = 片段开头（beginning），<b>I</b> = 片段内部（inside），<b>O</b> = 不属于任何片段（outside）。三者组合出 B-ORG、I-ORG、B-MISC 这样的标签。</p>
+      <p>例子是 <i>"The European Commission disagreed with German advice"</i>，标注为 O / B-ORG / I-ORG / O / O / B-MISC / O。注意 "Commission" 是 I-ORG，因为它不是开头，只是延续；"German" 是 B-MISC（国籍/形容词类），不是 B-LOC——这里体现的是「同一个国家名，作地名是 LOC，作修饰语是 MISC」的细致区别。</p>
+      <div class="box formula"><div class="box-title">ƒ 标签集合的大小</div><p>标签数 = 1 + 2 × K（K 是实体类型数）。K=4 时是 9 类：O、B-PER、I-PER、B-ORG、I-ORG、B-LOC、I-LOC、B-MISC、I-MISC。</p><p>这行式子其实在说：<b>每多一种实体类型，标签就多两类，而 O 只有一个。</b>这就是为什么 NER 的输出层通常比「是不是实体」那类任务宽得多，也解释了 P17 里两种建模方式的差别。</p></div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>给一句话让你写 BIO 标签，是最典型的送分题也是最典型的丢分题。规则只有三条：① 片段第一个词是 B-类型；② 片段内其余词是 I-类型；③ 其余全是 O。特别注意：<b>I- 不能凭空出现</b>（前面必须有同类型的 B- 或 I-），单字实体就是 B-类型。如果给的是 BIOES 方案，还会多出 E（end）和 S（single）。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>BIO 的致命弱点：「两个同类型实体紧挨着」时无法区分。比如 "New York Boston" 如果两个都是 LOC，标注是 B-LOC I-LOC B-LOC，看上去还行；但 "New York, Boston" 去掉逗号就变成 B I B，模型得靠 B 来切分——能行但很脆。这就是 BIOES 出现的原因：用 E 明确标出结尾、S 标单字实体，边界信息更清楚。另一个实践要点：<b>O 类占绝大多数（通常 85% 以上）</b>，所以用 accuracy 评估会得到 90%+ 的假象——模型全猜 O 也有 85%。必须用 micro-F1 或按实体算 P/R，这是业务落地时最常被忽略的评估陷阱。</div>
+      <p class="plain"><b>说白了</b>B 是「开始」，I 是「还在里面」，O 是「跟实体无关」。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Multi-layer RNNs：往另一个方向变深</span>
+      <span class="smeta">原 PPT 第 19 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>RNN 沿时间已经「深」了；把多层 RNN 叠起来，是在特征维度上再深一层。</p>
+      <p>页面第一句很关键：<i>"RNNs are already 'deep' in one dimension (i.e., unroll over many time steps)."</i> 一个 T=100 的序列展开后是 100 层的前馈网络（权重共享）。所以在 RNN 里说「深层」，必须区分两个方向：<b>时间上的深</b>（unroll）和<b>层级上的深</b>（stack）。P19 讲的是后者。</p>
+      <p>为什么要叠？页面给的理由是表示层次：<i>"The lower RNNs compute lower-level features, while the higher RNNs compute higher-level features."</i> 这和第 6–7 讲全连接网络、第 8 讲卷积网络的逻辑完全一样——低层看局部模式（词形、词性），高层看语义角色（这是主语、这是否定、这是实体）。区别只在于：这里每一层还额外沿时间做信息整合。</p>
+      <p>页面括号里那句是最实用的提醒：<i>"High-performing RNNs are usually multi-layer (but aren't as deep as feed-forward networks)."</i> 典型配置是 2–4 层，很少超过 8 层（Google NMT 用了 8 层，但要配残差连接）。对比 ResNet 动辄 50–150 层，RNN 的深度受限于「时间反传本来就长」——层数一多，梯度要穿过的路径变成 T×L，更难训。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 RNN 不能像 CNN 那样堆到 100 层？三个原因叠加：① 每层都沿时间展开，计算图长度是 T×L，显存和反传成本爆炸；② 梯度要穿过 T×L 个非线性，即使有门控也会累积衰减；③ 没有残差连接的话，深层 RNN 几乎训不动——第 12 讲 P22 的 Google NMT 之所以能堆 8 层，靠的就是在层与层之间加残差（h<sup>[l]</sup> = h<sup>[l−1]</sup> + RNN(h<sup>[l−1]</sup>)）。这个「残差让深网络可训」的想法两年后被 ResNet 发扬光大，再后来变成 Transformer 里每个子层都带的那个加号。所以你看，<b>残差不是 CNN 的专利，它是深度网络的通用解法</b>。</div>
+      <p class="plain"><b>说白了</b>时间上已经很长了，再往上叠几层，让高层去理解「这段话在说什么」。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">Implementing Multi-layer RNNs in Keras：两种写法</span>
+      <span class="smeta">原 PPT 第 20 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>叠多层有两种写法——串三个 LSTM 层，或者用一个 RNN 层包三个 cell。</p>
+      <p>写法一（推荐）：在 Sequential 里连续放 LSTM，除了最后一层，<b>每层都要 return_sequences=True</b>。代码是 LSTM(units, True) → LSTM(units, True) → LSTM(units)。道理很直白：中间层要往下传整条序列，所以必须输出每一步；最后一层只需要给下游一个总结向量，所以只输出最后一步。</p>
+      <p>写法二：RNN([LSTMCell(units) for _ in range(3)])。用 tf.keras.layers.RNN 这个通用壳，把一个 cell 列表包起来，列表长度就是层数。这种写法更底层、更灵活（可以混搭不同类型的 cell），但可读性差，调试也麻烦。</p>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>写法一最常见的错误是<b>中间层忘了 return_sequences=True</b>。这时第一层只吐一个 (batch, units) 的向量，第二层 LSTM 收到的输入没有时间维，Keras 要么报 shape 错，要么把它当成 T=1 的序列——模型能跑，但「多层」等于白叠，而且效果常常比单层还差。看到「加层之后效果变差」，先查这个参数。</p></div>
+      <div class="box formula"><div class="box-title">ƒ 三层堆叠的参数量</div><p>每层参数量 = 4(units² + units×D<sub>in</sub> + units)。若 units=128、输入 100 维，第一层 4×(16384+12800+128)=117,248；第二、三层输入是 128 维，各 4×(16384+16384+128)=131,584。三层合计约 <b>380,416</b>。</p><p>这行式子其实在说：<b>层数翻倍，参数量基本线性增长（不是平方）</b>，因为每层内部的 units 没变。真正的成本在计算图长度和显存，不在参数。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>两种写法在数学上等价，但工程上有差别：写法一每层是独立的 Layer 对象，可以做逐层不同的配置（第一层用 GRU、第二层用 LSTM、第三层加 dropout）；写法二的 cell 列表共享同一个 RNN 壳，适合需要精细控制内部状态（比如手动传初始 state、做 scheduled sampling）的场景。还有一个实用技巧：多层 RNN 里给非最后一层加 <b>recurrent dropout</b>（对 h 做 dropout，而不是对输入做），这是唯一被证明对 RNN 有效且不破坏长期记忆的正则化方式——普通 dropout 加在时间维度上会破坏记忆。</div>
+      <p class="plain"><b>说白了</b>用 Sequential 串起来就行，唯一要记的是：中间层都要 return_sequences=True。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s11-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">Sequence Modeling Applications：四种输入输出形态</span>
+      <span class="smeta">原 PPT 第 21 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把所有序列任务按「输入几个、输出几个」分成四格，你就有了选择架构的地图。</p>
+      <p>页面用四张示意图列出：One to One、One to Many、Many to One、Many to Many，并配了四个例子——"Vanilla" neural network、Image Captioning、Sentiment Classification、Machine Translation、Video Classification。</p>
+      <div class="table-wrap"><table>
+        <tr><th>形态</th><th>输入 → 输出</th><th>例子</th><th>架构要点</th></tr>
+        <tr><td>One to One</td><td>一个 → 一个</td><td>普通前馈网络、图像分类</td><td>不需要 RNN</td></tr>
+        <tr><td>One to Many</td><td>一个 → 一串</td><td>图像描述（图 → "a cat riding on a skateboard"）</td><td>把输入当初始 h，逐词生成</td></tr>
+        <tr><td>Many to One</td><td>一串 → 一个</td><td>情感分类（整条评论 → 正/负）</td><td>只取最后一步 h</td></tr>
+        <tr><td>Many to Many</td><td>一串 → 一串</td><td>机器翻译、视频逐帧分类</td><td>等长用逐帧输出；不等长用 encoder-decoder</td></tr>
+      </table></div>
+      <div class="anno"><b>PPT 没写出来的</b>这张表里藏着一个重要的区分：<b>Many to Many 有两种</b>。等长的那种（视频分类：每帧一个标签）可以一个 RNN 逐帧输出；不等长的那种（翻译：5 个法语词 → 6 个英语词）就必须用 encoder-decoder，因为输入和输出的时间步对不上。第 12 讲整讲都在讲这个「不等长」的版本。另外注意 One to Many 的写法：图像编码器（CNN）的输出被当成 decoder 的<b>初始隐藏状态</b>，然后 decoder 从 &lt;start&gt; 开始逐词生成——这和 P12 里 NMT 的 decoder 初始化是同一个套路。所以你只要理解了「用一个向量去启动一个语言模型」，图像描述、翻译、对话、代码生成全是同一个模子。</div>
+      <p class="plain"><b>说白了</b>先数清你的输入有几个、输出有几个，答案就在这四格里。</p>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li><b>病根是连乘，不是容量。</b>梯度沿时间反传要穿过 ∏ diag(1−tanh²)·W<sub>hh</sub>，谱半径小于 1 时按 λ<sup>T</sup> 指数衰减。加宽隐藏层救不了，只能改结构。</li>
+      <li><b>LSTM 的药方是「加一条加法通道」。</b>c⟨t⟩ = Γf∘c⟨t−1⟩ + Γi∘c̃⟨t⟩，沿 c 的梯度是 diag(Γf)，没有矩阵乘、没有 tanh 导数，Γf≈1 时梯度原样传回。</li>
+      <li><b>三个门各管一件事。</b>Γf 管删（旧记忆留多少）、Γi 管写（新内容写多少）、Γo 管读（这一刻对外露多少）；h = Γo∘tanh(c)，c 只在内部流动、从不跨层。</li>
+      <li><b>GRU 少一个状态、少一组权重。</b>h⟨t⟩ = (1−Γu)∘h⟨t−1⟩ + Γu∘h̃⟨t⟩，没有输出门，参数约少 25%。要快要省用 GRU，依赖长、数据多、要「攒着后爆发」用 LSTM。</li>
+      <li><b>单向 RNN 只有左上下文。</b>「Teddy bears」和「Teddy Roosevelt」无法区分，这不是记性问题，是信息没进来——所以要双向：h⟨t⟩ = [h→⟨t⟩; h←⟨t⟩] ∈ ℝ<sup>2d</sup>，两个方向权重独立。</li>
+      <li><b>双向有硬前提：整条输入必须到手。</b>所以语言模型、自回归 decoder、实时流式都不能用；训练双向、推理单向是典型的一致性事故。</li>
+      <li><b>BIO 把「实体片段」编码成标签序列。</b>B 是开头、I 是内部、O 是无关，标签数 = 1 + 2K。O 类占 85% 以上，评估必须用 micro-F1，不能用 accuracy。</li>
+      <li><b>四格地图决定架构。</b>Many-to-Many 里「不等长」的那一格就是下一讲的 encoder-decoder。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch11">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>朴素 RNN 的有效记忆只有约 7 步，<b>最根本</b>的原因是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>隐藏状态维度太小，存不下更多信息</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>训练数据不够多，模型没见过长依赖</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>梯度沿时间反传要连乘雅可比矩阵，按指数衰减到可忽略</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>tanh 把所有的值都压到了 −1 到 1 之间</button>
+      <div class="explain"><b>C。</b>∂h⟨t⟩/∂h⟨k⟩ 是 (t−k) 个 diag(1−tanh²)·W<sub>hh</sub> 的连乘，谱半径小于 1 时按 λ<sup>t−k</sup> 衰减，远处的时间步对损失几乎没有贡献，因此学不到。A 是常见误解：加宽隐藏层不改变路径长度，7 步这个坎几乎不动。D 只说对了一半——tanh 饱和确实让导数变小，但它只是连乘里的一个因子。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q2</span>LSTM 中，<b>梯度能沿时间几乎无衰减地回传</b>，主要归功于哪一项？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>h⟨t⟩ = Γo ∘ tanh(c⟨t⟩) 中的 tanh 有界</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>c⟨t⟩ = Γf∘c⟨t−1⟩ + Γi∘c̃⟨t⟩ 中的加法路径，其导数为 diag(Γf)</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>三个门都用 sigmoid，输出范围是 0 到 1</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>遗忘门偏置被初始化为 1</button>
+      <div class="explain"><b>B。</b>沿 c 的雅可比是 diag(Γf)，没有 W<sub>hh</sub> 相乘、没有 tanh 导数项。Γf≈1 时梯度原封不动传回去（constant error carousel）。D 是工程技巧（让模型初期倾向保留），有帮助但不是机制本身；C 是门的形式而非梯度路径。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>已知 c⟨t−1⟩ = [0.6, −0.4]，Γf = [1.0, 0.0]，Γi = [0.5, 1.0]，c̃ = [−0.8, 0.2]，则 c⟨t⟩ 是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>[0.6, 0.2]</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>[0.2, −0.2]</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>[−0.4, 0.2]</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>[0.2, 0.2]</button>
+      <div class="explain"><b>D。</b>逐维算：第 1 维 1.0×0.6 + 0.5×(−0.8) = 0.6 − 0.4 = 0.2；第 2 维 0.0×(−0.4) + 1.0×0.2 = 0.2。所以 c⟨t⟩ = [0.2, 0.2]。这题的意义在第 2 维：Γf=0 把旧记忆彻底清空，只留新内容——「忘」和「写」是逐维独立的。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>某团队要在手机上做逐词情感标注，算力与延迟都很紧张。同为 128 维隐藏层时，选 GRU 而不是 LSTM 最直接的理由是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>GRU 只有两个门、三组权重，参数量约为 LSTM 的 75%，更快更省</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>GRU 能彻底消除梯度消失，LSTM 不能</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>GRU 支持双向，LSTM 只支持单向</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>GRU 的记忆永远不会被覆盖，所以更适合长文本</button>
+      <div class="explain"><b>A。</b>GRU 用 Γu 一个门同时控制保留与更新，省掉了 cell state 和输出门，同维度下参数量约为 LSTM 的 3/4。B 错：两者都只是缓解，不是消除；C 错：双向是包装方式，与单元类型无关；D 错：GRU 的 h 每步都会被 (1−Γu) 加权覆盖，而且它没有输出门，藏不住记忆。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>关于双向 RNN，下列哪项说法<b>正确</b>？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>正向和反向两个 RNN 必须共享权重，否则无法拼接</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>双向 RNN 可以直接用于训练语言模型，效果比单向更好</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它要求能访问整条输入序列，因此不适用于自回归生成与实时流式场景</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>拼接后维度不变，只是把两个方向的信息取平均</button>
+      <div class="explain"><b>C。</b>反向 RNN 要到序列末尾才开始算，所以必须拿到全句——预测下一个词时右边的词根本不存在，因而不能用于 LM。A 错：通常两个方向权重独立，共享并非必要；B 错：会让模型看到答案，属作弊；D 错：concat 会让维度变成 2d，取平均是 merge_mode='ave'，不是默认行为。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>句子 "The European Commission disagreed with German advice" 中，按 BIO 方案，<b>Commission</b> 与 <b>German</b> 的标签分别是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>B-ORG 与 I-MISC</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>I-ORG 与 B-MISC</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>B-ORG 与 B-LOC</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>I-ORG 与 B-LOC</button>
+      <div class="explain"><b>B。</b>"European Commission" 是一个 ORG 片段，European 是开头记 B-ORG，Commission 在片段内部记 I-ORG。German 单独构成一个 MISC 片段（这里作修饰语「德国的」，不是地名本身），所以是 B-MISC。这题考两件事：I- 只能跟在同类型 B-/I- 之后；同一个词作地名和作修饰语，类型不同。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>你在 Keras 里把单层 BiLSTM 改成「BiLSTM → LSTM → Dense」，结果验证集效果反而变差、训练也变慢。最该先检查的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>是否把 merge_mode 改成了 'sum'</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>是否给 Dense 加了 activation='softmax'</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>是否把学习率调得太小</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>中间层的 Bidirectional/LSTM 是否漏了 return_sequences=True</button>
+      <div class="explain"><b>D。</b>中间层如果漏了 return_sequences=True，它只输出最后一个时间步的向量，上层收到的「序列」长度为 1——等于把多层退化成一个池化向量，既丢掉时序信息又白付了计算成本，效果自然变差。判断方法：打印每层 output_shape，正常应是 (None, T, 2×units)。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch12" data-title="12 · 机器翻译、Seq2Seq 与注意力">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 12 · 原 PPT 共 22 页</div>
+    <h2>机器翻译、Seq2Seq 与注意力<span class="en">Machine Translation, Seq2Seq Models &amp; Attention</span></h2>
+    <p class="ch-lead">上一讲结束在「一串进、一串出，而且长度不等」那一格。这一讲就把它填满：用一个 RNN 把源句压成一个向量，用另一个 RNN 把向量还原成目标句——然后你会发现这个「压成一个向量」的设计有多脆弱，以及注意力是怎么把它救回来的。</p>
+  </div>
+
+  <div class="slide" id="s12-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">封面：Machine Translation, Seq2seq Models, &amp; Attention Mechanism</span>
+      <span class="smeta">原 PPT 第 1 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三个关键词是一条因果链——机器翻译提出需求，seq2seq 给出方案，注意力修补方案的漏洞。</p>
+      <p>先是需求：把一句话从一种语言变成另一种语言。这看似是个语言学问题，其实是个「序列到序列、且长度不等」的建模问题。然后方案：两个 RNN，一个读、一个写。最后修补：一个固定长度的向量装不下整句话，于是让解码器每一步都回头看一眼原文。</p>
+      <p>为什么这门课要用一整讲讲翻译？因为在 2014–2017 年，机器翻译就是 NLP 的「试金石」：任何新架构都要先在 WMT 翻译任务上证明自己，才有资格谈别的。注意力机制就是在翻译任务上被发明、被验证、然后才扩散到一切序列任务的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一讲其实埋了两个「后来的历史」。第一，注意力一旦被发明，人们很快发现：既然解码器每步都能直接看编码器的每个位置，那<b>编码器为什么还要是 RNN？</b>把 RNN 去掉，只留注意力，就是第 13 讲的 Transformer。第二，seq2seq 的「一个模型做整个翻译」这个范式，取代了之前统计机器翻译（SMT）里「分词 + 对齐 + 调序 + 语言模型」的一长串手工流水线——这是深度学习第一次在工业级 NLP 产品上完胜传统方法。你今天用 Google 翻译、DeepL、或者微信的翻译按钮，血统都在这一讲里。</div>
+      <p class="plain"><b>说白了</b>先有「把一句变另一句」的需求，再有「读—写」两段式，最后给「写」的那一半配一副能回看的眼睛。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Motivation from Machine Translation：两个 RNN，各管一句</span>
+      <span class="smeta">原 PPT 第 2 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>seq2seq 的定义只有一句——<b>两个独立的 RNN，一个处理源语言，一个处理目标语言。</b></p>
+      <p>页面先定义术语：源语言（source language，比如法语）和目标语言（target language，比如英语）。例子是 <i>"Jane visite l'Afrique en septembre"</i> → <i>"Jane is visiting Africa in September"</i>。注意这句话的几个特点，它们都是后面要用的伏笔：长度不同（5 个词 → 6 个词，因为法语 "visite" 要译成 "is visiting" 两个词）；语序不同（"l'Afrique" 在动词后，英语里 Africa 也在后，但 "en septembre" 的位置在英语里被挪到了句尾）；还有形态变化（法语动词变位 → 英语的进行时）。</p>
+      <p>页面强调 "It consists of <b>two separate RNNs</b>"——两个<b>独立</b>的 RNN。不是同一个 RNN 跑两遍，权重不共享。这一点常被误解为「参数浪费」，其实是必要的：源语言和目标语言的词表、语法、统计规律都不同，硬共享权重会互相干扰。</p>
+      <div class="box formula"><div class="box-title">ƒ 参数量的直观估计</div><p>编码器 + 解码器各一个 LSTM（hidden=512，词表 3 万，词向量 512 维），参数量约为 2 × [4×(512² + 512×512 + 512) + 30000×512] ≈ 2 × (2.1M + 15.4M) ≈ <b>35M</b>。</p><p>这行式子其实在说：<b>词表（Embedding）占了八成以上的参数</b>，循环部分反而很小。所以翻译模型的「大」，主要大在词表上；这也是为什么小语种模型的瓶颈常常是数据覆盖，而不是模型容量。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「第一个神经网络翻译架构」这句话有确切的出处：2014 年有两篇几乎同时的论文——Sutskever 等人的《Sequence to Sequence Learning with Neural Networks》和 Cho 等人的《Learning Phrase Representations using RNN Encoder–Decoder》。前者用 4 层 LSTM，后者用 GRU（对，GRU 就是在这篇里提出的，所以第 11 讲的 GRU 和这一讲的 seq2seq 是同一年、同一批人）。为什么两个独立 RNN 能 work？因为「翻译」被重新定义成了一个条件语言模型：<b>不是「对齐 + 替换」，而是「在给定源句的条件下，逐词生成目标句」。</b>这个重新定义是整件事的关键——一旦翻译变成「生成」，前面所有语言模型的技术就都能用上了。</div>
+      <p class="plain"><b>说白了</b>一个 RNN 把法语读成一段「意思」，另一个 RNN 从这段「意思」里往外写英语。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Neural MT：编码器读出 encoding，解码器据此生成</span>
+      <span class="smeta">原 PPT 第 3 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这是本讲的结构图——编码器跑完整个源句，把最后一个隐藏状态交给解码器当起点；解码器从 &lt;start&gt; 开始，一个词一个词往外吐，直到吐出 &lt;end&gt;。</p>
+      <p>页面三行批注就是全部机制：① "Encoder RNN produces an encoding of the source sentence"——编码器读完 "Jane visite l'Afrique en septembre"，最后那个 h 就是整句的编码；② "Provide initial hidden state for Decoder"——把这个 h 当作解码器的 h⟨0⟩/s⟨0⟩；③ "Decoder RNN is a Language Model that generates target sentence, conditioned on encoding"——解码器本质上是一个<b>以编码为条件的语言模型</b>，它每一步都在做「给定前文和源句编码，下一个词是什么」。</p>
+      <div class="box formula"><div class="box-title">ƒ 两个 RNN 的接口</div><p>编码：h⟨t⟩ = LSTM<sub>enc</sub>(x⟨t⟩, h⟨t−1⟩)，取 c = h⟨T<sub>x</sub>⟩<br>解码：s⟨0⟩ = c，s⟨t⟩ = LSTM<sub>dec</sub>(y⟨t−1⟩, s⟨t−1⟩)，P(y⟨t⟩ | y⟨&lt;t⟩, x) = softmax(W<sub>o</sub> s⟨t⟩ + b<sub>o</sub>)</p><p>这行式子其实在说：<b>整个源句被压成一个向量 c，然后 c 成了目标语言语言模型的「第一口气」。</b>注意解码器的输入是<b>上一个生成的词</b> y⟨t−1⟩，不是源句——源句的信息只能通过 s⟨0⟩=c 这一个向量漏进来。这个「只通过一个向量」就是 P9 要批的瓶颈。</p></div>
+      <div class="box case"><div class="box-title">▣ 一步步走一遍</div><p>s⟨0⟩ = c（来自编码器）→ 输入 &lt;start&gt; → 输出 "Jane" → 把 "Jane" 当下一步输入 → 输出 "is" → 输入 "is" → 输出 "visiting" → … → 输出 "September" → 输入 "September" → 输出 &lt;end&gt; → 停。</p><p>注意两件事：<b>生成是自回归的</b>（上一步的输出是下一步的输入），所以这串运算<b>没法并行</b>；<b>停止条件是模型自己吐出 &lt;end&gt;</b>，不是数到第几个词——这就是为什么需要 &lt;end&gt; 这个特殊符号。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「&lt;start&gt; 和 &lt;end&gt; 是谁发明的」不重要，重要的是它们解决什么问题：&lt;start&gt; 给了解码器一个「开始写」的信号，否则第一步没有输入；&lt;end&gt; 给了模型「说完了」的表达能力，否则它只能固定输出长度。这两个符号是<b>把「变长输出」这件事塞进「定长计算图」</b>的标准技巧，今天所有 LLM 的 EOS token 都是它的后代。再补一个工程现实：&lt;end&gt; 也可能永远不出现（模型卡在循环里输出同一个词），所以实现上一定有 max_length 兜底，这就是你调 API 时那个 max_tokens 参数的祖先。</div>
+      <p class="plain"><b>说白了</b>编码器把整句法语读成「一个想法」，解码器拿着这个想法，从 &lt;start&gt; 一路写到 &lt;end&gt;。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Training：teacher forcing 与逐步交叉熵</span>
+      <span class="smeta">原 PPT 第 4 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>训练时不要用模型自己的输出当下一步输入，而是直接喂标准答案——这叫 teacher forcing，是本页唯一的新概念。</p>
+      <p>看页面那条输入链：解码器的输入是 "&lt;start&gt; Jane is visiting Africa in September"，而它要预测的是 "Jane is visiting Africa in September &lt;end&gt;"。同一个句子，错开一格。这就是 P6 要展开的「输入序列 / 标签序列」。为什么错开？因为语言模型的训练目标是「看到前 t−1 个词，预测第 t 个词」，所以第 t 步的输入必须是标准答案的前 t 个词，而不能是模型自己刚猜的词。</p>
+      <div class="box formula"><div class="box-title">ƒ 损失：逐步交叉熵再平均</div><p>J⟨t⟩ = −log P(y⟨t⟩ | y⟨&lt;t⟩, x)，J = (1/T) Σ<sub>t=1…T</sub> J⟨t⟩</p><p>这行式子其实在说：<b>把每个位置的「正确答案的概率取负对数」，再对长度取平均。</b>如果模型给正确词 0.9 的概率，这一步损失 0.105；只给 0.1，损失 2.303——差 22 倍，所以梯度会狠狠惩罚「错得离谱」的那些步。对 T 取平均而不是取和，是为了让不同长度的句子损失量级一致，否则长句会主导梯度。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>不要把「平均」和「求和」混为一谈：取和后除以 T 是平均；如果整个 batch 里句子长短不一，还要再按 token 总数加权（而不是按句子数平均），否则短句会被过度加权。这是实现层面最常见的 silent bug——loss 曲线看着正常，BLEU 就是上不去。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>teacher forcing 让训练又快又稳（每步输入都是真实分布，梯度方向清晰），但埋了一个著名隐患：<b>exposure bias（曝光偏差）</b>。训练时模型从没见过自己的错误，推理时它一旦走错一步，就会进入一个训练中从未出现的状态，然后错上加错。缓解手段有三种：① scheduled sampling——训练后期逐渐用模型自己的输出替换标准答案；② beam search——推理时不贪心，保留多条候选，降低单步错误的影响；③ 直接换架构（Transformer 也有这个问题，靠大规模预训练缓解）。这个概念在第 12 讲和第 15 讲都会反复出现，属于「理解了就能解释一半生成模型毛病」的核心概念。</div>
+      <p class="plain"><b>说白了</b>老师手把手喂标准答案，学生学得快；但考试时没人喂，一错就崩——这就是 exposure bias。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Tokenization：先决定「一个词」是什么</span>
+      <span class="smeta">原 PPT 第 5 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>模型不认识字符串，只认识整数 ID；把句子切成 token 并建词表，是整条流水线的第 0 步，也是最多坑的一步。</p>
+      <p>页面给了三组中英对照：<i>"Is it yours?"</i> ↔ <i>这是你的吗？</i>、<i>"He called me a cab."</i> ↔ <i>他替我叫了一部計程車。</i>、<i>"Take a book and read it!"</i> ↔ <i>拿本书读！</i>。中文被切成了单字（这 / 是 / 你 / 的 / 吗 / ？），英文按词切。这个差别不是随意的：中文没有空格，词的边界本身就有歧义，所以早期系统干脆按字切。</p>
+      <p>页面明确要求：<b>源语言建一个词表，目标语言建另一个词表</b>，并且 "Tokenizers could be different for different languages"。还要给每条目标序列加两个特殊 token——&lt;s&gt; 和 &lt;e&gt;（就是 P3 的 &lt;start&gt;/&lt;end&gt;）。</p>
+      <div class="box formula"><div class="box-title">ƒ 词表大小决定 Embedding 参数量</div><p>Embedding 参数 = V × d。V=30000、d=512 时是 1,536 万；若改成按字切、V=8000，则只有 410 万。</p><p>这行式子其实在说：<b>词表每翻一倍，第一层参数就翻一倍。</b>这就是为什么大模型的词表设计（3 万、5 万、10 万）是一个需要认真权衡的决定：词表大 → 每词更短、序列更短；词表小 → 参数省，但 OOV（未登录词）多、序列长。</p></div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>「中文为什么常按字切而英文按词切？」答：中文无空格、分词本身有歧义（"研究生命起源" 可切成「研究生/命/起源」），按字切可以回避分词错误，代价是序列变长、每个 token 信息量低。现代方案是<b>子词（subword / BPE）</b>：在高频整词和单字之间自动找折中，中英文都能用同一套算法，这也是 GPT/Llama 的实际做法（页面上那个 tiktokenizer 链接就是让你去看这个）。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>Tokenization 是「看起来最无关紧要、实际上最容易毁掉项目」的一环。三个真实教训：① <b>训练和推理必须用同一个 tokenizer</b>，换 tokenizer 等于换了整个词表，模型立刻失效；② 中英文混排、全角半角、emoji 都会影响切分结果，脏数据清洗时必须统一；③ 序列长度的成本直接由 tokenizer 决定——同一段中文用字级切是 1 个 token/字，用 BPE 可能 1.5 个 token/词，上下文窗口的「有效长度」因此差很多。页面那句 "Tokenizers used for LLMs could be far more complicated than this" 是实话：GPT-2 的 BPE 有 5 万多个 token，还专门处理了空格前缀。</div>
+      <p class="plain"><b>说白了</b>先商量好「什么算一个词」，再谈模型；这个词表定错了，后面全白搭。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Input &amp; Label Sequences：错开一格 + 补零</span>
+      <span class="smeta">原 PPT 第 6 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 teacher forcing 落成数据表——解码器的输入序列和标签序列是同一句话错开一位，短句用空串补齐。</p>
+      <p>页面那张表有三行样本，每行左边是解码器输入、右边是标签：输入 "&lt;s&gt; 这 是 你 的 吗 ？"，标签 "这 是 你 的 吗 ？ &lt;e&gt;"；输入 "&lt;s&gt; 他 替 我 叫 了 一 部 計 程 車 。"，标签 "他 替 我 叫 了 一 部 計 程 車 。 &lt;e&gt;"；依此类推。右边那些 '' 是 padding（补零），因为一个 batch 里句子长度不同，必须补齐成同一个矩形张量。</p>
+      <div class="table-wrap"><table>
+        <tr><th>解码器输入（input seq）</th><th>解码器标签（label seq）</th></tr>
+        <tr><td>&lt;s&gt; 这 是 你 的 吗 ？</td><td>这 是 你 的 吗 ？ &lt;e&gt;</td></tr>
+        <tr><td>&lt;s&gt; 拿 本 书 读 ！</td><td>拿 本 书 读 ！ &lt;e&gt;</td></tr>
+        <tr><td>&lt;s&gt; 他 替 我 叫 了 一 部 計 程 車 。</td><td>他 替 我 叫 了 一 部 計 程 車 。 &lt;e&gt;</td></tr>
+      </table></div>
+      <p>一句话总结这张表：<b>标签 = 输入左移一位</b>，所以「第 t 步看到的输入是前 t−1 个正确词，要预测的是第 t 个正确词」。这正是 P4 那条链的数据版本。</p>
+      <div class="box formula"><div class="box-title">ƒ 为什么是「左移一位」</div><p>输入位置 t 放 y⟨t−1⟩，标签位置 t 放 y⟨t⟩。于是 softmax(W s⟨t⟩) 的目标就是 y⟨t⟩。</p><p>这行式子其实在说：<b>模型每一步都在做同一件事——看前文，猜下一个。</b>错位只是让「前文」和「答案」在同一行对齐，好让张量运算一次性算完整个序列。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>padding 看起来无害，其实必须配 mask，否则会污染结果：① 编码器端的 pad 会让双向 RNN 的反向部分一开始就读到一串 0（第 11 讲 P16 提过）；② 损失端如果对 pad 位置也算交叉熵，模型会被训练成「在 pad 上预测 pad」，白占容量还拉低梯度质量。标准做法是 loss 里乘一个 mask（pad 位置权重 0），Keras 里可以给 Embedding 加 mask_zero=True，或手写 sample_weight。判断有没有踩坑的土办法：把 batch size 改成 1（无 padding）再训一次，如果指标明显变化，就是 mask 出问题了。</div>
+      <p class="plain"><b>说白了</b>输入是「前 n−1 个词」，标签是「后 n−1 个词」，中间差一格；不够长的用 0 补齐，但算损失时要记得把 0 屏蔽掉。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Seq2seq is versatile：一切都是 encoder-decoder</span>
+      <span class="smeta">原 PPT 第 7 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把「两个 RNN」抽象成「编码器 + 解码器」这个模式，你会发现它能套住一大半 NLP 任务。</p>
+      <p>页面给的定义很干净：一个网络吃输入、产出神经表示（neural representation）；另一个网络基于这个表示产出输出；如果输入输出都是序列，就叫 seq2seq。然后列了四个例子：摘要（长文 → 短文）、对话（前几轮话 → 下一句）、句法分析（文本 → 括号序列）、代码生成（自然语言 → Python）。</p>
+      <div class="table-wrap"><table>
+        <tr><th>任务</th><th>编码器吃</th><th>解码器吐</th><th>商业场景</th></tr>
+        <tr><td>摘要</td><td>一篇长文</td><td>三行要点</td><td>研报速读、客服工单归纳</td></tr>
+        <tr><td>对话</td><td>上下文若干轮</td><td>一句回复</td><td>智能客服、销售外呼</td></tr>
+        <tr><td>句法分析</td><td>句子</td><td>线性化的语法树</td><td>合规审查、合同条款抽取</td></tr>
+        <tr><td>代码生成</td><td>需求描述</td><td>可执行代码</td><td>低代码平台、报表自动化</td></tr>
+      </table></div>
+      <div class="anno"><b>PPT 没写出来的</b>这个抽象最大的价值在于「<b>它把任务差异全部推到了数据上</b>」。你不需要为摘要设计一套特征、为对话设计另一套——同一套代码，换训练数据就行。这就是为什么 2016 年之后 NLP 的工程范式从「一个任务一套流水线」变成了「一个框架，多个数据集」。再往远看一步：今天的「给大模型一个 prompt，它输出答案」，本质也是 encoder-decoder——只不过编码器不再压成一个向量，而是把整段 prompt 留在上下文里，解码器用注意力随时回看（这就是 P12 之后的内容，也是第 13 讲 Transformer 的核心）。所以你可以说：<b>2024 年的 LLM，是 2014 年 seq2seq 的直系后代</b>。</div>
+      <p class="plain"><b>说白了</b>只要是「读一段、写一段」，不管是翻译、摘要还是写代码，都是同一个模子。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">NMT Success：两年从边缘研究变成行业标准（以及怎么衡量「好」）</span>
+      <span class="smeta">原 PPT 第 8 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一条时间线——2014 年第一篇 seq2seq 论文，2016 年 Google 翻译全面切换，2018 年所有大厂都在用。但「切换」要有依据，依据就是 BLEU。</p>
+      <p>页面写得很干脆：2014 年还在边缘（fringe research attempt），2016 年成了主流（leading standard method），Google Translate 从统计机器翻译（SMT）切到神经机器翻译（NMT），到 2018 年 Bing、百度、Facebook、腾讯全部跟上。最后一句 "Researchers have found many, many improvements" 留了伏笔——注意力就是其中最重要的一个。</p>
+      <p>但这里有个 PPT 没回答的问题：<b>凭什么说新的更好？</b>翻译没有唯一答案（"It's raining cats and dogs" 译成「下着倾盆大雨」和「雨下得很大」都对），不能用准确率。工业界的答案是 BLEU——一个基于 n-gram 重合度的自动指标。</p>
+      <div class="box formula"><div class="box-title">ƒ BLEU：n-gram 精确率 × 长度惩罚</div><p>p<sub>n</sub> = （候选译文中与参考译文匹配的 n-gram 数，且每个 n-gram 的计数按参考中的出现次数封顶）/（候选译文的 n-gram 总数）</p><p>BLEU = BP × exp( Σ<sub>n=1…N</sub> w<sub>n</sub> · log p<sub>n</sub> )，其中 BP = min(1, exp(1 − r/c))，N 通常取 4，w<sub>n</sub> 通常都是 1/4。</p><p>这行式子其实在说：<b>BLEU 是「你写出的片段有多少在标准答案里出现过」的几何平均，再乘一个「你写得太短就扣分」的惩罚。</b>exp(Σ w log p) 就是几何平均，用 log 是为了让 p<sub>n</sub>=0 时整个分数直接归零——四个阶里有一个完全对不上，就不算好翻译。</p></div>
+      <div class="box case"><div class="box-title">▣ 算三个例子</div><p><b>① 刷分作弊：</b>候选 "the the the the the the"，参考 "the cat is on the mat"。不封顶的话 p₁=6/6=1，但封顶后 "the" 只算 2 次，p₁=2/6≈0.33；二阶 "the the" 参考里没有，p₂=0。BLEU-4 = 0。<b>封顶就是为了防这种刷分。</b></p><p><b>② 词序全乱：</b>候选 "September Africa in visiting is Jane"，参考 "Jane is visiting Africa in September"。6 个词全在参考里，p₁=1；但二阶只有 "Africa in" 这一对碰巧对上，p₂=1/5；三阶四阶全为 0 → BLEU-4 = 0。<b>词袋式的重合率高不代表翻译对。</b></p><p><b>③ 长度惩罚：</b>候选 "Jane is visiting Africa"（4 词），参考 6 词。p₁=1、p₂=1，但 c=4 &lt; r=6，BP = exp(1 − 6/4) = e<sup>−0.5</sup> ≈ <b>0.607</b>，所以 BLEU-2 ≈ 0.607 而不是 1。<b>少写词 = 少犯错，所以必须罚短。</b></p></div>
+      <div class="anno"><b>PPT 没写出来的</b>BLEU 的分数怎么读：0–100，30 左右大概是「能看懂但明显是机器译的」，40 以上在句子级别已接近人工，50+ 属于同一段文本的两个人工译本之间的差异。但 BLEU 有一串硬伤，考试和实务都要知道：① <b>只看字面重合</b>，同义词、语序变换、代词替换全算错（"car" vs "automobile" 一分不给）；② <b>对分词极度敏感</b>，中文按字切和按词切算出来的 BLEU 差好几个点，跨论文比较几乎无意义；③ <b>句子级不可靠</b>，短句的 p₃、p₄ 经常为 0，所以 BLEU 只在语料级有意义；④ 它奖励「保守直译」，会低估敢于调序的译文。所以今天的研究早就转向了 COMET、BERTScore 这类基于语义嵌入的指标——它们判断的是「意思对不对」而不是「字重不重」。但在 2016 年，正是 BLEU 让 Google 敢下「切换」这个决定：在 WMT 英德、英法上，NMT 的 BLEU 比 SMT 高出好几个点，而且句子越读越顺。<b>指标不一定完美，但没有指标就没有工程决策。</b></div>
+      <p class="plain"><b>说白了</b>BLEU 就是「你的译文有多少片段跟标准答案撞上了」，撞得多、长度又够，分就高。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Encoding Bottleneck：整句压成一个向量</span>
+      <span class="smeta">原 PPT 第 9 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P3 的接口放大看——解码器的起点 s⟨0⟩ 和上下文 c 都来自编码器最后那一个 h，这就是「瓶颈」。</p>
+      <p>页面画的是：编码器读完 "Jane visite l'Afrique en septembre"，最后得到一个 "Encoding of the source sentence"，然后 "From final encoder state predict: ① Initial decoder state s⟨0⟩ ② Context vector c"。括号里写 "(often c = h⟨T⟩)"——实践中常常直接令 c 等于编码器最后一个隐藏状态。</p>
+      <div class="box formula"><div class="box-title">ƒ 瓶颈的数学形态</div><p>s⟨0⟩ = tanh(W<sub>s</sub> h⟨T<sub>x</sub>⟩ + b<sub>s</sub>)，c = h⟨T<sub>x</sub>⟩ ∈ ℝ<sup>d</sup></p><p>这行式子其实在说：<b>不管你源句有 5 个词还是 50 个词，最后交给解码器的永远只有 d 维。</b>d 通常是 256、512 或者 1024——一个固定的数字，与句子长度无关。这就是瓶颈的确切含义：<b>信息通道的宽度是常数，而信息量随长度线性增长。</b></p></div>
+      <div class="box case"><div class="box-title">▣ 算一下每个词能分到多少维</div><p>d=512，源句 10 个词 → 每词平均 51 维；源句 50 个词 → 每词只剩 10 维；源句 200 个词 → 2.5 维。<b>句子越长，每个词分到的「带宽」越少</b>，细节必然丢失。</p><p>这不是比喻，是可以观察到的现象：Cho 等人在提出 GRU 的那篇论文里就报告过，普通 encoder-decoder 的 BLEU 随句子变长而急剧下降，而人翻译时长度增加几乎不掉分。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>为什么不能让 d 变大来解决？因为 d 变大意味着解码器每一步都要多算，而瓶颈的本质不是「绝对容量」而是「相对容量 vs 长度」。更关键的是：<b>编码器被迫做一件很别扭的事——把「第 3 个词是什么」和「第 7 个词是什么」这类顺序信息，全部塞进同一组数字里</b>，而解码器还要按正确顺序取出来。这就像让人听完一段 60 秒的话，只准用一个 512 维的向量复述，不许做笔记。人做不到，模型也做不到——除非允许它「回头看笔记」。这就是注意力。</div>
+      <p class="plain"><b>说白了</b>整句话只能留一个 512 维的便条，句子一长，便条上写不下。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Encoding Bottleneck：需要装下源句的「全部信息」</span>
+      <span class="smeta">原 PPT 第 10 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P9 的图补全——编码器的输出要同时决定「从哪开始写」和「写什么」，两个任务挤在一个向量上。</p>
+      <p>页面把整个解码过程铺开了：从 s⟨0⟩ 和 c 出发，依次生成 "Jane"、"is"、"visiting"、"Africa"、"in"、"September"、"&lt;end&gt;"。而左边那个 c 的框上写着 "Needs to capture all information about the source"（需要捕获源句的全部信息），旁边红字：<i>"Information bottleneck!"</i>。</p>
+      <p>这句话的分量在于「全部」二字。翻译要求的是<b>信息保全</b>：人名不能丢、否定不能漏、时态要对应、数字要一字不差。但瓶颈只给了一个向量，而且<b>这个向量还要同时承担两件事</b>——既当解码器的初始状态（决定「从哪种语气、哪个话题开始」），又当整句的信息源（决定「每个词该译成什么」）。两种用途抢同一块空间，必然互相妥协。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页其实在暗示一个更深的诊断：<b>单向量瓶颈会把「记忆」和「控制」混在一起。</b>理想情况下，解码器需要的是两样东西：一个「我现在该写第几个词」的进度信号，和一个「源句第 3 个词是 l'Afrique」的内容查询。前者是控制，后者是检索。而 seq2seq 把它们压成了一个 c，于是模型只能学一个折中的编码——这正是注意力要拆开的东西：c 不再固定，而是<b>每一步重新算一次</b>（P13 的 c⟨t'⟩），控制交给解码器自己的 s⟨t'⟩，检索交给注意力分布 α。这个「记忆与控制分离」的视角，比单纯说「向量不够大」更能解释注意力的威力。</div>
+      <p class="plain"><b>说白了</b>一个向量既要当「开场白」又要当「全部剧本」，它只能敷衍。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Encoding Bottleneck：问题一句话说完</span>
+      <span class="smeta">原 PPT 第 11 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>只有一行字——"Input sequence bottlenecked through a fixed-sized vector"，把问题钉死在「固定尺寸」上。</p>
+      <p>这页是典型的过渡页，字少，但值得停下来想清楚「固定尺寸」这四个字为什么致命。它意味着三件事：① <b>容量与长度脱钩</b>：10 个词的句子和 100 个词的句子，得到的表示一样大；② <b>信息不可寻址</b>：解码器拿到的是一个混合向量，它没法说「我要第 7 个词的信息」，只能整体解码；③ <b>梯度路径长</b>：源句第一个词的信息要穿过整个编码器才能到达 c，再穿过解码器——又是第 11 讲那个连乘问题。</p>
+      <p>所以注意力的思路不是「把向量做大」，而是「<b>取消这个向量</b>」：让解码器每一步都能直接访问编码器的<b>所有</b>隐藏状态 h⟨1⟩…h⟨T⟩，按需取用。这一句话就是接下来 10 页的全部内容。</p>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>口译员听一段话再翻，靠的不是「记住一个摘要」，而是「记住原话的每一句，翻到哪儿就看哪儿」。前者是 seq2seq，后者是 attention。人的工作记忆确实是有限的，但人可以「回看笔记」——注意力就是模型版的回看笔记。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「固定尺寸」这个批评有多严重，可以用一个反例体会：假如源句是「张三于 2023 年 5 月 1 日向李四借款 100 万元，年利率 4.5%，2024 年 4 月 30 日到期」——里面 4 个数字、2 个人名、3 个日期，全都必须准确。让一个 512 维向量同时编码这些实体和它们的语法关系，还要保证解码器按正确顺序取出，几乎不可能。这不是「模型不够大」的问题，是「接口设计错了」。所以注意力在 2015 年一出现就被全行业采纳——它修的不是精度，是<b>接口</b>。</div>
+      <p class="plain"><b>说白了</b>问题不在「向量太小」，在「只准用一个向量」。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Attention：每一步都回头看一眼原文</span>
+      <span class="smeta">原 PPT 第 12 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>核心思想一句话——解码器每生成一个词，都用一条<b>加权</b>直连到编码器的所有位置，重点看其中一部分。</p>
+      <p>页面原文：<i>"At each decoder step, use direct (weighted) connections to the encoder to focus on a particular part of the source sequence."</i> 三个词要抓住：<b>direct</b>（直连，不再经过那个唯一的 c）、<b>weighted</b>（加权，不是硬选一个位置）、<b>particular part</b>（每次只看一部分）。</p>
+      <p>为什么是「加权」而不是「选中一个」？因为翻译里的对应经常是软的：法语 "visite" 对应英语 "is visiting" 两个词，一个源词可能要被用两次；反过来一个目标词也可能同时依赖两个源词。硬选（hard attention）会丢掉这种一对多的关系，还会让梯度不好传（选择操作不可导）。加权和就顺滑得多——权重可以是 0.3、0.5、0.2，梯度能顺着权重流回去。</p>
+      <div class="box formula"><div class="box-title">ƒ 注意力的最小形态</div><p>c⟨t'⟩ = Σ<sub>t=1…T<sub>x</sub></sub> α⟨t',t⟩ h⟨t⟩，其中 Σ<sub>t</sub> α⟨t',t⟩ = 1，α ≥ 0</p><p>这行式子其实在说：<b>第 t' 步的上下文，是所有编码器状态的加权平均，权重加起来等于 1。</b>如果 α 集中在第 3 个词上（比如 0.9），c⟨t'⟩ 就几乎是 h⟨3⟩；如果平均分散，就等于把整句又压成了一个平均向量。所以注意力是「介于『只看一个』和『全看一遍』之间的连续旋钮」。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>这个想法在 2014 年底由 Bahdanau 等人提出（论文标题就叫《Neural Machine Translation by Jointly Learning to Align and Translate》），动机非常具体：他们要做的是「软对齐」，用来替代统计机器翻译里那套手工的词对齐（IBM Model 1–5）。所以注意力的第一重身份不是「通用机制」，而是「<b>可学习的对齐表</b>」。这个出身很重要，因为它解释了注意力的两个性质：① 权重可以画成一张热力图给人看（P18 就是这么做的）；② 它对调序（reordering）天然友好——因为对齐不必单调，可以「跳着看」。多语言之间的语序差异（法语形容词后置、德语动词后置）正是 SMT 时代最难啃的骨头，注意力一举解决了。</div>
+      <p class="plain"><b>说白了</b>不再背下整段话，而是允许口译员随时低头看原稿的任意一行，看多少由他自己定。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Seq2seq with Attention：四步算出第一个词</span>
+      <span class="smeta">原 PPT 第 13 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把注意力拆成四个可执行的动作——算分数、softmax、加权求和、拼接后预测。</p>
+      <p>页面标了四步：① "Calculate attention scores as e.g., dot product"；② "Take softmax to produce attention distribution"；③ "Take a weighted sum of the encoder hidden states"；④ "Concatenate attention output with decoder hidden state to compute ŷ"。这一页是解码第一步（生成 "Jane"）的完整流程。</p>
+      <div class="box formula"><div class="box-title">ƒ 四步，一步一个式子</div><p>① e⟨t'⟩ = s⟨t'⟩<sup>⊤</sup> H（H 是把所有 h⟨t⟩ 摞成的矩阵，结果是一个长度为 T<sub>x</sub> 的分数向量）<br>② α⟨t'⟩ = softmax(e⟨t'⟩)<br>③ c⟨t'⟩ = Σ<sub>t</sub> α⟨t',t⟩ h⟨t⟩ = H<sup>⊤</sup> α⟨t'⟩<br>④ a⟨t'⟩ = [c⟨t'⟩ ; s⟨t'⟩]，ŷ⟨t'⟩ = softmax(W<sub>o</sub> a⟨t'⟩ + b<sub>o</sub>)</p><p>这四行式子其实在说：<b>「我（解码器）现在的状态是 s，我拿 s 去和原文每个位置比一比像不像（①），把像的程度归一化成百分比（②），按百分比把原文掺起来（③），再把掺好的原文和我自己的状态拼在一起做决定（④）。」</b>注意 ① 是点积——不需要额外参数，s 和 h 维度相同就能直接乘。</p></div>
+      <div class="box case"><div class="box-title">▣ 第一步的数值长什么样</div><p>设 T<sub>x</sub>=5，算出的分数 e = [2.1, 0.4, −0.3, 0.1, −0.9]，softmax 后 α ≈ [0.69, 0.13, 0.06, 0.09, 0.03]（五行相加正好为 1）。加权求和后 c⟨1⟩ ≈ 0.69·h⟨1⟩ + 0.13·h⟨2⟩ + …，几乎就是 h⟨1⟩（"Jane"）——因为它要生成的目标词正是 "Jane"。这个「几乎等于某一个 h」的现象，就是注意力学到的对齐。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>三个实现要点。第一，<b>点积形式没有额外参数</b>：e = s<sup>⊤</sup>h 里没有任何可训练矩阵，所以「对齐」这件事完全是靠编码器和解码器的表示自己长出来的——这也意味着如果两个表示的尺度不一致，点积会不稳（P21 的 √d 就是修这个）。第二，<b>拼接比相加好</b>：④ 里用 [c; s] 而不是 c+s，因为相加会把「我看到的原文」和「我当前的状态」混成一个向量，模型再也分不清哪个是哪个；拼接保留了来源标记，让后面的 W<sub>o</sub> 自己学怎么用。第三，<b>c 是每步重算的</b>：P9 那个固定的 c 现在变成了 c⟨1⟩、c⟨2⟩、…，每一步都不一样。这一条就是整个注意力的精髓。</div>
+      <p class="plain"><b>说白了</b>先问「原文哪些地方跟我现在有关」，按相关度把原文混一混，再混着自己的状态做决定。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Seq2seq with Attention：第二步，焦点会移动</span>
+      <span class="smeta">原 PPT 第 14 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个流程再跑一次，但这次解码器状态换成了 s⟨2⟩，于是注意力分布 α⟨2⟩ 也换了——它现在盯着 "visite"。</p>
+      <p>页面把 α⟨2⟩、c⟨2⟩、ŷ⟨2⟩ 都换了标签，输入链变成 "&lt;start&gt; Jane"，目标输出 "is"。这就是自回归：上一步输出的 "Jane" 现在成了输入，解码器状态前进一格，注意力重新分配。</p>
+      <div class="box case"><div class="box-title">▣ 焦点怎么移动</div><p>源句：Jane(1) visite(2) l'Afrique(3) en(4) septembre(5)</p><p>第 1 步（生成 "Jane"）：α ≈ [0.72, 0.13, 0.07, 0.06, 0.02] → 看第 1 个词<br>第 2 步（生成 "is"）：α ≈ [0.10, 0.70, 0.08, 0.07, 0.05] → 看第 2 个词<br>第 3 步（生成 "visiting"）：α ≈ [0.05, 0.75, 0.10, 0.06, 0.04] → 还在第 2 个词（一个源词喂两个目标词）<br>第 4 步（生成 "Africa"）：α ≈ [0.03, 0.05, 0.85, 0.04, 0.03] → 跳到第 3 个词<br>第 6 步（生成 "September"）：α ≈ [0.02, 0.03, 0.05, 0.10, 0.80] → 跳到第 5 个词</p><p>注意第 2、3 步都盯着 "visite"——这就是「一对多」的软对齐，硬选一个位置的方案做不到。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>这张「焦点表」暴露了注意力最实用的一个副产品：<b>可解释性</b>。你不用打开模型内部，只看 α 就知道它把哪个源词对到了哪个目标词；对错了，一眼能看出来是分词问题、还是训练数据里这类句式太少。这在业务上非常值钱——恒裕零售如果要用翻译模型处理跨境合同的条款，法务不会接受「模型说的」，但会接受「模型把第 3 条对到了第 5 条，这里对错了」。所以注意力不只是提分手段，它是一个<b>可审计的接口</b>。但要小心一个流传很广的误解：「注意力权重 = 模型决策的依据」并不总成立（有论文专门反驳，标题就叫《Attention is not Explanation》）。准确的说法是：α 反映了信息路由的<b>倾向</b>，不等于因果贡献。这个分寸在面试和报告里都要拿准。</div>
+      <p class="plain"><b>说白了</b>写第一个词时看第一个词，写 "is visiting" 时两个词都看第二格——焦点是会走的。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">批量算：一次把整个注意力矩阵算出来</span>
+      <span class="smeta">原 PPT 第 15 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P13 的四步从「一步」推广到「全部步」，用一次矩阵乘法代替循环——页面上的 Step 1 和 Step 2。</p>
+      <p>页面写了两步：Step 1 是 "softmax S"（对分数矩阵按行/列做 softmax 得到 α），Step 2 是把 α 和 H 相乘得到所有 c。它想说的是：虽然解码是串行的，但<b>「算注意力」这一部分可以写成矩阵运算</b>，从而在 GPU 上一次性算完。</p>
+      <div class="box formula"><div class="box-title">ƒ 矩阵形式（形状最要紧）</div><p>H ∈ ℝ<sup>T<sub>x</sub>×d</sup>（每行是一个编码器状态），S ∈ ℝ<sup>d×T<sub>y</sub></sup>（每列是一个解码器状态）<br>E = H S ∈ ℝ<sup>T<sub>x</sub>×T<sub>y</sub></sup>，A = softmax<sub>列方向</sub>(E)，C = A<sup>⊤</sup> H ∈ ℝ<sup>T<sub>y</sub>×d</sup></p><p>这行式子其实在说：<b>E 的第 (i, j) 个元素就是「源句第 i 个词」和「目标第 j 步」的匹配分数；对每一列做 softmax，就得到第 j 步的注意力分布；再用它去乘 H，一次得到所有步的上下文。</b>形状对不上是这里最常见的 bug：softmax 必须沿「源句长度」那一维做，沿错了就等于把不同时间步归一化，结果毫无意义。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>页面那行 "softmax S / = H C" 的记号比较随意，不必逐字抠；你要带走的是矩阵形状和「softmax 沿哪一维」。另外注意一个关键限制：<b>这里能并行的只有「源句方向」，目标方向仍然是串行的</b>（因为 s⟨t'⟩ 依赖上一步的输出）。这一点在第 16 页被专门写出来，也是 Transformer 要解决的问题——Transformer 用掩码自注意力把目标方向也并行化了（训练时）。你可以把这一页当成「并行化的第一步」，第 13 讲是第二步。</div>
+      <p class="plain"><b>说白了</b>把「每个词跟每个词有多像」排成一张表，一次算完，别用 for 循环。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">An Attention Layer：可复用的模块，但解码仍是串行</span>
+      <span class="smeta">原 PPT 第 16 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>注意力被抽成了一个「层」——输入编码器状态和解码器状态，输出上下文；但页面右下角那句提醒不要忘：解码依然是逐步串行的。</p>
+      <p>页面左侧把 H 和 C 的关系画成一个模块框，右侧的注是重点：<i>"Note: Decoder states and outputs are computed step by step in a strictly sequential fashion."</i> 这句话是在给热情降温度：注意力解决了「信息瓶颈」，但没解决「速度瓶颈」。生成第 100 个词，还是要先算完前 99 个。</p>
+      <p>为什么强调这一点？因为这是后面所有架构演进的主线。2017 年 Transformer 的标题就是《Attention Is All You Need》——它做的第一件事，就是把「循环」从编码器里拿掉（编码器变成纯注意力，可完全并行），第二件事是用掩码让解码器在<b>训练时</b>也能并行。而推理时，自回归生成依然是串行的，这个限制到今天都没破——你调 API 时感受到的「一个字一个字蹦出来」，就是这一页那句话的当代回响。</p>
+      <div class="box formula"><div class="box-title">ƒ 计算量估算</div><p>注意力层每步的计算量约 O(T<sub>x</sub>·d)，全部 T<sub>y</sub> 步合计 O(T<sub>x</sub>·T<sub>y</sub>·d)。以 T<sub>x</sub>=T<sub>y</sub>=50、d=512 计：50×50×512 ≈ 128 万次乘加。</p><p>这行式子其实在说：<b>注意力的成本是「源长 × 目标长」的乘积。</b>句子长度翻倍，成本变 4 倍——这是注意力的固有代价，也是后来「稀疏注意力」「线性注意力」要优化的地方。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「把注意力抽成层」这个动作，工程意义大于理论意义：一旦它是一个层，就可以堆叠、可以加残差、可以做多头（multi-head）。Transformer 的多头注意力就是把这一层复制 h 份、每份学不同的对齐模式（一个头管语法、一个头管指代、一个头管位置），最后拼接。所以你现在看到的这一页，是后面整个 Transformer 的「零件图纸」。另外提醒一个易混点：这里的注意力是 <b>cross-attention</b>（query 来自解码器，key/value 来自编码器），而 Transformer 编码器内部用的是 <b>self-attention</b>（Q、K、V 全来自同一序列）。两者的公式一样，只是「谁问谁」不同。</div>
+      <p class="plain"><b>说白了</b>注意力是个能反复用的零件，但「写句子」这件事本身还是得一个字一个字来。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Attention in Equations：把四步写成向量</span>
+      <span class="smeta">原 PPT 第 17 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>P13 的四步在这页被写成严格记号，顺便把维度交代清楚——这是最容易被考试原样照抄的一页。</p>
+      <p>页面给了四条，逐条读：① 编码器状态 h⟨1⟩…h⟨T<sub>source</sub>⟩ ∈ ℝ<sup>d</sup>，解码器第 t' 步状态 s⟨t'⟩ ∈ ℝ<sup>d</sup>；② 分数 e⟨t'⟩ = (s⟨t'⟩·h⟨1⟩, …, s⟨t'⟩·h⟨T<sub>source</sub>⟩) ∈ ℝ<sup>T<sub>source</sub></sup>，再 softmax 得 α⟨t'⟩ ∈ ℝ<sup>T<sub>source</sub></sup>；③ 加权求和 c⟨t'⟩ = Σ<sub>t</sub> α<sub>t</sub>⟨t'⟩ h⟨t⟩ ∈ ℝ<sup>d</sup>；④ 拼接 [c⟨t'⟩; s⟨t'⟩] ∈ ℝ<sup>2d</sup>。</p>
+      <div class="box formula"><div class="box-title">ƒ 维度账本（一定要会算）</div><p>h⟨t⟩: d → e⟨t'⟩: T<sub>x</sub> → α⟨t'⟩: T<sub>x</sub> → c⟨t'⟩: d → a⟨t'⟩ = [c; s]: 2d → ŷ⟨t'⟩ = softmax(W<sub>o</sub> a⟨t'⟩): V</p><p>这行式子其实在说：<b>注意力先把 d 维「摊开」成 T<sub>x</sub> 维（分数），归一化后再「收回」成 d 维（上下文），最后和目标状态拼成 2d。</b>所以注意力的输入输出维度都是 d，它是个「形状不变」的模块——正因为形状不变，才能随便插进任何位置、堆任意多层。</p></div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>最可能被问的三个点：① 为什么拼接后是 2d 而不是 d（因为保留了「看的原文」和「我的状态」两份信息，让输出层自己学权重）；② 为什么 softmax 沿源句方向（要得到「在源句上如何分配注意力」的概率分布，和为 1）；③ W<sub>o</sub> 的形状（2d × V，V 是目标词表大小）——注意此处只有输出层有权重，点积打分本身没有参数。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>这页标了 "(Optional)"，公式不必背，但有一件事必须理解：<b>注意力的「参数」在哪里？</b>在纯点积版本里，答案是没有——e = sᵀh 没有任何可训练参数，所有「对齐能力」都来自编码器和解码器表示的几何关系。这解释了两件事：一是注意力极其轻量（几乎不增加参数），二是它对表示质量高度依赖（表示不好，点积打分就是噪声）。后来的 multiplicative attention（e = sᵀWk）才引入了一个 d×d 的矩阵，让模型能学「怎么比」，代价是参数变多。这个演进在 P21 的表格里被列全。</div>
+      <p class="plain"><b>说白了</b>摊开、归一、收回、拼接——注意力的四步都在这条维度链上。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Attention in Action：热力图长什么样</span>
+      <span class="smeta">原 PPT 第 18 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把注意力权重画成一张矩阵热力图，你就能直接看见「对齐」——对角线代表顺序对应，偏离对角线代表语序调换。</p>
+      <p>页面用的是 Bahdanau 论文里那张经典图：源句 <i>"The agreement on the European Economic Area was signed in August 1992."</i>，法语译文 <i>"L'accord sur la zone économique européenne a été signé en août 1992."</i>。横轴是源句的词，纵轴是译文的词，格子越亮表示这一步的注意力越集中。</p>
+      <p>页面给了两条读图规则：<b>对角线 = 顺序对应</b>（英语 "The agreement on the" 对法语 "L'accord sur la"）；<b>偏离对角线 = 语序不同</b>（"European Economic Area" 在法语里是 "zone économique européenne"，形容词后置，所以那几格明显偏到一边）。页面那句 "Attention figures out different word orders" 说的就是这个。</p>
+      <div class="box case"><div class="box-title">▣ 怎么读这张图（三步）</div><p>① 先看整体形状：接近对角 → 两种语言语序相近（英法）；明显错位、成块状 → 语序差异大（英日、英德）。② 再看有没有「一对多」的横条或竖条：一条横线说明一个源词被用来生成多个目标词（如 "visite" → "is visiting"）。③ 最后找异常格：如果某个词整行都暗（注意力分散），往往是模型没学会这个词，或者是生僻词、数字、专有名词。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>这张图在 2015 年带来的震撼不只是「效果变好」，而是「<b>你能看见模型在想什么</b>」。在此之前，神经网络的内部是一个黑箱；注意力权重给了你一个可以直接检查的中间产物。这直接催生了后来一大片「可解释 AI」的研究，也带来了 P14 提到的那个争议（注意力不等于解释）。实务上怎么用？把它当一个<b>调试工具</b>而不是<b>证据</b>：模型译错了，先画热力图，看它是不是把源词对错了位置——如果对错了，是分词/对齐问题；如果对对了还译错，那是语言模型部分的问题。这个诊断路径比盲调超参有效得多。</div>
+      <p class="plain"><b>说白了</b>亮格子连成一条斜线，说明两种语言一一对应；斜线歪了，说明人家语序跟咱不一样。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Attention as a Search Problem：Query 去找 Key</span>
+      <span class="smeta">原 PPT 第 19 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>换个角度看注意力——它就是在做「检索」：拿一个查询（query）去和一堆键（key）比相似度，看该取哪几条。</p>
+      <p>页面画了 Query 和 Key 1~4，第一步是 "Compute attention scores to identify what to attend to"，配文 "How similar or relevant each key is to the query?"，动作是 "Take dot product"，然后是 "Apply softmax" 得到 attention weights。</p>
+      <p>这个类比一旦建立，很多东西突然就通了：解码器当前的状态 s⟨t'⟩ 是<b>查询</b>（「我现在要写一个动词，原文里哪有动词？」）；编码器的每个 h⟨t⟩ 是<b>键</b>（「我这儿是 visite，是个动词」）；点积就是相似度；softmax 就是把相似度变成「取几条」的配额。</p>
+      <div class="box formula"><div class="box-title">ƒ 检索的第一步：打分</div><p>e<sub>i</sub> = q · k<sub>i</sub>（点积相似度），α = softmax([e<sub>1</sub>, …, e<sub>T</sub>])</p><p>这行式子其实在说：<b>查询和哪个键方向越一致，分越高。</b>点积衡量的是「方向一致程度」——两个向量同向则大、垂直则 0、反向则负。所以注意力本质是在一个向量数据库里做「按方向找最近邻」，只不过这个数据库只有 T 条、而且每次查询都要全扫一遍（这就是 O(T) 复杂度的来源）。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>为什么用点积而不是欧氏距离？三个原因：① 计算快（一次矩阵乘，GPU 最擅长）；② 与后续的线性层形式统一（都是加权求和）；③ 在高维空间里，点积和余弦相似度只差一个模长缩放，而模长信息有时有用（表示「这个位置有多重要」）。这个「Q/K/V 检索」的框架不是类比，而是字面意义上的实现——今天的向量数据库（用 embedding 做语义检索）用的就是同一套：把文档切成块、每块算一个 key，查询算一个 query，点积排序取 top-k。所以你学的这个「注意力」，正是 RAG（检索增强生成）的数学内核。</div>
+      <p class="plain"><b>说白了</b>Query 是「我要找什么」，Key 是「我这儿有什么」，点积就是「有多配」。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">Attention as a Search Problem：按权重把 Value 取出来</span>
+      <span class="smeta">原 PPT 第 20 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>检索的第二步——分数算完不是终点，还要按分数把「值」（value）加权取出来。</p>
+      <p>页面把 Key 3 拿掉、换成 Value 1~4，配文 "How can we get a selective summary of these values?"，动作是四个 value 加权相加得到结果。右下角那句话是这一页的关键：<i>"In seq2seq with attention, values and keys happen to be the same."</i>——在 seq2seq 里，key 和 value 都是编码器的隐藏状态，是同一个东西。</p>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>去图书馆找书：<b>Query</b> 是你在检索框里敲的关键词，<b>Key</b> 是书名/标签（用来匹配），<b>Value</b> 是书的内容（你真正要拿走的东西）。匹配靠 Key，拿走的是 Value。在 seq2seq 里这两者恰好是同一份东西（书名和内容都是 h），所以公式里看起来只有一个 H；但在 Transformer 里它们被拆成两个不同的投影，各司其职。</p></div>
+      <div class="box formula"><div class="box-title">ƒ 检索的第二步：取值</div><p>c = Σ<sub>i</sub> α<sub>i</sub> v<sub>i</sub>，其中 α = softmax(q·k<sub>i</sub>)</p><p>这行式子其实在说：<b>分数的用途是当「混合比例」，不是当「答案」。</b>如果 α = [0.1, 0.6, 0.2, 0.1]，那么输出就是这四条 value 按 1:6:2:1 掺出来的一个向量。这就是「selective summary」——不是选一条，而是按相关度掺一杯。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>「K 和 V 什么时候会不同」这个问题，是理解 Transformer 的分水岭。在 seq2seq 里 K=V=H，因为「被匹配的」和「被取走的」是同一份编码。在 Transformer 的自注意力里，同一个输入序列会被三个不同的线性层投影成 Q、K、V——于是模型可以学「用某种特征去匹配，但取走另一种特征」（比如用句法角色做 key，取走语义内容做 value）。维度上也可以不同：K 的维度 d<sub>k</sub> 决定打分空间，V 的维度 d<sub>v</sub> 决定输出空间。这就是为什么 P21 里那些公式要区分 d<sub>k</sub> 和 d<sub>v</sub>——这个区分在 seq2seq 里看不出来，到 Transformer 里就非有不可。</div>
+      <p class="plain"><b>说白了</b>Key 决定「配不配」，Value 才是真正被拿走的内容。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">A General Recipe for Attention：四种打分函数与 √d<sub>k</sub></span>
+      <span class="smeta">原 PPT 第 21 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>注意力只有三步是固定的（打分、softmax、加权求和），打分函数可以换——页面列了四种，最后一种是今天的主流。</p>
+      <p>页面给的通用配方：有 keys k⟨1⟩…k⟨T⟩ ∈ ℝ<sup>d<sub>k</sub></sup>、values v⟨1⟩…v⟨T⟩ ∈ ℝ<sup>d<sub>v</sub></sup>、query q⟨t'⟩ ∈ ℝ<sup>d<sub>q</sub></sup>。三步是：算分数、softmax 成分布、加权求和成 context vector。变化的只是第一步。</p>
+      <div class="table-wrap"><table>
+        <tr><th>名称</th><th>打分函数</th><th>特点</th></tr>
+        <tr><td>Basic dot-product</td><td>e<sub>t</sub>⟨t'⟩ = q⟨t'⟩·k⟨t⟩</td><td>无参数、最快；要求 d<sub>q</sub>=d<sub>k</sub></td></tr>
+        <tr><td>Scaled dot-product</td><td>e = q⟨t'⟩<sup>⊤</sup>k⟨t⟩ / √d<sub>k</sub></td><td>加一个缩放，防止高维时 softmax 饱和</td></tr>
+        <tr><td>Multiplicative</td><td>e = q⟨t'⟩<sup>⊤</sup> W k⟨t⟩</td><td>多一个 d×d 矩阵，可学「怎么比」</td></tr>
+        <tr><td>Additive / Concat</td><td>e = u<sup>⊤</sup> tanh(W[q⟨t'⟩; k⟨t⟩])</td><td>Bahdanau 原版；d 不同也能用，较慢</td></tr>
+      </table></div>
+      <div class="box formula"><div class="box-title">ƒ 今天的主角：缩放的乘法注意力</div><p>Attention(Q, K, V) = softmax( Q K<sup>⊤</sup> / √d<sub>k</sub> ) V</p><p>形状：Q ∈ ℝ<sup>T<sub>q</sub>×d<sub>k</sub></sup>，K ∈ ℝ<sup>T<sub>k</sub>×d<sub>k</sub></sup>，V ∈ ℝ<sup>T<sub>k</sub>×d<sub>v</sub></sup>；QK<sup>⊤</sup> ∈ ℝ<sup>T<sub>q</sub>×T<sub>k</sub></sup>（每行是一个 query 对所有 key 的分数），softmax 按行做，最后乘 V 得 ℝ<sup>T<sub>q</sub>×d<sub>v</sub></sup>。</p><p>这行式子其实在说：<b>把「每个 query 和每个 key 有多配」排成一张表（QK<sup>⊤</sup>），把这张表变成概率（softmax），再按概率把 values 掺起来（×V）。</b>它就是 P13 那四步，只是把「一次一个 query」换成了「一次一排 query」，从向量运算升级成矩阵运算。</p></div>
+      <div class="box exam"><div class="box-title">★ 为什么除以 √d<sub>k</sub></div><p>假设 q 和 k 的每个分量都是独立、均值 0、方差 1 的随机数，那么点积 q·k = Σ<sub>i</sub> q<sub>i</sub>k<sub>i</sub> 的方差是 d<sub>k</sub>，标准差是 √d<sub>k</sub>。d<sub>k</sub>=64 时分数典型幅度约 8，d<sub>k</sub>=512 时约 22。分数一大，softmax 就变成「几乎 one-hot」（e<sup>22</sup> 与 e<sup>0</sup> 相差几十亿倍），梯度几乎全为 0，训练停滞。除以 √d<sub>k</sub> 正好把方差拉回 1，让 softmax 待在工作区间。<b>一句话：这是给 softmax 做的「量纲归一化」。</b></p></div>
+      <div class="anno"><b>PPT 没写出来的</b>页面表格里写的是 √d<sub>v</sub>，而 Transformer 原论文写的是 √d<sub>k</sub>——在本课程里两者通常相等，所以不影响结论；但严格说，缩放该用打分空间的维度 d<sub>k</sub>（因为方差来自 q·k 的维度），不是 value 的维度 d<sub>v</sub>。考试如果让你写公式，写 √d<sub>k</sub>。另外注意页面最后那句 "Attention is a general DL technique"：注意力不专属于 seq2seq，它可以插在任何地方（图像、语音、图网络），也可以自我注意（self-attention：Q、K、V 都来自同一序列）。一旦你接受「注意力就是一个可微的检索层」，第 13 讲 Transformer 就没什么神秘的了——它只是把「检索层 + 前馈层 + 残差 + 归一化」重复堆了 N 次。</div>
+      <p class="plain"><b>说白了</b>打分方式可以换，但都是「打分 → 归一 → 加权取值」这三步；除以 √d<sub>k</sub> 只是别让分数太大把 softmax 撑死。</p>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-22">
+    <div class="slide-hd">
+      <span class="sno">P22</span>
+      <span class="stitle">Google's RNN-based NMT：8 层 LSTM + 加性注意力</span>
+      <span class="smeta">原 PPT 第 22 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这是 2016 年 Google 生产系统的真实结构——8 层 LSTM 编码器 + 8 层 LSTM 解码器 + 一个加性注意力层，注意力是「最后加上去的那一层」。</p>
+      <p>页面画的是：左边 Encoder RNN（LSTM 1~8 竖着叠），右边 Decoder RNN（LSTM 1~8 竖着叠），中间一个 Attention Layer，用 decoder state 和 encoder state 算 score，score 再变成 context vector，然后 concatenate 回解码器。右下角标注："score function used: Additive / Concat"，以及 "trainable weights" 出现了两次（编码器和解码器各一套）。</p>
+      <p>为什么用加性（additive）而不是点积？因为 8 层 LSTM 的维度配置不要求 d<sub>q</sub>=d<sub>k</sub>，加性打分能处理维度不一致；而且在 RNN 的场景下，加性注意力（Bahdanau 版）对长句更稳。代价是慢——它要给每个 (query, key) 对算一次 tanh，没法用一个矩阵乘搞定。这也是 2017 年 Transformer 选择缩放点积的原因之一：<b>点积可以矩阵化，加性不行。</b></p>
+      <div class="box formula"><div class="box-title">ƒ 这个系统的规模</div><p>8 层 × 2（编码器/解码器）、每层 1024 维 LSTM → 每层约 4×(1024²+1024²+1024) ≈ 840 万参数，16 层合计约 1.3 亿，加上词表 Embedding（约 3 万 × 1024 ≈ 3000 万）与注意力层，总量在 2 亿量级。</p><p>这行式子其实在说：<b>2016 年的工业级翻译模型是「亿级参数」的规模</b>，这在当时已经是巨型系统，而今天的 LLM 是「千亿级」——差三个数量级。规模的增长不是线性的，它改变了模型能做什么（这是第 14–15 讲的主题）。</p></div>
+      <div class="anno"><b>PPT 没写出来的</b>三个值得记住的工程细节：① <b>残差连接</b>：8 层 LSTM 能训起来，靠的是层间残差（h<sup>[l]</sup> = h<sup>[l−1]</sup> + LSTM(h<sup>[l−1]</sup>)），否则梯度穿不过 8 层 × 时间步；② <b>低精度 + 分布式</b>：这篇论文（Wu et al., 2016, GNMT）花了大量篇幅讲怎么把模型切成多块放到多张 GPU 上、怎么做量化推理，因为「模型能不能训」和「模型能不能上线」是两件事；③ <b>beam search</b>：翻译质量的一半功劳在解码策略，不在模型结构——这也是为什么第 12 讲从头到尾都在讲「怎么生成」。这页在课程里的位置很妙：它是 RNN 时代的巅峰，也是最后一页——下一讲，RNN 就被拿掉了。</div>
+      <p class="plain"><b>说白了</b>这是 RNN 翻译系统的「顶配版」：够深、够大、注意力加持，然后它成了 Transformer 登场前的最后一块垫脚石。</p>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li><b>seq2seq = 两个独立 RNN。</b>编码器把源句读成一个编码，解码器以它为初始状态，做「条件语言模型」逐词生成；权重不共享。</li>
+      <li><b>&lt;start&gt;/&lt;end&gt; 是变长输出的开关。</b>解码从 &lt;start&gt; 起、到 &lt;end&gt; 止；生成是自回归的（上一步输出是下一步输入），所以推理无法并行。</li>
+      <li><b>训练用 teacher forcing，输入与标签错开一格。</b>J = (1/T)Σ −log P(y⟨t⟩|y&lt;⟨t⟩)，代价是 exposure bias：训练没见过自己的错误，推理一错就连环错。</li>
+      <li><b>瓶颈在于「固定尺寸」。</b>c = h⟨T⟩ ∈ ℝ<sup>d</sup>，与句子长度无关；d=512、50 个词时每词只剩 10 维。解法不是加大 d，而是取消这个向量。</li>
+      <li><b>注意力的四步：</b>打分 e = sᵀh → softmax 得 α → 加权求和 c⟨t'⟩ = Σαh → 拼接 [c;s] 再预测。c 变成每一步重算，这是精髓。</li>
+      <li><b>对齐是软的、可看的。</b>α 可以是 0.7/0.2/0.1，支持一对多；热力图的对角线 = 顺序对应，偏离 = 语序调换。但注意力权重不等于因果解释。</li>
+      <li><b>通用公式与 √d<sub>k</sub>。</b>Attention(Q,K,V) = softmax(QKᵀ/√d<sub>k</sub>)V；除以 √d<sub>k</sub> 是因为点积方差为 d<sub>k</sub>，不缩放会让 softmax 饱和、梯度消失。</li>
+      <li><b>BLEU 衡量翻译好坏。</b>BLEU = BP × exp(Σw<sub>n</sub>log p<sub>n</sub>)，n-gram 精确率要封顶防刷，BP 惩罚过短；只看字面、对分词敏感，今天更多用 COMET/BERTScore。</li>
+      <li><b>RNN 时代的巅峰在 P22，也在终点。</b>8 层 LSTM + 加性注意力已到顶，下一步是把循环拿掉——第 13 讲。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch12">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>标准 seq2seq 翻译模型中，编码器与解码器之间的接口是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>编码器和解码器共享同一组权重，逐词对齐地翻译</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>编码器最后一个隐藏状态作为解码器的初始状态（并常作为 context vector）</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>解码器每一步都读取编码器的全部隐藏状态并与它们拼接</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>两个 RNN 通过一个固定的词对齐表连接</button>
+      <div class="explain"><b>B。</b>无注意力时，整句只能通过 c = h⟨T<sub>x</sub>⟩ 传到解码器，s⟨0⟩ = c。C 描述的是加了注意力之后的做法，不是基础 seq2seq；A 错在权重通常不共享、也不是逐词对齐；D 是统计机器翻译（SMT）的做法。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>关于 teacher forcing，下列说法<b>正确</b>的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>训练时把模型上一步的输出喂给下一步，以模拟真实推理</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它消除了 exposure bias，因此推理时不会误差累积</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>训练时喂入标准答案的前缀，收敛快，但会造成训练与推理的分布不一致</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它要求解码器输入与标签完全相同，不做任何错位</button>
+      <div class="explain"><b>C。</b>teacher forcing 用真实前缀当输入，所以每步输入都来自真实分布，训练稳、收敛快；但推理时只能用自己的输出，一旦走错就进入训练中未见过的状态——这就是 exposure bias，它<b>制造</b>而非消除这个问题。A 是 scheduled sampling / 自由运行式训练；D 错：输入与标签必须错开一位。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>候选译文 "Jane is visiting Africa"（4 个词），参考译文 "Jane is visiting Africa in September"（6 个词），且 p₁ = 1、p₂ = 1。其 BLEU-2 约为？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>1.000</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>0.607</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>0.750</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>0.000</button>
+      <div class="explain"><b>B。</b>BP = min(1, exp(1 − r/c)) = exp(1 − 6/4) = e<sup>−0.5</sup> ≈ 0.607；BLEU-2 = BP × √(p₁·p₂) = 0.607 × 1 = 0.607。这题的意义：n-gram 精确率全是 1，但因为比参考短，仍要被罚——否则「少写少错」就能刷分。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q4</span>在 seq2seq + 注意力的框架里，Q、K、V 分别对应什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Q = 编码器状态，K = 解码器状态，V = 目标词向量</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Q、K、V 都来自编码器状态</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Q = 源句词向量，K = 目标句词向量，V = 注意力权重</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Q = 当前解码器状态，K 和 V 都是编码器隐藏状态</button>
+      <div class="explain"><b>D。</b>解码器「问」：我现在的状态 s⟨t'⟩ 是 query；编码器的每个 h⟨t⟩ 既当 key（用来算相似度）又当 value（被加权取走）——这正是 P20 那句 "values and keys happen to be the same"。到 Transformer 的自注意力里，Q/K/V 才由同一序列经三个不同投影得到。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>Attention(Q,K,V) = softmax(QKᵀ/√d<sub>k</sub>)V 中，除以 √d<sub>k</sub> 的主要作用是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>把注意力权重限制在 0 到 1 之间，使其成为概率</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>降低计算复杂度，使矩阵乘法更快</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>抵消点积随维度增长的方差，避免 softmax 饱和导致梯度消失</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>保证 Q 与 V 的维度一致，否则无法相乘</button>
+      <div class="explain"><b>C。</b>若 q、k 各分量独立且方差为 1，点积方差为 d<sub>k</sub>、标准差 √d<sub>k</sub>；不缩放时 d<sub>k</sub>=512 的分数幅度可达 20 以上，softmax 输出近似 one-hot，梯度趋近 0。除以 √d<sub>k</sub> 把方差拉回 1。A 是 softmax 的功劳；B 错，缩放本身不降复杂度；D 错，Q 与 V 相乘不是这个式子里的操作。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q6</span>把译文从 10 个词加长到 60 个词后，无注意力的 seq2seq 的 BLEU 明显下滑，而加入注意力后基本持平。最合理的解释是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>固定尺寸的 context vector 在长句上成为信息瓶颈，注意力让解码器逐步直接访问编码器状态</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>注意力增加了模型参数量，从而提升了容量</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>注意力让解码可以并行，减少了误差累积</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>注意力替换了 LSTM，彻底消除了梯度消失</button>
+      <div class="explain"><b>A。</b>句子变长时，d 维的 c 要装的信息线性增加，每词分到的「带宽」下降，因此长句崩得最厉害；注意力把「一个固定 c」换成「每步重算的 c⟨t'⟩」，信息不必挤在一个向量里。B 错：点积注意力几乎不增加参数；C 错：解码仍是串行；D 错：注意力没有替换 RNN，也不「彻底消除」梯度消失。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>你用注意力模型做跨境合同翻译，法务要求「译错时必须能定位到源文哪一条」。下列做法<b>最合适</b>的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>直接拿注意力权重当因果解释，向法务保证「亮的地方就是依据」</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>把模型换成参数量更大的版本，误译自然减少</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>只报告 BLEU 分数，用整体指标证明可靠</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>用注意力热力图做定位与调试线索，同时保留人工复核关键条款</button>
+      <div class="explain"><b>D。</b>注意力权重反映信息路由的倾向，可以作为定位和对齐的线索（对角线/偏斜一眼看出对应关系），但已有研究指出它不等于因果解释，不能当作法律意义上的「依据」。B 不解决可追溯性；C 的 BLEU 是语料级字面指标，既不能定位也不能证明单条条款可靠。合规场景的正确答案永远是「可审计 + 人工兜底」。</div>
+    </div>
+  </div>
+</section>

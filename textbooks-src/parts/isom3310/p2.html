@@ -1,0 +1,1160 @@
+<section class="chapter" id="ch7" data-title="7 · 展示广告与程序化">
+  <div class="ch-head">
+    <div class="ch-kicker">Class 7 · 原 PPT 共 31 张</div>
+    <h2>展示广告与程序化<span class="en">Display Advertising &amp; Programmatic Buying</span></h2>
+    <p class="ch-lead">前六讲的广告有一个共同点：用户先搜，你才出现。这一讲反过来——用户没想买东西，你先把广告塞到他眼前。于是问题全变了：广告长什么样（五种形式）、位置怎么买（直接买 vs 实时竞价）、中间隔着七八家公司（DSP、SSP、交易所、广告网络）、最后按什么计价（CPT/CPM/CPC/CPA）。这一讲是整门课「名词最多」的一讲，但骨架只有一条：<b>一条广告从广告主的服务器走到用户屏幕上，中间经过谁、谁收钱、谁承担风险</b>。把这条链路走通，后面所有计算题都只是在这条链上取一个比值。</p>
+  </div>
+
+  <div class="slide" id="s7-1">
+    <div class="slide-hd"><span class="sno">S1</span><span class="stitle">Class 7: Display Advertising 课程封面</span><span class="smeta">原 PPT 第 1 张（7_DigitalMarketing_DisplayAdvertising）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>报幕页，但左上角那个「II」透露了课程结构——这是第二部分的第二讲，前面讲的是「用户主动搜」的搜索广告，从这里开始讲「你主动推」的展示广告。</p>
+      <p>把这两类广告摆在一起看，你会立刻明白为什么它们是两门手艺。搜索广告是 <span class="term" data-def="拉式：用户带着需求来找你">pull</span>：用户已经在搜索框里打出了「手冲咖啡豆」，他的意图是明确的、当下的、自己说出来的，你要做的只是在他面前排到第一。展示广告是 <span class="term" data-def="推式：你把信息送到用户面前">push</span>：用户正在看新闻、刷朋友圈、等地铁，他没有买咖啡的念头，你得先把念头种进去。</p>
+      <p>意图明确 → 你比的是「相关性 + 出价」；意图不存在 → 你比的是「注意力 + 记忆」。这就是为什么搜索广告几乎都按点击计费，而展示广告到今天还有一大半按曝光计费（CPM）。不是行业懒，是这两种广告能承诺的东西根本不同：一个能承诺「他来点」，一个只能承诺「他看见了」。</p>
+      <p class="plain"><b>说白了</b>搜索广告是等在店门口接客，展示广告是上街发传单——前者成交率高，后者能开发本来没打算进店的人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这门课把「营销」拆成两讲是刻意的。第 6 讲讲搜索广告的 AI 化（智能出价、广泛匹配），第 7 讲讲展示广告的工业化（程序化、实时竞价）。前者考的是「质量分与出价如何互动」，后者考的是「生态角色与计价模型」——两类题在样卷里都出现过，而且都喜欢用「某公司想提高品牌知名度，预算有限，该选哪个」这种情景问法。你要能在一句话里同时说出：目标是什么、对应哪种计价、风险落在谁身上。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-2">
+    <div class="slide-hd"><span class="sno">S2</span><span class="stitle">Outline：本讲六个问题</span><span class="smeta">原 PPT 第 2 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>六条大纲不是六个知识点，而是围绕同一条广告链路的六个提问角度。</p>
+      <p>你把它们按顺序读一遍就会发现逻辑：<b>是什么</b>（定义与目标）→ <b>长什么样</b>（五种形式）→ <b>位置怎么买</b>（直接买 vs RTB）→ <b>谁在中间</b>（生态系统）→ <b>怎么算钱</b>（四种计价）→ <b>市场长什么样</b>（版图）。</p>
+      <p>这条顺序很重要，因为考试的情景题往往只给你链路中间的一段。比如「某广告主说他在一个界面上同时向五个交易所出价」，你要能立刻定位到第 4 部分（DSP），而不是从第 1 部分开始背定义。复习时建议自己也画一遍这六格，每格写三个关键词，写不出来的就是没懂。</p>
+      <p class="plain"><b>说白了</b>这六条就是：卖什么、长啥样、怎么买、谁经手、怎么付钱、谁在玩。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意第 6 条「The display advertising landscape」在 PPT 里几乎没有正文，只有一张生态全景图（本讲第 30 张）。这不是老师偷懒，而是「版图」这类内容天然适合用图讲：谁连着谁、钱往哪流，文字描述反而更糊涂。但考试不会考图，会考图里的<b>关系</b>——比如「SSP 服务买方还是卖方」这种一句话就能答的题。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-3">
+    <div class="slide-hd"><span class="sno">S3</span><span class="stitle">Display Advertising：定义与三类目标</span><span class="smeta">原 PPT 第 3 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>先给定义（在网站、App、社交媒体上展示广告），再给三类目标：直接响应、品牌认知、传达卖点——并且用「告知→说服→提醒」串起来。</p>
+      <p>三类目标里最容易被忽略的是第一类的措辞：「Can turn potential customer into an actual customer <b>right there and then</b>」。right there and then 是关键词——展示广告理论上可以当场成交（点进来就下单），所以它不完全等于「品牌广告」。但现实中绝大多数展示广告的转化路径是：今天看见 → 三天后搜品牌 → 一周后下单。中间隔了这么久，功劳算给谁就成了大问题（这就是归因，后面会讲）。</p>
+      <p>第二类「Build brand awareness and create potential demand」里的 create potential demand 值得停一下。它说的不是「满足已有需求」，而是「创造需求」。咖啡豆这种品类，用户不会天天想着买；但你在一个咖啡测评文章旁边放一张「耶加雪菲新到港」的图，他可能就想起来了。这就是展示广告对电商的真实作用：<b>把非计划性购买变成计划性购买</b>。</p>
+      <p>第三类沟通 USP，PPT 给了三个动词：Inform → Persuade → Remind。这是广告学里最老的一个框架（告知型、说服型、提醒型），它对应产品生命周期的三个阶段：新品要告知、竞争期要说服、成熟期只要提醒。同一支广告不可能同时干三件事，所以你会看到同一品牌同时跑十几支素材。</p>
+      <p class="plain"><b>说白了</b>展示广告要么「现在就来买」，要么「记住我这个牌子」，要么「别忘了还有我」——三种目的，三种素材，三种算法，别混着做。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这三类目标直接决定了后面所有技术选择：目标 = 直接响应 → 你会用 CPC/CPA 计价、看 CTR 和转化率、做重定向；目标 = 品牌认知 → 你会用 CPM/CPT、看 reach 和 frequency、买开屏和首页包版。很多投放事故的根源就是「用品牌广告的素材去买效果广告的 KPI」：一张精美的大图，CTR 0.03%，然后被老板骂「广告没用」。其实它完成了它的任务，只是你拿错了尺子。另外补一句：<b>Inform→Persuade→Remind</b> 这个顺序在数字广告里会被压缩得极短，因为同一个用户可能在一天内被触达十几次，三个阶段可能挤在一周内完成。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-4">
+    <div class="slide-hd"><span class="sno">S4</span><span class="stitle">Types of Display Advertising：五种常见形式</span><span class="smeta">原 PPT 第 4 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用一张表把 banner、floating、pop-up、interstitial、map 五种形式按「出现在哪」和「关键特征」对齐，后面的第 5–9 张逐个小节展开。</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>形式</th><th>出现在哪</th><th>关键特征</th></tr>
+          <tr><td>Banner</td><td>页面上固定位置</td><td>标准尺寸；静态、动画或富媒体</td></tr>
+          <tr><td>Floating</td><td>内容之上的一层</td><td>浮几秒后收成 banner</td></tr>
+          <tr><td>Pop-up</td><td>新的小窗口</td><td>立刻弹出，盖住页面</td></tr>
+          <tr><td>Interstitial</td><td>页面/App 屏幕之间</td><td>下一页加载前先播</td></tr>
+          <tr><td>Map</td><td>在线地图（如 Google Maps）</td><td>本地商家、按关键词触发</td></tr>
+        </table>
+      </div>
+      <p>别死记名字，记<b>三个区分轴</b>：第一，<b>是否新开窗口</b>——只有 pop-up 是新窗口，floating 只是同一页面里的一层；第二，<b>是否打断导航</b>——interstitial 插在「你要去下一页」的路上，所以最招人烦，也最容易被平台惩罚；第三，<b>是否依赖场景</b>——map 广告只有在「找附近」的场景里才成立，它卖的不是曝光，是「到店」。</p>
+      <p class="plain"><b>说白了</b>banner 是墙上的海报，floating 是飘过来的传单，pop-up 是有人突然拍你肩膀，interstitial 是你过旋转门时被拦住，map 广告是地图上多出来的那个红点。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张表漏掉了今天体量最大的一类：<b>native / in-feed 原生广告</b>。它长得跟页面内容一模一样（信息流里那张「赞助」卡片），所以不打断阅读、CTR 反而比 banner 高。它为什么不在这张表里？因为老教材把「display」定义成「图形化的独立广告位」，而原生广告恰恰消解了「独立广告位」这个概念。今天你在 Instagram 信息流里刷到的广告、在小红书里看到的「笔记」，都属于这一类。考试如果问「哪种形式对用户体验伤害最小」或者「最适合内容型媒体变现」，答案通常指向原生。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-5">
+    <div class="slide-hd"><span class="sno">S5</span><span class="stitle">Banner Advertising：尺寸、体积与落地页</span><span class="smeta">原 PPT 第 5 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>banner 有三条硬规矩：用标准尺寸、文件小于 150K、必须带目标 URL。</p>
+      <p>三条规矩背后都是同一个理由——<b>banner 是别人页面上的客人</b>。标准尺寸是为了让 publisher 的版位能通用（你不必为每个网站重做一套素材）；150K 的上限是为了不让广告拖慢页面加载（广告再好看，把人家页面拖到三秒白屏，下次就不卖给你了）；destination URL 则是计费和追踪的唯一锚点——没有它，这次曝光和点击就无法归因到任何一次投放。</p>
+      <p>顺便记住几个最常见尺寸，面试和案例题都用得上：<b>300×250</b>（中矩形，最通用）、<b>728×90</b>（页首横幅）、<b>160×600</b>（摩天大楼）、<b>320×50</b>（移动端底部横幅）。同一个广告系列通常要准备七八个尺寸，覆盖桌面和移动。</p>
+      <p class="plain"><b>说白了</b>banner 就是贴在别人家墙上的广告牌：尺寸要合墙、重量要轻、还得写清楚把人带到哪。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「150K」这个数字已经相当过时了。它来自 2000 年代带宽只有几百 K 的时代，当时 IAB 和 DPPA 一起定了这套规范。今天的富媒体（rich media）素材动辄几 MB，行业改用了另一套原则：LEAN（Light、Encrypted、Ad choices、Non-invasive）——轻量、加密（HTTPS）、可关闭/可举报、不干扰。考试若出现「150K 限制的目的是什么」，答「控制加载负担、保护 publisher 页面体验」即可，别答「为了适配手机」。另一个必须补的概念是 <b>banner blindness</b>：用户的眼睛已经学会自动跳过页面上那些长得像广告的方块，导致横幅 CTR 从 2000 年代初的 0.5%–1% 掉到今天的 0.05% 上下——<b>跌了一个数量级</b>。这就是为什么整个行业往原生、视频、开屏迁移。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-6">
+    <div class="slide-hd"><span class="sno">S6</span><span class="stitle">Floating Ads：浮层、几秒后归位、必须能关</span><span class="smeta">原 PPT 第 6 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>floating 广告是盖在内容上的一层（不是新窗口），飘几秒后动画结束、收成页面上一个 banner，而且必须带显眼的关闭按钮。</p>
+      <p>请注意它与 pop-up 的本质差别，这是最容易考的一处：<b>floating 不开新窗口</b>，它是 DOM 里的一层 div，所以它和页面内容共享同一个滚动条、同一个加载过程；pop-up 是浏览器层面的新窗口，可以被拦截器单独干掉。前者是「页面自己画的」，后者是「浏览器开的」。</p>
+      <p>「几秒后收成 banner」这个设计也有讲究：它把「强打扰」和「长曝光」做了一次折中——前几秒用大面积抓注意力，之后退成一个不碍事的横幅继续挂着。这比一直盖着屏幕聪明，因为用户对「挡住内容」的容忍时间大约就是三到五秒。</p>
+      <p class="plain"><b>说白了</b>floating 就是一张贴纸先糊在你脸上，过几秒自己缩到角落去——但必须留个「撕掉」的角。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么规范里要专门写「prominent close button should be included」？因为浮动层的关闭按钮常常被做成 8×8 像素的半透明小叉，用户点不到，于是误点广告——这种「故意让人点错」的做法叫 <b>deceptive placement</b>，是广告欺诈的一种。主流平台（Google Ads、Meta）现在都明令禁止，轻则拒稿重则封号。另外，移动端上「浮层」这个词基本被 <b>anchor ad</b>（底部吸附横幅）取代了：它固定贴在屏幕底部，不遮挡正文，可关闭，是 App 变现的主力形式之一。你手机里那些免费小游戏下面那条一直在闪的横条，就是它的后代。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-7">
+    <div class="slide-hd"><span class="sno">S7</span><span class="stitle">Pop-up Ads：新窗口、立刻出现</span><span class="smeta">原 PPT 第 7 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>pop-up 会在你正在看的页面之上，立刻打开一个新的、更小的浏览器窗口。</p>
+      <p>三个特征要一起记：<b>新窗口</b>、<b>更小</b>、<b>立刻</b>。因为它是浏览器窗口，所以它有三种命运：被弹窗拦截器直接杀死、被用户秒关、或者（少数情况）真的被读到。行业数据显示，传统 pop-up 的关闭率极高，用户平均在 1–2 秒内关掉，所以它的「有效曝光」其实很低——你买的是 1000 次弹出，但真正被看见的可能不到 200 次。</p>
+      <p>但 pop-up 并没有死，它演化成了两个更聪明的变种：<b>pop-under</b>（弹在你当前窗口<b>下面</b>，你关掉主窗口时才看见，不打扰当下）和 <b>exit-intent pop-up</b>（监测到鼠标往地址栏/关闭按钮移动时才弹，标明用户要走了，此时给一个折扣码，转化率能做到 3%–5%）。同一个形式，时机一改，效果差十倍。</p>
+      <p class="plain"><b>说白了</b>pop-up 就是硬塞：不管你想不想看，先弹出来再说——所以它最容易被拦、被关、被骂。</p>
+      <div class="anno"><b>PPT 没写出来的</b>pop-up 是浏览器厂商和广告业打了二十年的一场仗。Chrome、Safari、Firefox 都内置拦截，而且拦截逻辑越来越狠（用户只要对某个站点点过一次「阻止」，后续全部默认拦）。这带来一个副作用：很多网站把 pop-up 改成了「页面内浮层」，技术上绕过了拦截器，但体验上仍是打断——监管和平台政策于是又追上来。另一个考点：pop-up 与 interstitial 的区别不在「打不打扰」，而在<b>技术形态</b>：pop-up 是新窗口，interstitial 是同一窗口内的整页广告。答题时看到「new browser window」这个短语，就一定选 pop-up。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-8">
+    <div class="slide-hd"><span class="sno">S8</span><span class="stitle">Interstitial Ads：页与页之间，以及 2017 年那次惩罚</span><span class="smeta">原 PPT 第 8 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>interstitial 是插在「这一页」和「下一页」之间的整页广告，移动 App 里更常见（开屏、关卡之间）；2017 年 1 月 10 日起，Google 可能因为站点使用 pop-up 和 interstitial 而降低其搜索排名。</p>
+      <p>它和 banner 的根本差别是：<b>banner 与内容并存，interstitial 与内容互斥</b>。你必须在「看广告」和「去下一页」之间二选一，所以它的注意力质量最高、CPM 也最高（App 开屏 CPM 常常是普通 banner 的 5–10 倍），代价是用户体验最差。</p>
+      <p>Google 2017 年那次政策叫「intrusive interstitials penalty」，逻辑很直白：用户在手机上搜到一个结果，点进去，第一屏却被一个巨大的广告盖住——这等于 Google 的搜索结果没能兑现「给你想要的信息」。所以它惩罚的不是「有广告」，而是「<b>广告挡住了用户点进来想看的内容</b>」。这条政策有豁免：登录墙、cookie 同意、法律要求的年龄验证，这些不算 intrusive。</p>
+      <p class="plain"><b>说白了</b>interstitial 是「过路费」：想过去，先看我五秒。收得爽，但 Google 会因为你收得太狠而把你排到后面去。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这条政策的教育意义大于惩罚意义：它第一次明确了「<b>用户体验是排名因素</b>」这件事可以从广告形式上落地。对电商的直接启示是——如果你的落地页一进去就弹一个「领取 10% 折扣」的全屏浮层，你不但丢了体验，还可能丢自然搜索流量。豆藏如果真这么做，SEO（第 3 讲）和展示广告（本讲）就会互相打架。另外一个常考细节：<b>interstitial 在 App 里叫「开屏广告」或「插屏广告」</b>，两者不完全一样——开屏（splash）是冷启动那一下，插屏（interstitial）是页面切换时；前者不可跳过、按 CPM 卖，后者常带 5 秒倒计时和「跳过」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-9">
+    <div class="slide-hd"><span class="sno">S9</span><span class="stitle">Map Ads：本地商家的场景化广告</span><span class="smeta">原 PPT 第 9 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>地图广告放在 Google Maps 这类在线地图上，最适合本地商家，通常按品牌/品类关键词触发。</p>
+      <p>为什么本地商家特别适合？因为地图广告天然带着一个别的形式没有的信号：<b>位置意图</b>。用户打开地图时，他大概率已经在「要去某个地方」的状态里，搜索词往往是「咖啡 附近」「手冲 器具 中环」——距离成了决策变量，而地图广告恰好能把「距离」和「广告」放在同一个界面里。</p>
+      <p>这对豆藏是个真实可用的选项：它在 PMQ 有实体柜台，那么「中环 咖啡豆」这类搜索里出现地图结果，比在新闻网站买个 banner 有效得多——前者带来的是「走过来的人」，后者带来的是「可能记住你的人」。这也是本讲反复出现的一条判断线：<b>广告形式的选择，本质上是在选「用户在什么心理状态下看到你」</b>。</p>
+      <p class="plain"><b>说白了</b>地图广告卖的不是曝光，是「这个人离你三百米，正在找咖啡」这个瞬间。</p>
+      <div class="anno"><b>PPT 没写出来的</b>地图广告今天已经演化成三条不同的产品线，别混：<b>Local Services Ads</b>（按「有效线索」付费，出现在搜索结果最上方带 Google Guaranteed 徽章）、<b>Google Maps 的推广 Pin</b>（地图上多一个带标记的商家，按点击或按门店导航付费）、<b>本地库存广告</b>（显示「附近有货」，直接连到线下店）。它们的计价逻辑各不相同，但共同点是「按到店/来电」这类线下动作计费——这正好补上了线上广告最难测的那一段。对拾光行动这类 NGO 来说，地图广告的价值在于「社区中心」附近三公里投放，把线下服务点变成可被搜索到的入口。</div>
+    </div>
+  </div>
+  <div class="slide" id="s7-10">
+    <div class="slide-hd"><span class="sno">S10</span><span class="stitle">Two Ways to Buy Display Inventory：直接买 vs 实时竞价</span><span class="smeta">原 PPT 第 10 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>买展示广告库存只有两条路——直接买（成批、提前、固定价、你挑网站）和实时竞价（一次一个、实时、浮动价、跨很多网站）。</p>
+      <p>把这四个对照词拆开看，就明白两者在交易什么。直接买交易的是<b>位置</b>：我提前一个月锁定你首页那个 970×250 的横幅，价格谈定，排期写进合同（IO）。RTB 交易的是<b>人</b>：我不买位置，我在你页面加载的那 100 毫秒里判断「这个访客是不是我想要的 25–34 岁、最近看过手冲壶的人」，是就出价，不是就放走。</p>
+      <p>PPT 说直接买「more expensive but gives control and top priority on specific placements」——贵在「确定性」。又说 RTB「less expensive, more control over who sees the ad and when」——便宜在「只买你要的那部分人」，控制的是「给谁看、什么时候看」，而不是「出现在哪个页面」。这两句里的 control 是两个不同的东西，考试最容易在这里设陷阱。</p>
+      <p class="plain"><b>说白了</b>直接买是包场：先把场地订下来，贵但一定有位；RTB 是散客抢票：来一个抢一个，便宜但你不确定抢到的是哪一场。</p>
+      <div class="anno"><b>PPT 没写出来的</b>现实里不是二选一，而是一条连续的光谱。最左端是「直接买、保量、固定价」；往右是 <b>programmatic direct / PMP</b>（程序化保量或私有交易市场：价格和库存提前谈好，但用程序化接口执行，兼顾确定性和自动化）；最右端才是公开的 <b>open auction</b>（RTB 最典型的形态）。很多大品牌预算的 60% 以上其实落在 PMP，而不是公开竞价——因为公开竞价里你没法保证广告不出现在不合适的内容旁边（品牌安全）。另一个反直觉的点：RTB 不一定便宜。热门版位在公开竞价里会被抬到比直接买更贵，因为出价的人多了。所以「RTB 更便宜」只在<b>长尾库存</b>上成立。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-11">
+    <div class="slide-hd"><span class="sno">S11</span><span class="stitle">两种购买方式的对比图</span><span class="smeta">原 PPT 第 11 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一页对比图，把直接买与 RTB 的流程、参与方、时间尺度画在一起——原页是图，PPT 没有留下正文。</p>
+      <div class="imgonly">原页为对比图，文字信息有限；按上下文推断这页在强调两条链路的<b>长度与时间差</b>：直接买是「人谈人」，链路短、周期以周计；RTB 是「机器谈机器」，链路长（SSP → 交易所 → DSP → 广告服务器），但整条链路必须在页面加载完成前跑完。</div>
+      <p>把两条链路各自默写一遍，比背任何定义都管用。<b>直接买</b>：广告主/代理 → publisher 的销售 → 签 IO（insertion order，写明版位、排期、价格、总量）→ 素材交给 publisher 的广告服务器 → 按排期上线。中间没有拍卖，价格是谈出来的，出了错找得到人。</p>
+      <p><b>RTB</b>：用户点开页面 → 浏览器请求广告位 → publisher 的广告服务器把这次曝光机会交给 SSP → SSP 把「有这样一次机会」的 bid request（含 URL、设备、粗略地理、cookie 里的兴趣标签）发给多个交易所 → 交易所转给多个 DSP → 各 DSP 在 100 毫秒内决定出不出价、出多少 → 交易所选出赢家 → 赢家的素材返回 → 渲染。整条链路里，人和人一次都没说过话。</p>
+      <p class="plain"><b>说白了</b>直接买是「打电话订货」，RTB 是「100 毫秒内开一场只有机器的拍卖会」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这条链路的时间预算是硬约束：<b>100 毫秒</b>左右。超时的 DSP 直接被跳过，不管它出价多高。这解释了很多现象：为什么 DSP 的算法必须极简（复杂模型跑不完）、为什么「预竞价」（pre-bid）要在本地先筛一遍、为什么移动网络差的时候广告经常空着（bid 没回来，页面已经渲染完了）。还有一个隐藏角色：<b>cookie syncing</b>——DSP 和交易所各自有自己的一套用户 ID，必须事先把 ID 对齐，否则 DSP 拿到 bid request 也不知道「这个人是我的老客」。这个同步过程本身会丢 20%–40% 的匹配率，是程序化广告「数据看起来很全、实际很漏」的根源之一。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-12">
+    <div class="slide-hd"><span class="sno">S12</span><span class="stitle">RTB 流程视频</span><span class="smeta">原 PPT 第 12 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个 YouTube 视频（链接在页面上），用动画演示一次实时竞价从「用户打开网页」到「广告出现」的全过程。</p>
+      <div class="imgonly">原页只有视频链接，没有文字。按上下文推断，这段视频在讲 RTB 的秒级流程与各角色动作：谁发起请求、谁出价、谁决定赢家、赢家如何计费。</div>
+      <p>看这类视频时，建议你只盯三个问题，其余细节可以放开：<b>谁发出 bid request</b>（publisher 侧，经 SSP）、<b>谁决定赢家</b>（交易所，按出价高低，有时按第二高价计费）、<b>谁付钱给谁</b>（广告主付 DSP，DSP 付交易所，交易所付 SSP，SSP 付 publisher，每一层都抽一道）。</p>
+      <p class="plain"><b>说白了</b>视频再花哨，你就记一件事：一次页面加载 = 一次拍卖，赢家只有一个，钱要过四五道手。</p>
+      <div class="anno"><b>PPT 没写出来的</b>视频里最容易被忽略、但考试爱考的一个点：<b>计费价格不等于出价</b>。在「第二价格拍卖」里，赢家付的是「第二高的出价 + 1 分钱」，而不是自己的出价。这套机制的道理和你在第 5 讲学的拍卖理论完全一样：让每个人报出自己的真实估值。但 2019 年前后，Google、OpenX 等交易所陆续转向<b>第一价格拍卖</b>，因为第二价格在 header bidding 环境下被各种「出价阴影」（bid shading）策略玩坏了。这个转变的后果是 DSP 必须重新学习「该出多少」——这也解释了为什么 2019–2021 年程序化广告的 CPM 整体上了一个台阶。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-13">
+    <div class="slide-hd"><span class="sno">S13</span><span class="stitle">Digital Ad Ecosystem：需求侧、中间商、供给侧</span><span class="smeta">原 PPT 第 13 张（图源 clearcode adtechbook）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把整个展示广告行业画成三层：左边需求侧（广告主）、中间中间商、右边供给侧（媒体/Publisher）。后面的第 14–26 张就是把这三层里的每个角色挨个介绍一遍。</p>
+      <p>这张图值得你花十分钟自己重画一遍。画的时候注意两件事：<b>钱往左流，数据往右流</b>。广告主付钱给中间商，中间商付给 publisher；反过来，publisher 把「有人看了这个页面」的信号卖给中间商，中间商把「这个人是谁、喜欢什么」卖给广告主。这两股流方向相反，但共用同一条管道。</p>
+      <p>中间商为什么这么多层？每一层都在解决一个具体的摩擦：广告网络解决「长尾网站卖不掉」；交易所解决「价格怎么定」；DSP 解决「买方要一个界面管所有渠道」；SSP 解决「卖方要一个界面卖所有渠道」；DMP 解决「数据散在各处」。听上去都很合理，但加起来的结果是 <span class="term" data-def="广告技术税：预算在中间环节被抽走的部分">ad tech tax</span>——有研究估算，广告主花出去的 1 美元，最终落到 publisher 手里的可能只有 0.4–0.6 美元。</p>
+      <p class="plain"><b>说白了</b>这张图就是一条从广告主钱包到媒体口袋的传送带，中间站了七八个收过路费的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图源自 Clearcode 的《AdTech Book》，那本书是理解程序化广告最省时间的免费材料，图上的每个角色都配了一页解释——PPT 后面那些定义基本就是从那里摘的。但书里有一个立场要注意：它站在「ad tech 让一切更高效」的角度写，很少谈成本。你在考试里如果被问「程序化广告的主要好处」，答效率、精准、实时、可测量都没错；如果被问「主要问题」，要能说出<b>不透明</b>（你不知道钱花在哪）、<b>欺诈</b>（机器刷量）、<b>品牌安全</b>（广告出现在不当内容旁）、<b>隐私</b>（第三方 cookie 追踪）这四条。这套「好处四条 + 问题四条」是这类题的标准答法。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>判断某家公司属于哪一侧，别背名单，问一句「它花谁的钱、拿谁的货」：花广告主的钱 → 需求侧（AdOps、广告服务器、agency、ATD）；靠卖 publisher 库存收钱 → 供给侧（publisher、publisher 广告服务器、SSP、广告网络）；不持有货、只撮合两边 → 中间商（交易所）；既不买也不卖、只卖数据 → 数据层（DMP、data broker）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-14">
+    <div class="slide-hd"><span class="sno">S14</span><span class="stitle">Advertising Operations（AdOps）</span><span class="smeta">原 PPT 第 14 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>AdOps 是负责「把广告跑起来并持续调优」的岗位：建计划、监控、优化；早期全靠手工，后来靠 AdTech 平台自动化。</p>
+      <p>它和「媒体策划」是两件事：策划决定「投多少、投给谁、投什么信息」，AdOps 决定「怎么在系统里把它实现出来，并保证它按计划跑」。日常工作很具体：上传素材、设定向、配出价、查 pacing（预算花得快了还是慢了）、看报表、处理拒稿、调频次上限。听上去琐碎，但一次配置错误就能让整月预算在三天内烧完。</p>
+      <p>「从手工到平台」这句话背后是一个真实的行业变化：2010 年前，AdOps 要一个个给 publisher 发邮件确认版位；今天，一个 DSP 界面里点几下就覆盖上千个网站。效率上去了，但岗位没有消失——因为平台越多，<b>跨平台的核对与归因</b>越麻烦。</p>
+      <p class="plain"><b>说白了</b>AdOps 就是广告投放的「机务」：飞行员（策划）定航线，机务保证飞机真的飞起来、油没漏、仪表没报错。</p>
+      <div class="anno"><b>PPT 没写出来的</b>AdOps 最常见的三个名词，考试可能拿来出情景题：<b>pacing</b>（预算节奏：一天该花多少，花超了要压价，花慢了要提价或放宽定向）、<b>frequency capping</b>（频次上限：同一个用户 24 小时内最多看几次，通常 3 次以内；超过就是浪费预算且惹人烦）、<b>discrepancy</b>（对账差异：DSP 报的曝光数和 publisher 广告服务器报的数通常差 5%–15%，因为统计时点、无效流量过滤规则不同）。如果你以后做投放，第一周就会遇到「为什么两个后台的数字对不上」——那不是 bug，是常态。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-15">
+    <div class="slide-hd"><span class="sno">S15</span><span class="stitle">Advertiser's Ad Server：广告主的广告服务器</span><span class="smeta">原 PPT 第 15 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>广告主的第三方广告服务器，负责「决定给这个位置看哪支广告、把广告送出去、连上别的 AdTech 平台、收集曝光与点击数据」。</p>
+      <p>它的核心动作是<b>决策 + 记账</b>。决策：同一个广告主手里有 20 支素材，这次曝光该给哪一支？（按定向规则、轮播、频次、优先级。）记账：这次曝光有没有真的渲染、有没有被点、点了之后去了哪。所有后面要用的指标（CTR、转化、频次）都从这里出发。</p>
+      <p>它和 DSP 的分工常被搞混：<b>DSP 决定「买不买这次曝光」，广告服务器决定「如果买到了，给看哪支广告」</b>。前者管钱，后者管内容。所以一个广告主可能同时用 The Trade Desk 买量、用 Google Campaign Manager 管素材和报表。</p>
+      <p class="plain"><b>说白了</b>DSP 是采购部，广告服务器是仓库加发货台：一个负责买，一个负责发什么货、发了几件。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「第三方广告服务器」这个「第三方」是相对于 publisher 而言的：publisher 自己有一个广告服务器（决定它页面上放什么），广告主再带一个自己的（决定自己那支素材放什么）。两边各自记账，于是就有了前面说的 discrepancy。另一个关键概念是 <b>ad serving 与 impression 的定义</b>：IAB 的标准是「广告素材开始渲染」就算一次曝光，但「渲染了」不等于「被看见」——这就引出了 viewability（可见性）：行业标准是<b>像素面积的 50% 以上在视窗内持续 1 秒</b>（视频是 2 秒）才算一次「可见曝光」。今天很多 CPM 报价其实是 vCPM（按可见曝光计价），价格比普通 CPM 高 30%–100%，因为分母变小了。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-16">
+    <div class="slide-hd"><span class="sno">S16</span><span class="stitle">Advertising Agency：广告代理公司</span><span class="smeta">原 PPT 第 16 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>代理公司替品牌做「创意、策划、投放管理」；传统上做电视和平面，互联网时代改用一整套广告技术来做线上推广活动的创建、执行、管理与测量。</p>
+      <p>代理公司存在的理由只有一个：<b>规模经济 + 专业分工</b>。一个品牌自己养不出做 TVC 的导演、买不下全国媒体的折扣、也养不起一支 24 小时盯盘的投放团队；代理公司服务几十个品牌，把这些成本摊薄。</p>
+      <p>但它的商业模式在过去二十年被彻底改写了。传统是<b>佣金制</b>：媒体采购额的 15% 归代理。数字广告时代，媒体价格透明了、程序化把采购拆成了机器出价，15% 的佣金说不通了，于是转向<b>服务费制</b>（retainer / FTE）和<b>项目制</b>。这也带来一个新问题：代理商的收入如果来自「花掉更多预算」，它就没有动力帮你省钱。</p>
+      <p class="plain"><b>说白了</b>代理公司是品牌的外包市场部：你出钱出品牌，它出人出资源出经验。</p>
+      <div class="anno"><b>PPT 没写出来的</b>行业里有一条经典的利益冲突叫 <b>principal vs agent</b>：agent 应该只收服务费、替客户争取最低价；principal 则是「我把媒体批发买下来再转卖给你」，赚差价。很多集团（尤其是 4A 的 programmatic 部门）同时扮演两个角色，客户却不知道。2016 年美国 ANA 的一份报告就指控代理商在程序化采购中收取未披露的回扣，直接推动了「in-house（自建投放团队）」浪潮——宝洁、联合利华都大幅收回了程序化预算。这条线索对你答「为什么品牌要自建 DSP 团队」这类题很有用。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-17">
+    <div class="slide-hd"><span class="sno">S17</span><span class="stitle">Agency Trading Desk（ATD）</span><span class="smeta">原 PPT 第 17 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>ATD 是给品牌提供「程序化托管服务」的机构，通常替品牌执行程序化媒体采购；它由两层组成——服务层（媒介买手、开发、客户经理）和技术层（自有技术 + 外部 DSP 等工具）。</p>
+      <p>为什么需要 ATD？因为程序化不是「开个账号就行」。你要管几百个受众包、几千条出价规则、跨五个交易所的预算分配、还要处理品牌安全和无效流量。一个品牌市场部没这个人力，于是把这块整体外包给 ATD——它本质上是「<b>程序化的代运营</b>」。</p>
+      <p>「服务层 + 技术层」这个描述很精准，也是它和纯软件（DSP）的区别：DSP 卖你一把枪，ATD 卖你一个会开枪的人加一把枪。所以 ATD 的收费通常是「服务费 + 技术费 + 媒体加价」三层叠加，这也是 ad tech tax 最厚的一段。</p>
+      <p class="plain"><b>说白了</b>DSP 是给你一套厨具，ATD 是连厨师一起派过来，还顺手收你食材的差价。</p>
+      <div class="anno"><b>PPT 没写出来的</b>ATD 在 2012–2016 年是程序化广告的主要入口，几乎每个 4A 集团都有自己的 trading desk（比如群邑的 Xaxis、电通的 Amplifi）。但从 2017 年起它开始被两头挤压：一头是 DSP 自己做托管服务（The Trade Desk 的 managed service），另一头是品牌自建 in-house 团队。它今天更多存在于「中小品牌 + 复杂市场」的组合里。考试若问「ATD 属于需求侧还是供给侧」，答案是需求侧——它替广告主花钱，不拥有任何库存。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-18">
+    <div class="slide-hd"><span class="sno">S18</span><span class="stitle">The Publisher Side：出版方这一侧</span><span class="smeta">原 PPT 第 18 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>供给侧四个名词一次讲清：publisher（卖广告位的网站/App 主）、ad slot（页面上一个可放广告的位置）、publisher's ad server（决定每个位置放哪支广告并记账）、website visitor（他的页面浏览创造了被卖出去的那次曝光）。</p>
+      <p>这四个词连起来是一句话：<b>访客的一次浏览，变成了一个 ad slot 里的一次 impression，被 publisher 的广告服务器卖了出去</b>。整条产业链的商品，说到底就是「一次访客的注意力」，其他都是围绕它的包装和定价。</p>
+      <p>ad slot 的价值差别极大：<b>above the fold</b>（首屏可见，不用滚动）的位置比页面底部贵 5–10 倍；尺寸大的比尺寸小的贵；内容页比列表页贵（用户停留更久）。这解释了为什么 publisher 那么在意版面设计——版面就是它的货架。</p>
+      <p class="plain"><b>说白了</b>publisher 是房东，ad slot 是墙上的广告位，访客是每天路过的人流，广告服务器是收租并记账的管家。</p>
+      <div class="anno"><b>PPT 没写出来的</b>publisher 侧最关键的经营指标是 <b>yield</b>（每千次页面浏览能赚多少广告收入，也就是页面 RPM）。提升 yield 有四条路：提高填充率（fill rate，有多少请求真的卖出了广告）、提高 CPM、提高可见性（把广告位挪到首屏）、以及「<b>懒加载 vs 立即加载</b>」的取舍——懒加载能提升用户体验和可见性，但会减少总曝光数。这套取舍和你第 9 讲要学的 UX 直接相关：广告位越多，短期收入越高，长期用户流失越快。HK 很多内容站死在「广告位铺满、读者跑光」这条路上。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-19">
+    <div class="slide-hd"><span class="sno">S19</span><span class="stitle">Ad Network：广告网络</span><span class="smeta">原 PPT 第 19 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>广告网络是「一群 publisher」和「一群广告主」之间的经纪人：它把 publisher 卖不掉的库存聚合起来，打包成一个更便宜的大池子卖给广告主；主要职责是帮 publisher 把库存卖出去。</p>
+      <p>关键在「unsold inventory」（未售库存，行业里叫 remnant）。一个大网站的首屏位置早就被直接买走了，剩下 70% 的流量卖给谁？单个小广告主不可能一家家去谈，于是 ad network 把它们打包：你买我的网络，我就让你的广告在 500 个站上轮播。</p>
+      <p>为什么便宜？三个原因：<b>位置差</b>（都是别人挑剩的）、<b>不保证</b>（你不知道具体投在哪个站）、<b>量大</b>（打包折价）。所以广告网络典型的价格是同位置直接买的 1/3 到 1/10。</p>
+      <p class="plain"><b>说白了</b>广告网络是个批发商：把各家卖不掉的尾货收过来，混成一个大礼包，便宜卖给你，但你挑不了里面有什么。</p>
+      <div class="anno"><b>PPT 没写出来的</b>广告网络和广告交易所在考试里最容易被调包，记一条就够：<b>network 先买断再转售（有库存风险），exchange 只撮合不持有（无库存风险）</b>。所以 network 关心「进货价和出货价的差」，exchange 关心「成交量和抽成」。另外，network 的不透明是它的原罪：你只知道广告投在了「这个 network 里的某个站」，这在品牌安全上很危险——2017 年英国《泰晤士报》的调查发现，大量品牌广告被投到了极端内容旁边，直接引发全行业抵制，宝洁当年砍掉了一大截程序化预算。这也是后来「placement 排除清单」「品牌安全验证」变成标配的原因。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-20">
+    <div class="slide-hd"><span class="sno">S20</span><span class="stitle">Ad Network 对广告主的好处</span><span class="smeta">原 PPT 第 20 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>广告主通过一个网络就能从很多 publisher 那里买量，报表也集中在一处——换来四个好处：规模、省时、覆盖更广、更好测量。</p>
+      <p>这四个好处其实是<b>一个合同 + 一个后台</b>带来的。想象豆藏要投香港的咖啡人群：如果直接买，它得和 OpenRice、U Lifestyle、几个咖啡博客分别谈，每家有最小起投量，它一年预算可能只够谈两家；走网络，一个后台就能覆盖几百个长尾站，还能统一看到「哪些 placement 带来点击」，再把差的排除掉。</p>
+      <p>但「统一测量」也有一层幻觉：网络后台报给你的点击和转化，是它自己算的，和你的网站分析工具（比如 GA4）经常对不上。<b>以哪边为准？</b>行业惯例是以你自己的分析工具为准做决策，用平台数据做相对比较（A 素材 vs B 素材）。</p>
+      <p class="plain"><b>说白了</b>一个后台买全网，省的是「谈判和对接」的成本，换来的是「你不知道具体买在哪」的模糊。</p>
+      <div class="anno"><b>PPT 没写出来的</b>原页在「Examples of ad networks:」这一行下面其实是<b>空的</b>——老师留了白。你自己补上：<b>Google Display Network（GDN）</b>（覆盖 200 万个网站 + YouTube + Gmail，是最大的一个）、<b>Microsoft Audience Network</b>、<b>AdMob</b>（移动 App 内）、以及各家媒体集团自建的销售网络（如 Yahoo、Yahoo 日本）。今天的 GDN 已经不只卖 remnant：它同时提供「受众定向」（按兴趣、按相似人群）、「placement 定向」（你指定网站）、「话题定向」三种买法，价格差很多。考试若问「小预算电商想快速扩大展示广告覆盖，最适合的起点」，GDN 通常是最合理的答案。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-21">
+    <div class="slide-hd"><span class="sno">S21</span><span class="stitle">Ad Exchange：广告交易所</span><span class="smeta">原 PPT 第 21 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>交易所是一个动态的技术平台，让「通过 DSP 出价的买方」和「通过 SSP 或直接接入的卖方」在这里完成每一次曝光的买卖；例子有 DoubleClick、Microsoft Advertising Exchange、OpenX、AppNexus。</p>
+      <p>它的角色是<b>撮合 + 定价</b>：把 publisher 侧的供给和 advertiser 侧的需求放进同一个拍卖场，用出价决定谁赢。所以它是整条链路里唯一「同时看着两边」的角色——这也是它最有权力、最容易被质疑的位置。</p>
+      <p>注意 PPT 的措辞：「facilitates the buying and selling process of <b>available impressions</b>」——它卖的是「这一次」的曝光，不是「这个月的量」。这种「逐次交易」的能力，正是 RTB 的经济学基础：如果一次曝光对 A 值 20 元、对 B 值 2 元，拍卖会把它给 A；而固定价格会把它按 5 元卖给先来的人，两边都亏。</p>
+      <p class="plain"><b>说白了</b>交易所就是广告位的股票市场：每一毫秒开一次盘，出价最高的人拿到这一格。</p>
+      <div class="anno"><b>PPT 没写出来的：</b>PPT 里的例子名单已经过时了，这里有个很好的记忆点：<b>DoubleClick 被 Google 收购（2008），后来变成 Google Ad Manager + AdX</b>；<b>AppNexus 被 AT&amp;T 收购改名 Xandr，2022 年又卖给了 Microsoft</b>；OpenX 还在，但转型做 SSP。这份名单的真实含义是：这个行业十年内被整合了三轮，今天公开交易所基本只剩 Google、Amazon、Microsoft 和少数独立玩家。考试不会考谁收购了谁，但会考「交易所是否持有库存」——答案是不持有，它既不买也不卖，只撮合。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-22">
+    <div class="slide-hd"><span class="sno">S22</span><span class="stitle">DSP：需求方平台</span><span class="smeta">原 PPT 第 22 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>DSP 让媒介买手（广告主与代理商）通过<b>一个界面</b>，向多个交易所和 SSP 买库存、跑推广活动；它是 RTB 的关键组件，让广告主可以「一次曝光一次曝光地」买媒体。</p>
+      <p>DSP 的价值全在「一个界面」这四个字上。没有它，你要登录五个交易所、各自设预算、各自看报表；有了它，你设一次预算、一套受众、一组出价规则，它替你分发到所有通道，并把结果汇总回来。</p>
+      <p>它做的四件事，按重要性排：<b>受众定向</b>（这次曝光的人是不是我要的）、<b>出价决策</b>（值多少钱，出多少）、<b>频控</b>（这人今天已经看过三次了，不再出价）、<b>动态创意</b>（同一个位置，给不同人看不同素材）。这四件事都在 100 毫秒内完成，所以 DSP 本质是一个「实时决策引擎」，界面只是壳。</p>
+      <p class="plain"><b>说白了</b>DSP 是买方的总控台：一个屏幕，管住所有交易所，替你在每一毫秒决定「这次要不要、出多少」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>DSP 与「广告主的广告服务器」最容易混，用一句话分开：<b>DSP 决定买不买这次曝光（花钱），广告服务器决定买到之后放哪支素材（花心思）</b>。现实里两者常常是不同厂商的产品，通过 VAST / OpenRTB 这类标准协议对接。代表产品：Google 的 <b>Display &amp; Video 360</b>、<b>The Trade Desk</b>（最大的独立 DSP）、<b>Amazon DSP</b>（有独家购物数据）、<b>MediaMath</b>（2023 年破产，是行业洗牌的标志）。选 DSP 时最该问的不是「功能多不多」，而是「<b>它能接到哪些库存、它的数据从哪来</b>」——前者决定你能不能买到，后者决定你买得准不准。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-23">
+    <div class="slide-hd"><span class="sno">S23</span><span class="stitle">SSP：供给方平台</span><span class="smeta">原 PPT 第 23 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>SSP 帮 publisher 把库存卖到多个交易所和广告网络，有时直接卖给 DSP，方式是自动化、安全、高效的。</p>
+      <p>它是 DSP 的镜像：DSP 是买方的统一入口，SSP 是卖方的统一出口。一个 publisher 有 10 个广告位、接 5 个交易所，如果手工对接要维护 50 条通道；用 SSP，它只连一次，SSP 替它把每次曝光分发给所有买家。</p>
+      <p>SSP 真正的技术活是 <b>yield optimization</b>：同一时刻有五个买家想要这次曝光，谁的价格最高？但「最高」不能只看表面出价，还要乘上「成交概率」和「这个买家带来的后续价值」。所以好的 SSP 不是简单比大小，而是估计<b>期望收益</b>——这也是 SSP 和「拍卖大厅」的区别，它会主动替卖方抬价。</p>
+      <p class="plain"><b>说白了</b>SSP 是媒体的销售总代理：所有买家都来找它，它替媒体挑出价最高的那一个。</p>
+      <div class="anno"><b>PPT 没写出来的</b>2015 年之后出现了一个改变格局的技术叫 <b>header bidding</b>（也叫 pre-bidding）：过去 publisher 的广告服务器按「瀑布流」一个个问买家（先问直接卖的，再问 network A，再问 network B），前面的没成交才轮到后面的；header bidding 改成<b>同时问所有买家</b>，让它们一起出价。结果：publisher 收入普遍提升 10%–30%，但页面变慢（每个买家加一段 JS），而且 Google 的 AdX 不再享有「优先询问」的特权。这也是 Google 后来推 <b>Open Bidding</b> 和 <b>Privacy Sandbox</b> 的背景。考试不考技术细节，但你要能说一句：「header bidding 让卖方能同时比较所有需求，提高了竞争和收益。」</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-24">
+    <div class="slide-hd"><span class="sno">S24</span><span class="stitle">DMP 与 Data Broker：数据这一层</span><span class="smeta">原 PPT 第 24 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>DMP 负责收集、存储、整理海量数据，来源包括第一方、第二方、第三方；data broker（数据经纪商）则收集并出售线上线下的消费者数据给别的公司。</p>
+      <p>先把三种数据分清楚，这是必考点：<b>第一方</b>是你自己收集的（你的网站 cookie、你的 App、你的 CRM、你的会员卡）；<b>第二方</b>是别人的第一方数据，通过合作拿到的（比如品牌和电商平台共享的人群包）；<b>第三方</b>是你既不是收集者也不是合作方、从数据商那里买来的（跨站行为、线下消费记录、人口属性）。</p>
+      <p>DMP 是把这三类数据整合成「人群包」的仓库，然后推给 DSP 去用。所以 DMP 不买广告，它只提供「<b>这次曝光的人属于哪个人群</b>」这个判断。data broker 更靠上游：它自己不怎么投广告，专门买卖数据本身。</p>
+      <p class="plain"><b>说白了</b>DMP 是「人群档案室」，data broker 是「卖档案的人」——一个管整理，一个管倒卖。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一层是整条链路里<b>法律风险最高</b>的一段。GDPR（欧盟）、PDPO（香港）、中国的《个人信息保护法》都对「第三方数据用于广告定向」有严格限制；Apple 的 ATT（2021）要求 App 弹窗征得追踪许可，直接让 iOS 上的定向精度腰斩；Google 从 2024 年起在 Chrome 逐步淘汰第三方 cookie（过程反复延期，但方向没变）。行业因此转向三个替代方案：<b>第一方数据 + 一方 cookie</b>、<b>clean room</b>（数据不出库、只交换匹配结果）、<b>隐私沙盒 / 主题聚合</b>。考试若问「第三方 cookie 消失后，谁最受伤」，答「依赖跨站定向的 DSP 和 data broker」；谁最受益？「拥有第一方数据的平台（Google、Meta、Amazon）和拥有会员体系的品牌」。</div>
+  </div>
+  </div>
+
+<div class="slide" id="s7-25">
+    <div class="slide-hd"><span class="sno">S25</span><span class="stitle">Summary: Who Does What（1/2）</span><span class="smeta">原 PPT 第 25 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前五个角色压成一张表：AdOps、广告主广告服务器、代理公司、ATD 都在需求侧；广告网络是中间商。</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>角色</th><th>站位</th><th>一句话职责</th></tr>
+          <tr><td>AdOps</td><td>广告主</td><td>建计划、监控、优化</td></tr>
+          <tr><td>广告主的广告服务器</td><td>广告主</td><td>决定放哪支广告、送出、报曝光与点击</td></tr>
+          <tr><td>广告代理公司</td><td>广告主</td><td>替品牌做创意、策划、管理</td></tr>
+          <tr><td>代理交易台（ATD）</td><td>广告主</td><td>替品牌跑程序化采购（服务 + 技术）</td></tr>
+          <tr><td>广告网络</td><td>中间商</td><td>经纪人：聚合多家 publisher 的未售库存</td></tr>
+        </table>
+      </div>
+      <p>这张表真正要你记的不是五句话，而是<b>站位</b>。考试常把「广告网络」和「交易所」放同一题里，问哪个属于「中间商但不持有库存」——network 会买断（承担库存风险），exchange 不持有。另一个高频陷阱是 ATD：它听起来像个独立机构，其实它站在广告主这边花钱，属于需求侧。</p>
+      <p class="plain"><b>说白了</b>这张表在教你「看站位」：同一个行业里，谁替你花钱，谁替媒体收钱，一眼分左右。</p>
+      <div class="anno"><b>PPT 没写出来的</b>记忆口诀可以按「钱、货、人、数」四件事分：<b>钱</b>（AdOps / 预算 / 出价）、<b>货</b>（广告服务器管素材、publisher 管广告位）、<b>人</b>（agency / ATD 出人力）、<b>数</b>（DMP / data broker）。你会发现同一个角色只占一格，没有角色同时管四件事——这就是分工的意义。反过来说，当一个公司说自己「一站式全包」，你要警惕它是不是同时在买方和卖方两边收钱。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-26">
+    <div class="slide-hd"><span class="sno">S26</span><span class="stitle">Summary: Who Does What（2/2）</span><span class="smeta">原 PPT 第 26 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>下半张表：交易所、DSP、SSP、DMP/数据经纪、publisher 的广告服务器——这一半的关键词是「撮合」与「接口」。</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>角色</th><th>站位</th><th>一句话职责</th></tr>
+          <tr><td>广告交易所</td><td>中间商</td><td>DSP 的出价与 SSP 的库存在这里碰面</td></tr>
+          <tr><td>DSP</td><td>中间商</td><td>买方跨交易所、跨 SSP 出价的界面</td></tr>
+          <tr><td>SSP</td><td>中间商</td><td>卖方跨交易所、跨网络卖货的界面</td></tr>
+          <tr><td>DMP / 数据经纪</td><td>数据</td><td>收集、存储、整理并出售受众数据</td></tr>
+          <tr><td>publisher 的广告服务器</td><td>出版方</td><td>填满站内每一个广告位</td></tr>
+        </table>
+      </div>
+      <p>把两半张表连起来读，就是一次完整的曝光路径：<b>广告主在 DSP 出价 → 交易所撮合 → SSP 把机会交给 publisher 的广告服务器 → 广告服务器渲染素材（素材来自广告主的广告服务器）→ 曝光与点击回流到两边报表</b>。DMP 在整条链路旁边递数据，不参与交易本身。</p>
+      <p>如果你只能记一个判断方法，记这个：<b>看它服务谁的钱包</b>。服务广告主钱包的是 DSP、ATD、agency；服务 publisher 钱包的是 SSP、广告网络、publisher 广告服务器；两边都服务、自己赚钱的是交易所；谁都不服务、只卖数据的是 DMP 和数据经纪。</p>
+      <p class="plain"><b>说白了</b>整条链路就是一次接力：买方出价、中间撮合、卖方收钱，数据在旁边一路跟着跑。</p>
+      <div class="anno"><b>PPT 没写出来的</b>一个常被问到的现实问题：为什么同一次曝光，两个后台的数字永远对不上？除了前面说的统计时点，还有一个原因是「<b>去重口径</b>」：DSP 报的是「我赢了多少次竞价」，publisher 报的是「我实际渲染了多少次广告」，中间有渲染失败、被拦截器挡掉、页面提前关闭等情况。行业接受的差异范围是 10% 以内，超过就要查——这条实务经验在案例题里可以当作「如何验证投放数据可信度」的答案。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-27">
+    <div class="slide-hd"><span class="sno">S27</span><span class="stitle">CPT 与 CPM：按时间、按千次曝光</span><span class="smeta">原 PPT 第 27 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>CPT 是「包时段」——付固定费用占住一个位置一段时间，不管曝光和点击；CPM 是「按千次曝光」——每加载一千次付一次钱，通常在目标是品牌曝光时使用。</p>
+      <p>CPT 的典型场景是首页包版（homepage takeover）：今天一整天，打开这个网站的人第一眼全是你的品牌。这种买法没法按曝光算，因为曝光量取决于当天有多少人访问，双方只能谈一个固定价。它的风险全在广告主身上——如果那天网站挂了，你付了钱什么也没得到（所以合同里通常有补偿条款）。</p>
+      <p>CPM 的公式要背到能反过来用：<b>CPM = 总花费 ÷ 曝光数 × 1000</b>。豆藏花 HK$60,000 买了 200 万次曝光，CPM = 60,000 ÷ 2,000,000 × 1,000 = HK$30。反过来，如果报价是 CPM 25、预算 60,000，那能买 2,400 次「千次」= 240 万次曝光。</p>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>CPM = 花费 ÷ 曝光 × 1000　｜　曝光 = 预算 ÷ CPM × 1000　｜　花费 = 曝光 ÷ 1000 × CPM</p></div>
+      <p class="plain"><b>说白了</b>CPT 是「包天包场」，CPM 是「按人头数收费，一千个一结」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「千次」这个单位是印刷和电视时代留下来的：报纸按发行量算「每千人成本」，电视按收视点算，数字广告直接继承了这个分母。但数字广告有一个传统媒体没有的问题：<b>「加载」不等于「看见」</b>。一次曝光可能发生在页面最底部、用户根本没滚到、或者广告还没渲染完页面就关了。所以今天越来越多报价用 <b>vCPM</b>（按可见曝光计价），分母只算「像素 50% 以上进入视窗超过 1 秒」的那些。举个例子：普通 CPM 20 元、可见率 40%，那么等效 vCPM 就是 20 ÷ 0.4 = 50 元。看到「便宜 CPM」先问一句「可见率多少」，这是内行的第一反应。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>两类计算要练熟：①给花费与曝光求 CPM；②给 CPM 与预算求曝光。以「CPM 25、预算 HK$8,000」为例：曝光 = 8,000 ÷ 25 × 1000 = 320,000 次，不是 320 次——「千次」这个单位只出现一次，别在分子分母里重复乘。反过来，320,000 次曝光按 CPM 25 卖 = 8,000 元，验算得回去就说明算对了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-28">
+    <div class="slide-hd"><span class="sno">S28</span><span class="stitle">CPC 与 CPA：按点击、按行动</span><span class="smeta">原 PPT 第 28 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>CPC 只在被点击时付费，搜索和展示都常用；CPA 只在完成目标动作（买、填表、下载）时付费，banner 上不常见，主要和联盟营销绑在一起。</p>
+      <p>这两个模型的差别不是「计费单位」，而是<b>风险归谁</b>。CPC 下，广告主为「点击」付钱，但点击之后不成交，钱已经花了；CPA 下，广告主只在成交时付钱，转化风险全压在媒体/联盟客身上。所以 CPT → CPM → CPC → CPA 这条线，是一条<b>风险从广告主向媒体转移</b>的线，价格自然一级比一级贵（按等效单位算）。</p>
+      <p>为什么 CPA 少见于 banner？因为 banner 的曝光方（publisher）无法控制「点击之后发生什么」——落地页是你的、结算流程是你的、库存也是你的，卖给你一个「保证成交」的承诺，它承担了不该它承担的风险。所以 CPA 多见于<b>联盟营销</b>：联盟客自己选流量、自己写内容，它对你的转化链路有影响力，才敢接 CPA。</p>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>豆藏的展示广告：CPC 4 元、点击 5,000 次 → 花费 20,000 元；如果改成 CPA 120 元、成交 200 单 → 花费 24,000 元。同样的预算，前者买「5,000 个来访」，后者买「200 个订单」——前者你能自己优化落地页，后者你把优化权交出去了。</p></div>
+      <p class="plain"><b>说白了</b>CPC 是「进门就收费」，CPA 是「成交才分成」——后者听着爽，但愿意接的媒体少，单价一定更贵。</p>
+      <div class="anno"><b>PPT 没写出来的</b>现实里还有一个中间态叫 <b>oCPA / tCPA</b>（优化型 CPA / 目标 CPA）：平台（Google、Meta）用机器学习预测「这次点击会不会转化」，然后按「预计能转化的点击」动态出价。它的合同形式还是 CPC 或 CPM，但优化目标是 CPA。这是第 6 讲「AI 时代的搜索广告」的同一个逻辑——<b>把出价权交给算法，人只设目标值</b>。考试如果出现「广告主设定目标 CPA 为 150 元，系统自动调整出价」，考的就是这个概念。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-29">
+    <div class="slide-hd"><span class="sno">S29</span><span class="stitle">四种计价模型对比：风险往哪边走</span><span class="smeta">原 PPT 第 29 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 CPT、CPM、CPC、CPA 放在一张表里，按「付什么、风险在谁、典型用途」对齐，并给出一句结论：从 CPT 往 CPA 走，风险从广告主移到媒体，所以媒体的单价会越来越高。</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>模型</th><th>为什么付费</th><th>风险在</th><th>典型目标</th></tr>
+          <tr><td>CPT</td><td>一段时间的位置</td><td>广告主</td><td>赞助、包版</td></tr>
+          <tr><td>CPM</td><td>每一千次曝光</td><td>广告主</td><td>品牌曝光</td></tr>
+          <tr><td>CPC</td><td>每一次点击</td><td>共担</td><td>引流；搜索与展示</td></tr>
+          <tr><td>CPA</td><td>每一个完成动作</td><td>媒体</td><td>销售、线索；联盟营销</td></tr>
+        </table>
+      </div>
+      <p>这张表最重要的应用是<b>跨模型比价</b>。publisher 手里有三个买家：一个出 CPM 5 元，一个出 CPC 4 元（历史 CTR 0.2%），一个出 CPA 120 元（历史转化率 2%、CTR 0.2%）。谁的「每千次曝光收益」最高？</p>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>CPM 计划的 eCPM = CPM<br>CPC 计划的 eCPM = CPC × CTR × 1000<br>CPA 计划的 eCPM = CPA × CVR × CTR × 1000（CVR 用「点击→成交」口径）</p></div>
+      <p>算一下：CPM 5 元；CPC 4 × 0.2% × 1000 = 8 元；CPA 120 × 2% × 0.2% × 1000 = 0.48 元。所以同样一次曝光，卖 CPC 最划算（8 元 > 5 元 > 0.48 元）。这个 eCPM（effective CPM）是行业里比较不同计价模型的<b>通用货币</b>，也是本讲最可能出计算题的地方。</p>
+      <p class="plain"><b>说白了</b>四种计价的本质区别只有一句：风险放在谁身上。谁承担风险，谁就要求更高的价。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张表还藏着一个反直觉的结论：<b>对广告主来说，「最安全」的计价方式往往也最贵，而且不一定最划算</b>。CPA 听着像「不成交不花钱」，但如果媒体把你的 CPA 定得足够高（它会把失败成本预先加进价格），你实际付的钱可能超过自己按 CPC 买量再优化落地页。真正决定划算与否的，是<b>你对转化链路的控制力</b>：控制力强 → 用 CPC/CPM 自己优化；控制力弱（比如投在别人的内容里）→ 用 CPA 把风险外包。另一个考点是「共担」：CPC 为什么算共担？因为媒体要负责「让人愿意点」（素材和位置），广告主要负责「点了之后愿意买」（落地页），两边各管一段。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>eCPM 不是「你实际付的价格」，它是<b>换算工具</b>：让 publisher 能在同一把尺子上比较「卖 CPM」「卖 CPC」「卖 CPA」哪个更赚。所以别在答题时写「我们按 eCPM 8 元付款」——CPA 计划里你仍然按每个行动付钱，eCPM 只是折算出来的等效值。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-30">
+    <div class="slide-hd"><span class="sno">S30</span><span class="stitle">Display Advertising Ecosystem：一张全景图</span><span class="smeta">原 PPT 第 30 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前面所有角色画进一张生态图，收束整讲——原页只有标题和一张图。</p>
+      <div class="imgonly">原页为生态全景图（无正文）。按上下文推断，它在把 demand side、intermediaries、supply side 三层和 data 层画在一起，并用箭头标出「钱」与「曝光机会」的流向。</div>
+      <p>自己重画这张图时，用<b>两条箭头</b>就够了：一条从左往右叫「钱」，一条从右往左叫「机会与数据」。所有角色的位置由它接哪条箭头决定。你会发现 DSP 只接「钱 + 机会」，SSP 只接「机会 + 钱」，交易所两条都接，DMP 只接「数据」。</p>
+      <p>这张图也是本讲的复习提纲：如果你能对着空白纸画出八个角色、标出三条流（钱、曝光、数据），并且说清每个角色「替谁办事」，这一讲就通了。剩下的 CPT/CPM/CPC/CPA 只是给这条链路上的交易贴价格标签。</p>
+      <p class="plain"><b>说白了</b>所谓「生态」，就是一群人围着一件事分工：把一个人的注意力，卖给出价最高的人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图有一个隐含的「势力变化」值得注意：<b>谁离数据和用户最近，谁就越来越强</b>。Google 同时拥有交易所（AdX）、DSP（DV360）、广告服务器（GAM）、数据（Chrome + 搜索），所以它能一条龙吃下整条链路；Meta 和 Amazon 干脆绕过 open web，只在自己的围墙花园里卖。结果是「开放网络」（open web）的 publisher 越来越难赚钱，被迫抱团（媒体联盟）或者转向订阅。这个结构性变化是第 11 讲「平台经济」的伏笔——你现在看到的 ad tech 生态，就是平台经济在广告业的具体形态。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s7-31">
+    <div class="slide-hd"><span class="sno">S31</span><span class="stitle">收尾页</span><span class="smeta">原 PPT 第 31 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页是空白/结束页，没有文字信息。</p>
+      <div class="imgonly">原页无内容（通常是「Thank You / Q&amp;A」或纯背景图）。这里按上下文补一段本讲的收束。</div>
+      <p>展示广告这一讲的信息量在全课排前三，但它的结构其实很干净：<b>形式</b>决定「用户怎么看到你」，<b>购买方式</b>决定「你买到的是什么」，<b>生态</b>决定「谁在中间收钱」，<b>计价</b>决定「风险谁承担」。四件事各管一段，考试也就这四个方向出题。</p>
+      <p class="plain"><b>说白了</b>这一讲你不用背三十个名词，只要能在一条链路上指出「这是谁、他替谁办事、他赚哪一道」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>给一个复习动作：拿豆藏做一次完整的投放推演。目标：香港 25–40 岁、买过精品咖啡豆的人，预算 HK$30,000/月，目标是「首单」。你可以这样答——形式用原生/信息流 + 少量开屏（品牌），买法用 PMP（保证在咖啡/生活方式类站点），角色是 DSP + SSP + 交易所，计价用 CPC 起步、跑出转化数据后转 oCPA，KPI 看 CTR、CVR、CPA 和 ROAS。这一套说下来，本讲的所有概念就都用上了。同样的问题换成拾光行动（预算几乎为零、只有 Ad Grant），答案会变成：只能投搜索 + 再营销列表，展示广告基本放弃——这正好说明「预算约束决定工具选择」。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>展示广告是 <b>push</b>，搜索广告是 <b>pull</b>。前者要「创造需求」，后者只「满足已有需求」——这决定了计价方式与 KPI 的不同。</li>
+      <li>三类目标：直接响应（看 CTR/CVR/CPA）、品牌认知（看 reach/frequency/CPM）、传达 USP（Inform→Persuade→Remind）。<b>素材、计价、指标必须同源</b>。</li>
+      <li>五种形式按三轴记：是否新窗口（只有 pop-up 是）、是否打断导航（interstitial 是）、是否依赖场景（map 是）。</li>
+      <li>banner 三规矩：标准尺寸、小于 150K、必须带目标 URL。今天更实用的是 LEAN 原则和 viewability。</li>
+      <li>直接买买的是<b>位置</b>（保量、固定价、贵），RTB 买的是<b>人</b>（逐次、浮动价、便宜但仅限长尾）。中间还有 PMP/programmatic direct。</li>
+      <li>生态八角色：需求侧（AdOps、广告服务器、agency、ATD）、中间商（network、exchange、DSP、SSP）、供给侧（publisher、广告服务器）、数据（DMP、broker）。判断方法：<b>看它服务谁的钱包</b>。</li>
+      <li>network 买断转售（有库存风险），exchange 只撮合（无库存风险）。这是最常被调包的一对。</li>
+      <li>四种计价：CPT 包时段、CPM 按千次曝光、CPC 按点击、CPA 按行动。风险依次从广告主移向媒体，单价依次升高。</li>
+      <li>跨模型比价用 <b>eCPM</b>：CPC 计划 = CPC×CTR×1000；CPA 计划 = CPA×CVR×CTR×1000。</li>
+      <li>曝光 ≠ 看见。vCPM 与「可见率」是今天比 CPM 更该看的数；两个后台数字差异 10% 以内属正常。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch7">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q1</span>豆藏有三个 publisher 报价：A 报 CPM HK$22；B 报 CPC HK$5，该站历史 CTR 为 0.3%；C 报 CPA HK$150，该站历史 CTR 0.3%、点击到下单的转化率 3%。按 eCPM 比较，哪个对 publisher 最划算？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>A 最高（22），对 publisher 最划算</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>B 最高（15），对 publisher 最划算</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>C 最高（4,500），因为 CPA 单价最高</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>三者无法比较，因为计价单位不同</button>
+      <div class="explain"><b>A。</b>B 的 eCPM = 5 × 0.3% × 1000 = 15；C 的 eCPM = 150 × 3% × 0.3% × 1000 = 13.5；A 本身就是 22。所以 22 &gt; 15 &gt; 13.5，A 最划算。注意 C 为什么这么低：它要连乘两个小概率（0.3% 的点击率 × 3% 的转化率），每次曝光只值 0.0135 元。<b>常见错法</b>是漏掉 CTR，算出 150 × 3% × 1000 = 4,500（选项 C 的陷阱）——CPA 是「每次行动」的价格，而一次行动需要先有点击、再有转化，两层概率都得乘进去。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>豆藏用 HK$48,000 买了一个 CPM 报价 HK$16 的展示广告包，publisher 报出 300 万次曝光。但第三方可见性工具显示只有 40% 的曝光符合「50% 像素、持续 1 秒」标准。这次投放的<b>名义 CPM</b> 与<b>可见 CPM（vCPM）</b>分别是多少？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>名义 16，可见 16</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>名义 16，可见 25.6</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>名义 16，可见 40</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>名义 40，可见 16</button>
+      <div class="explain"><b>C。</b>名义 CPM = 48,000 ÷ 3,000,000 × 1000 = 16。可见曝光 = 300 万 × 40% = 120 万，vCPM = 48,000 ÷ 1,200,000 × 1000 = 40。也可以直接用 16 ÷ 0.4 = 40。这个换算要练到条件反射：<b>可见率越低，真实成本越贵</b>。所以看到「CPM 只要 12」的报价，第二句话一定要问可见率和无效流量比例。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>豆藏在 PMQ 有实体柜台，想吸引「正在中环一带、想找咖啡店」的人；同时它又想在香港一个新闻网站上做品牌曝光，但该站已因全屏插页广告被 Google 降权。下列组合最合理的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>两件事都用 interstitial；新闻网站降权不影响付费广告</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>两件事都用 banner；地图广告不适合本地商家</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>到店用 pop-up；品牌曝光用 CPT 包版</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>到店用 map ads（按「附近/关键词」触发）；品牌曝光用原生或 banner，避开 intrusive interstitial，因为该站已被降权、流量与调性都有风险</button>
+      <div class="explain"><b>D。</b>map ads 的优势正是「位置意图 + 距离」，这是本地商家唯一能同时表达「我在哪」和「你现在在哪」的形式。品牌曝光那边，intrusive interstitial 既伤体验又已被 Google 惩罚，说明该站的流量质量和运营规范都有问题——这不是「广告位便宜就买」的问题，是品牌安全（brand safety）问题。A、B、C 都犯了同一个错：把形式和场景拆开看。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q4</span>某香港生活媒体想把站内 12 个广告位同时接入 6 个买家通道，并希望每次曝光都能拿到最高期望收益；同时一个广告主想用一个界面在多个交易所出价。这两个需求分别对应哪个角色？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>前者 DSP，后者 SSP</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>前者 SSP，后者 DSP</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两者都是广告交易所</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>前者广告网络，后者 DMP</button>
+      <div class="explain"><b>B。</b>口诀：<b>D 开头给买方（Demand），S 开头给卖方（Supply）</b>。SSP 帮 publisher 把库存卖到多个通道并做 yield optimization；DSP 帮广告主用一个界面跨交易所出价。广告网络虽然也帮 publisher 卖，但它是「买断再转售」，不提供逐次竞价的期望收益优化；DMP 只管数据。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>一个高端护肤品牌要求「广告绝不出现在不良内容旁，且要保证拿到某时尚媒体的首屏位置」，预算充足。最合适的买法是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>公开 RTB 竞价，因为价格最低</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>广告网络打包，因为覆盖最广</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>直接买（或 PMP 程序化保量），用固定价锁定指定版位并约定品牌安全条款</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>CPA 结算，把风险转移给媒体</button>
+      <div class="explain"><b>C。</b>「指定版位 + 品牌安全 + 预算充足」三个条件同时指向直接买或 PMP：确定性是花钱买的。公开 RTB 无法保证广告出现在哪个页面（context 不可控），广告网络更是「你不知道买在哪」；CPA 解决的是转化风险，不解决品牌安全问题。这题的关键是把「风险类型」分清：转化风险 vs 品牌风险，两种风险要用不同工具对冲。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q6</span>某 publisher 对同一个广告位给出两个报价：CPM HK$30，或 CPA HK$400。豆藏的落地页转化率（点击→下单）为 2%，该位置历史 CTR 为 0.25%。2% 时哪个更便宜？如果把转化率优化到 5%，结论会变吗？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>2% 时 CPA 的等效 CPM = 20，比 30 便宜；升到 5% 后等效 CPM = 50，反而 CPM 30 更便宜——转化率越高，CPA 模式下每千次曝光要付的钱越多</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>两次都是 CPA 更便宜，因为 CPA 只在成交时付费</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两次都是 CPM 30 更便宜，因为 400 太贵</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>两者不能换算，无法比较</button>
+      <div class="explain"><b>A。</b>CPA 的等效 CPM = CPA × CVR × CTR × 1000。2% 时 = 400 × 0.02 × 0.0025 × 1000 = 20 &lt; 30，CPA 便宜；5% 时 = 400 × 0.05 × 0.0025 × 1000 = 50 &gt; 30，CPM 反而便宜。这个反转是本讲最值得玩味的一处：<b>CPA 下你的效率越高，付得越多</b>（成交多了，每次行动都要付钱）；而 CPM 下效率越高你越赚（成本不变、收益变多）。所以「优化落地页」在 CPA 合作里会立刻被对方重新定价——publisher 看到你转化好，下一轮就会把 CPA 从 400 提到 600 甚至更高。这也是品牌更愿意自己按 CPM/CPC 买量、自己持有转化能力的原因。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>豆藏同时在 DSP 后台和 publisher 的广告服务器上看报表，发现曝光数差了 12%，点击率也差了一截。最合理的处理方式是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>立刻停投，说明存在广告欺诈</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>以数字高的那个为准，因为更接近真实</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把两个数字相加取平均</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>先接受这是常态（渲染/拦截/时点/去重口径不同，10% 左右常见），用<b>自有分析工具</b>做最终决策，用平台数据做素材间相对比较；差异持续扩大再查无效流量与投放配置</button>
+      <div class="explain"><b>D。</b>discrepancy 是行业常态，不是 bug。原因有四类：统计时点不同（曝光在渲染时记、点击在跳转时记）、无效流量过滤规则不同、去重口径不同（唯一用户 vs 设备）、以及被拦截器挡掉的部分算不算。正确做法是「<b>以自己可控的那把尺为准</b>」（GA4 / 自有埋点），平台数据只用于横向比较素材与版位。差异稳定在 10% 上下可以接受；突然从 10% 跳到 30%，才需要查是不是有刷量或配置错误。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch8" data-title="8 · 邮件与社交媒体营销">
+  <div class="ch-head">
+    <div class="ch-kicker">Class 8 · 原 PPT 共 52 张</div>
+    <h2>邮件与社交媒体营销<span class="en">E-mail &amp; Social Media Marketing</span></h2>
+    <p class="ch-lead">上一讲你花钱租别人的流量；这一讲讲两个「几乎不花钱」的渠道。但它们的所有权完全不同：<b>邮件列表是你的资产</b>——名单在你手上，平台封不掉；<b>社交账号是你租的地</b>——粉丝不是你的，算法一改你就归零。所以这一讲前半段是一套可执行的工程流程（数据库→设计→内容→分层→发送→测量→测试），后半段是一套关于「控制权不在你手上」的生存策略。计算题集中在开信率、点击率、退信率、每封邮件收益这几个比值上。</p>
+  </div>
+
+  <div class="slide" id="s8-1">
+    <div class="slide-hd"><span class="sno">S1</span><span class="stitle">Class 8: E-mail and Social Media Marketing 课程封面</span><span class="smeta">原 PPT 第 1 张（8_Email_and_Social_Media_Marketing）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>报幕页。两个渠道被放在同一讲，不是因为它们像，而是因为它们刚好构成一对反面：一个是你拥有的，一个是你租的。</p>
+      <p>邮件营销在很多人印象里是「上个时代的东西」，这是最大的误解。它的投资回报率在所有数字渠道里长期排第一（行业口径大约是每花 1 元回来 30–40 元），原因很朴素：<b>边际成本几乎为零，而收件人是主动同意接收的</b>。你发 10 万封和发 1 万封，多出来的成本主要是邮件服务商的几分钱。</p>
+      <p>社交媒体正好相反：触达成本看起来也是零，但<b>触达率不归你控制</b>。一个 10 万粉的品牌号，一条自然帖可能只有 2,000 人看到（2%），因为算法要把位置留给广告和「更相关」的内容。所以社交媒体的正确用法不是「免费发帖」，而是「用内容换注意力，再用广告买确定性」。</p>
+      <p class="plain"><b>说白了</b>邮件是你家的信箱，社交是你租的广告牌——信箱里塞什么你说了算，广告牌上能不能挂、挂多久，房东说了算。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一讲是「Digital Marketing」考卷的收尾，所以它会回过头把前面几讲串起来：邮件里的 UTM 参数（第 10 讲网站分析）、社交广告的 CPM/CPC（第 7 讲）、落地页的转化率（第 9 讲 UX）。考试喜欢出综合情景：给你一个品牌、一个预算、一个目标，让你说该用哪个渠道、看哪个指标、为什么。答这类题的骨架永远是「<b>目标 → 渠道属性 → 指标 → 计价/风险</b>」四步，而不是罗列名词。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-2">
+    <div class="slide-hd"><span class="sno">S2</span><span class="stitle">Outline（1/2）：邮件部分五块</span><span class="smeta">原 PPT 第 2 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>邮件这半边的五条：是什么与优势、三种类型、移动端、七步流程、AI 的应用。</p>
+      <p>七步流程（数据库、设计、内容、分层、发送、测量、测试）是这一讲唯一需要「按顺序记住」的东西，因为它是操作手册：先有人可发（数据库），再决定长什么样（设计），再写什么（内容），再决定发给谁（分层），再决定什么时候发（发送），再看结果（测量），最后改进（测试）。</p>
+      <p>注意这个顺序里藏着一个原则：<b>测试在最后，但测试的意识要贯穿全程</b>。真正的邮件营销团队是「上一轮测试的结论决定这一轮的设计」，形成闭环。PPT 把它放在第七步只是为了讲清楚，不是让你最后才想。</p>
+      <p class="plain"><b>说白了</b>这五块就是：谁收、发什么、手机上好不好看、怎么一步步做、能不能让 AI 帮忙。</p>
+      <div class="anno"><b>PPT 没写出来的</b>七步流程里的第 4 步「分层（segmenting）」在考试里最容易被低估。很多同学觉得分层就是「按性别分」，其实它真正的价值是<b>用同一份内容做出不同的相关性</b>：同一批咖啡豆，对「买过浅烘的人」讲风味，对「三个月没买的人」讲折扣。行业数据是分层的打开率和点击率能提升 20%–50%，而且几乎不增加成本——这是邮件营销里性价比最高的一件事。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-3">
+    <div class="slide-hd"><span class="sno">S3</span><span class="stitle">Outline（2/2）：社交部分五块（标题写着 Class 10）</span><span class="smeta">原 PPT 第 3 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>社交这半边的五条：社媒与传统媒体的区别与主要平台、三大策略（付费/自有/赢得、社群与声誉、销售与线索）、Facebook、Instagram、挑战与风险。</p>
+      <p>先说个细节：这页标题写的是「Class 10」，但这是第 8 讲。这是典型的课件复制粘贴残留——老师从另一门课或另一版课件挪过来时忘了改。你不用纠结，但可以借它记一件事：<b>课件的年号和数字经常不可靠</b>，看到具体数据先想「这是哪一年的」。这一讲里就有 2013 年的移动开信率、2006 年的 F 型阅读研究，都该按「当时的结论」而不是「今天的事实」来理解。</p>
+      <p>五块内容的内在逻辑是：先讲<b>为什么社媒不一样</b>（媒体属性），再讲<b>怎么组合资源</b>（paid/owned/earned），再讲<b>具体平台怎么做</b>（FB、IG），最后讲<b>会出什么事</b>（风险）。风险放最后不是不重要，恰恰是最该记的——因为它是唯一「花钱也买不回来」的部分。</p>
+      <p class="plain"><b>说白了</b>社交这半边讲的是：平台是什么、资源怎么配、FB 和 IG 怎么玩、玩脱了怎么办。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这类「章号写错」在真实课件里非常普遍，而它其实是一个很好的提醒：<b>不要用 PPT 的页码和标题当权威索引</b>。复习时更可靠的做法是按「概念」整理，而不是按「第几张」。比如「开信率怎么算」这件事，可能同时出现在第 6 张（newsletter 的 KPI）、第 22 张（测量）和第 24 张（A/B 测试）——三处说法要能对上。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-4">
+    <div class="slide-hd"><span class="sno">S4</span><span class="stitle">Advantages of E-mail Marketing：四个优势</span><span class="smeta">原 PPT 第 4 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>邮件营销的四个优势：高度定向、成本低、可以大规模定制、完全可测量。</p>
+      <p>四个词要逐个抠。「<b>Highly targeted</b>」不是指「你能选人群」，而是指「你能对一个人说一句话」——名单里有他的姓名、购买记录、上次打开时间，你可以只给「三个月没买浅烘」的 800 人发一封。这种精度在展示广告里做不到，因为那里你只知道 cookie。</p>
+      <p>「<b>Cost-effective</b>」要算清成本结构：固定成本是邮件平台月费（几百到几千元），边际成本是每千封几分钱。所以发得越多，单封成本越低——这是典型的规模经济。但它有个前提：名单得是你自己攒的，买来的名单不算。</p>
+      <p>「<b>Customizable on a mass scale</b>」和「<b>Completely measurable</b>」是一对：前者靠合并标签（merge tag）实现，后者靠追踪像素和链接跳转实现。注意 measurable 这个词有点过于乐观——开信率的测量在 Apple 2021 年推出邮件隐私保护（MPP）之后已经严重失真，后面会细讲。</p>
+      <p class="plain"><b>说白了</b>邮件便宜、能一人一句、还能数清楚谁看了谁点了——这四点在别的渠道里凑不齐。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「completely measurable」这句话今天必须打个折。开信率的原理是：邮件里嵌一个 1×1 的透明图片，收件人加载图片 = 打开。但 Apple Mail 的 MPP 会让所有邮件在到达时<b>自动预加载</b>所有图片，于是「打开」变成了「送达」。结果是 iOS 用户的打开率被系统性高估，而且「打开时间」全部集中在送达那一刻，send-time optimization 的数据被污染。行业应对办法是改用<b>点击率</b>和<b>点击打开率（CTOR）</b>作为主指标。这条现在非常爱考，因为它同时涉及技术原理和指标选择。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-5">
+    <div class="slide-hd"><span class="sno">S5</span><span class="stitle">Promotional Emails：促销邮件</span><span class="smeta">原 PPT 第 5 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>促销邮件的目的很直接：吸引用户去买东西、下载内容、或者索取更多信息。</p>
+      <p>三种目的对应三种不同的落地页和 CTA：买东西 → 商品页；下载 → 内容页（通常要填邮箱，于是又回到「攒名单」）；索取信息 → 咨询表单（B2B 常见，叫 lead gen）。同一封邮件里不要同时塞三个 CTA，用户会一个都不点——这是邮件设计里最反直觉的一条：<b>选择越多，行动越少</b>。</p>
+      <p>促销邮件的核心结构其实只有四块：一句抓人的主题、一张主视觉、一段说清「什么值得买」的正文、一个明确的按钮。促销力度（折扣、限时、限量）决定了它能不能被打开，而<b>紧迫感必须是真实的</b>——假倒计时被用户识破一次，这个名单就废了。</p>
+      <p class="plain"><b>说白了</b>促销邮件就是塞进信箱的传单：一句话说清便宜多少、什么时候结束、点哪里买。</p>
+      <div class="anno"><b>PPT 没写出来的</b>促销邮件有一个绕不开的经济学问题：<b>折扣依赖</b>。如果你每次发邮件都带折扣，用户会学会「等打折」，你的正价销量会被自己的邮件吃掉（这叫 cannibalization）。成熟的做法是分层：给老客发新品和内容（不打折），给沉睡客发折扣（唤醒），给价格敏感客发限时券。豆藏如果每月做一次 8 折促销，三个月后你会发现全价订单消失了——这不是邮件的问题，是定价策略被邮件绑架了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-6">
+    <div class="slide-hd"><span class="sno">S6</span><span class="stitle">Newsletters：电子报与它的六个 KPI</span><span class="smeta">原 PPT 第 6 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>电子报的目标不是单次成交，而是维持长期关系；它的 KPI 有六个：开信率、点击率、转发数、社交分享数、名单增长、送达/退信率。</p>
+      <p>这六个指标其实分三组：<b>参与度</b>（开信、点击、转发、分享）、<b>规模</b>（名单增长）、<b>健康度</b>（送达/退信）。只看参与度会忽略名单在萎缩；只看规模会忽略名单在变质（买粉）；只看健康度会看不到内容没人看。三组一起看，才知道这封电子报到底有没有价值。</p>
+      <p>「维持长期关系」这句话的商业含义是：<b>电子报本身可以是一门生意</b>。很多媒体（包括香港的几个科技/财经电子报）主要收入来自赞助位——一期电子报里有 1–2 个赞助商，按 CPM 或按点击收费。这时候它的 KPI 就从「卖货」变成了「开信率和名单规模」，因为赞助商买的就是这两样。</p>
+      <p class="plain"><b>说白了</b>电子报是「定期上门聊天」，不急着卖东西，图的是你别忘了它。</p>
+      <div class="anno"><b>PPT 没写出来的</b>六个 KPI 的定义要能背，因为计算题就从这里出：<b>开信率</b> = 独立打开数 ÷ 送达数（不是 ÷ 发送数）；<b>点击率</b> = 独立点击数 ÷ 送达数；<b>点击打开率 CTOR</b> = 点击数 ÷ 打开数（衡量「打开之后内容有没有吸引力」）；<b>退信率</b> = 退信数 ÷ 发送数；<b>退订率</b> = 退订数 ÷ 送达数。分母到底是「发送」还是「送达」，是这类题最常见的扣分点——退信的那部分根本没机会打开，算进分母会低估开信率。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-7">
+    <div class="slide-hd"><span class="sno">S7</span><span class="stitle">Triggered Emails：触发式邮件</span><span class="smeta">原 PPT 第 7 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>触发邮件不是你想发就发，而是用户的一个行为自动触发一串邮件：弃购车、收据、推荐互补品、邀请评价、收集反馈。</p>
+      <p>PPT 列的动作可以归成两类：<b>挽回型</b>（弃购车提醒、给券、提醒到店）和<b>关系型</b>（收据、推荐互补品、请评价、请反馈）。前者追销售，后者追体验和数据。两类都极高效率，因为它们在「用户刚好在做这件事」的时刻出现。</p>
+      <p>为什么触发邮件比群发有效？因为它<b>不需要猜时机</b>。群发是你决定「周三上午十点发」，触发是用户决定「他什么时候把商品放进购物车又离开」。前者的相关性靠运气，后者的相关性是结构性的。行业里触发邮件的点击率通常是群发的 2–5 倍，弃购挽回能追回 5%–15% 的订单。</p>
+      <p class="plain"><b>说白了</b>群发是「我记得你」，触发是「我知道你刚才想买没买」——后者当然更管用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>弃购邮件有一个「三段式」的行业惯例，值得记住：<b>第 1 小时</b>发一封纯提醒（「你忘了结账」，不带折扣）；<b>第 24 小时</b>发第二封，加一点社会证明（「这件商品本周有 200 人买走」）；<b>第 72 小时</b>才给折扣（「最后 10% off」）。顺序不能反——第一封就给折扣，等于告诉所有用户「先加车再等我发券」，长期会养出一批只等折扣的客户。另外，收据类邮件属于 <b>transactional</b>（交易性），通常不受营销邮件法规的「必须退订」约束，但也不能拿来夹带大量促销，否则会被判为营销邮件。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-8">
+    <div class="slide-hd"><span class="sno">S8</span><span class="stitle">触发邮件的流程图</span><span class="smeta">原 PPT 第 8 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页是一张触发邮件的流程图，没有正文——它在画「用户行为 → 条件判断 → 发哪封邮件 → 等待 → 下一封」这套自动化逻辑。</p>
+      <div class="imgonly">原页为流程图（图片），文字信息有限。按上下文推断，它把「加购未付 → 等待 1 小时 → 提醒 → 未购买 → 24 小时后再提醒（可带券）→ 仍未购买 → 归入沉睡名单」画成一条带分支的链路。</div>
+      <p>这套东西在邮件平台里叫 <b>automation / journey</b>（自动化旅程）。它的关键设计不是「发几封」，而是<b>退出条件</b>：用户一旦下单，整条链路立刻停止。没有退出条件的自动化是最常见的翻车现场——客户已经买完了，还在连收三封「你忘了结账」。</p>
+      <p>另一个设计要点是<b>频次上限</b>：一个用户可能同时处在三条旅程里（新客欢迎、弃购挽回、生日祝福），如果不做全局频控，他一天能收到五封。这和第 7 讲的 frequency capping 是同一个道理，只是换了个渠道。</p>
+      <p class="plain"><b>说白了</b>触发邮件是一套「如果……就……」的自动流水线：他做了这件事，你就发那封信；他一旦买了，流水线立刻停。</p>
+      <div class="anno"><b>PPT 没写出来的</b>自动化旅程的经济价值可以算出来，而且这是很好的案例素材：假设豆藏每月有 1,000 次加购、弃购率 70%（700 人弃购），三段式挽回率 10%，客单价 480 元 → 每月多出 700 × 10% × 480 = 33,600 元收入，按 45% 毛利算 = 15,120 元毛利。而邮件平台的自动化功能月费可能只要几百元。这就是为什么「触发邮件」是邮件营销里第一个该做的项目——<b>投入产出比高到不需要论证</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-9">
+    <div class="slide-hd"><span class="sno">S9</span><span class="stitle">Email for Mobile Phones：42% 在手机上打开</span><span class="smeta">原 PPT 第 9 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>2013 年 Litmus 的数据：42% 的邮件是在移动设备上打开的；因此需要响应式邮件设计（responsive email design）。</p>
+      <p>42% 这个数字今天看是偏低的——现在移动端开信率普遍在 50%–70%（B2C 更高）。但这一页的结论方向完全正确，而且比数字更重要：<b>你的邮件很可能是在一块 6 英寸的屏幕上、用拇指、在三十秒内被扫过去的</b>。所有设计决策都要从这个场景出发。</p>
+      <p>响应式设计（responsive design）的意思是：同一封邮件的 HTML 里写多套样式，靠媒体查询（media query）在窄屏时把两栏变一栏、把字号放大、把按钮拉宽。它解决的不是「好不好看」，而是「能不能读」——两栏在手机上会被挤成每行五个字，用户直接关掉。</p>
+      <p class="plain"><b>说白了</b>一半以上的人在手机上看你的邮件，所以它必须在小屏上也是「一栏、大字、大按钮」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么邮件不能像网页那样随便用 CSS？因为邮件客户端（尤其 Outlook）用的是 Word 的渲染引擎，对现代 CSS 支持极差。所以行业里的做法很原始：<b>用 table 布局、把 CSS 写成 inline、不用外部样式表、不用 flex/grid</b>。这也解释了下一张要讲的「不要用外部样式表、避免不必要的嵌套行列」。你如果写过网页再写邮件模板，第一反应会是「这什么年代的技术」——答案是：兼容性优先于优雅。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-10">
+    <div class="slide-hd"><span class="sno">S10</span><span class="stitle">Design for Touch：链接之间至少 15px</span><span class="smeta">原 PPT 第 10 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>按「触摸」来设计：链接挨太近用户点不准，所以链接之间至少留 15px 的间距。</p>
+      <p>15px 是个经验值，背后是人机交互里的两条老规律：<b>菲茨定律</b>（目标越小、越远，点中所需时间越长）和 <b>44×44 原则</b>（Apple 建议可点区域不小于 44×44 点）。拇指的接触面积比鼠标指针大得多，而且用户在移动中、单手握持，精度更差。</p>
+      <p>这条规则在邮件里格外重要，因为邮件最常见的错误就是把「退订」「管理偏好」「查看网页版」三个小链接并排放进页脚——用户想点退订，结果点到了隐私政策。更严重的是反过来的情况：把「退订」做得又小又难找，用户点不到就直接按「标记为垃圾邮件」，而 spam 投诉对发件人信誉的伤害远大于退订。</p>
+      <p class="plain"><b>说白了</b>手指不是鼠标，别把链接挤成一排——留 15px，让大家点得中。</p>
+      <div class="anno"><b>PPT 没写出来的</b>和「设计给触摸」配套的还有三条移动端邮件惯例：<b>单栏布局</b>（宽度 600px 左右，窄屏自适应）、<b>按钮而不是文字链接</b>（按钮至少 44px 高、颜色对比强）、<b>拇指区</b>（重要 CTA 放在屏幕中下部，因为单手操作时拇指够不到顶部）。这些细节在案例题里可以当作「为什么这个邮件的移动端转化低」的答题点，比空泛地说「体验不好」有说服力得多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-11">
+    <div class="slide-hd"><span class="sno">S11</span><span class="stitle">Step 1 数据库：最值钱的资产</span><span class="smeta">原 PPT 第 11 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第一步是攒名单：数据库 = 同意接收营销邮件的订阅者名单，它是整个邮件营销里最值钱的资产；滥用它会毁掉声誉。获客渠道分线上（博客、Facebook 主页、移动站、演讲）和线下（传单、海报、店内展示）。</p>
+      <p>「最值钱的资产」这句话要理解成会计意义上的：名单是<b>你唯一带得走的用户关系</b>。平台封号、算法改版、广告涨价，名单都还在。所以成熟电商会把「订阅」当成一个转化目标来优化，而不是页面角落一个没人看见的输入框。</p>
+      <p>「Companies that abuse this can put their reputation in jeopardy」——abuse 包括三种：买名单、发得太频繁、退订入口藏起来。三种的后果一样：用户不点退订，直接点「举报垃圾邮件」。一旦投诉率超过 0.1%，Google/Microsoft 就会开始把你的邮件整体丢进垃圾箱，那时候你发什么内容都没用了。</p>
+      <p class="plain"><b>说白了</b>名单是你自己的地，但地是靠用户「同意」租给你的——你乱来，他随时收回，还顺手举报你。</p>
+      <div class="anno"><b>PPT 没写出来的</b>香港的法律框架要提一句：《个人资料（私隐）条例》（PDPO）第 6A 部规定，使用个人资料做直接促销，必须事先告知并取得同意，且首次使用时须提供「不反对」的拒绝机制；违反可被罚款。所以「买名单群发」在香港不只是没效果，是违法。国际上还有 GDPR（欧盟，要求明示同意 + 可撤回）、CAN-SPAM（美国，允许 opt-out 但仍需真实主题与地址）。考试若问「为什么不能用买来的名单」，答三层：<b>法律风险、送达率风险（spam trap）、品牌风险</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-12">
+    <div class="slide-hd"><span class="sno">S12</span><span class="stitle">Step 1 数据库：注册表单的五条最佳实践</span><span class="smeta">原 PPT 第 12 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>注册表单要放在显眼处（页面顶部）、说清信息用途、明确反垃圾立场与重视隐私、给出「你能得到什么、多久一次」的好处说明、并校验邮箱格式。</p>
+      <p>这五条其实在回答一个问题：<b>陌生人为什么要给你邮箱？</b>答案只能是「你给我一个明确的好处」。所以第五条（benefit statement）是核心：不是「订阅我们的电子报」，而是「每周一封，告诉你这周新到的三个产区、两支手冲配方，首单减 30 元」。前者是你要的，后者是他要的。</p>
+      <p>「校验语法」这一条看似技术，其实直接影响成本：一个打错的邮箱（gmail.con）会变成硬退信，反复硬退会拉低你的发件人信誉。所以表单层面就要做格式校验，甚至用双重确认（double opt-in）——注册后发一封确认信，点了才算数。</p>
+      <p class="plain"><b>说白了</b>要邮箱可以，但得站得显眼、说清拿去干嘛、给个实在的好处、还得检查他有没有打错字。</p>
+      <div class="anno"><b>PPT 没写出来的</b>表单设计有一条冷酷的规律：<b>字段越多，转化越低</b>。行业测试显示，每多一个必填字段，注册率下降 5%–10%。所以最优表单通常只有邮箱一个字段（姓名可以之后慢慢收集）。另一条是 <b>double opt-in 的取舍</b>：它会让注册量掉 20%–30%，但能换来更高的名单质量和更好的送达率，长期看几乎总是值得——因为你的 KPI 不该是「名单人数」，而是「能收到信的人数」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-13">
+    <div class="slide-hd"><span class="sno">S13</span><span class="stitle">Step 2 设计：寄件人信息与主题行</span><span class="smeta">原 PPT 第 13 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>设计从两件事开始：寄件人（from 地址要带机构名）和主题行（帮读者识别、吸引打开、还要过垃圾邮件过滤器、不能堆符号、要反映内容、值得测试）。</p>
+      <p>在收件箱里，用户其实只看到三样东西：<b>谁发的、标题是什么、前面一小段预览</b>。所以这三样几乎决定了开信率，而邮件正文再漂亮，也只有在被打开后才有机会。这就是为什么主题行值得单独做 A/B 测试——同一封邮件，只换标题，开信率能差 50% 以上。</p>
+      <p>「subject line 也会被垃圾过滤器检查」这句话今天更重要：过滤器看的不只是关键词（free、winner、!!!），还看<b>标题与正文的相关性</b>、是否全大写、是否含过多链接、以及发件人的历史投诉率。堆符号是十年前的玩法，今天的代价是直接进垃圾箱。</p>
+      <p class="plain"><b>说白了</b>收件箱里你只有三秒钟：谁发的、标题写什么、像不像垃圾——三样都得对。</p>
+      <div class="anno"><b>PPT 没写出来的</b>主题行的长度有个硬约束：手机锁屏上大约只能显示 <b>35–40 个字符</b>（中文约 15–18 字），超过就被截断。所以关键信息要放在最前面。另一个技巧是把主题行和 preheader（下一张讲的预览文字）当成<b>一句话的两半</b>来写：主题行负责「钩子」，preheader 负责「补全」。比如主题「耶加雪菲到了」，preheader「只有 40 公斤，老客先买」。这两句连起来读才完整，而很多品牌把 preheader 浪费在了「若无法显示请点此查看」这种废话上——那等于把收件箱里最贵的一块广告位扔了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-14">
+    <div class="slide-hd"><span class="sno">S14</span><span class="stitle">Step 2 设计：Preheader 与 Header</span><span class="smeta">原 PPT 第 14 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>preheader 是显示在邮件头部上方的那行文字（也是把你带到「在线查看」的那行字），尽量把 CTA 放进去；header 是邮件顶部的横幅或图片，通常放 logo、CTA 或抓眼球的图，不是每封邮件都需要，但有它更有冲击力。</p>
+      <p>preheader 的技术实现很反直觉：它其实是正文最前面一段<b>被隐藏起来的文字</b>，邮件客户端把它抓出来显示在收件箱列表里。所以它既是「预览文案」又是「正文的第一句」，写的时候要两头都通顺。</p>
+      <p>header 的取舍在于「图片风险」：很多客户端默认不加载图片，如果你的 header 是一整张图（logo + 主张 + 按钮全在图里），用户打开后看到的是一片空白。所以规范做法是：header 图可以大，但<b>文字信息必须用真文字写</b>，图只是装饰。</p>
+      <p class="plain"><b>说白了</b>preheader 是收件箱里那行小字，header 是打开后第一眼的大图——一个负责勾人，一个负责定调。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「It's the text that will redirect you to 'view online'」这句话容易误读：preheader 本身不是链接，而是很多模板会把「若无法显示，请在线查看」这类文字放在最前面，于是它就成了预览文字。正确做法是把这句系统提示挪到别处（或用隐藏样式处理），把 preheader 让给营销信息。这是一个非常具体的优化动作，也是「专业邮件」和「业余邮件」的分水岭之一：业余的预览行是「View this email in your browser」，专业的是「本周新到 3 支豆，老客先买」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-15">
+    <div class="slide-hd"><span class="sno">S15</span><span class="stitle">Step 2 设计：个性化称呼与正文</span><span class="smeta">原 PPT 第 15 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>称呼可以个性化，「Hi, David Lee」好过「Dear Valued Customer」；正文别塞太多图片（会让邮件变大、图片不加载时还会遮住文字），必须保证不加载图片也能读；结构要好：短段落、粗体与颜色、用项目符号和边框分区。</p>
+      <p>个性化称呼的效果被高估也被低估。被高估的是「提升转化」——单靠一个名字，提升通常只有几个百分点；被低估的是「降低距离感」——它让邮件看起来像人写的，而不是群发。真正的个性化不在称呼，而在<b>内容</b>：给他看他的尺码、他浏览过的品类、他上次买的口味。</p>
+      <p>「别塞太多图片」这条在技术上很实在：图片多 → 邮件体积大 → 被截断（Gmail 会把超过 102KB 的邮件在顶部显示「查看全文」）→ 打开率与点击率双降。而且图片默认不加载时，一张大图会变成一个巨大的空白框，用户以为邮件坏了。</p>
+      <p class="plain"><b>说白了</b>叫他名字只是礼貌，真正的个性化是「你给他看的东西，刚好是他想看的」；图片少一点，文字读得通，比什么都强。</p>
+      <div class="anno"><b>PPT 没写出来的</b>合并标签（merge tag）有一个经典事故：如果名单里某条记录没有名字，邮件就会显示「Hi ,」，一眼就暴露是群发。专业做法永远写<b>兜底值</b>：「Hi 朋友」或「Hi 咖啡爱好者」。另一个细节是<b>图片与文字的比例</b>：行业建议 60% 文字 / 40% 图片，纯图片邮件（一张大图搞定一切）在 Gmail 里更容易被判为促销甚至垃圾。这两条都是「看起来是小事、实际影响送达」的典型。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-16">
+    <div class="slide-hd"><span class="sno">S16</span><span class="stitle">Step 2 设计：页脚与退订</span><span class="smeta">原 PPT 第 16 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>页脚要放：公司联系方式、发件人的隐私政策、「转发给朋友」链接、清楚的退订链接；退订是商业邮件的强制项，还要有「管理订阅偏好」的链接——让用户选收哪几类，而不是一刀切全退。</p>
+      <p>「退订是 mandatory」不是建议，是法律：CAN-SPAM、GDPR、PDPO、以及各大邮箱服务商的 Bulk Sender 规范都要求「一键退订」。2024 年起 Gmail 和 Yahoo 更进一步：大批量发件人必须支持<b>一键退订</b>（在收件箱里直接点，不用跳转、不用登录、48 小时内生效）。</p>
+      <p>「管理偏好」这一条是纯商业智慧：用户想退订，通常不是「不想听你说话」，而是「你发得太杂」。给他一个「只收新品、不收促销」的选项，你能留住 30%–50% 本来会走的人。这比「退订确认页再挽留一下」有效得多，因为它给了用户控制感。</p>
+      <p class="plain"><b>说白了</b>页脚是邮件的「出口」：告诉人你是谁、怎么找你、怎么走——把出口做得清楚，人才不会翻墙（点举报）。</p>
+      <div class="anno"><b>PPT 没写出来的</b>退订率是邮件健康度最重要的先行指标。行业基准：单次群发退订率 &lt;0.5% 算正常，&gt;1% 说明频率或内容出了问题。要注意的是「退订」其实是好事——留下来的人更精准，而且退订的成本远低于 spam 投诉（投诉会拉低整体送达率，退订只影响一个人）。所以正确的心态是：<b>让想走的人方便地走</b>，这本身就是送达率优化。另一个常被忽略的点：退订链接必须在不加载图片、不执行 JS 的情况下也能点——很多模板把页脚做成了图片，退订链接也画在图里，这在法律上等于没有退订机制。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把「退订」做成图片按钮、或者用 JS 才能点的链接。图片默认不加载、JS 在很多客户端根本不执行——用户点不到退订，就只能点「标记为垃圾邮件」。这在法律上等于没有退订机制（CAN-SPAM、GDPR、PDPO 都要求可用的退出方式），在技术上则直接损害你的送达率。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-17">
+    <div class="slide-hd"><span class="sno">S17</span><span class="stitle">Step 3 内容：用户按 F 型扫读</span><span class="smeta">原 PPT 第 17 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Nielsen（2006）的眼动研究发现，用户看邮件是 F 型扫读：先横着读顶部，再往下移一点横着读，然后沿左侧竖着扫。所以要「最重要信息放最前」，语言要可扫读（合适的排版、粗体、项目符号）。</p>
+      <p>F 型的成因很朴素：用户在<b>找</b>，不是在<b>读</b>。他扫视的目的是判断「这封邮件值不值得我花三十秒」。所以你的第一段必须自己回答这个问题——不是「感谢您一直以来的支持」，而是「本周新到耶加雪菲，40 公斤，老客价 8 折」。</p>
+      <p>「可扫读」是个可以操作的清单：每段不超过三行、小标题加粗、关键数字放大、要点用项目符号、少用长句。这些东西不是审美偏好，是在配合眼睛的运动轨迹。</p>
+      <p class="plain"><b>说白了</b>没人会逐字读你的邮件，他是用眼睛「扫」的——所以把最想让他看到的那句话，放在左上角第一行。</p>
+      <div class="anno"><b>PPT 没写出来的</b>F 型是 2006 年桌面屏幕的结论，移动端其实更像「<b>层叠模式</b>」（cascading）：因为屏幕窄，视线是一路往下滚，偶尔回看，形成一条波浪线。这带来一个实务差别：桌面端要「左对齐 + 前两行说重点」，移动端要「<b>每一屏都有一个钩子</b>」，因为用户滚到哪都可能停。另外，2006 年这个年份要注意——那还是宽屏桌面、没有信息流的年代，结论方向仍然成立，但「F 的横杠有多长」已经不一样了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-18">
+    <div class="slide-hd"><span class="sno">S18</span><span class="stitle">Step 3 内容：链接、图片与 alt text</span><span class="smeta">原 PPT 第 18 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>链接要少，只留 CTA 和法定必需；不要用外部样式表，避免不必要的嵌套行列；图片默认可能不显示，所以别用图片承载重要内容，所有图片都要有 alt text。</p>
+      <p>「链接要少」的理由有两层：用户体验上，链接一多，注意力被分散，主 CTA 的点击率下降；技术上说，链接太多会触发垃圾邮件过滤器（尤其是短链和不同域名的链接）。所以一封好的促销邮件通常只有 <b>3–6 个链接</b>，而且大部分指向同一个落地页。</p>
+      <p>「不用外部样式表、避免嵌套行列」是邮件技术的现实：Outlook 用 Word 渲染引擎，Gmail 会剥离 style 标签里的部分规则，很多客户端不支持 flex/grid。所以只能退回到 table 布局 + inline CSS。这不是落后，是<b>为了在所有客户端都长得一样</b>而做的妥协。</p>
+      <p class="plain"><b>说白了</b>邮件要写得像 2005 年的网页：表格排版、样式写在标签里、图片配文字说明——因为只有这样才能在所有邮箱里都正常显示。</p>
+      <div class="anno"><b>PPT 没写出来的</b>alt text 有两个作用，考试只提第一个，实务上第二个更重要：一是图片不显示时告诉用户这是什么；二是<b>无障碍</b>（屏幕阅读器会读 alt）。写 alt 的规范是「描述功能而不是描述画面」：写「立即购买耶加雪菲」，不要写「一张咖啡豆的图片」。另外补一个现代问题：<b>暗色模式（dark mode）</b>会把白底黑字的邮件反转，如果图片是白底 PNG，就会出现一块刺眼的白方块——专业模板会给图片加透明背景或准备双套图。这些都是「看起来不重要、实际影响观感」的细节。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-19">
+    <div class="slide-hd"><span class="sno">S19</span><span class="stitle">Step 4 分层：宏观尺度上的一对一营销</span><span class="smeta">原 PPT 第 19 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>分层就是「宏观尺度上的一对一营销」：哪怕只做简单的个性化也能提升效果。可定制的东西包括：收件人姓名、按设备给对的版本、按偏好给内容（性别、年龄、购买历史）。</p>
+      <p>「宏观尺度上的一对一」这个说法很妙：真正的一对一是一人一封（成本太高），分层是「把相似的人分成一组，一组一封」。分得越细，越接近一对一，但组的样本也越小、统计上越不可靠。所以分层有一个最优粒度，通常按<b>行为</b>分（买过/没买过、活跃/沉睡、浏览过什么）比按<b>人口属性</b>分（性别、年龄）有效得多。</p>
+      <p>PPT 列的「按设备给对的版本」常被忽略：如果用户是在手机上打开，却给他一个桌面版的两栏布局，那前面讲的响应式就白做了。所以分层不只是「发给谁」，还包括「在什么设备上、什么时间、看到什么版本」。</p>
+      <p class="plain"><b>说白了</b>分层就是「别给所有人发同一封」：按他买过什么、多久没来、用什么手机，发他该看的那一版。</p>
+      <div class="anno"><b>PPT 没写出来的</b>分层最实用的框架是 <b>RFM</b>：Recency（最近一次购买）、Frequency（频率）、Monetary（金额）。三个维度各切两段，就得到 8 组人，每组一句不同的文案：高 R 高 F 高 M 是「VIP，给新品预览」；低 R 高 F 高 M 是「沉睡大客，给专属回归礼」；高 R 低 F 是「新客，给第二单激励」。这个模型不需要复杂工具，一张 Excel 就能做，效果却比「按性别群发」好一个量级。另一个提醒：分层不要用敏感属性（健康、宗教、性取向），这在 GDPR 下属于特殊类别数据，用来做营销定向是违法的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-20">
+    <div class="slide-hd"><span class="sno">S20</span><span class="stitle">Step 5 发送：送达率、频率与测试</span><span class="smeta">原 PPT 第 20 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>发送这一步要做三件事：保证优秀的送达率、确定合适的频率、发送前测试显示效果与可送达性。</p>
+      <p>「送达率」（delivery rate）和「可送达性」（deliverability）是两个概念：前者是「有多少封没被弹回」，后者是「有多少封进了收件箱而不是垃圾箱」。前者你能在后台看到，后者你看不到——这是邮件营销最阴险的地方：<b>你可能 99% 送达，但 60% 进了垃圾箱，而报表上一切正常</b>。</p>
+      <p>决定可送达性的三件事：<b>发件人信誉</b>（IP 和域名的历史投诉率、退信率）、<b>认证</b>（SPF、DKIM、DMARC 三条 DNS 记录，证明你确实是这个域名的主人）、<b>用户互动</b>（打开、点击、回复会加分，忽略和投诉会扣分）。这三件事没有一件能在发送当下临时补救，全靠长期积累。</p>
+      <p class="plain"><b>说白了</b>「送达」是邮局收下了，「可送达」是它真的放进了对方信箱而不是垃圾桶——后者才是你该关心的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>发送频率没有标准答案，但有一个可靠的判断方法：<b>看退订率和投诉率随频率的变化</b>。把频率从每周一封提到每周三封，如果开信率不掉、退订率不升，说明用户还吃得下；如果退订率翻倍，说明过量了。另一个技术细节：<b>独立 IP vs 共享 IP</b>——小发件人用共享 IP（借别人的信誉），大发件人用独立 IP（自己养信誉，但要先 warm-up）。还有 <b>seed list</b>：发送前把邮件发到 Gmail、Outlook、Yahoo 等一批测试邮箱，检查是否进垃圾箱、图片是否显示、链接是否被改写。这三件事合起来就是「发送前该做的检查清单」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-21">
+    <div class="slide-hd"><span class="sno">S21</span><span class="stitle">Step 5 发送：几个「有趣的事实」</span><span class="smeta">原 PPT 第 21 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四条经验数据：开信率最高的发送日是周二；12 点之后更容易被打开；23% 的打开发生在送达后第一个小时；24 小时后，被打开的概率降到 1% 以下。</p>
+      <p>这四条里最有价值的是第三条和第四条，因为它们不是「建议」而是<b>衰减曲线</b>：邮件的一生只有几个小时。送达后一小时是黄金窗口，一天之后基本就死了。这解释了两件事：为什么触发邮件（在用户行为后几分钟内发出）效率极高；为什么「周五发促销、周一才想起来看」的邮件几乎没有转化。</p>
+      <p>「周二最好、12 点后更好」这类结论要打个问号：它是<b>全行业平均值</b>，你的受众可能完全相反（比如餐饮客户在周五下午最活跃，B2B 客户在周一早上最忙不会看）。所以正确用法不是照抄，而是把它当作「第一轮测试的假设」。</p>
+      <p class="plain"><b>说白了</b>邮件只有几个小时的命：发出去一小时没人看，基本就凉了——所以「什么时候发」比「发什么」更能决定结果。</p>
+      <div class="anno"><b>PPT 没写出来的</b>第四条（24 小时后 &lt;1%）在今天需要修正，因为<b>Apple MPP 会把打开时间伪造在送达那一刻</b>，导致「第一个小时打开率」被系统性高估，而「后续打开」被低估。真正可靠的衰减曲线要看<b>点击</b>而不是打开。另外，「周二上午十点」这套经验正在被 <b>send-time optimization</b>（STO）取代：平台根据每个用户的历史打开时间，给每个人算一个最佳发送时刻，同一封邮件在 24 小时内分批发出。这是 AI 在邮件营销里最早、也最有效的一个应用——比生成文案靠谱得多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-22">
+    <div class="slide-hd"><span class="sno">S22</span><span class="stitle">Step 6 测量：六个要看的数</span><span class="smeta">原 PPT 第 22 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>测量要看：送达数、退信数（硬退 = 地址不存在等永久原因，软退 = 邮箱满/服务器故障等临时原因）、独立打开数（邮件可能送达但没被打开）、退订数、转发率（放一个「转发给朋友」的链接）。</p>
+      <p>硬退和软退的区别是必考：<b>硬退要立刻从名单里删掉</b>（再发多少次都是失败，只会累积负分）；<b>软退要观察</b>（连续软退三次以上才删）。很多团队懒得区分，结果一个已经离职员工的邮箱被发了两年，最后把整个域名的信誉拖下去。</p>
+      <p>「独立打开数」强调 unique，是为了避免一个人打开五次被算成五次。同理，独立点击数也是去重的。但要注意：同一封邮件在不同设备打开，可能被算成两个 unique（因为追踪像素不同），所以这个数本身有误差。</p>
+      <p class="plain"><b>说白了</b>退信分两种：地址死了就删，暂时收不到就等等；打开要算「多少人」，不是「多少次」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这些数变成比率，是本讲计算题的全部来源：<b>送达率</b> = 送达 ÷ 发送；<b>退信率</b> = 退信 ÷ 发送；<b>开信率</b> = 独立打开 ÷ 送达；<b>点击率</b> = 独立点击 ÷ 送达；<b>CTOR</b> = 独立点击 ÷ 独立打开；<b>退订率</b> = 退订 ÷ 送达。给你一个速算例子：发送 50,000 封，硬退 800、软退 200，独立打开 9,800，独立点击 1,470，退订 120。则送达率 = 49,000/50,000 = 98%，开信率 = 9,800/49,000 = 20%，点击率 = 1,470/49,000 = 3%，CTOR = 1,470/9,800 = 15%，退订率 = 120/49,000 ≈ 0.24%。这组数就是一份健康的 B2C 邮件报表。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>给一串原始数字让你算五个率，先写下分母再动笔：<b>送达率、退信率</b>除以「发送数」；<b>开信率、点击率、退订率</b>除以「送达数」；<b>CTOR</b>除以「打开数」。分母错一个，后面全错，而且这类题通常四个选项就靠分母区分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-23">
+    <div class="slide-hd"><span class="sno">S23</span><span class="stitle">邮件营销流程视频</span><span class="smeta">原 PPT 第 23 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个 YouTube 视频（链接在页面上），讲邮件营销的操作流程，原页没有文字。</p>
+      <div class="imgonly">原页只有视频链接。按上下文推断，视频在演示七步流程在真实工具里怎么落地：建名单、拖拽模板、写主题、设分层、排期、看报表、跑 A/B 测试。</div>
+      <p>看这类演示视频，抓住三个「工具层面」的细节就够了：<b>模板是不是响应式的</b>（能不能在手机上预览）、<b>报表里有没有分设备/分客户端的数据</b>（Gmail vs Outlook 的渲染差异很大）、<b>有没有自动化旅程的编辑器</b>（没有它就只能群发，做不了触发邮件）。</p>
+      <p class="plain"><b>说白了</b>视频看个热闹就行，你要记的是：这三件事决定一个邮件工具是「能群发」还是「能做营销」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>常见邮件平台可以顺手记两个阵营：<b>Mailchimp</b>（中小企业、模板友好、自动化够用）、<b>Klaviyo</b>（电商专用、和 Shopify 深度打通、按购买行为触发）、<b>HubSpot</b>（B2B、和 CRM 一体）、<b>SendGrid / Amazon SES</b>（开发者向、按量计费、便宜但要自己搭）。选型的第一个问题不是价格，而是「<b>它能不能读到我电商后台的购买数据</b>」——读不到，就做不了真正的分层和触发。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-24">
+    <div class="slide-hd"><span class="sno">S24</span><span class="stitle">Step 7 测试：A/B 测试与可测的因素</span><span class="smeta">原 PPT 第 24 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>A/B 测试：A 组收原版，B 组收改过的一版；可测的因素包括不同主题行与发送时间的开信率、链接数量对点击与转化的影响、文案风格与长度、视频对送达/打开/转化的影响、图文比例。</p>
+      <p>A/B 测试的核心纪律是<b>一次只改一个变量</b>。如果你同时改了主题行和发送时间，B 组赢了，你也不知道是哪个改对了——这就白测了。这条纪律听起来简单，但现实里最常见的错误就是「顺手把标题和图片都换了」。</p>
+      <p>第二个纪律是<b>样本要够大、要显著</b>。两组各 500 人，开信率 20% vs 22%，这个差异很可能只是噪声。粗略的经验是：每组至少几千人，差异要达到统计显著（通常用 95% 置信度）才能下结论。小名单做 A/B 测试基本是自娱自乐。</p>
+      <p>第三个是<b>测对指标</b>：主题行影响开信率、内容影响点击率、落地页影响转化率。用开信率去判断「正文好不好」是错的，因为大多数没打开的人根本没看到正文。</p>
+      <p class="plain"><b>说白了</b>一次只改一样、样本要够、测的指标要对——三条不满足，测了也白测。</p>
+      <div class="anno"><b>PPT 没写出来的</b>A/B 测试和「多变量测试（multivariate）」的区别，样卷里出过：<b>A/B 每次测一个变量（两版），多变量同时测多个变量的组合</b>。多变量需要更大的样本量（组合数按乘法增长），适合流量大的站点。另一个实务细节是<b>测试周期</b>：至少跑完一个完整的一周，否则会把「周二效果好」误判成「B 版效果好」。还有一个隐性问题叫「<b>新奇效应</b>」：老客看到新版本会多点几下，一周后回落，所以测试结论要在第二周复验一次。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-25">
+    <div class="slide-hd"><span class="sno">S25</span><span class="stitle">Using AI in Email Marketing</span><span class="smeta">原 PPT 第 25 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页只有标题「Using AI in Email Marketing」，没有正文——老师用这一页起个头，后面跟一个视频演示。</p>
+      <div class="imgonly">原页为过渡页，仅标题。按上下文推断，这页在引出 AI 在邮件营销中的几类应用，并预告下一张的视频。</div>
+      <p>把 AI 在邮件里的应用按「七步流程」对号入座，会比死记功能清单清楚得多：<b>数据库</b>——预测哪些订阅者快要流失；<b>设计</b>——自动生成主题行的多个变体；<b>内容</b>——按人写不同版本的正文、自动翻译；<b>分层</b>——自动聚类出高价值人群；<b>发送</b>——send-time optimization、预测最佳频率；<b>测量</b>——异常检测（今天开信率为什么掉了）；<b>测试</b>——多臂老虎机（multi-armed bandit）自动把预算向赢家倾斜。</p>
+      <p>但要清楚 AI 在这件事上的天花板：它能优化「表达」，不能优化「你卖的东西值不值得买」。一封 AI 写的、主题行完美、发送时间精准的邮件，如果推的是一支没人想要的咖啡，结果还是零。</p>
+      <p class="plain"><b>说白了</b>AI 能替你写标题、挑时间、分人群，但替不了你决定「这周到底该推什么」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>AI 在邮件营销里最先落地、效果最确定的其实是两个「不起眼」的功能：<b>send-time optimization</b>（每人一个发送时刻）和<b>subject line testing</b>（自动生成 10 个标题、小流量试投、赢家全量）。生成整封邮件文案反而争议最大，因为品牌语调很难稳定，而且容易同质化——当所有人都用 AI 写「限时优惠，手慢无」，收件箱里就全是同一句话，差异化反而消失了。这也是第 6 讲「AI 时代的搜索广告」的同一条道理：<b>当工具人人都有，优势回到「数据」和「产品」本身</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-26">
+    <div class="slide-hd"><span class="sno">S26</span><span class="stitle">AI 邮件工具演示视频</span><span class="smeta">原 PPT 第 26 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个演示视频（链接在页面上），原页无文字。</p>
+      <div class="imgonly">原页只有视频链接。按上下文推断，视频在演示某个邮件平台里的 AI 功能：生成主题行、生成正文、预测发送时间、自动分层。</div>
+      <p>看这种演示要有免疫力：厂商 demo 永远用最理想的场景（名单干净、数据齐全、品类大众）。真实环境里，AI 功能的效果高度依赖<b>你的数据量</b>——一个只有 2,000 人的名单，模型学不出什么规律，预测出来的「最佳时间」基本是随机数。</p>
+      <p class="plain"><b>说白了</b>demo 里的 AI 无所不能，是因为它用的是别人家的干净数据；你自己的名单有多脏，它就有多笨。</p>
+      <div class="anno"><b>PPT 没写出来的</b>判断一个「AI 邮件功能」值不值得开，问三个问题：<b>它用什么数据训练</b>（只用我的，还是全平台的？后者可能泄露竞品信息）、<b>它能不能解释</b>（至少告诉我「为什么这个人适合周三下午」）、<b>关掉它会不会影响别的功能</b>。第三个问题很现实：很多平台的「智能发送」一旦开启，会接管你所有邮件的排期，你想手动控制就做不到了。这类「自动化税」在 SaaS 里很常见。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-27">
+    <div class="slide-hd"><span class="sno">S27</span><span class="stitle">Outline 重现：从邮件转到社交</span><span class="smeta">原 PPT 第 27 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>大纲再出现一次（内容与第 3 张完全相同），作用是中场分隔：邮件部分结束，社交部分开始。</p>
+      <p>这种「重复一页」的设计在长课件里很常见，它的功能是给听众一个心理换挡。你复习时可以直接跳过内容，但可以借它做一件事：<b>对比两个渠道的框架</b>。邮件是「七步流程」（线性的工程），社交是「三类资源 + 两类平台 + 一类风险」（结构性的策略）。前者像做菜谱，后者像下棋。</p>
+      <p>为什么两者框架差这么多？因为<b>可控性不同</b>。邮件的每一步都在你手里：名单、模板、发送时间、测试。社交的每一步都有一半在平台手里：算法决定谁看到、用户决定怎么解读、舆论决定会不会翻车。所以邮件讲「流程」，社交讲「策略与风险」。</p>
+      <p class="plain"><b>说白了</b>邮件是你自己家的厨房，按菜谱做就行；社交是公共厨房，火候一半看别人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个「可控 vs 不可控」的对照，是回答综合题最好用的框架。比如问「一个新品牌预算有限，该先做邮件还是社交？」——标准答法不是二选一，而是：<b>用社交做拉新（触达陌生人），用邮件做留存（把拉来的人变成资产）</b>。社交负责「让人知道你」，邮件负责「让人回来」。两者是漏斗的上下游，不是替代关系。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-28">
+    <div class="slide-hd"><span class="sno">S28</span><span class="stitle">Social Media Marketing：定义</span><span class="smeta">原 PPT 第 28 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>社交媒体营销 = 通过社交平台推广品牌和产品；社交媒体的定义是「<b>设计来被分享的媒体</b>」，而互联网让发布和分享变得极其简单。</p>
+      <p>「designed to be shared」这三个词是整个社交营销的地基。传统媒体（电视、报纸）是<b>一对多</b>的广播：一个源，很多接收者，接收者之间不连接。社交媒体是<b>多对多</b>：每个人既是接收者也是发射器，内容在人和人之间流动。所以社交营销的单位不是「曝光」，而是「<b>一次可能被转发的接触</b>」。</p>
+      <p>这也解释了为什么社交内容的好坏标准和广告不一样：广告追求「看完就买」，社交内容追求「看完想转」。一条让人想转发的帖子，可能一个产品都没提，但它带来的自然触达比投一万次曝光更值钱——因为转发是<b>用朋友的信用给你背书</b>。</p>
+      <p class="plain"><b>说白了</b>社交媒体的本质是「能被人转发的媒体」——所以你要做的不是广告，是「值得被转的东西」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「分享」这件事有一个测量黑洞，行业叫 <b>dark social</b>（暗社交）：用户把链接复制到 WhatsApp 群、微信私聊、邮件里发给朋友，这些流量在分析工具里会被记成「direct / 无来源」，看起来像「用户直接输入网址」。有研究估计，这类流量能占到内容网站社交流量的一半以上。所以「社交带来的流量」永远被低估，你不能只看「social referral」这一个渠道的数据。这个点常出现在「为什么社交营销的效果难以衡量」这类题里。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-29">
+    <div class="slide-hd"><span class="sno">S29</span><span class="stitle">Users Spend Significant Time on Social Media</span><span class="smeta">原 PPT 第 29 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张图表，说明用户在社交媒体上花的时间非常多——这是社交营销的物质基础：注意力在哪，营销就在哪。</p>
+      <div class="imgonly">原页为图表（无正文）。按上下文推断，它在展示全球或香港用户日均使用社交媒体的时长，以及各平台的时长份额。</div>
+      <p>这类数字的合理量级是：全球平均每天 2.5 小时左右（DataReportal 口径），香港略高，青少年群体更高。不要背具体数字，要背<b>量级和对比</b>：一个人每天醒着的时间约 16 小时，其中 2–3 小时在社交平台上——这意味着社交是除睡眠和工作之外最大的「注意力池」。</p>
+      <p>但「时长长」不等于「适合投广告」。时长长的地方往往是「低意图、高沉浸」的场景（刷 Reels、看 Stories），用户不愿意被打断，所以形式必须是原生的、短的、像内容的。这和第 7 讲的「形式要匹配心理状态」是同一条原理。</p>
+      <p class="plain"><b>说白了</b>人一天有两个多小时泡在社交平台上——这就是为什么所有品牌都得去那儿摆摊，但摆的得是「像内容的东西」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「时长」这个指标有一个陷阱：平台会把「停留」算成「参与」，但停留可能是因为内容好，也可能是因为用户在找退出按钮。更可靠的参与指标是<b>互动率</b>（点赞+评论+分享+收藏 ÷ 触达）和<b>完播率</b>（视频）。行业里 Instagram 的互动率基准大约 0.5%–1%（按粉丝数算），TikTok 更高，Facebook 页面帖通常低于 0.2%。看社交效果时，「时长」只能当背景，「互动率」才是体温计。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-30">
+    <div class="slide-hd"><span class="sno">S30</span><span class="stitle">Three Categories of Media：付费、自有、赢得</span><span class="smeta">原 PPT 第 30 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三种媒体资源：付费媒体（买广告位，如社交广告，扩大可见度、触达特定人群）、自有媒体（品牌自己创建并控制的数字资产，做直接沟通、作为品牌信息中枢）、赢得媒体（第三方自然给品牌的曝光，靠自然背书建立信任与可信度）。</p>
+      <p>这三类常被称为 <b>POE</b>（Paid、Owned、Earned）。它们的差别不只是「花钱与否」，而是<b>控制权和可信度成反比</b>：付费媒体你完全控制内容但可信度最低（用户知道那是广告）；赢得媒体你完全不可控但可信度最高（朋友说好才是真的好）；自有媒体在中间（你控制，但只有关注你的人看得到）。</p>
+      <p>所以正确的用法是<b>让三者互相供血</b>：付费媒体把陌生人带到自有媒体（关注、订阅），自有媒体产出好内容引发赢得媒体（转发、媒体报道），赢得媒体的口碑再降低下一次付费投放的成本（品牌搜索量上升、CPC 下降）。这条循环一旦转起来，获客成本会持续下降。</p>
+      <p class="plain"><b>说白了</b>付费是「花钱让人看见」，自有是「自己的地盘」，赢得是「别人替你说好话」——最健康的状态是三者互相喂养。</p>
+      <div class="anno"><b>PPT 没写出来的</b>豆藏的例子可以把三者摆清楚：付费 = 在小红书/IG 投信息流广告；自有 = 官网、IG 账号、邮件名单；赢得 = 咖啡 KOL 自发的测评、顾客在 OpenRice 的点评。<b>拾光行动</b>的例子更能说明 earned 的价值：NGO 几乎没钱投广告，所以它的增长几乎全靠 earned（媒体报道、学校合作、志愿者转发）——这也是为什么 NGO 的社媒策略核心是「讲故事」而不是「投广告」。考试若问「预算极少的组织该优先做哪类媒体」，答案是「先做 earned 和 owned，付费只用来放大已经验证有效的内容」。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>把 POE 想成一个飞轮：付费买来陌生人 → 自有媒体把人留下来（关注、订阅）→ 好内容引发赢得媒体（转发、媒体报道）→ 赢得带来的口碑让下一次付费更便宜（品牌搜索变多、CPC 下降）。飞轮转起来之后，获客成本是往下走的；转不起来，你就永远在「花钱买陌生人」的第一步打转。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-31">
+    <div class="slide-hd"><span class="sno">S31</span><span class="stitle">Social Media Activities：日常到底在做什么</span><span class="smeta">原 PPT 第 31 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页只有标题和一张图，没有正文——图里列的是品牌在社交媒体上的日常动作。</p>
+      <div class="imgonly">原页为图片/图示，文字信息有限。按上下文推断，它在列举社交运营的日常活动：内容策划与发布、社群互动、客服回应、KOL 合作、广告投放、数据监测。</div>
+      <p>这些动作可以归成两条线：<b>内容线</b>（策划、制作、发布、排期）和<b>关系线</b>（回评论、回私信、处理投诉、维护社群）。很多品牌只做内容线，把关系线当负担——但关系线才是社交区别于广告的地方。一个认真回复私信的账号，复购率和口碑都明显更好，因为私信里往往藏着真实需求（「这支豆适合意式机吗」）。</p>
+      <p>再加一条容易被忽略的：<b>客服线</b>。在社交平台上，用户会把投诉发在公开评论区，而不是客服邮箱。所以社交运营实际上承担了「公开客服」的职能，需要有响应时限和升级机制。</p>
+      <p class="plain"><b>说白了</b>社交运营 = 发内容 + 回人话 + 处理麻烦：前一件是营销，后两件是生意。</p>
+      <div class="anno"><b>PPT 没写出来的</b>一个内容日历（content calendar）的现实约束：大多数小品牌每周能稳定产出 3–5 条高质量内容就已经不错，硬要日更只会产出垃圾。与其追求数量，不如保证「三类内容各有一条」：<b>产品</b>（这支豆怎么冲）、<b>人</b>（烘焙师的一天）、<b>用户</b>（顾客的冲煮视频）。第二类和第三类往往是互动最高的，因为它们不是广告。这也是平台算法偏好的内容——下一张讲声誉管理时会看到，算法奖励的是「真实的人味」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-32">
+    <div class="slide-hd"><span class="sno">S32</span><span class="stitle">声誉管理、社交监测与社交聆听</span><span class="smeta">原 PPT 第 32 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>声誉管理的标准处方是「回应所有评论，无论正负，主动与被动都要做」；但这需要大量资源（要及时回应、要 24 小时监测），而且员工的失言会被当成公司的话。社交监测是分析对话数据以了解顾客的想法与情绪，难点是抓不全（量太大）和样本不具代表性。</p>
+      <p>「回应所有评论」这条处方听起来对，执行起来几乎不可能——一个大品牌一天几百条评论。所以行业里的实际做法是<b>分级响应</b>：正面评论点赞或简短回复；中性提问 24 小时内专业回复；负面投诉 1 小时内响应并转到私信处理；恶意攻击不互动、按平台规则举报。这套分级比「全部回应」现实得多。</p>
+      <p>「员工的失言算公司的」是一条硬规矩。社交账号是品牌人格的延伸，一个员工用自己的号发的地域歧视言论，只要被截图并关联到公司，舆论就会算在公司头上。所以品牌需要一份<b>社交媒体政策</b>：哪些能发、哪些不能、出事了找谁。</p>
+      <p class="plain"><b>说白了</b>声誉管理就是「在人人都能公开骂你的时代，你得随时在场」——不回是默认认错，乱回是火上浇油。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「social monitoring」和「social listening」的区别值得单独记：<b>监测（monitoring）</b>是「有没有人提到我」，偏数量与预警；<b>聆听（listening）</b>是「他们在说什么、为什么这么说」，偏语义与洞察。前者是仪表盘，后者是访谈。PPT 把两个难点放在聆听下面（抓不全、样本偏差），其实这两个难点也适用于监测：平台 API 受限（Twitter/X 的 API 现在收费昂贵）、私密社群（WhatsApp 群、微信群）根本抓不到、而能抓到的往往是「最愤怒的那批人」——所以情绪数据永远偏负面，不能当成总体民意。这类「数据代表性」问题是 ISOM 课程反复强调的批判性思维。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-33">
+    <div class="slide-hd"><span class="sno">S33</span><span class="stitle">把曝光变成销售与线索</span><span class="smeta">原 PPT 第 33 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>社交上的曝光要能转成销售和 lead：把社交信息（评论、标签、UGC）和产品介绍放在一起，能给消费者更丰富的体验；社群本身也可以是获客或销售的资产。例子：在 Instagram 上给商品打标签能提升销售，即使没成交，也可以算作对一个有兴趣的顾客的 lead 获取。</p>
+      <p>「even if it does not generate sales, you can consider it a lead」这句话很重要，它给了社交营销一个更宽容也更有用的评价口径：<b>不是只有成交才算数</b>。一个点了商品标签、看了详情、但没买的人，是一个「有明确兴趣的线索」，可以再营销（retargeting）、可以放进邮件名单、可以在下次上新时触达。</p>
+      <p>这就把社交和邮件接上了：社交负责「制造兴趣」，邮件负责「收割兴趣」。而两者之间的桥，是「把社交互动的人变成可再次触达的人」——关注、订阅、加购、留资，四个动作任选其一。</p>
+      <p class="plain"><b>说白了</b>社交上的点赞不算钱，但点进商品页的人算「半个客户」——你要做的是把这些人留下来，别让他看完就走。</p>
+      <div class="anno"><b>PPT 没写出来的</b>lead 在 B2B 和 B2C 里含义不同：B2C 的 lead 通常是「留了邮箱/加了购物车/关注了账号」，B2B 的 lead 分 MQL（市场认可线索：下载了白皮书、参加了 webinar）和 SQL（销售认可线索：有预算、有需求、有时间表）。这个区分在案例题里很有用：如果一个品牌说「社交带来了 5,000 个 lead 但没成交」，你要能追问「这 5,000 个是 MQL 还是 SQL」——很可能只是「点了链接的人」，那不叫 lead。用词精确，是拿高分的关键。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-34">
+    <div class="slide-hd"><span class="sno">S34</span><span class="stitle">Facebook：全球主导的社交网络</span><span class="smeta">原 PPT 第 34 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Facebook 已成为全球主导的社交网络，它给品牌提供了很多种与潜在顾客连接的方式——后面几张会逐个讲（Pages、News Feed、Applications、Connect）。</p>
+      <p>「dominant」这个词在 2024 年仍然成立，但要加限定：按<b>月活</b>算，Facebook 仍是全球最大的社交平台（约 30 亿），但按<b>年轻用户的使用时长</b>算，它已经输给 Instagram、TikTok 和 YouTube。所以品牌在 FB 上的策略通常是「<b>覆盖广度 + 广告效率</b>」，而不是「追热点」。</p>
+      <p>FB 对电商的真正价值不在自然流量，而在<b>广告系统</b>：它的定向能力（兴趣、行为、相似人群）、它的转化追踪（Pixel）、它的广告产品成熟度，仍然是全世界最好用的之一。你可以不喜欢它的隐私做法，但很难否认它的投放效率。</p>
+      <p class="plain"><b>说白了</b>FB 现在不是「年轻人玩的地方」，而是「广告最好投的地方」——人多、标签细、后台好用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Meta 的「全家桶」要一起看：Facebook、Instagram、WhatsApp、Messenger 四个 App 共用一套广告后台（Meta Ads Manager）和一套用户数据。所以你在 IG 上投的广告，定向逻辑和 FB 完全一样——这也是下一张「Instagram 的 targeting 和 Facebook 一样」的由来。对香港市场来说，这个组合特别重要：WhatsApp 是本地最主要的即时通讯工具，很多电商的客服和订单确认都走 WhatsApp，而 WhatsApp Business API 又能接进 Meta 的广告体系（click-to-WhatsApp 广告）。这条链路在案例题里经常出现。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-35">
+    <div class="slide-hd"><span class="sno">S35</span><span class="stitle">Pages：品牌的主页</span><span class="smeta">原 PPT 第 35 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Page 是给品牌、组织或名人用的资料页；用户通过「赞」这个 Page 来和品牌建立连接。</p>
+      <p>Page 是品牌在 FB 上的「官网」：有简介、有营业时间、有商品目录、有 CTA 按钮（立即购买/发消息/预约）、有评价。它的核心资产是<b>粉丝</b>——但要注意，粉丝不等于你能触达的人。今天一个 Page 的自然触达率大约只有粉丝数的 1%–6%，也就是说 10 万粉的号，一条帖子可能只有 3,000 人看到。</p>
+      <p>这个落差是理解 FB 商业模式的关键：<b>平台先让你攒粉，再把「触达粉丝」变成需要付费的东西</b>。这不是阴谋，是平台变现的必然——它要保证用户的信息流不被品牌内容淹没。所以品牌的心态要从「攒粉」转向「用内容换互动，用广告买触达」。</p>
+      <p class="plain"><b>说白了</b>Page 是你的店门面，粉丝是路过的人——但门面再漂亮，平台也只让 3% 的人看见，剩下的要花钱。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个 FB 概念别混：<b>Profile</b>（个人主页，要加好友，上限 5,000）、<b>Page</b>（品牌主页，被「赞/关注」，无上限）、<b>Group</b>（群组，成员围绕话题互动）。2020 年之后 Group 反而成了 FB 上自然触达最高的地方（因为群组帖会推给成员），所以很多品牌把社群运营搬到了 Group：先建一个「咖啡爱好者」群，在群里做内容，再把商品链接放进去。这是「自有媒体」在别人的平台上的一种折中——你依然不拥有它，但至少互动率高。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-36">
+    <div class="slide-hd"><span class="sno">S36</span><span class="stitle">News Feed：信息流</span><span class="smeta">原 PPT 第 36 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>News Feed 是用户登录 FB 后看到的那条内容流，是「最近的动态/更新与广告的混合选择」。</p>
+      <p>注意 PPT 用的是「selection」（挑选），不是「全部」——这一个词就点出了信息流的本质：<b>它是排过序的，不是按时间罗列的</b>。用户在 FB 上平均有几千个潜在可看的内容（好友、关注的 Page、群组、广告），信息流每次只挑几百条，按预测的「你会不会互动」排序。你的帖子能不能被看到，取决于它在这场排序里的位置。</p>
+      <p>在信息流里，广告和自然内容<b>混在一起、长得一样</b>（只是标了「Sponsored」）。这种设计的后果是：广告的素材标准要向内容看齐——一张硬广的图在信息流里会被眼睛自动跳过，而一条像朋友分享的内容（真实的人、真实的场景、真实的口吻）反而会被读完。</p>
+      <p class="plain"><b>说白了</b>信息流是 FB 替你排好的一份「今日精选」，你的帖子要么进这份精选，要么等于没发。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「按时间排序」是 2016 年之前的事。更早（2009 年）FB 用过一个叫 <b>EdgeRank</b> 的算法，三个因子：Affinity（你和发帖人的亲近度）、Weight（内容类型权重，图片/视频高于纯文字）、Time decay（越新越靠前）。今天的排序模型复杂得多（上千个信号、机器学习），但「亲近度 + 内容类型 + 时效」这三条直觉仍然管用。这也是为什么「让员工/老客帮你互动」有效——它直接提高了 Affinity。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-37">
+    <div class="slide-hd"><span class="sno">S37</span><span class="stitle">News Feed 算法：六个自问</span><span class="smeta">原 PPT 第 37 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>算法按「对用户的相关性」决定展示什么，它内部在问六个问题：内容是及时且相关的吗？来源可信吗？内容是真的有趣还是在「钻算法空子」（比如求赞）？你会分享或推荐给朋友吗？这算不算低质帖/表情包？你会不会抱怨在信息流里看到它？</p>
+      <p>这六个问题其实可以归成三组，正好对应算法优化的三个目标：<b>相关性</b>（及时、有趣、可信）、<b>社交性</b>（愿意分享给朋友）、<b>质量</b>（不低质、不引起反感）。第三组是最容易被忽略的——它意味着算法会<b>惩罚「让人后悔看到」的内容</b>：标题党、震惊体、诱导互动，短期能骗到点击，长期会被降权。</p>
+      <p>第四条「would you share it with friends」是品牌内容最重要的一个指标。因为「愿意分享」意味着这条内容能给平台带来<b>新的互动</b>，而互动是平台留住用户的方式。所以算法的偏好和平台的商业利益是一致的：它推的不是「你喜欢的」，是「能让更多人留下来互动的」。</p>
+      <p class="plain"><b>说白了</b>算法就问你一句话：这条内容值不值得推给我朋友？答得出来，你就赢了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>2018 年 FB 做过一次大改版，把目标从「相关内容的消费」改成「<b>有意义的社交互动</b>（meaningful social interactions）」，直接结果是品牌 Page 的自然触达腰斩，而「朋友和家人」的内容权重上升。同一年它还开始打击 <b>engagement bait</b>（诱导互动：「同意就点赞」「tag 一个朋友」），违者降权。这两件事合起来给品牌的教训是：<b>不要试图操纵算法，要生产真的会被人主动分享的内容</b>。判断标准很土但很准——你自己会不会把这条内容转发到自己的朋友圈？</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-38">
+    <div class="slide-hd"><span class="sno">S38</span><span class="stitle">News Feed 算法的权重示意</span><span class="smeta">原 PPT 第 38 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页是一张算法排序的示意图（无正文），画的是各种信号如何汇总成一个排序分数。</p>
+      <div class="imgonly">原页为图示（图片），文字信息有限。按上下文推断，它在展示「候选内容池 → 多个预测信号（亲近度、内容类型、时效、历史互动率）→ 排序 → 展示」这条管线。</div>
+      <p>理解这条管线，对做内容有三个直接推论。第一，<b>发布后的第一个小时决定命运</b>：早期互动率高，算法会给更多曝光，形成正循环；早期没人理，后面基本不会再推。所以「发布时间」和「初始互动」（比如让团队和老客先互动）很重要。</p>
+      <p>第二，<b>内容类型有先天权重差</b>：视频、直播、Carousel 通常比纯文字链接的触达高（因为平台希望用户停留更久）。第三，<b>外部链接会被降权</b>：帖子里放一个跳转到站外的链接，等于把用户送出平台，算法不喜欢。所以常见做法是把链接放在评论里，或者用「引导到主页再点」。这个技巧有点「对抗平台」的意味，但它说明了一件事：<b>平台的利益和你的利益并不总是一致</b>。</p>
+      <p class="plain"><b>说白了</b>算法是一台「预测你会不会互动」的机器：你前一个小时没人理，它就当你这条内容死了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把「平台利益 vs 品牌利益」这条线记住，很多现象就通了：为什么 FB 鼓励你上传原生视频而不是贴 YouTube 链接（它要留住用户）、为什么 IG 把购物功能做进站内（它要抽成）、为什么 TikTok 给新号流量（它要保证内容供给）。这也解释了品牌为什么必须做「自有媒体」——在别人的平台上，你永远在跟房东的利益博弈。第 11 讲「平台经济」会把这条讲成理论：<b>平台是双边市场的中介，它优化的是自己的匹配效率，不是你的利润</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-39">
+    <div class="slide-hd"><span class="sno">S39</span><span class="stitle">Applications：应用与品牌体验</span><span class="smeta">原 PPT 第 39 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>FB 应用包括游戏、竞赛、送礼、照片、互动工具；组织可以为粉丝创造「品牌化的体验」，而且分享功能可以内建在应用里，从而把这个体验暴露给用户的朋友。</p>
+      <p>「Sharing can be built into the application」是这段的核心——它说的是<b>社交分发</b>：一个应用如果设计得好，用户玩完会自然分享，而分享会带来他的朋友，朋友再玩再分享。这是 2010 年前后 FB 生态最疯狂的时期（FarmVille、Candy Crush 都靠这个机制爆发）。</p>
+      <p>但这条路今天基本走不通了：2018 年剑桥分析事件后，FB 大幅收紧了 API，第三方应用能拿到的好友数据几乎为零，平台也不再给应用导流。所以「Applications」这一页在今天的现实意义，不是「去做一个 FB 小游戏」，而是理解一种<b>机制设计思路</b>：把分享内建在体验里，让用户的每个动作都成为一次自然传播。</p>
+      <p class="plain"><b>说白了</b>当年在 FB 上做个小游戏，玩的人一分享就带来一堆朋友——这是「产品自带传播」，今天换成了滤镜、挑战赛、小程序。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这套机制的现代版本有三个：<b>AR 滤镜</b>（用户用了你的滤镜拍视频，视频里就带你的品牌，且是主动分享）、<b>挑战赛/话题标签</b>（#xxxChallenge，UGC 驱动）、<b>微信/抖音小程序</b>（在平台内完成交易，分享到群）。它们的共同点是：<b>传播发生在用户的社交动作里，而不是在你买的广告位里</b>。这也是「earned media」最理想的形态——用户心甘情愿替你传播。设计这类活动的关键不是奖品多大，而是「分享这件事本身对他有没有面子」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-40">
+    <div class="slide-hd"><span class="sno">S40</span><span class="stitle">Facebook Connect：用 FB 账号登录</span><span class="smeta">原 PPT 第 40 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Facebook Connect 让用户用 FB 账号登录站外服务：不用新建账号密码，还能看到自己的社交圈里谁也用了这个服务。</p>
+      <p>它解决的是一个古老的电商问题：<b>注册摩擦</b>。每多一个「填写邮箱、设置密码、验证邮件」的步骤，就有 20%–30% 的人放弃。用 FB 一键登录，转化率立刻上升。这也是为什么 2010 年代几乎所有电商都挂了一个「用 Facebook 登录」的按钮。</p>
+      <p>第二个好处「看到朋友也在用」叫<b>社交图谱</b>：它把「陌生服务」变成「朋友在用的服务」，直接借用社交信任。这比任何广告都有效，因为它不是品牌在说自己好，是朋友在证明。</p>
+      <p>代价是：你把用户身份的一部分交给了 FB，也把「谁能登录你的站」的钥匙交给了它。当 FB 改 API、封号、或者用户删除 FB 账号时，你的登录体系会跟着抖一下。</p>
+      <p class="plain"><b>说白了</b>FB 登录是「借他的账号，省你的注册」——用户少填几个字，你多拿一个身份，但钥匙在别人手上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>技术上它走的是 <b>OAuth 2.0</b>：FB 给第三方一个 token，第三方拿 token 去换「这个用户是谁、邮箱是什么、头像是什么」。今天的版本叫 <b>Facebook Login</b>，能拿到的字段比以前少很多（2018 年后默认只给 name、email、头像，好友列表要审核）。对电商来说，它的真正价值不在登录本身，而在<b>身份打通</b>：同一个用户在 FB 上的 ID、在你站上的 ID、在邮件名单里的邮箱，如果能对上，你就能做跨渠道的归因和再营销。这也是第 10 讲「访客识别」的核心难题——身份碎片化。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-41">
+    <div class="slide-hd"><span class="sno">S41</span><span class="stitle">Facebook 广告目标：认知、考虑、转化</span><span class="smeta">原 PPT 第 41 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>FB 把广告目标分成三层：<b>认知</b>（品牌认知、本地认知、覆盖）、<b>考虑</b>（流量、App 安装、互动）、<b>转化</b>（转化、商品目录销售、到店）。</p>
+      <p>这三层就是标准营销漏斗在广告后台里的落地。关键要理解的是：<b>你选哪个目标，系统就优化哪个事件</b>。选「覆盖」，系统会把广告投给最便宜能触达的人（可能一辈子不会买）；选「转化」，系统会找「看起来会买」的人（单价更贵，但成交率高）。选错目标，后面的所有优化都是错的。</p>
+      <p>最常见的错误是「用小预算选转化目标」。转化目标需要系统学习，通常要<b>每周 50 个转化事件</b>才能走出学习期；预算太小、事件太少，系统学不会，成本会飙高。这时候正确做法是先用「流量」或「互动」积累数据，再切到转化。</p>
+      <p class="plain"><b>说白了</b>先想清楚你要的是「很多人看见」还是「少数人下单」，然后在后台选对目标——选错了，算法会朝错的方向拼命优化。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三层目标对应的<b>计费与 KPI</b>也不同：认知层按 CPM 买、看 reach 和 frequency；考虑层按 CPC 买、看点击率和落地页浏览；转化层按 CPA/oCPA 买、看 ROAS。这和第 7 讲的 CPT/CPM/CPC/CPA 是同一套逻辑，只是换了个界面。另外，「本地认知（local awareness）」这个目标是给实体店用的：它按「附近的人」投放，可以配「导航到店」的按钮——豆藏 PMQ 柜台应该用这个，而不是泛泛的「品牌认知」。考试若问「有实体店的品牌该选哪个目标」，答案就是它。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>给场景选目标：只想让人知道 → Awareness / Reach；想让人来网站看 → Traffic；想让人下载 App → App Installs；想让人评论转发 → Engagement；想让人下单 → Conversions；有实体店想让人来 → Store Visits / Local Awareness。<b>目标决定系统优化哪个事件</b>，选错目标之后所有优化都是错的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-42">
+    <div class="slide-hd"><span class="sno">S42</span><span class="stitle">广告形式与定向</span><span class="smeta">原 PPT 第 42 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>广告形式包括单图、单视频、幻灯片、动态广告（dynamic ads）、速推帖与推广帖、collection、Messenger 广告等；旁边配一张定向（targeting）的图。</p>
+      <p>这些形式按「用户动作」分就清楚了：单图/单视频是「看一眼」，幻灯片是「多图讲故事」，Carousel 是「左右滑看多个商品」，Collection 是「点开是一个商品瀑布」，Dynamic ads 是「按他看过的商品自动生成广告」（这就是再营销），Messenger 广告是「点开直接对话」。</p>
+      <p>定向才是 FB 广告真正的护城河。它有三类：<b>核心受众</b>（按人口、兴趣、行为）、<b>自定义受众</b>（把你的名单、网站访客、App 用户上传或追踪，再定向他们）、<b>相似受众</b>（Lookalike，让 FB 找和你的老客相似的人）。第三类是效率最高的——它把「你的最佳客户」变成一个模型，再去找同类人。</p>
+      <p class="plain"><b>说白了</b>形式决定「长什么样」，定向决定「给谁看」；前者影响点击，后者影响成本。</p>
+      <div class="anno"><b>PPT 没写出来的</b>2021 年 Apple 的 ATT 之后，FB 的定向精度下降了一大截（iOS 用户里只有少数允许追踪），直接导致<b>相似受众的规模变小、再营销池缩水、归因窗口失真</b>，行业整体的 Meta 广告 ROAS 一度下滑 20%–40%。Meta 的应对是 <b>Advantage+</b>（把定向交给算法，你只给素材和预算）和 <b>转化 API（CAPI）</b>（从你的服务器直接回传转化，绕开浏览器限制）。这个背景很重要，因为它是「平台依赖」风险最具体的一个例子：<b>你的投放能力，取决于别人家的隐私政策</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-43">
+    <div class="slide-hd"><span class="sno">S43</span><span class="stitle">Facebook Ad Manager 后台</span><span class="smeta">原 PPT 第 43 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张 Ads Manager 后台截图（无正文），展示广告系列、广告组、广告三层结构。</p>
+      <div class="imgonly">原页为后台截图（图片），文字信息有限。按上下文推断，它在展示 Ads Manager 的三层结构与关键设置项：目标、预算、排期、受众、版位、素材。</div>
+      <p>三层结构要记牢，因为它是所有 Meta 投放的骨架：<b>Campaign（系列）</b>定目标（认知/考虑/转化）；<b>Ad Set（广告组）</b>定预算、排期、受众、版位、出价；<b>Ad（广告）</b>定素材、文案、落地页。考试若问「受众应该设在哪一层」，答案是广告组。</p>
+      <p>预算放在哪一层也有讲究：传统做法是每个广告组各自设预算；后来有了 <b>CBO</b>（Campaign Budget Optimization，现在叫 Advantage Campaign Budget），把预算放在系列层，让系统自动分配给表现最好的广告组。好处是效率，坏处是你失去了「保证每个受众都跑到量」的控制。</p>
+      <p class="plain"><b>说白了</b>后台就是三层抽屉：上层定目标，中层定给谁看、花多少，下层定长什么样。</p>
+      <div class="anno"><b>PPT 没写出来的</b>新手最容易犯的三个配置错误：<b>版位全开</b>（Audience Network 里大量低质流量会把数据搞脏，应该先手动选 FB/IG 信息流和 Stories）、<b>受众重叠</b>（两个广告组 targeting 一样，自己跟自己竞价，成本变高）、<b>频次失控</b>（小受众 + 大预算 = 一个人一天看八次，创意疲劳，CTR 断崖）。这三条在案例题里可以当作「为什么这个 campaign 效果差」的排查清单。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-44">
+    <div class="slide-hd"><span class="sno">S44</span><span class="stitle">Facebook 定向设置</span><span class="smeta">原 PPT 第 44 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张定向界面截图（无正文），展示人口属性、兴趣、行为、自定义受众等选项。</p>
+      <div class="imgonly">原页为定向界面截图（图片），文字信息有限。按上下文推断，它在展示「详细定向（detailed targeting）」的层级结构：人口统计 → 兴趣 → 行为 → 排除。</div>
+      <p>定向的核心取舍是<b>规模 vs 精准</b>。受众设得太窄（比如「香港 + 25–34 岁 + 喜欢手冲 + 在过去 30 天浏览过精品咖啡网站」），可能只剩 8,000 人——广告跑两天就饱和，频次飙到 10 次以上，CPM 反而更贵。受众设得太宽，转化率低。经验做法是：<b>先用中等规模的受众（几十万）测试素材，跑出赢家后再用相似受众扩量</b>。</p>
+      <p>另一个反直觉的点：「排除（exclusion）」和「包含」一样重要。你已经买过的客户，不该再看到「首单 8 折」的广告——所以要把「已购买」的人群从拉新广告里排除掉，否则你在给自己的老客发新人券。</p>
+      <p class="plain"><b>说白了</b>定向不是「越窄越准」，窄到没量就是自杀；而且别忘了把老客排除掉，别拿新人券去补贴已经在买的人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「兴趣定向」有一个根本局限：它是<b>基于行为的推测</b>，不是事实。一个「喜欢精品咖啡」的标签，可能来自他点过一次咖啡广告，也可能来自他关注了一个咖啡搞笑账号。所以兴趣定向的准确率远低于「自定义受众」（基于你自己的购买数据）。这也是为什么成熟品牌越来越依赖第一方数据：<b>用自己的转化数据做种子，比用平台的兴趣标签可靠得多</b>。这条与第 7 讲「第三方 cookie 消亡」是同一条主线。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-45">
+    <div class="slide-hd"><span class="sno">S45</span><span class="stitle">Facebook Pixel：追踪与再营销</span><span class="smeta">原 PPT 第 45 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Facebook Pixel 是一段可以装进你网站的代码，用来追踪用户行为，并在 FB 上对他们做再营销（remarket）。</p>
+      <p>它做三件事：<b>记录</b>（谁看了什么页、加了什么购物车、买没买）、<b>回传</b>（把这些事件发给 FB，用于优化和归因）、<b>建受众</b>（把所有「加购未买」的人做成一个自定义受众，下次专门投给他们）。第三件事就是再营销，也是电商 ROI 最高的投放之一。</p>
+      <p>标准事件有十几个，最常用的五个：PageView、ViewContent、AddToCart、InitiateCheckout、Purchase。你只需要在这五个节点埋点，就能撑起 90% 的优化需求。事件还要带<b>价值参数</b>（value、currency），否则系统不知道「哪个转化更值钱」。</p>
+      <p class="plain"><b>说白了</b>Pixel 就是你网站上的一个卧底：谁来了、看了什么、买没买，它都报给 FB，FB 再帮你把广告追到这些人面前。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Pixel 今天有两个必须知道的补丁。第一，<b>它是浏览器端的</b>，会被广告拦截器、ITP（Safari 的智能防追踪）、ATT 削弱，所以丢失 20%–40% 的事件是常态。行业解法是 <b>Conversions API（CAPI）</b>：从你的服务器直接把订单事件发给 Meta，不走浏览器。第二，<b>不能重复计数</b>：Pixel 和 CAPI 同时开着时，要用 event_id 去重，否则一次购买被算两次，ROAS 虚高。还有一个合规提醒：Pixel 会收集个人数据，在香港受 PDPO 约束、在欧盟受 GDPR 约束，网站上必须有 cookie 同意机制——这不是「加个横幅」的形式问题，是法律要求。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>Pixel 和 Conversions API 同时开、却不做去重。同一笔订单回传两次，Meta 后台会记成两单，ROAS 直接虚高一倍——你会误判「这个渠道特别赚」，然后加预算，实际亏钱。正确做法是给每个事件带同一个 <b>event_id</b>，让平台自己合并。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-46">
+    <div class="slide-hd"><span class="sno">S46</span><span class="stitle">Instagram：把照片变美</span><span class="smeta">原 PPT 第 46 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Instagram 让你拍一张照片、加一个艺术滤镜，把它变好看——这是它最初的定位（视觉化、审美化、移动优先）。</p>
+      <p>「加滤镜」这个功能看起来很小，但它奠定了一个巨大的商业逻辑：<b>IG 是一个「审美驱动」的平台</b>。用户在 IG 上的行为是「浏览美的东西」，所以品牌在这里的成功要素不是「信息完整」，而是「第一眼好看」。这直接决定了素材标准：高质感的产品图、真实的使用场景、统一的视觉风格。</p>
+      <p>对品类也有筛选效应：天生好看的品类（咖啡、服饰、家居、美妆、旅行）在 IG 上占优势；不好看的品类（保险、B2B 软件、工业品）在 IG 上很难做，除非能找到「可视化」的角度（比如用信息图、用人的故事）。</p>
+      <p class="plain"><b>说白了</b>IG 是「看脸的平台」：第一眼不好看，后面说什么都没人听。</p>
+      <div class="anno"><b>PPT 没写出来的</b>IG 今天早已不是「滤镜照片」那么简单：它现在的主力内容是 <b>Stories</b>（24 小时消失的竖屏）、<b>Reels</b>（短视频，算法推荐，能触达非粉丝）、<b>DM</b>（私信，转化率极高）。三个变化值得记：<b>Reels 是唯一还能「破圈」的形式</b>（自然流量给你推给非粉丝），所以品牌做 IG 的第一优先级是短视频而不是美图；<b>Stories 是「关系」而不是「传播」</b>（只有粉丝看，适合日常和促销）；<b>DM 是成交场</b>（很多香港小店的订单直接在 DM 里完成）。这套「Reels 拉新、Stories 维系、DM 成交」的结构，比「发美图涨粉」现实得多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-47">
+    <div class="slide-hd"><span class="sno">S47</span><span class="stitle">Instagram 广告：目标、形式与定向</span><span class="smeta">原 PPT 第 47 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>IG 广告的目标和 FB 类似（认知、转化等）；形式有照片/视频广告、Stories 广告（竖屏全屏，插在 Stories 之间）、Carousel（左右滑看多图/多视频）、Collection（引导浏览和购买）、Explore 广告（触达想拓展兴趣的人）；定向选项和 FB 完全一样。</p>
+      <p>「定向和 FB 一样」这句话要理解成：<b>它们共用同一套广告系统和同一份用户数据</b>。所以你在 FB 上建好的自定义受众、相似受众，在 IG 上直接能用——这是 Meta 全家桶最大的效率优势。反过来说，Meta 的隐私政策变化会同时打击两个平台，你没有「分散风险」的余地。</p>
+      <p>形式的选择看目标：<b>Stories</b> 适合促销和品牌提醒（全屏、强视觉、可加链接）；<b>Carousel</b> 适合多商品或多步骤（电商最爱，因为一张张滑过去像逛货架）；<b>Collection</b> 适合「看中了直接买」（点开是商品瀑布）；<b>Explore</b> 适合拉新（触达还没关注你的人）。</p>
+      <p class="plain"><b>说白了</b>IG 广告的形式就是「货架的几种摆法」：全屏竖着摆、横向滑着摆、点开一堆摆。</p>
+      <div class="anno"><b>PPT 没写出来的</b>IG 广告的两个实操要点：第一，<b>竖屏是硬要求</b>——把横屏素材硬塞进 Stories 会上下留黑边，视觉冲击力减半，CTR 明显下降；第二，<b>前 3 秒决定一切</b>（Reels/Stories 都是滑动流，用户的手指比眼睛快），所以品牌名和卖点要出现在第一帧。这两条和第 7 讲「形式要匹配用户状态」是同一条道理：在「快速滑动」的状态里，你没有时间铺垫。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-48">
+    <div class="slide-hd"><span class="sno">S48</span><span class="stitle">Instagram 四种广告形式</span><span class="smeta">原 PPT 第 48 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四张截图并排：Photo Ads、Collection Ads、Stories Ads、Ads in Explore——把上一页讲的形式可视化。</p>
+      <div class="imgonly">原页为四张广告截图（图片）。按上下文推断，它在对比四种形式在界面上的样子：单图在信息流、Collection 点开后的商品瀑布、Stories 的全屏竖版、Explore 的网格插入。</div>
+      <p>看这四张图时，注意一个共同点：<b>它们都长得像原生内容</b>。Photo Ads 和普通帖子几乎一样，Stories Ads 和朋友的 Stories 一样，Explore 广告混在图片网格里。这是刻意的——形式越像内容，用户越不排斥，但同时也越容易「看完了都没意识到是广告」。</p>
+      <p>这就是社交广告的核心悖论：<b>你既要它像内容（为了不被跳过），又要它被认出是广告（为了品牌记忆和合规）</b>。平台的解法是加一个小小的「Sponsored」标签，但用户基本无视。所以真正决定效果的，还是素材本身能不能在三秒内让人停下来。</p>
+      <p class="plain"><b>说白了</b>四种形式的共同点是「装得像普通帖子」——装得像才有人看，但装太像就没人记得这是广告。</p>
+      <div class="anno"><b>PPT 没写出来的</b>「像内容」这件事在合规上有边界。香港的《商品说明条例》和各地的广告法都要求广告<b>可识别</b>，尤其是 KOL 合作必须标明「广告/赞助」。所以品牌在用「原生形式」时，要保留足够的披露（#ad、Sponsored 标签、平台自带的付费合作标签）。做得太过「软」，短期 CTR 高，长期有法律和信任风险——这是一个典型的「效率 vs 合规」取舍，考试里可以作为讨论点。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-49">
+    <div class="slide-hd"><span class="sno">S49</span><span class="stitle">Instagram Shopping Tag：商品标签</span><span class="smeta">原 PPT 第 49 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张 Instagram 商品标签（Shopping Tag）的截图——在帖子里给商品打标签，用户点标签就能看到价格和商品页。</p>
+      <div class="imgonly">原页为功能截图（图片），无正文。按上下文推断，它在演示「帖子里的商品热点 → 点击 → 商品详情 → 站内结账」这条路径。</div>
+      <p>这个功能的意义是<b>把「内容」和「货架」缝在一起</b>：过去用户看到一张好看的咖啡器具图，要自己去搜品牌、搜型号；现在点一下标签就到商品页。每一步的摩擦减少，转化率就上升。行业里 social commerce 的转化率通常比传统电商低（因为意图弱），但<b>客单价和发现性更高</b>（因为是被「种草」的）。</p>
+      <p>对豆藏这种视觉品类，Shopping Tag 几乎是必选项：一张手冲壶在木桌上的照片，标签指向「手冲壶 + 滤纸 + 同款豆」，用户一次点开就能买一套。这比在文案里写「链接在主页」有效得多。</p>
+      <p class="plain"><b>说白了</b>Shopping Tag 就是把帖子变成货架：看到什么点一下就能买，不用再问「哪里买」。</p>
+      <div class="anno"><b>PPT 没写出来的</b>social commerce 的真实瓶颈不在「点」，而在「结账」。IG 的站内结账（Checkout）只在部分市场开放，香港用户点了标签通常还是跳到品牌官网——所以真正的转化发生在你的网站上，而不是 IG 里。这意味着<b>落地页的体验仍然是决定性的</b>（第 9 讲 UX）。另一个数据点：social commerce 的退货率通常高于传统电商，因为用户是冲动购买、预期管理不足。这两条合起来说明：社交电商不是「把店搬到 IG」，而是「用 IG 制造欲望，用网站完成交易」。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-50">
+    <div class="slide-hd"><span class="sno">S50</span><span class="stitle">Challenges and Risks：失去控制</span><span class="smeta">原 PPT 第 50 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>社交营销最大的风险是「失去控制」：评论、提及、批评对所有用户公开；不管你愿不愿意互动，用户都在谈论你的品牌；你控制不了信息如何被传播，也控制不了别人怎么解读；所以品牌必须时刻小心，管住自己说的话。</p>
+      <p>这一段值得逐句拆。「Users talk about your brand whether or not you engage them」是社交时代最基本的现实：<b>沉默不是中立，沉默也是一种表态</b>。出了事不回应，舆论会替你填满空白，而且通常填的是最坏的那个版本。</p>
+      <p>「You cannot control how the message is distributed」——传统媒体时代你还能买版面、压新闻；社交时代一条视频可以在两小时内跨平台扩散，你连源头都找不到。「what people interpret」更狠：同一句话，不同文化、不同代际的人能读出完全相反的意思（下一张的 D&amp;G 就是典型）。</p>
+      <p>所以「stay in control of what the brand says」是唯一还能控制的部分：<b>管住输出，别管输入</b>。这也是为什么大品牌有那么多审批流程——不是为了慢，是为了不出事。</p>
+      <p class="plain"><b>说白了</b>社交上你控制不了别人说什么，只能控制自己说什么——所以「少说错话」比「多说好话」重要。</p>
+      <div class="anno"><b>PPT 没写出来的</b>危机公关有一个实用的 <b>3T 原则</b>：Tell it fast（快说）、Tell it all（说全）、Tell the truth（说真话）。速度是第一位的，因为舆论场里「黄金四小时」之后，你的声明就会被当成「被逼出来的」。另一个反直觉的建议是：<b>不要在情绪最高的时候辩论事实</b>——先承认感受（「我们理解大家的愤怒」），再讲事实，最后给行动。顺序错了，事实再对也没人听。还有一条：危机时最有用的资产是<b>平时积累的信任</b>（earned media 的正面积累），这也是为什么「平时多做好事」在社交时代有直接的商业回报。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-51">
+    <div class="slide-hd"><span class="sno">S51</span><span class="stitle">Unawareness of Offense：D&amp;G「用筷子吃」事件</span><span class="smeta">原 PPT 第 51 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>营销人必须注意内容和语言，因为它可能冒犯别人。Dolce &amp; Gabbana 在 Instagram 上的「用筷子吃披萨」广告激怒了中国人和中国明星，结果「抵制大秀」成为社交热点，D&amp;G 取消了上海大秀。</p>
+      <p>这个案例的细节值得记住，因为它是「一次内容事故如何在 48 小时内摧毁一场筹备数月的大秀」的标本。2018 年 11 月，D&amp;G 发布三支「起筷吃饭」系列视频，把筷子称为「小棍子」，让模特用筷子笨拙地吃披萨和意面。视频被指「刻板印象 + 文化傲慢」，随后设计师在私信里辱骂中国人的截图流出（真伪有争议，但舆论已经不在乎），章子怡、陈坤等明星公开宣布不出席，大秀在开场前取消。</p>
+      <p>关键的一层是：<b>问题不在「用筷子吃披萨」这个创意本身</b>（它本意可能是「文化融合」），而在执行中的语气——「小棍子」「像钳子」这类措辞把「他者」变成了「奇观」。这正是 PPT 说的 unawareness：团队里可能没有一个人觉得有问题，因为他们不是被冒犯的那群人。</p>
+      <p class="plain"><b>说白了</b>D&amp;G 不是「故意辱华」，是「根本没想到会辱华」——而这种「没想到」比恶意更常见，也更难防。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个案例给营销人的三条操作建议：第一，<b>跨文化内容必须找「被代表的那群人」审一遍</b>（不是找高管，是找普通用户）；第二，<b>把「刻板印象」当红线而不是创意素材</b>（用筷子、用李小龙、用旗袍，本身不是问题，把它当成「异国情调」才是问题）；第三，<b>危机响应的第一句话决定走向</b>——D&G 最初的回应是「账号被盗」，这种否认在证据面前只会加倍激怒。补充一个数据背景：中国奢侈品市场占全球约 20%，所以这类事故的商业代价极高。考试若问「社交媒体的风险」，用这个案例说明「文化敏感 + 传播速度 + 不可控解读」三点，比抽象论述有力得多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s8-52">
+    <div class="slide-hd"><span class="sno">S52</span><span class="stitle">收尾页</span><span class="smeta">原 PPT 第 52 张</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页为空白/结束页，没有文字信息。</p>
+      <div class="imgonly">原页无内容（通常是「Thank You / Q&amp;A」）。这里补一段本讲的收束。</div>
+      <p>这一讲的内容量是全书第二大（52 张），但主线只有一条：<b>渠道的所有权决定策略</b>。邮件是你拥有的，所以它有一套可以标准化、可以优化到极致的流程；社交是你租的，所以它的重点在「组合资源」和「管理风险」。两条线在「把人从陌生人变成可再次触达的人」这一点上汇合。</p>
+      <p>如果只带走三句话：<b>名单比粉丝值钱</b>（名单带得走，粉丝带不走）；<b>触发邮件是性价比最高的自动化</b>（行为触发的相关性是结构性的）；<b>社交上你控制不了别人说什么，只能控制自己说什么</b>（所以内容和审批流程就是风控）。</p>
+      <p class="plain"><b>说白了</b>邮件是存钱，社交是花钱——存下来的名单，才是你下次不用重新买流量的底气。</p>
+      <div class="anno"><b>PPT 没写出来的</b>给一个综合复习动作：把豆藏和拾光行动分别套一遍本讲。豆藏：名单从门店和官网攒（首要资产）→ 三段式弃购自动化（最高 ROI）→ 每周电子报（维系）→ IG 做视觉内容 + Shopping Tag（拉新与转化）→ 用 Pixel 做再营销。拾光行动：没有预算投广告 → 靠 earned media（媒体报道、学校合作）→ 邮件名单是它唯一的「自有资产」（志愿者、捐款人）→ 社交内容以「故事」为主（受助者改变）→ 风险控制更重要（涉及青少年隐私，一条不当内容就是灾难）。两套答案用的是同一组概念，但权重完全不同——这就是「情景题」的正确答法：先看约束，再选工具。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>邮件是<b>你拥有的</b>（名单带得走），社交是<b>你租的</b>（粉丝带不走）。这一条决定了整讲所有策略差异。</li>
+      <li>邮件四优势：高度定向、成本低、可大规模定制、可测量（但开信率在 Apple MPP 之后已失真，改用点击率/CTOR）。</li>
+      <li>三类邮件：促销（追成交）、电子报（维系关系，看六个 KPI）、触发（行为驱动，点击率通常是群发的 2–5 倍）。</li>
+      <li>七步流程：数据库 → 设计 → 内容 → 分层 → 发送 → 测量 → 测试。第一步（名单）是最值钱的资产，滥用它等于自杀。</li>
+      <li>邮件设计的关键词：主题行 35–40 字符、preheader 与主题互补、少图多字、alt text、table + inline CSS、页脚必须有退订与管理偏好。</li>
+      <li>分母要分清：开信率 = 独立打开 ÷ <b>送达</b>；CTOR = 点击 ÷ 打开；退订率 = 退订 ÷ 送达。</li>
+      <li>硬退（地址不存在）立刻删；软退（邮箱满/服务器问题）观察三次再删。送达 ≠ 进了收件箱。</li>
+      <li>POE 三类媒体：付费（可控、可信度低）、自有（可控、触达有限）、赢得（不可控、可信度最高）。健康状态是三者互相供血。</li>
+      <li>FB 三层目标（认知/考虑/转化）决定系统优化哪个事件；预算太小别选转化目标（要每周 ~50 个事件才能过学习期）。</li>
+      <li>Pixel = 追踪 + 回传 + 建受众（再营销）；今天要用 CAPI 补浏览器端的丢失，并注意去重与合规。</li>
+      <li>社交的风险是「失去控制」：控制不了传播与解读，只能控制自己说什么。危机用 3T（快、全、真）。</li>
+      <li>D&amp;G 案例的教训不是「不要用筷子」，而是「跨文化内容要让被代表的人先审一遍」。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch8">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>豆藏发出一封促销邮件：发送 40,000 封，其中硬退 600 封、软退 200 封；独立打开 8,000 次，独立点击 1,200 次，退订 80 人。开信率、点击率、CTOR、退订率分别是（四舍五入到 0.1%）？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>20.0% / 3.0% / 15.0% / 0.2%</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>20.4% / 3.1% / 15.0% / 0.2%</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>20.4% / 3.1% / 16.3% / 0.2%</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>20.0% / 3.0% / 15.0% / 0.3%</button>
+      <div class="explain"><b>B。</b>送达 = 40,000 − 600 − 200 = 39,200。开信率 = 8,000 ÷ 39,200 ≈ 20.4%；点击率 = 1,200 ÷ 39,200 ≈ 3.1%；CTOR = 1,200 ÷ 8,000 = 15.0%；退订率 = 80 ÷ 39,200 ≈ 0.2%。<b>关键在分母是「送达」而不是「发送」</b>——用 40,000 当分母会得到开信率 20.0%、点击率 3.0%，这是最常见的错法（选项 A、D 就埋在这里）；选项 C 的错法是把 CTOR 的分母写错（正确是 1,200 ÷ 8,000 = 15.0%）。CTOR 的分母永远是「打开数」，它回答的是「打开的人里有多少人点了」。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q2</span>豆藏每月有 1,200 次「加购后未付款」，弃购率 75%。它上线三段式弃购邮件（1 小时提醒 / 24 小时社会证明 / 72 小时给 10% 券），整体挽回率 12%，被挽回订单的平均客单价 HK$420（用券后），毛利率 40%。这套自动化的月毛利贡献约为多少？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>约 HK$15,120</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>约 HK$18,144</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>约 HK$45,360</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>约 HK$6,048</button>
+      <div class="explain"><b>B。</b>弃购人数 = 1,200 × 75% = 900。挽回订单 = 900 × 12% = 108 单。收入 = 108 × 420 = 45,360。毛利 = 45,360 × 40% = 18,144。<b>注意别把 1,200 当成弃购人数</b>（那是加购总数），也别用原客单价 480（用券后是 420）。这题的意义在于：一套几百元月费的自动化，能换回一万八的毛利——这就是「触发邮件优先做」的量化理由。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>某品牌发现：邮件后台显示开信率 45%、点击率 1.8%，但网站分析工具显示来自邮件的访问量比去年同期下降了 30%。最可能的原因与对应的正确做法是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>后台数据造假，应立刻更换邮件服务商</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>点击率太低，应增加邮件里的链接数量</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>用户变懒了，应把发送频率提高到每天一封</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>开信率被 Apple MPP 等「图片预加载」机制虚高，而真实点击在下降；应以点击率/CTOR 和网站端数据为主，检查内容相关性与名单质量</button>
+      <div class="explain"><b>D。</b>开信率的原理是「加载追踪像素」，而 Apple Mail 的邮件隐私保护（MPP）会在送达时自动加载所有图片，于是「送达」被记成「打开」。结果是开信率虚高、打开时间集中在送达那一刻。真正的信号是<b>点击</b>（点击必须由人完成，无法伪造）和<b>网站端会话</b>。这题也提醒你：当两个数据源矛盾时，选那个「更难被伪造」的指标。注意 B 是错的——链接越多，注意力越分散，主 CTA 的点击反而下降。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>拾光行动（NGO，几乎没有广告预算）想让更多学校知道它的青少年情绪支援服务。按 paid / owned / earned 的框架，最合理的资源顺序是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>先用 earned（媒体报道、学校合作、志愿者转发）与 owned（官网、邮件名单、社媒内容）建立可信度，付费只用来放大已被验证有效的内容</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>先大量投放付费广告，快速扩大覆盖，再考虑内容</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>只做 owned，完全不做 earned，因为 earned 不可控</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>三类媒体没有先后，随便选一个开始就行</button>
+      <div class="explain"><b>A。</b>NGO 的核心约束是「缺钱 + 需要高信任」，而 earned media 恰好是「不花钱 + 可信度最高」的组合。付费媒体的作用是<b>放大器</b>而不是<b>发动机</b>：先用低成本方式验证「哪条信息能打动人」，再花钱把它推给更多人。C 错在因噎废食——earned 不可控，但它正是 NGO 最有效的渠道；D 错在忽略了资源约束下必须有优先级。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>豆藏想在 IG 上推一款新手冲壶，目标是「让没关注过品牌的人也看到」，同时希望用户能一次看完整套器具。最合适的形式组合是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>只在 Stories 投放，因为全屏最显眼</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>只用单图 Photo Ads，因为最简单</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>用 Reels/Explore 做拉新（能触达非粉丝），用 Carousel 或 Collection 展示整套器具并配 Shopping Tag</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>用 Messenger 广告，因为可以直接对话</button>
+      <div class="explain"><b>C。</b>两个目标要拆开：<b>触达非粉丝</b>要靠算法推荐位（Reels、Explore），Stories 只推给已有粉丝；<b>展示整套器具</b>要靠 Carousel（左右滑）或 Collection（点开商品瀑布）。Shopping Tag 把内容与货架缝在一起。A 错在 Stories 触达不到陌生人；B 错在单图讲不完整套；D 错在 Messenger 广告适合「高考虑、要咨询」的场景，不适合冷启动拉新。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>一个品牌在 FB 上投「转化」目标，日预算 HK$300，一周只产生 12 次购买。系统提示「学习期受限」。最合理的调整是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>继续加预算到每天 HK$3,000，让系统尽快学完</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>先改用「流量/互动」等更靠上的目标积累数据，或放宽受众、合并广告组，等每周转化事件接近 50 个再切回转化目标</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把受众收得更窄，确保只投最可能买的人</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>关掉 Pixel，避免数据干扰系统学习</button>
+      <div class="explain"><b>B。</b>转化目标需要足够的转化事件才能让模型学到「谁会买」，行业经验是每个广告组每周约 50 个转化事件。日预算 300 元、一周 12 单，远远不够，系统只能瞎猜。<b>正确顺序是「先攒数据、再要效率」</b>：用上层目标跑量、放宽受众、合并碎片化的广告组（避免预算被切得太散）。A 错在「加预算并不能提高转化率」，只会更快烧完；C 错在越窄越没量，频次爆炸；D 错在 Pixel 是学习的数据来源，关掉等于蒙眼。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>某品牌在社交平台上被大量用户批评「客服不回私信」。它发布了声明：「相关视频为误会，账号可能被盗。」随后舆论进一步恶化。按本讲的框架，最准确的诊断是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>社交媒体无法控制，所以品牌做什么都没用</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>应该立刻删除所有负面评论，控制信息流</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>应该增加广告预算，用正面内容覆盖负面声音</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>品牌误判了「可控边界」：它能控制的是自己的回应方式（快、全、真），却选择了否认与推责；应先承认问题、给出补救与时限，再谈事实</button>
+      <div class="explain"><b>D。</b>本讲的核心判断是：社交上你控制不了传播与解读，<b>只能控制自己说什么、什么时候说、用什么态度说</b>。声明里「误会 + 账号被盗」同时犯了两个错——否认既成事实、把责任推给外部，这在舆论场里会被读成「不认错」。3T 原则要求先说（快）、说全、说真；而在情绪高点，<b>先承认感受再讲事实</b>永远比反过来有效。A 是躺平论、B 是掩耳盗铃（删评会引发「二次传播」截图）、C 是用钱掩盖问题（负面情绪不会因为看到广告而消失）。</div>
+    </div>
+  </div>
+</section>

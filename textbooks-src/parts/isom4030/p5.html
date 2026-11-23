@@ -1,0 +1,510 @@
+<section class="chapter" id="ch14" data-title="14 · 大语言模型 I：预训练与任务适配">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 14 · 原 PPT 共 22 页</div>
+    <h2>大语言模型 I：预训练与任务适配<span class="en">Large Language Models I: Pretraining &amp; Task Adaptation</span></h2>
+    <p class="ch-lead">这一讲就干一件事：把「先在海量文本上预训练、再拿一点点标注数据微调」这套两步走讲透——为什么第一步能当参数初始化、第二步为什么省数据、三种 Transformer 架构各自该配什么任务，以及 OpenAI 那套微调在网页上点几下到底发生了什么。</p>
+  </div>
+
+  <div class="slide" id="s14-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">封面：Large Language Models I — Pretraining &amp; Task Adaptation</span>
+      <span class="smeta">原 PPT 第 1 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面页，但标题本身就把这一讲的地图给出来了——预训练（pretraining）和任务适配（task adaptation），一前一后两个动作。</p>
+      <p>先看课程名：ISOM 4030，Deep Learning for Business Applications。注意最后那个 "for Business Applications"，它决定了这一讲的讲法不是让你去推 Transformer 的注意力公式，而是让你在商业场景里知道：这东西怎么用、什么时候用哪种、坑在哪。</p>
+      <p>标题拆成两半。"Pretraining" 是先训一个什么都会一点的通用模型；"Task Adaptation" 是把这个通用模型掰到你手上那个具体任务上去，比如判断一条影评是好评还是差评、从新闻里把公司名抠出来、把英文摘要翻成中文。</p>
+      <p>这一讲是两讲里的第一讲，所以它只负责"预训练 + 微调"这条主干，也就是所谓<span class="term" data-def="预训练 + 微调，先在大语料上学通用能力，再在小标注集上适配具体任务">pretrain-then-finetune 范式</span>。提示工程、RLHF、对齐那些，留给下一讲。</p>
+      <p class="plain"><b>说白了</b>先让模型把全网的文字读一遍，学会"话该怎么说"；再拿你手里那点数据教它"你要它干的那件活儿怎么干"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这套东西会出现在一门商学院课里？因为在 2018 年之前，你要做一个"影评情感分类"，得自己标几万条数据、自己从零训一个模型，效果还一般。2018 年之后的做法变成：下载一个别人花几百万美元训好的模型，自己标两千条，一晚上微调完，效果比从零训的还好。这个成本结构的变化，才是"商业应用"三个字的分量所在。另外提醒一句，这页的 "LLMs I" 是个伏笔：等你看到 P5 会发现，2018 年那批模型（BERT、GPT-1）按今天的标准都不算"大"，但它们的骨架和今天几百 B 的模型是一样的，所以这门课讲的是骨架，不是参数规模。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Large Language Models</span>
+      <span class="smeta">原 PPT 第 2 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个只有大字的过渡页，作用是让你在进入技术细节之前，先建立一个模糊但正确的印象：接下来要聊的东西叫"大语言模型"。</p>
+      <p>这种过渡页在课件里很常见，信息量几乎为零，但它暗示了一件事：这一讲的所有技术名词——language modeling、BERT、T5、GPT——都属于同一个家族，你不需要把它们当成七门不同的学问。</p>
+      <p>那"大"到底大在哪？三个维度：参数多（从 GPT 的 1.17 亿到 GPT-3 的 1750 亿）、数据多（4.6GB 的书 → 600GB 以上的网页文本）、算力多。三者是绑在一起涨的，单涨一个没用。</p>
+      <p>而"语言模型"这个词，说白了就是一个概率机器：给它前面一串词，它告诉你下一个词最可能是什么。整讲所有的花活，追到根上都是这一句话。</p>
+      <p class="plain"><b>说白了</b>所谓大语言模型，就是一个读了太多书、以至于你说上半句它就能接下半句的接话机器。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"接话"这么无聊的目标能训出有用的东西？这是 2018 年之后整个领域最反直觉的一点。因为要准确预测下一个词，模型被迫学会语法（不然接不上）、事实（"巴黎是法国的___"）、甚至一点推理（"如果 A 比 B 高，B 比 C 高，那么 A 比 C___"）。换句话说，<b>语言建模是一个"顺手学会一切"的代理任务</b>（proxy task）。理解这个，你才能理解 P3 为什么敢拿"学语言"当"学通用表示"。另外，过渡页也值得留意一个坑：很多同学看到 "Large Language Models" 就以为这讲只讲 GPT 这类生成模型，其实这讲一半篇幅在讲 BERT 这种不生成的模型——它也是语言模型，只不过训练目标换了个花样。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">The Pretraining / Fine-tuning Paradigm</span>
+      <span class="smeta">原 PPT 第 3 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>全讲的总纲——两步走：第一步在海量文本上做语言建模、把参数存下来；第二步拿少量标注数据微调到你的任务上。</p>
+      <p>第一步，PPT 的原话是 "Train a neural network to perform language modeling on a large amount of text to learn something general"。三个关键词：<b>语言建模</b>是目标、<b>大量文本</b>是原料、<b>学到通用的东西</b>是目的。做完之后 "Save the network parameters"——注意这一步，把几百 MB 到几百 GB 的权重存成文件，这就是你后面所有工作的起点。</p>
+      <p>第二步，"Fine-tune (on your task)"，PPT 只给了六个字："Not many labels; adapt to the task!"。标签不多，因为大部分知识已经在第一步学过了，第二步只是"适配"。这句话是整个范式的性价比所在。</p>
+      <p>然后 PPT 给了一句很重要的判断："Pretraining can improve NLP applications by serving as <b>parameter initialization</b>"。预训练之所以有用，是因为它给了一个好的初始点。这句听着平淡，其实是这一讲最该背下来的一句。</p>
+      <p>最后一句补充："Transformers' parallelizability allows for efficient pretraining, and have made them the de-facto standard." Transformer 的可并行性让大规模预训练在工程上做得起，所以它成了事实标准。这里说的是<span class="term" data-def="自注意力可以把一个序列的所有位置同时算，不像 RNN 必须一个词一个词往后传">并行性</span>，不是模型结构本身多神。</p>
+      <p class="plain"><b>说白了</b>先花钱让模型读遍天下书打个底子，再花小钱教它做你的活儿；底子打好了，教起来又省数据又省时间。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"参数初始化"这四个字分量这么重？你想想，神经网络的训练是非凸优化，从哪儿出发决定了你最后掉进哪个坑。随机初始化等于闭着眼睛往山上扔一个球；预训练的权重等于告诉你"山大概在这边"，球一滚就下去了。更具体地说，预训练学到的<span class="term" data-def="隐藏层对输入的中间表示，可以理解成模型对语言的内部编码">表示</span>已经把"词—句—语义"的几何结构摆好了，微调只需要在这个结构上做一个小的旋转。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>把预训练想成"读完本科"，微调是"上岗培训"。本科四年你不为了任何具体岗位读书，但正因为它够宽，换哪个岗位的上岗培训都只要几周。反过来，高中毕业直接去干某个岗位，也能干，但一换岗就得从头再来——这就是从零训练（train from scratch）的处境。</p></div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>语言建模就是最大化下一个词的条件概率：L = −Σ<sub>t</sub> log P(w<sub>t</sub> | w<sub>1</sub>, …, w<sub>t−1</sub>)。预训练在几亿条句子上最小化这个 L，微调则换成你任务自己的损失（比如分类的交叉熵）。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"预训练"和"微调"当成两个模型的训练。它们是<b>同一套权重</b>在两个阶段的不同训练：第一阶段从随机初始化开始，第二阶段从第一阶段存下来的权重开始。考试里"预训练模型的参数在微调时被丢弃/重新随机"这种说法一定是错的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">OpenAI's Web UI for Fine-tuning</span>
+      <span class="smeta">原 PPT 第 4 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上面的范式落到地上：OpenAI 提供了一个网页界面，你上传数据、点几下，它就帮你微调一个模型。</p>
+      <p>PPT 上只给了两个链接：platform.openai.com/finetune（操作界面）和 platform.openai.com/docs/guides/fine-tuning（文档）。一页两行字，但它想说的意思是：微调已经不是实验室里的活，是产品经理点鼠标就能做的事。</p>
+      <p>实际的流程长这样，五步。第一步，准备数据：一个 JSONL 文件，每行一个样本，格式是 <code>{"messages": [...]}</code>（早期是 prompt/completion 两栏）。第二步，上传文件，拿到一个 file id。第三步，创建微调任务，指定基础模型、epoch 数、batch size、学习率倍数。第四步，等它跑完，任务会给你一个新的模型名字，形如 ft:gpt-4o-mini:xxx:yyy。第五步，调用的时候把 model 换成这个名字就行，其他代码一行不用改。</p>
+      <p>为什么值得专门放一页？因为它把"微调"从"要会写 PyTorch"降级成了"要会整理数据"。门槛一降，商业上的用法就变了：你会看到公司拿它来固定输出格式、统一客服话术、让模型学会自家内部的术语缩写。</p>
+      <p class="plain"><b>说白了</b>你不用懂梯度下降，只要有一份整理好的问答对，网页上点几下，就有一个专门为你任务调过的模型了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>几个实际会踩的坑。一，<b>数据量</b>：官方建议至少几十条起，十到一百条能看出方向，几百到几千条才稳；几十条以下基本是浪费钱。二，<b>数据质量 &gt; 数量</b>：一条写错的样本比十条好样本的破坏力还大，因为模型会认真学你那条错的。三，<b>成本</b>：训练按 token 计费，推理时微调模型比基础模型贵好几倍，所以如果你的任务用提示词就能解决，别微调。四，<b>微调不是"教它新知识"的好办法</b>：想让它知道公司最新的产品手册，正确答案是检索增强（RAG），不是微调；微调擅长的是"改行为、改格式、改语气"，不是"灌知识"。五，这条路是闭源的，你上传的数据会进人家的系统，涉及客户信息时这条要先过法务。这一页 PPT 不会告诉你这些，但真做项目，这五条比那两个链接值钱。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>一家保险公司想把理赔邮件的分类做准：输入是邮件正文，输出是"车险/家险/医疗/其他"四选一。做法是整理 800 封历史邮件、人工标好类别，做成 800 行 JSONL，上传、微调、拿到 ft 模型。之后每封邮件调一次 API 就出结果，比之前用提示词硬掰准得多，而且延迟和成本都降了——因为微调后的模型不需要在提示词里塞一大堆规则和例子。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Three Types of Transformer Architectures</span>
+      <span class="smeta">原 PPT 第 5 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>所有 Transformer 模型只分三种——只用编码器、编码器加解码器、只用解码器——而且每种天生适合一类任务。</p>
+      <p>第一种，<b>encoder-only（只用编码器）</b>：输入一段文本，输出每个位置的表示。它看得见左右两边的上下文，天生适合"理解"类任务：情感分析、命名实体识别、词性标注、句子分类。代表是 BERT 和它的一堆变体，RoBERTa、SpanBERT。</p>
+      <p>第二种，<b>encoder-decoder（编码器 + 解码器）</b>：编码器读输入，解码器写输出，中间用交叉注意力把两边连起来。天生适合"输入一段、输出另一段"的任务：翻译、摘要、问答。代表是 T5、BART。</p>
+      <p>第三种，<b>decoder-only（只用解码器）</b>：只能看左边，一个词一个词往外蹦。天生适合生成，以及今天那些"涌现"出来的能力。代表是 GPT 系列、LaMDA、PaLM、LLaMA、BLOOM、OPT。</p>
+      <p>把这张表记牢，等于拿到了这一讲后半部分的目录：P6–P9 讲解码器，P10–P17 讲编码器，P18–P20 讲编码器-解码器。</p>
+      <div class="table-wrap"><table>
+        <tr><th>架构</th><th>看得见什么</th><th>擅长</th><th>代表</th></tr>
+        <tr><td>Encoder-only</td><td>左右都看得见（双向）</td><td>分类、NER、token 标注</td><td>BERT、RoBERTa、SpanBERT</td></tr>
+        <tr><td>Encoder-decoder</td><td>编码器双向、解码器因果</td><td>翻译、摘要、问答</td><td>T5、BART</td></tr>
+        <tr><td>Decoder-only</td><td>只看左边（因果）</td><td>生成、涌现行为</td><td>GPT-X、LLaMA、PaLM、BLOOM、OPT</td></tr>
+      </table></div>
+      <p class="plain"><b>说白了</b>编码器像个细心的读者（前后文都看），解码器像个接话的人（只能顺着往下说），两个拼一起就是"读完再复述"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"能不能看见右边"会决定任务适配？因为任务本身有形态。分类任务要的是"把整句话压成一个判断"，你看得越全越准，所以双向最好。生成任务要的是"下一步只能靠已经写出来的东西"，你要是让它偷看答案，训练时它就是在抄，推理时没答案可抄就崩了。所以架构不是随便挑的，是<b>任务形态 → 需要的信息流 → 架构</b>这样倒推出来的。还有一个很实际的问题：这三种模型在 2026 年已经不是三足鼎立了。生成式任务几乎被 decoder-only 统一，因为 GPT-3 之后大家发现"把一切任务都写成文本续写"也能干得不错；encoder-only 退守到分类、检索、嵌入这些便宜又快的场景；encoder-decoder 在翻译和语音这些"输入输出都很明确"的地方还活着。所以这张表要这么记：<b>历史三分法 + 今天谁还活着</b>。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>最典型的考法：给你一个任务描述，问你该用哪类架构，以及为什么。答题模板：先判断任务是"理解型"还是"生成型"还是"输入输出型"，再对应到三种架构，最后补一句理由（信息流方向 / 是否需要交叉注意力）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Pretraining Decoders</span>
+      <span class="smeta">原 PPT 第 6 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>解码器怎么预训练？就是把输入往右挪一位当答案，用因果注意力逼它一个词一个词往下预测。</p>
+      <p>PPT 的第一条："Just language models we've seen so far"。意思是解码器预训练没有任何新花样，就是你从第一节课就见过的那种语言模型，目标函数还是 P(下一个词 | 前面所有词)。</p>
+      <p>第二条最关键："The target sequence is the input sequence shifted by one token"。目标序列就是输入序列整体右移一格。"thank you for inviting me" 输入，"you for inviting me to" 当目标。一句话变成 N 个训练样本，这就是为什么语言建模的数据效率那么高。</p>
+      <p>第三条，"Use causal attention"：对某个词来说，注意力只能看见它前面的词。实现上就是在注意力分数矩阵的右上角盖一块遮罩（mask），把"未来"的位置打成负无穷，softmax 之后权重变零。</p>
+      <p>第四条，"No cross-attention component"。因为解码器自己既是输入又是输出，没有第二个序列要"交叉"过来看，所以这一块直接不存在。</p>
+      <p>最后一句下结论："Best suited for tasks involving text generation"——最适合生成类任务。</p>
+      <p class="plain"><b>说白了</b>把一句话遮住后半截让它猜，而且不许它偷看后面，猜错就罚，猜多了它就学会了语言的规律。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有三个容易被忽略的细节。第一，<b>同一个句子能产出很多训练信号</b>：一个长度 50 的句子，前向一次就能在 50 个位置上同时算损失，这也是"并行性"的具体含义——不是并行跑 50 个句子，是一个句子的 50 个位置一起算。第二，<b>因果遮罩是训推一致性的保证</b>：训练时模型看到的是"前面全部 + 一个遮罩"，推理时它自然只有"前面全部"，两者分布一致，不会出现训练时偷看、推理时抓瞎。第三，<b>没有交叉注意力意味着它没法"读一段再写一段"</b>，所以早期 GPT 做翻译、摘要这类 seq2seq 任务是要费劲改造的（见 P8）。顺带说，"shifted by one" 这个说法背后有个工程细节：实际实现里输入是 w<sub>1..t−1</sub>，标签是 w<sub>2..t</sub>，两者共用一份 embedding，只是错开一格。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>注意力打分：Attention(Q,K,V) = softmax(QK<sup>T</sup>/√d + M)·V，其中 M 是遮罩矩阵：位置 i 能看到 j 时 M<sub>ij</sub>=0，j&gt;i 时 M<sub>ij</sub>=−∞。双向模型就把 M 全设成 0。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Examples of Pretrained Decoders: GPT / GPT-2 / GPT-3</span>
+      <span class="smeta">原 PPT 第 7 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用 GPT 三代做一个对照实验：架构几乎没变，只是模型变大、数据变多，能力就跳着往上涨。</p>
+      <p>GPT（2018，Radford 等）：1.17 亿参数，12 层 Transformer 解码器，训练语料是 BooksCorpus——7000 多本独特的书，4.6GB 文本。规模上，按今天的标准这是个玩具。</p>
+      <p>GPT-2（2019）：15 亿参数，"Same architecture as GPT (just bigger)"，架构一模一样，就是从 1.17 亿涨到 15 亿，涨了 13 倍。数据从 4GB 涨到 40GB，用的是 WebText（从 Reddit 高赞外链抓的网页）。</p>
+      <p>GPT-3（2020）：1750 亿参数，又涨了 100 多倍；数据从 40GB 涨到 600GB 以上。</p>
+      <p>把三行数字竖着看，你会发现一件很有意思的事：<b>架构没换，换的是规模</b>。而能力不是线性涨的——GPT-1 会写通顺的句子，GPT-2 能写一整段像模像样的文章，GPT-3 你不给它任何例子它就能做翻译和算术。这就是后来所谓的<span class="term" data-def="模型规模大到一定程度后，突然出现小模型完全没有的能力">涌现</span>。</p>
+      <div class="table-wrap"><table>
+        <tr><th>模型</th><th>年份</th><th>参数量</th><th>预训练数据</th></tr>
+        <tr><td>GPT</td><td>2018</td><td>117M</td><td>BooksCorpus，4.6GB，7000+ 本书</td></tr>
+        <tr><td>GPT-2</td><td>2019</td><td>1.5B</td><td>WebText，40GB</td></tr>
+        <tr><td>GPT-3</td><td>2020</td><td>175B</td><td>600GB+</td></tr>
+      </table></div>
+      <p class="plain"><b>说白了</b>同一个配方，锅越换越大、料越加越多，做出来的东西就从"能喝"变成"能上桌"了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页真正想让你记住的不是三个数字，而是它背后的<span class="term" data-def="Kaplan 等人 2020 年发现：模型损失随参数量、数据量、算力呈幂律下降">缩放定律</span>（scaling law）。2020 年那篇论文说得很直白：测试损失跟参数量、数据量、计算量都呈幂律关系，而且这三者要一起涨——只涨参数不涨数据，模型会"饿"，效果反而变差；只涨数据不涨参数，模型"装不下"。这也是为什么 GPT-3 那 600GB 数据不是可有可无的配菜。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"GPT-2 相比 GPT 改了架构"——错，PPT 原文就是 "Same architecture as GPT (just bigger)"。另一个常见误解是"参数量越大越好"，忽略了数据配比；还有同学把 BooksCorpus 的 4.6GB 记成 4.6TB，差了三个数量级，这种数字题最容易丢分。</p></div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>可能会让你"用 GPT 三代说明 scaling law"。答题要点：架构不变 → 参数与数据同步扩大 → 损失按幂律下降 → 出现小模型没有的涌现能力 → 代价是算力成本指数上升。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Fine-tuning Pretrained Decoders for Generative Tasks</span>
+      <span class="smeta">原 PPT 第 8 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>解码器没有交叉注意力，怎么干"输入一段、输出另一段"的活？把两段拼成一段，中间塞个分隔符，只对后半段算损失。</p>
+      <p>PPT 第一句是这页的指导思想："Many downstream NLP tasks can be naturally expressed as a language modeling task." 很多下游任务天然就能写成语言建模。办法是把两个序列拼起来：<code>[ context text ] [SEP] [ target text ]</code>。</p>
+      <p>第二句是操作细节："Can only compute loss over the target sequence." 损失只算在目标那一段上。为什么？因为上下文是给定的，不是要它预测的；你在上下文上算损失，等于让模型去背输入，纯属浪费梯度，还会把它往"复制输入"的方向带偏。</p>
+      <p>第三部分是那张任务-上下文-目标表，把三件常见的事都塞进了同一个模板：摘要是"文章 → 摘要"，对话是"对话历史 → 回复"，问答是"问题 + 上下文 → 答案"。</p>
+      <div class="table-wrap"><table>
+        <tr><th>Task</th><th>Context</th><th>Target</th></tr>
+        <tr><td>Summarization</td><td>Article</td><td>Summary</td></tr>
+        <tr><td>Dialogue</td><td>Dialogue history</td><td>Response</td></tr>
+        <tr><td>Question Answering</td><td>Question + Context</td><td>Answer</td></tr>
+      </table></div>
+      <p class="plain"><b>说白了</b>把"问题 + 分隔符 + 答案"当成一整句话，让它接着往下写，但只在写答案那部分时打分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"只对目标算损失"在实现上要做成一件事？因为你要构造一个 label 数组，把上下文部分全部填成 −100（PyTorch 的 ignore_index），交叉熵才会跳过它们。这是个很容易写错的地方：填 0 而不是 −100，模型就去学预测"句子的第 0 个 token"了，训练 loss 看着在降，但效果奇差。另外，这页其实是 2018–2020 年的一种"补丁式"做法——因为解码器天生没有编码器那一侧，只能靠拼接来模拟。等到大家发现"指令微调 + 提示词"更好使，这套 [SEP] 拼接就慢慢退场了；但你得懂它，因为今天所有 chat 模型内部用的还是同一个思路：system + user + assistant 拼成一条序列，只对 assistant 部分算损失。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>想象你教一个只会接话的人做摘要。你不能给他两个通道（一个读文章、一个写摘要），只能把文章念给他听，然后说"现在接着往下说，说成摘要的样子"。听得多了，他就学会"听到文章就该说摘要"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Fine-tuning Pretrained Decoders for Classification Tasks</span>
+      <span class="smeta">原 PPT 第 9 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>解码器怎么干分类？在句子末尾追加一个 [EXTRACT] 特殊 token，用它的表示接一个分类头。</p>
+      <p>做法有两步。第一，句子分类时，把 <code>[EXTRACT]</code> 接在句子后面：<code>Holy crap. This was the worst film ...[EXTRACT]</code>。第二，句子对分类时，两个句子用 <code>[SEP]</code> 隔开，<code>[EXTRACT]</code> 放最后：<code>[ 1st sentence ][SEP] [ 2nd sentence ][EXTRACT]</code>。</p>
+      <p>然后接一个"new task-specific output layer"，也就是一个新的分类头（通常是一个线性层 + softmax），喂给它的是 <code>[EXTRACT]</code> 这个位置的<span class="term" data-def="模型在这个位置输出的向量，被当作整句话的压缩表示">表示</span>。</p>
+      <p>为什么要这个 token？因为解码器的最后几个位置能看到整句话（因果注意力下，越靠后看到的越多），所以末尾位置的向量是"信息最全"的那个。这个 token 本身没有语义，它的作用就是给模型一个"专门用来放总结"的空位。</p>
+      <p>PPT 最后一句注明了这是历史事实："This is how OpenAI fine-tuned the 1st iteration of their GPT model for various classification tasks (2018)." 这就是 GPT-1 当年做分类的办法。</p>
+      <p class="plain"><b>说白了</b>在句子屁股后面加一个空位，要求模型把这个空位的向量变成"这句话的意思"，然后拿这个向量去分个类。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么不直接用最后一个真实词的表示，非要加个 [EXTRACT]？两个原因。一，最后一个词可能是逗号、句号这种没有信息量的符号，它的位置没有语义。二，加一个专门的 token，等于给模型一个可以专心训练的"聚合位置"，它有梯度可学，不会被别的词的更新带跑。这个思路后来被 BERT 的 [CLS] 完整继承（见 P11），再后来又被生成式模型改回"直接用最后位置"——因为对生成模型来说最后一个位置本来就是下一个词的预测位，已经天然聚合了全文。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>这里最容易混的是：[EXTRACT] 是解码器（GPT）用的，[CLS] 是编码器（BERT）用的。考试里如果把 "GPT 分类用 [CLS]" 写成答案，严格说是错的。另一个坑是以为 [EXTRACT] 的向量是"人工设计的特征"——不是，它是模型自己学出来的，微调时一起更新。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Pretraining Encoders: Masked Language Modeling Objective</span>
+      <span class="smeta">原 PPT 第 10 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>编码器能看左右两边，那就没法"预测下一个词"了。于是换个玩法：把一些词挖掉，让它把挖掉的词填回来。</p>
+      <p>PPT 先提了一个矛盾："Encoders get bidirectional context. But then, how can we train them?" 这是个真问题。语言建模是"看前面猜后面"，可编码器从一开始就看得见后面——你要让它猜第 5 个词，它直接看见第 5 个词了，还猜什么？所以因果语言建模这套目标，对双向模型是失效的。</p>
+      <p>解决办法叫<span class="term" data-def="掩码语言建模，随机遮住一些词再让模型把它们猜回来">掩码语言建模</span>（Masked LM）。具体做法：把输入里一定比例的词换成 <code>[MASK]</code> 特殊 token，然后让模型预测这些位置原来是什么词。比如 "I went to the store" 变成 "I [MASK] to the [MASK] went store"（PPT 上的例子）。</p>
+      <p>关键细节两条。第一，"Only add loss terms for words that are masked out"：只对被遮住的位置算损失，其他位置不算。第二，"E.g., Chooses 15% of the token positions at random for prediction"：随机选 15% 的位置来遮。</p>
+      <p>PPT 最后一个判断："Good at learning strong representations"——这种目标训出来的表示很强。这是 BERT 那套东西的核心卖点。</p>
+      <p class="plain"><b>说白了</b>把句子挖几个空让你填，填多了你就自然懂了语法和常识——因为填空比接话更逼你理解上下文。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个必须补的点。一，<b>为什么是 15%</b>：太小了学不动（信号太少），太大了上下文不够（遮 80% 基本等于瞎猜）。15% 是 Devlin 他们试出来的经验值。二，<b>为什么遮了还要"不全遮"</b>：BERT 在这 15% 里不是全换成 [MASK]，而是 80% 换 [MASK]、10% 换成一个随机词、10% 保持原词。为什么这么绕？因为如果训练时永远只有 [MASK]，模型会学到"[MASK] 就是一个要预测的特殊符号"，可下游微调时根本没有 [MASK]，这个差异会伤性能。三，也是最重要的误解：<b>MLM 不是"完形填空考试"本身，它是让模型学会表示的手段</b>。你不会用 BERT 去做填空产品，你会用它的中间层向量去做分类。填空只是训练时的"作业"，作业做完了，本事留在权重里。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>MLM 损失：L = −Σ<sub>i∈M</sub> log P(w<sub>i</sub> | 上下文)，M 是被遮住的位置集合，只对 M 里的位置求和。跟 P3 的因果 LM 相比，区别就在"上下文"是单向还是双向。</p></div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"MLM 的损失算在所有位置上"——错，只算在被遮住的位置上。另一句常错的："编码器用因果注意力"——正好相反，编码器用的是双向（全可见）注意力。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">An Example of Pretrained Encoders: BERT</span>
+      <span class="smeta">原 PPT 第 11 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>BERT 就是"两个目标一起训"的编码器：一个猜被遮住的词，一个判断两句话是不是真的一前一后。</p>
+      <p>第一段交代来历：Devlin 等人 2018 年提出了 "Masked LM" 目标，并训了一个只用编码器的 Transformer，名字叫 Bidirectional Encoder Representations from Transformers——BERT 这四个字母是首字母缩写，不是随便起的名字。</p>
+      <p>第二段是第二个预训练目标：<b>下一句预测</b>（Next Sentence Prediction，NSP）。给它两个句子，判断第二句是不是真的跟在第一句后面：是 → 标签 1，不是（随机从语料里抽的）→ 标签 0。输入构造是两段文本中间加 <code>[SEP]</code>，开头加 <code>[CLS]</code>，格式是 <code>[CLS] 句子A [SEP] 句子B [SEP]</code>。</p>
+      <p>第三段是总损失，PPT 写得很清楚：<code>Loss = classification loss + masked LM loss</code>。两个目标一起训，一个管 token 级别，一个管句子级别。</p>
+      <p>图里那句 "Learn representation for classification" 点出了 [CLS] 的作用：它的向量被当作整对句子的表示，接分类头用。这也是 P14、P15 那两页所有分类任务的基础。</p>
+      <p class="plain"><b>说白了</b>BERT 上学的时候同时做两份作业：填空，和判断两句话是不是连着说的一对。做完这两份作业，它就既懂词又懂句子关系。</p>
+      <div class="anno"><b>PPT 没写出来的</b>NSP 这个目标是 BERT 里最被诟病的设计，值得多说几句。它本意是让模型学"句子间关系"（这对问答、推理任务有用），但后来 RoBERTa 那篇论文做了个很干脆的实验：<b>把 NSP 直接删掉，只训 MLM，效果反而更好</b>。为什么？因为 NSP 任务太简单了——正样本和负样本来自完全不同的文档，主题都不一样，模型只要判断"这两句是不是在聊同一件事"就能拿高分，根本不用学真正的连贯性。这是个特别好的例子：<b>一个自认为聪明的辅助目标，可能只是让模型学了一个捷径</b>。所以今天的 BERT 变体基本都不带 NSP 了。另外还有一个数字要记：BERT-base 是 12 层、768 维、1.1 亿参数；BERT-large 是 24 层、1024 维、3.4 亿参数。课件没写，但作业和考试常问量级。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"BERT 的预训练目标是什么？"标准答案两条：Masked LM（遮 15% 的 token 并预测，损失只算在被遮位置）+ Next Sentence Prediction（判断 B 是否为 A 的下一句，二分类）。总损失为两者相加。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Examples of Input Sequences and Labels</span>
+      <span class="smeta">原 PPT 第 12 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上一页的 NSP 目标用两个真实输入摊开给你看：一条是真的一对（标签 1），一条是硬凑的一对（标签 0）。</p>
+      <p>第一条：<code>[CLS] the man went to [MASK] store [SEP] he bought a gallon [MASK] milk [SEP]</code>，标签 1。你看，这两句确实是连着的——一个人去了商店，他买了一加仑牛奶，语义上接得上。注意它同时还在做 MLM：两个 [MASK] 等着填 store、of。</p>
+      <p>第二条：<code>[CLS] the man [MASK] to the store [SEP] penguin [MASK] are flightless birds [SEP]</code>，标签 0。前一句讲人，后一句讲企鹅，风马牛不相及，所以是"假的一对"。</p>
+      <p>PPT 下面补了一句关键的比例："A 50-50 split between true pairs and fake pairs in the training set." 训练集里真假各占一半。这个 50/50 很重要——如果真样本占 90%，模型只要一律输出 1 就能拿到 90% 的准确率，等于什么都没学。</p>
+      <p class="plain"><b>说白了</b>给模型看成对的句子，一半是真连着说的，一半是硬拼的，让它学会分辨"这两句到底接不接得上"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>两个细节。第一，<b>一个输入同时喂两个目标</b>：同一行数据里既有 [MASK] 要填（MLM 损失），又有整对的真假判断（NSP 损失）。这就是 P11 那个 "Loss = classification loss + masked LM loss" 在数据层面的样子。第二，"假的一对"是怎么造的？BERT 的做法是从<b>另一个文档</b>里随机抽一句接上去。注意"另一个文档"这四个字——这也正是 NSP 被诟病的原因：跨文档的句子主题差太远，辨别起来太容易。如果是从同一篇文档里隔几句抽一句，任务会难得多、有用得多，但原版没这么干。另外，负样本 50/50 这个配比在今天的对比学习里是个通用原则：<b>分类任务的训练集，类别不平衡会直接导致模型学到"偷懒策略"</b>，这条在商业数据上做风控、欺诈检测时尤其要命。</div>
+    <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把 [SEP] 和 [CLS] 记混了用途：[CLS] 永远在<b>最开头</b>，用来装整段输入的汇总表示；[SEP] 是<b>分隔符</b>，用在两段之间，也在结尾收尾。写答案时说 "[CLS] 用来分隔句子" 是硬伤。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Extensions of BERT: SpanBERT 与 RoBERTa</span>
+      <span class="smeta">原 PPT 第 13 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>BERT 之后有两个被广泛接受的改进：SpanBERT 改成遮"一整段"，RoBERTa 干脆把 NSP 删了、训得更久。</p>
+      <p>先说 <b>SpanBERT（2019）</b>。原版 MLM 是一个词一个词随机遮，遮出来的是散点。SpanBERT 改成遮<b>连续的片段</b>（contiguous spans）。PPT 下面那个例子很清楚：原句 "thank you for inviting me to your party last week"，RoBERTa 那种遮法是 "thank you for [MASK] [MASK] to your party [MASK] [MASK]"，遮出来的是散点（inviting me、last week 各两个词）；SpanBERT 是 "thank you for [MASK] [MASK] to your [MASK] ..."，遮的是 "inviting me" 和 "last week" 这种成段的。</p>
+      <p>为什么成段遮更好？PPT 给的答案是 "creates a harder, more useful pretraining task"——任务更难、更有用。你想想，遮散点的时候，周围还留着好几个词，"inviting" 被遮了但 "me" 还在，模型靠搭配就能猜出来，太容易。遮一整段，模型必须靠上下文的语义去推断整段说了什么，这才逼它理解句子结构。</p>
+      <p>再说 <b>RoBERTa（2019）</b>：PPT 的说法是 "mainly just train BERT for longer and remove next sentence prediction!"——主要就是训得更久、去掉 NSP。它没有改架构，改的是训练配方：更多数据、更大 batch、更长的训练、动态遮罩（每次喂数据时重新遮，而不是预处理时遮死一次）。</p>
+      <p class="plain"><b>说白了</b>SpanBERT 把"填空"从填单个字改成填整段话，更难；RoBERTa 则是发现"判断两句连不连"这个作业没用，删掉，然后把其他作业多做几遍。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这两项改进分别教给我们一个方法论。SpanBERT 教的是：<b>预训练任务的难度要匹配模型容量</b>。任务太简单，模型学不到东西（这跟人一样，让你做一百以内加减法做一年，你也不会变成数学家）。RoBERTa 教的是另一件事，也是更颠覆的：<b>很多时候"换个更好的目标函数"的收益，比不上"把现有配方认真调好"</b>。RoBERTa 那篇论文最狠的地方在于它做了一堆消融实验，发现 BERT 当初其实训练不足（undertrained），光是把 batch size 调大、训练步数拉长、数据换成 160GB，就能把 GLUE 分数拉上去一大截。这在工程上是个很重要的提醒：<b>在你发明新结构之前，先确认旧结构是不是被你训到位了。</b></div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>为什么"成段遮"对下游任务有用？因为很多真实任务需要理解跨词的关系。比如 "Apple acquired Beats for $3 billion in 2014" 里，如果只遮 "Acquired"，模型靠 "Apple ... Beats" 就能猜；但如果把 "acquired Beats for $3 billion" 整段遮掉，模型必须从"Apple"和"2014"推断出这里讲的是收购事件——这种推理能力，恰好是金融文本抽取最需要的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Fine-tuning Pretrained Encoders for Paraphrase Identification</span>
+      <span class="smeta">原 PPT 第 14 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>编码器做"两句话是不是一个意思"，就是拼成一条序列、取 [CLS] 的向量、接一个二分类头。</p>
+      <p>三步。第一，"Pack each sentence pair into a single sequence, using [SEP] as the delimiter"：把两个句子打包成一条，<code>[CLS] 句子1 [SEP] 句子2 [SEP]</code>。第二，"Feed the [CLS] representation into a new task-specific output layer"：把 [CLS] 那个位置的向量喂给新加的分类层。第三，它是一个 "sentence pair classification problem"，句子对分类。</p>
+      <p>PPT 给的例子是两句话意思几乎一样、措辞不同：一句说 "The euro rose above US$1.18, the highest price since its January 1999 launch."，另一句说 "The euro rose above $1.18 the highest level since its launch in January 1999."。标签 1 表示等价，0 表示不等价。</p>
+      <p>数据集给的是 GLUE 里的 MRPC（Microsoft Research Paraphrase Corpus），HuggingFace 上 nyu-mll/glue 就能下。这个数据集很小，三千多对句子，正好说明"微调省数据"。</p>
+      <p>注意这页的价值：它跟 P15 的句子分类只差一个东西——输入是<b>一句</b>还是<b>两句</b>。但就是这一点差别，让模型必须学会"比较"，而不是"判断"。</p>
+      <p class="plain"><b>说白了</b>把两句话用分隔符拼起来问模型："这俩说的是一个事吗？"它看开头那个 [CLS] 位置给出的答案就行。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 [CLS] 能"代表两句话的关系"？因为它是一个双向的注意力位置——句子 1 的每个词、句子 2 的每个词，它都看得见。也就是说，[CLS] 的向量是"把两句话的信息揉在一起"的结果，正好适合做"关系判断"。这也是为什么 BERT 的 [CLS] 在预训练时被 NSP 目标训练过（它就是那个"分类头"的输入），到做 MRPC 时只要把 NSP 的分类头换掉、重新训一轮就行——结构几乎完全复用。另外提醒一个实践上的坑：MRPC 只有三千多条，微调时学习率要小（2e-5 量级），epoch 多了直接过拟合，训练集准确率 99% 但验证集只有 70% 是这类小数据集的经典现象。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>常考的对比题："句子分类和句子对分类在输入构造上有什么区别？"答：句子对要多一句 [SEP] 分隔，并且两段各有 segment embedding；其余（[CLS] 表示 + 任务特定输出层）一样。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Fine-tuning Pretrained Encoders for Sentiment Analysis</span>
+      <span class="smeta">原 PPT 第 15 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>最简单的那个例子——一句话进来，[CLS] 的向量接个分类头，输出正面还是负面。</p>
+      <p>PPT 的输入例子很生动：<code>[CLS] Holy crap . This was the worst film I have seen . [SEP]</code>，标签 1 表示正面、0 表示负面（PPT 原文写的是 "1 (positive) or 0 (not negative)"，这里显然是笔误，应该是 0 = negative）。</p>
+      <p>三步还是那三步：喂进 [CLS] 开头的句子 → 取 [CLS] 位置的表示 → 接一个 "new task-specific output layer" 做分类。PPT 特意强调 "A sentence classification problem"，跟上一页的"句子对分类"形成对照。</p>
+      <p>数据集给的是 IMDB（stanfordnlp/imdb），五万条电影评论，正负各半，是情感分析最经典的那个基准。</p>
+      <p>为什么课件要花一整页讲这么简单的任务？因为它是整个"预训练 + 微调"范式的最小可运行例子：你只要会做这一个，就会做一百个。把标签换掉、把数据集换掉，就是垃圾邮件识别、工单分类、舆情监控。</p>
+      <p class="plain"><b>说白了</b>给模型看一条评论，用句子开头那个空位的向量判断"好评还是差评"，就这么点事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个容易忽视的点。一，<b>那个 "Holy crap" 很有意思</b>：这个词表里查不到太多情感信息的口语表达，正是预训练帮上忙的地方——BERT 在预训练时见过它在大量语境里的用法，知道它后面常跟负面评价。从零训练的模型在几千条标注里见不到几次，学不会。二，<b>PPT 那个 "0 (not negative)" 是个笔误</b>，写成了双重否定；你答题时按 0 = negative 写。这种 PPT 小错在复习时反而值得标记，说明编课件的人赶时间。三，<b>IMDB 五万条对微调来说是"奢侈"的</b>：实际业务里你往往只有几百条标注。这时正确的做法是先冻结底层、只训分类头，或者用少样本（few-shot）设置，别一上来就全参数微调，否则几千条数据几分钟就过拟合。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别以为情感分析必须用生成模型"写一段分析"。分类任务用编码器 + 分类头更快更准更便宜——一个 BERT-base 在 CPU 上都能跑，而让 GPT 生成一段话再解析答案，成本高几十倍还可能格式错。选型要看任务形态，不是看哪个模型新。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">A Named Entity Recognition (NER) Example</span>
+      <span class="smeta">原 PPT 第 16 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>过渡页，先让你知道"命名实体"到底指哪些东西，为下一页的 BIO 标注做铺垫。</p>
+      <p>PPT 列了一串：公司名、人名、金额、关键财务指标、时间日期，"More ..." 表示还有很多。这个清单看着随意，其实是从商业场景倒推的——金融文本里你要抽的就是这五类：谁（公司/人）、多少钱、什么指标、什么时候。</p>
+      <p>为什么这些值得单独抽？因为它们是把非结构化文本变成结构化数据的最小单位。一篇财报新闻，抽成 <code>(公司=Apple, 指标=营收, 金额=94.9B, 时间=Q3 2023)</code> 之后，才能进数据库、才能做同比、才能画图。</p>
+      <p>这里有个隐含的难点：同样是"Apple"，在 "Apple released a new phone" 里是公司，在 "he ate an apple" 里是水果。同一个"Washington"，可以是人名、州名、城市名。所以 NER 不是查词典，是<b>看上下文判断</b>——这正是预训练模型擅长的事。</p>
+      <p class="plain"><b>说白了</b>命名实体识别就是从一段话里把"谁、多少钱、什么时间、什么指标"这些关键格子填出来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补充几个商业上真会遇到的实体类型，课件那个 "More ..." 省略掉的：产品名（iPhone 15）、股票代码（AAPL）、百分比变化（同比 +8%）、法律法规（GDPR）、职位（CFO）。还有一个概念要分清：<b>NER 是"抽取"任务，不是"分类"任务</b>。分类是整段文本给一个标签，抽取是每个词给一个标签——这个区别决定了下一面的模型结构。另外，实际业务里 NER 最常见的失败不是"认不出"，而是<b>边界错</b>：把 "Bank of America Corp" 只标成 "Bank of America"，漏了 Corp。这类错误在把实体做去重、做聚合统计时会直接导致数据错。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>银行做反洗钱监控：每天几万条交易备注和新闻摘要进来，先用 NER 抽出人名、公司名、金额、地区，再拿这些实体去比对黑名单和关联图谱。这一步抽不准，后面的图谱全是噪音——所以这类系统里 NER 的召回率比精确率更被看重（宁可多抽，不能漏抽）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Fine-tuning Pretrained Encoders for Named Entity Recognition</span>
+      <span class="smeta">原 PPT 第 17 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>NER 是"给每个 token 都分一个类"，所以要用 BIO 标注方案，还要记得把 [CLS] 和 [SEP] 的损失屏蔽掉。</p>
+      <p>第一步，类别怎么定："One class label for each type of entity of interest"，每类实体一个标签，比如 PER（人）、ORG（机构）、LOC（地点）、MISC（其他）。</p>
+      <p>第二步，实体是"一段连续的词"怎么办？用 <b>BIO 方案</b>：<code>B</code> 表示一个实体片段的开头（beginning），<code>I</code> 表示片段内部（inside），<code>O</code> 表示不属于任何实体（outside）。所以 "European Commission" 标成 <code>B-ORG I-ORG</code>，单个词的实体就是 <code>B-ORG</code>。</p>
+      <p>PPT 的例子：<code>...[CLS] The European Commission disagreed with German advice [SEP]</code> 对应的标签是 <code>O B-ORG I-ORG O O B-MISC O</code>。你看，"The" 是 O，"European" 是 B-ORG，"Commission" 是 I-ORG，"disagreed" 是 O，"with" 是 O，"German" 是 B-MISC，"advice" 是 O。</p>
+      <p>第三步，也是这页最容易考的一句："Ignore the loss terms from the steps corresponding to [CLS] and [SEP]." [CLS] 和 [SEP] 这两个位置不算损失——它们是人为塞进去的符号，没有"实体类别"这回事，算了只会教模型学噪音。</p>
+      <p>最后一句定性："A token classification problem with multiple classes"，一个多类别的 token 分类问题。数据集是 CoNLL-2003。</p>
+      <p class="plain"><b>说白了</b>给每个词贴一个标签：这词是实体开头（B）、实体中间（I）、还是跟实体无关（O）；特殊符号那两个位置不参与打分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>几个必须补的坑。一，<b>BIO 为什么不能只用 I/O</b>：如果只有"是实体/不是实体"，两个相邻的实体 "Apple Microsoft" 会粘成一个。有了 B 就能切开边界。二，<b>BIO 有个天然缺陷</b>：像 <code>B-ORG I-PER</code> 这种非法序列，模型是可以输出的，因为它对每个位置独立做 softmax，根本不知道标签之间的约束。改进方案是 BILOU 或者用 CRF 层做序列解码——课件没提，但这是 NER 里很标准的追问。三，<b>中文没有空格，"词"的边界要先分词</b>，分词一错，实体的 B 位置就错了；所以中文 NER 常用字级别的 BERT（一个字一个 token）。四，<b>子词切分带来的错位</b>：BERT 用 WordPiece，一个词可能被切成几块（"Commission" → "Commis" + "sion"），标签通常只加在第一个子词上，其余子词标成 -100 忽略。这是实操里最容易出 bug 的地方。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"NER 是一个句子分类任务"——错，是 <b>token 分类</b>。另一个常见错：以为 [CLS]/[SEP] 也要给标签。它们必须被 ignore 掉，否则模型会去学"预测特殊符号的实体类型"这种无意义的事。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Pretraining Encoder-decoders</span>
+      <span class="smeta">原 PPT 第 18 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>编码器-解码器怎么预训练？把输入切成两半，前半给编码器当"前缀"（不预测），后半让解码器接着写。</p>
+      <p>PPT 的原话："We can train an encoder-decoder as a language model." 编码器-解码器也能当语言模型训。办法是把一句话切成两部分："Thank you for inviting me to your party last week." 从中间切开，前半 "Thank you for inviting me to your" 当前缀。</p>
+      <p>关键一句："A prefix of every input is provided to the encoder and is not predicted." 每个输入都有一段前缀送进编码器，而且这段前缀<b>不参与预测</b>——它不算损失，因为它是给定的条件，不是答案。</p>
+      <p>然后是最妙的一句："The encoder portion benefits from bidirectional context; the decoder portion is used to train the whole model through language modeling." 编码器那一侧享受双向上下文（它把前缀前后都看清楚了），解码器那一侧用语言建模来训整个模型（它一个词一个词把后半段写出来）。</p>
+      <p>所以这是一个"两头的好处都要"的设计：理解部分是双向的（比 GPT 强），生成部分是一步一步的（能生成）。这就是 T5、BART 这类模型的预训练骨架。</p>
+      <p class="plain"><b>说白了</b>给它半句话让它读完（仔细读，前后都看），然后让它接着往下写（写的时候不许偷看后面）。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这个设计比"纯解码器"更有优势，又为什么今天不太流行了？优势在于：<b>编码器把输入压缩成一个高质量的、双向的表示</b>，解码器生成时通过交叉注意力反复查这个表示。翻译这种任务，输入是要被"彻底读懂"的，双向明显更强——所以 T5 在翻译上一直很能打。不流行的原因有两个：一是工程上，编码器-解码器的参数量要分给两半，同样算力下解码器那一侧就弱了；二是"一个模型干所有事"的通用性上，纯解码器只要把任务写成文本就能干，不需要架构上的分工。这就是为什么 2023 年之后主流大模型全是 decoder-only——<b>不是编码器没用，是统一性更值钱</b>。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>同声传译和笔译的区别。笔译（编码器-解码器）可以先把整段话读完、理解透了，再动笔写译文；同传（纯解码器）只能听一句说一句。文本翻译当然是笔译质量高，但同传能应付所有场合。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Pretraining Encoder-decoders: Span Corruption Objective</span>
+      <span class="smeta">原 PPT 第 19 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>T5 的预训练目标不是"预测后半句"，而是"挖掉几段、让模型把挖掉的段按顺序吐出来"——这叫跨度腐蚀。</p>
+      <p>看 PPT 那个 trio。原文：<code>Thank you for inviting me to your party last week.</code> 输入：<code>Thank you &lt;M1&gt; me to your party &lt;M2&gt; week.</code> 目标：<code>&lt;M1&gt; for inviting &lt;M2&gt; last &lt;M3&gt;</code>。</p>
+      <p>三步看懂它。一，"Replace different-length spans from the input with unique mask tokens"：从输入里挖掉几段长度不一的片段，每段换成一个<b>唯一的</b>哨兵 token（sentinel token），&lt;M1&gt;、&lt;M2&gt;、&lt;M3&gt; 各不相同。二，"Decode out the spans that were removed!"：让解码器把那几段被挖掉的内容生成出来。三，目标序列里也带着哨兵——&lt;M1&gt; for inviting &lt;M2&gt; last &lt;M3&gt;——哨兵在这里的作用是"标记这是第几段"。</p>
+      <p>为什么目标末尾有个 &lt;M3&gt; 却没内容？因为 &lt;M3&gt; 对应的是被挖掉的 "last week" 那段后面的那个句号/结尾……严格说 T5 的每个哨兵都对应一段被挖的内容，目标末尾的哨兵表示"到这儿结束了"。这个细节你理解成"哨兵既是占位符也是分隔符"就好。</p>
+      <p>PPT 直接给了结论："Span corruption is found to work better than LM." 跨度腐蚀比普通语言建模效果更好。</p>
+      <p class="plain"><b>说白了</b>把句子里几块内容挖掉、插上编号牌，然后要求模型看着编号牌把挖掉的内容一块块补回来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么它比普通 LM 好？有三个层次的解释。一，<b>训练信号密度</b>：普通 LM 每个位置都要预测一个词，但越往后预测越容易（信息重复）；span corruption 逼模型一次性重建一整段，每一段都要"真正理解"才行。二，<b>计算效率</b>：T5 的目标序列只有输入的一小段（通常 15% 的 token 被挖），所以解码器只要生成原句的 15% 长度，训练快得多——这是它比 GPT 式全序列预测省算力的关键。三，<b>它更接近下游任务的形态</b>：摘要、翻译本质就是"输入一段、输出另一段"，span corruption 训的就是"从残缺输入重建文本"，形态对得上。那个"唯一哨兵"的设计也很重要：如果所有坑都用同一个 &lt;MASK&gt;，"请把第 2 个坑填上"就说不清了；用 &lt;M1&gt;&lt;M2&gt;&lt;M3&gt;，目标序列才有明确的对应关系。15% 这个比例、片段平均长度 3 个词，都是 T5 论文试出来的。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把 span corruption 和 BERT 的 MLM 说成一回事。三个区别：MLM 遮的是<b>单个 token（散点）</b>，span corruption 遮的是<b>连续片段</b>；MLM 的 [MASK] 全都一样，span corruption 的哨兵<b>各不相同</b>；MLM 只要填空，span corruption 要<b>生成</b>（所以需要解码器）。SpanBERT 的"成段遮"是 MLM 的改进，但它还是填空，不是生成。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">An Example of Pretrained Encoder-decoders: T5</span>
+      <span class="smeta">原 PPT 第 20 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>T5 的核心理念是"一切任务都写成文本到文本"——同一个模型，只靠输入前面那句任务描述来区分干什么活。</p>
+      <p>来历：Raffel 等人 2020 年训了这个编码器-解码器，起名 "Text-to-text Transfer Transformer"，理由 PPT 说得很清楚："because all the tasks it considered were cast into a 'text-to-text' format"。所有任务都转成"文本进、文本出"。</p>
+      <p>看 PPT 上那堆例子，全部长一个样：摘要任务在文章前加 <code>summarize:</code>；翻译加 <code>translate English to German:</code>；判断句子可接受性（CoLA）加 <code>cola sentence:</code>；判断两句相似度（STS-B）加 <code>stsb sentence1: ... stsb sentence2: ...</code>；甚至是补全被挖的片段（"Lily couldn't &lt;M&gt;. The waitress had brought the largest &lt;M&gt; of chocolate cake &lt;M&gt; seen."）。</p>
+      <p>注意里面还有个特别有意思的：情感分析被写成了 <code>"The course is jumping well."</code> → <code>"not acceptable"</code>，翻译是 <code>"Das ist gut."</code>，回归任务 STS-B 的输出是字符串 <code>"3.8"</code>。连数字打分都要当成文本生成——这就是"text-to-text"彻底到有点固执的地方。</p>
+      <p>PPT 最后那句话是这一页的魂："Language provides a flexible way to approach multi-task learning!" 语言提供了一种灵活的多任务学习方式。</p>
+      <p class="plain"><b>说白了</b>不管你要它翻译、摘要还是打分，都变成"输入一句话、输出一句话"，任务的区别只写在输入开头那几个词里。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"统一成文本"这么重要？因为在 T5 之前，多任务训练很麻烦：分类任务输出是 softmax 的类别 id，翻译任务输出是词表上的序列，NER 是逐 token 标注——每种任务的输出空间都不一样，你就得给每种任务配一个单独的输出头，模型没法真正共享。统一成文本之后，<b>输出空间变成同一个词表</b>，一个解码器、一个损失函数就能干所有事。这是"多任务学习"从概念变成现实的关键一步。而今天的 instruction tuning（指令微调）本质上就是 T5 这个思路的直系后代：把任务描述从 "summarize:" 这种关键词升级成 "请把下面这段新闻总结成三句话" 这种自然语言。你甚至可以说，ChatGPT 能做那么多事，靠的就是"把一切任务写成文本"这一招被 GPT-3 之后的模型继承了下来。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"T5 名字的由来和它的核心设计思想"是很好的简答题。答题要点：Text-to-Text Transfer Transformer；所有任务统一为文本到文本；任务差异通过输入前缀（task prefix）表达；好处是输出空间统一，便于多任务联合训练。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">Concept Check: 特殊 token 无处不在</span>
+      <span class="smeta">原 PPT 第 21 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个总结性观察：语言模型的训练里塞满了各种特殊 token；最后留了一个思考题。</p>
+      <p>PPT 列了四类。一，<b>边界标记</b>：<code>&lt;start&gt;</code> 和 <code>&lt;end&gt;</code>，告诉解码器从哪开始、到哪停。二，<b>任务区分符</b>：Whisper 里的 <code>&lt;transcribe&gt;</code> 和 <code>&lt;translate&gt;</code>，T5 的任务前缀。三，<b>语言标识符</b>：<code>&lt;EN&gt;</code>、<code>&lt;ZH&gt;</code>、<code>&lt;JA&gt;</code>、<code>&lt;KO&gt;</code>，多语言模型靠它知道该说哪种语言。四，<b>Whisper 里的时间戳 token</b>。然后 "Many others ..."。</p>
+      <p>最后的思考题是这页的重点："Do we need to suffix an &lt;end&gt; token to an input sequence if we want to train a sequence model for sentiment analysis (a sequence classification task) only?" 如果我们只想做一个情感分析（序列分类），需要给输入末尾加 &lt;end&gt; 吗？</p>
+      <p>答案：<b>不需要</b>。理由：<code>&lt;end&gt;</code> 的唯一功能是"在生成时告诉解码器该停了"。情感分析是分类，输出的是一个类别标签，不是一段要生成的序列，压根没有"什么时候停"的问题。而且输入末尾加 &lt;end&gt; 反而可能有害——它会变成一个没有语义的填充位，浪费表示容量。</p>
+      <p>但这话有个精细的例外要说清：如果你用的是 decoder-only 模型 + [EXTRACT] 那种做法做分类，你仍然需要知道"到哪儿读那个表示"，不过那是靠位置索引（最后一个 token）解决的，不是靠 &lt;end&gt; 这个 token。</p>
+      <p class="plain"><b>说白了</b>特殊 token 是给模型留的"信号灯"：这个灯管开始，那个灯管停，那个灯管管"现在该说中文了"。不生成东西的任务，用不上"停"这个灯。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这些 token 值得单独一页总结？因为它们揭示了一个反直觉的事实：<b>模型学的不是"词"，是"词表里的 id"</b>。你把这些特殊符号加进词表，它们就跟普通词一样有自己的 embedding、自己的注意力槽位，模型会在训练中自己学会"I 看见 &lt;translate&gt; 就该做翻译"。所以"教模型一个新任务"的最低成本方式，往往不是改架构，而是<b>在输入里加一个它能看懂的信号</b>。这也是 prompt engineering 的理论来源：提示词之所以有用，就是因为模型在预训练时见过大量"格式暗示任务"的样本。另外补一个常问的问题：<b>&lt;end&gt; 和 &lt;eos&gt; 有什么区别？</b>基本是一个东西的不同叫法（end of sequence），不同模型族的命名习惯不同；T5 用 &lt;extra_id_0&gt; 当哨兵，也是同一个思路的变体。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>判断"要不要某个特殊 token"的通用方法：问它<b>在解码/训练时解决什么问题</b>。解决"从哪开始/在哪停"→ 边界 token；解决"现在做哪个任务"→ 任务前缀；解决"说哪种语言"→ 语言标识；什么都不解决 → 别加。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s14-22">
+    <div class="slide-hd">
+      <span class="sno">P22</span>
+      <span class="stitle">LLM Evolutionary Tree</span>
+      <span class="smeta">原 PPT 第 22 页</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张"大模型家谱图"，把前面提到的所有模型按血缘排在一棵树上，顺便告诉你开源的模型去哪儿下。</p>
+      <p>PPT 只给了一个来源链接：arxiv.org/pdf/2304.13712，这是那篇 "Harnessing the Power of LLMs in Practice: A Survey on ChatGPT and Beyond" 的综述。这篇综述里有一张很有名的进化树，把模型分成三大支：编码器那一支（BERT → RoBERTa → …）、解码器那一支（GPT → GPT-2 → GPT-3 → InstructGPT/ChatGPT → …）、编码器-解码器那一支（T5、BART、…）。</p>
+      <p>下面那句 "A popular platform where you can get access to all open source models" 指的是 HuggingFace（huggingface.co）。这个平台的意义在于：上面那些论文里的模型，绝大多数你不需要自己训，直接下权重就能用。</p>
+      <p>为什么用"树"这个比喻？因为它同时表达了两件事：<b>血缘</b>（谁基于谁改的）和<b>分叉</b>（同一个祖先走向了不同任务）。BERT 和 GPT 是同一棵 Transformer 树上的两个分支，一个往"读懂"走，一个往"写出来"走。</p>
+      <p>这张图放在最后一页，作用是"挂衣服的钩子"：你这一讲学的所有名词，都该能在这张图上找到位置。找不到，说明你还差一块。</p>
+      <p class="plain"><b>说白了</b>一张族谱：看谁是谁的儿子、谁跟谁分了家，顺便告诉你这些模型在 HuggingFace 上都能免费下。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个提醒。一，<b>族谱容易让人误解"进步"是单线的</b>，其实不是——BERT 那条线在 2023 年之后并没有死，它变成了检索系统里的嵌入模型（比如各种 sentence-transformers），你每次用 RAG 都在用它，只是不叫 BERT 了。二，<b>开源的"开"程度不一样</b>：HuggingFace 上大部分是"权重开放"（open weights），训练数据、训练代码未必公开；真正的开源（数据+代码+权重全给）是少数。做商业项目时这个区别很重要，因为许可证决定了你能不能商用。三，<b>这张图会过期</b>：2023 年的树到今天已经长出新枝，所以别背图，背<b>分类逻辑</b>——编码器/解码器/编码器-解码器三分法，加上"规模 + 数据 + 指令微调"这三条推力。图会变，逻辑不太会变。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>这一讲的收尾视角：<b>2018 年那批模型（BERT/GPT/T5）定下了三种架构和两种预训练目标（因果 LM、掩码/跨度重建），之后所有的工作都是在这套骨架上加规模、加数据、加对齐。</b>你要能画出这棵树的三大分支，并说出每支的预训练目标和擅长任务。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li><b>两步范式</b>：先在海量文本上做语言建模、存下参数（预训练），再用少量标注数据适配你的任务（微调）。省数据、省算力，是这套东西能进商业场景的根本原因。</li>
+      <li><b>预训练 = 参数初始化</b>。它给的不是知识清单，而是一个好的起点：把"语言该怎么表示"的几何结构先摆好，微调只在这个结构上做小调整。</li>
+      <li><b>三种架构三种任务</b>：encoder-only（BERT/RoBERTa/SpanBERT）做分类与 NER；encoder-decoder（T5/BART）做翻译、摘要、问答；decoder-only（GPT/LLaMA）做生成。</li>
+      <li><b>解码器预训练</b>：目标序列 = 输入右移一格，用因果遮罩保证看不到未来，没有交叉注意力，天生适合生成。</li>
+      <li><b>解码器做 seq2seq</b>：把 <code>[context][SEP][target]</code> 拼成一条序列，<b>损失只算在 target 上</b>。做分类则在末尾加 <code>[EXTRACT]</code>，用它的表示接分类头。</li>
+      <li><b>编码器预训练 = 掩码语言建模</b>：遮 15% 的位置让它填，损失只算在被遮位置。为什么不能因果 LM？因为它看得见后面，没法"猜下一个"。</li>
+      <li><b>BERT = MLM + NSP</b>，损失是两者相加，输入格式 <code>[CLS] A [SEP] B [SEP]</code>，[CLS] 的表示拿去做分类。SpanBERT 遮整段（更难），RoBERTa 删了 NSP（因为那个任务太容易，模型在走捷径）。</li>
+      <li><b>编码器做下行任务</b>：句子分类、句子对分类都用 [CLS] + 任务特定输出层；NER 是 token 分类，用 BIO 标边界，并且必须忽略 [CLS]/[SEP] 位置的损失。</li>
+      <li><b>T5 = text-to-text</b>：一切任务变成"文本进、文本出"，任务差异只写在输入前缀里（summarize:、translate English to German:）；预训练用跨度腐蚀（span corruption），挖不同长度的片段、各配一个唯一哨兵 &lt;M1&gt;&lt;M2&gt;…，比普通 LM 效果好。</li>
+      <li><b>特殊 token 是信号灯</b>：边界（&lt;start&gt;/&lt;end&gt;）、任务（&lt;transcribe&gt;/前缀）、语言（&lt;EN&gt;/&lt;ZH&gt;）。分类任务不需要 &lt;end&gt;，因为不生成序列、没有"该停了"这回事。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch14">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>关于"预训练 + 微调"两步范式，下面哪种说法是<b>正确</b>的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>预训练和微调是两个不同的模型，微调时需要重新随机初始化一个网络</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>预训练的作用是给模型灌入任务专用的标注知识，所以微调几乎不需要数据</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>预训练学到的是通用能力，它作为参数初始化为下游任务提供一个好的起点，因此微调只需要少量标签</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>预训练必须用带标签的数据，否则语言建模无法计算损失</button>
+      <div class="explain"><b>C。</b>PPT 的原话就是 "Pretraining can improve NLP applications by serving as parameter initialization"。A 错在"重新随机初始化"——微调是从预训练存下来的权重接着训，是同一套参数。B 错在把预训练当成"灌知识"，它学的是通用的语言规律与表示。D 错在语言建模恰恰<b>不需要人工标注</b>：标签就是文本里下一个词本身，这正是它便宜的原因。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q2</span>给下面三个任务配架构：①新闻摘要 ②影评情感分类 ③把公司名从财报文本里抽出来。最合适的一组是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>①encoder-only ②decoder-only ③encoder-decoder</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>①encoder-decoder ②encoder-only ③encoder-only</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>①decoder-only ②encoder-decoder ③encoder-only</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>①encoder-decoder ②encoder-only ③decoder-only</button>
+      <div class="explain"><b>B。</b>摘要是"输入一段、输出另一段"，配 encoder-decoder（T5/BART）。情感分类是句子分类，配 encoder-only（BERT 取 [CLS]）。NER 是 token 分类，也配 encoder-only，用 BIO 标注。要注意 D 里把 NER 给了 decoder-only，虽然用生成式也能做（把实体当文本吐出来），但那不是这一讲教的"标准路线"，且成本高、边界更难控。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q3</span>解码器（decoder-only）预训练时，"target sequence is the input sequence shifted by one token" 这句话的含义是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>把输入往右挪一格作为预测目标，于是每个位置都在预测它的下一个词，一个句子能提供多个训练信号</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>把输入复制一份作为目标，让模型学会重建输入（即自编码）</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把输入随机打乱顺序后作为目标，让模型学会排序</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>把输入往后挪一格是为了配合交叉注意力，让解码器看见编码器的输出</button>
+      <div class="explain"><b>A。</b>这就是标准的因果语言建模：输入 w₁…w<sub>t−1</sub>，标签 w₂…w<sub>t</sub>。B 描述的是自编码（重建输入），不是语言建模。C 完全无关。D 错在解码器预训练<b>没有交叉注意力</b>（PPT 明确写 "No cross-attention component"），因为输入输出是同一个序列。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q4</span>用预训练编码器做 NER 时，为什么必须"ignore the loss terms from the steps corresponding to [CLS] and [SEP]"？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为这两个位置的梯度太大，会让训练发散</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为这两个 token 不在词表里，无法计算交叉熵</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为这两个位置对应的是整句的表示，删掉它们会破坏模型结构</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为它们是人为加入的分隔/汇总符号，本来就没有"实体类别"，对它们算损失等于教模型学噪音</button>
+      <div class="explain"><b>D。</b>[CLS] 和 [SEP] 是构造输入时塞进去的符号，没有真实标签可言（谁会给 [SEP] 标 B-ORG？）。强行给它们一个标签，模型就得分出一部分容量去学这个无意义的映射。做法上就是把这两个位置的标签设成 −100/ignore_index。A、B、C 都不是原因：它们在词表里、梯度也不特殊、更不存在"删掉会破坏结构"。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>关于 SpanBERT 和 RoBERTa，哪个描述是准确的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>SpanBERT 把遮罩比例从 15% 提高到 50%，RoBERTa 引入了新的 NSP 目标</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>SpanBERT 改为遮连续的文本片段，使预训练任务更难更有用；RoBERTa 主要是训练更久并去掉了 NSP</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两者都改了 Transformer 的层数和注意力结构</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>RoBERTa 用因果注意力替代了双向注意力，因此更适合生成</button>
+      <div class="explain"><b>B。</b>这正是 PPT 的两条原话：SpanBERT "masking contiguous spans of text creates a harder, more useful pretraining task"；RoBERTa "mainly just train BERT for longer and remove next sentence prediction"。A 里 RoBERTa 是<b>删掉</b> NSP 而不是引入。C 错，两者都没有改架构。D 错，RoBERTa 仍然是编码器、仍然是双向的。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q6</span>T5 的 "text-to-text" 设计，最大的好处是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>让模型参数量变小，训练更快</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>让模型可以不做微调就直接用</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>所有任务的输出空间统一成同一个词表，一个解码器、一个损失函数就能做多任务联合训练</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>让编码器可以不需要，从而省掉一半参数</button>
+      <div class="explain"><b>C。</b>统一成文本之后，分类（类别 id）、翻译（序列）、回归（分数）这些原本输出空间不同的任务可以共用一个解码器和一个交叉熵损失，这是多任务学习能落地的前提。A、D 都与事实相反（T5 恰恰有编码器，而且并不小）。B 错在 T5 仍是"预训练 + 微调/提示"的路线，不是免微调。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q7</span>只用解码器（GPT 式）做文本分类时，PPT 介绍的做法是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>在序列末尾追加一个 [EXTRACT] token，把它的表示送进新的任务特定输出层</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>在序列开头加 [CLS]，用它的表示做分类</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把所有词的表示求平均后送进分类层</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>把 [SEP] 位置的表示送进分类层</button>
+      <div class="explain"><b>A。</b>PPT 写的是 "Append an [EXTRACT] token to each sequence"，然后用它的表示接新输出层——这是 OpenAI 2018 年微调第一代 GPT 做分类的办法。B 是 BERT（编码器）的做法，[CLS] 在开头。C 是另一种池化策略，课件没讲。D 错在 [SEP] 是分隔符，它的位置不是为聚合设计的。顺带记：在因果注意力下，越靠后的位置看到的信息越全，所以 [EXTRACT] 放末尾有道理。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q8</span>如果我们只用序列模型做情感分析（序列分类），需要在输入末尾加 &lt;end&gt; token 吗？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>需要，否则模型不知道输入在哪里结束，会把后面的 padding 也当成正文</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>需要，因为所有语言模型的输入都必须以 &lt;end&gt; 结尾，这是硬性格式要求</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>需要，加了之后 [CLS] 的表示会更准确</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>不需要，&lt;end&gt; 的作用是告诉解码器生成到哪儿停；分类任务输出的是类别而不是序列，没有"该停了"的问题</button>
+      <div class="explain"><b>D。</b>这正是 P21 那道 Concept Check 的答案。&lt;end&gt; 是生成阶段的"刹车"，分类是判别，没有生成过程，刹车没意义。A 说的padding 问题靠 attention mask 解决，跟 &lt;end&gt; 无关。B 是错的"格式教条"。C 没有依据，额外塞一个无语义 token 反而占表示容量。</div>
+    </div>
+  </div>
+</section>

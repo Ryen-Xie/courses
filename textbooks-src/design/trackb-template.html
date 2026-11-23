@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-mode="full" data-course="{{COURSE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+{{KIT_STYLE}}
+<style>
+/* ===== 精读本专属：主题色 + 逐页版式 ===== */
+:root{ --accent:{{ACCENT}}; --accent-soft:{{ACCENT_SOFT}}; --accent-2:{{ACCENT2}}; }
+[data-theme="dark"]{ --accent:{{ACCENT_D}}; --accent-soft:{{ACCENT_SOFT_D}}; --accent-2:{{ACCENT2_D}}; }
+
+body{font-size:16.5px;line-height:1.72}
+.content{max-width:860px}
+
+/* 章首 */
+.ch-head{padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.ch-kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+.ch-head h2{font-size:1.62rem;margin:0 0 .45rem;line-height:1.28}
+.ch-head .en{display:block;font-family:var(--sans);font-size:.86rem;color:var(--ink-3);font-weight:500;margin-top:.15rem}
+.ch-lead{font-size:1rem;color:var(--ink-2);margin:.7rem 0 0;max-width:70ch}
+
+/* 逐页卡片 */
+.slide{
+  position:relative;margin:1.1rem 0;padding:.9rem 1.05rem .55rem .95rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  border-left:3px solid color-mix(in oklab,var(--accent) 55%,var(--line));
+}
+.slide-hd{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin-bottom:.5rem}
+.sno{
+  font-family:var(--mono);font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);
+  padding:.1rem .42rem;border-radius:4px;letter-spacing:.02em;flex:0 0 auto;
+}
+.stitle{font-family:var(--sans);font-size:.93rem;font-weight:700;color:var(--ink);line-height:1.4}
+.smeta{margin-left:auto;font-family:var(--sans);font-size:.68rem;color:var(--ink-3);white-space:nowrap}
+.slide-body{font-size:.95rem}
+.slide-body p{margin:0 0 .55rem}
+.slide-body ul,.slide-body ol{margin:.15rem 0 .6rem;padding-left:1.35rem}
+.slide-body li{margin:.18rem 0}
+.says{color:var(--ink-2)}
+.says b{color:var(--accent)}
+
+/* 补充注释 */
+.anno{
+  margin:.6rem 0 .5rem;padding:.55rem .8rem;border-radius:8px;
+  background:color-mix(in oklab,var(--warn-soft) 55%,var(--surface));
+  border:1px dashed color-mix(in oklab,var(--warn) 45%,transparent);
+  font-size:.88rem;color:var(--ink-2);line-height:1.68;
+}
+.anno b{color:var(--warn);font-family:var(--sans);font-size:.78rem;letter-spacing:.04em}
+
+/* 口语化的"说白了" */
+.plain{
+  margin:.5rem 0 .6rem;padding-left:.7rem;border-left:2px solid var(--accent-2);
+  font-size:.93rem;color:var(--ink);
+}
+.plain b{color:var(--accent-2);font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;display:block;margin-bottom:.1rem}
+
+/* 图片页提示 */
+.imgonly{
+  margin:.5rem 0;padding:.5rem .75rem;border-radius:7px;background:var(--surface-2);
+  font-family:var(--sans);font-size:.8rem;color:var(--ink-3);
+}
+
+/* 章末 */
+.recap{
+  margin:1.6rem 0 1.2rem;padding:1rem 1.15rem;border-radius:var(--r);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--line);
+}
+.recap h3{margin:0 0 .5rem;font-size:.95rem;color:var(--accent)}
+.recap ol{margin:0;padding-left:1.3rem}
+.recap li{font-size:.9rem;margin:.22rem 0;color:var(--ink-2)}
+
+/* 术语高亮略收紧 */
+.slide .term{font-size:.85em}
+
+/* 侧栏：章节后面的页码提示 */
+.nav a .pg{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--ink-3)}
+
+@media(max-width:640px){
+  .smeta{display:none}
+  .slide{padding:.8rem .8rem .4rem .75rem}
+}
+</style>
+</head>
+<body>
+<div class="scrim" data-scrim></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">{{CODE}}</div>
+      <div class="brand-txt"><b>{{SHORT_ZH}}</b><span>{{SHORT_EN}}</span></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-group">
+        <p>开始</p>
+        <a href="#howto"><i class="dot"></i>这本书怎么读<i class="tick">✓</i></a>
+      </div>
+      <div class="nav-group">
+        <p>逐讲精读</p>
+{{NAV}}
+      </div>
+      <div class="nav-group">
+        <p>收网</p>
+        <a href="#final"><i class="dot"></i>最后一页：带进考场的东西<i class="tick">✓</i></a>
+      </div>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" data-nav-toggle aria-label="目录">☰</button>
+      <div class="mode-switch" role="group" aria-label="阅读层级">
+        <button data-mode-btn="outline" aria-pressed="false">只看骨架</button>
+        <button data-mode-btn="standard" aria-pressed="false">标准</button>
+        <button data-mode-btn="full" aria-pressed="true">全部细节</button>
+      </div>
+      <div class="progress-wrap">
+        <span data-progress-label>0%</span>
+        <div class="progress-bar"><i data-progress-bar></i></div>
+        <button class="icon-btn" data-theme-toggle aria-label="切换主题">◐</button>
+      </div>
+    </header>
+    <main class="content" id="content">
+{{BODY}}
+      <section class="chapter" id="final" data-title="最后一页">
+        <div class="ch-head">
+          <div class="ch-kicker">Wrap-up</div>
+          <h2>最后一页：带进考场的东西</h2>
+          <p class="ch-lead">如果只剩十分钟，看这里。</p>
+        </div>
+        <div class="box exam"><div class="box-title">★ 进场前默念</div>
+          <p>把每章「章末小结」的第一条连起来读一遍，你会发现它们本身就是一条复习主线。</p></div>
+        <div class="box win"><div class="box-title">✓ 记住这个</div>
+          <p>这本书的每一页都对应课件的一页。看不明白某一页时，回到那页的原图对照——图里的箭头和框线，往往比文字更重要。</p></div>
+      </section>
+      <div class="footer">
+        逐页精读本 · 依据 2026-27 Fall Canvas 课件逐页整理 · 与原 PPT 对照使用效果最好
+      </div>
+    </main>
+  </div>
+</div>
+<button class="top-link" data-top>↑</button>
+{{KIT_JS}}
+</body>
+</html>

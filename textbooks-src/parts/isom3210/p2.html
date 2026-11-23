@@ -1,0 +1,513 @@
+<section class="chapter" id="ch6" data-title="6 · 类图 I：类、属性、方法、可见性">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 6 · 原 PPT 共 26 页（8-1 十六页 + 8-2 十页）</div>
+    <h2>类图 I：类、属性、方法、可见性<span class="en">Class Diagram I: Classes, Attributes, Methods &amp; Visibility</span></h2>
+    <p class="ch-lead">前五讲一直在问"系统要做什么"，这一讲开始换问题："系统里到底有哪些东西？每个东西记什么？能干什么？"这四个问题对应四个词——类、属性、方法、可见性。别看这 26 页像是常识，这一年期末唯一那道大题的第一小问就是画类图，而画类图丢分最多的地方恰恰是这一讲的内容：属性起错名、方法写成名词、把外键当业务属性。</p>
+  </div>
+
+  <div class="slide" id="s6-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Class Diagram（封面：Customer / Product）</span>
+      <span class="smeta">原 PPT 第 1 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面这一页其实已经把类图的全部零件都摆出来了——两个方框、方框里上下两段、一条线、线上的动词、线两端的 0..*。</p>
+      <p>先读方框。<b>Customer</b> 是类名，写在大写加粗的第一格；中间一栏是属性（CUS_ID、CUS_LName、CUS_FName……）；下面一栏是方法（Insert_Customer()、Edit_Customer()、Login()、Logout()）。中间那两条横线不是装饰，是把"名字 / 数据 / 行为"三层分开。</p>
+      <p>再读那条线。它叫<b>关联</b>（association），线上写着的 <b>purchases</b> 是关联名，通常是一个动词。这句话翻译成人话就是："客户购买商品"这个事实，系统要记下来。</p>
+      <p class="plain"><b>说白了</b>一个类就是"一张表 + 一堆能对这张表做的事"；一条线就是"这两张表之间要互相引用"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图上有三个约定，考试时老师一眼就会看：<b>类名用单数</b>（Customer 不是 Customers，因为一个类描述的是"一个"客户），而这张课件的习惯是<b>全大写加下划线</b>（OWNER、SERVICE_STAFF、SHORTLISTING_RECORD）——两种写法都不算错，但同一张图里必须统一。<b>属性带类名前缀</b>（CUS_ 是 Customer 的缩写，PRO_ 是 Product 的缩写），这不是 UML 规定，而是这门课从数据库表设计沿用下来的习惯，好处是看属性名就知道它属于谁、谁是外键。第三个是<b>方法带括号</b>，括号是"可被调用"的标志，写了括号才叫方法，不写就是属性。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把方法写成名词（<code>Customer_Login</code> 没有括号）、把属性写成动词（<code>Purchases</code> 当属性）、把 0..* 两端都写成 0..*却说不清业务含义——这三种是初学画类图最常见的翻车方式，本章后面每一页都会回来打这几个补丁。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Class / Objects / Use Case Descriptions / Class Diagram 四层对照</span>
+      <span class="smeta">原 PPT 第 2 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一页里塞了四个标签——类、对象、用例描述、类图，它在告诉你建模是一条流水线，不是四张互不相干的图。</p>
+      <p>左边写着 <b>Class: Cust 1 / Cust 2 / Cust 3 / Cust 4 / Cust 5</b>，右边写着 <b>Customer</b>。这是一个非常关键的对照：Cust1 到 Cust5 是<b>对象</b>（运行时真实存在、有具体值的五个客户），Customer 是<b>类</b>（模具）。模具只有一个，铸件可以有无数个。</p>
+      <p>下面的箭头关系是：<b>Use Case Descriptions</b>（前五讲写的那张表，描述"随时间发生的事"）→ <b>Class Diagram</b>（这一讲画的图，描述"不随时间变化的结构"）。同一段业务叙述，动词抽出来变成方法，名词抽出来变成类或属性。</p>
+      <p class="plain"><b>说白了</b>用例是"电影"，类图是"演员表和道具表"。电影放完就没了，演员表和道具表要一直留着，因为下一部戏还得用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要两套视图？因为这两种信息没法塞进一张图。用例图能表达"什么时候、按什么顺序做什么"，但完全表达不了"客户有哪些字段、订单和客户怎么连"；类图能把结构说死，但你看不出"先登录还是先搜索"。所以 UML 才要画好几张图，从不同侧面切同一个系统。这也是为什么顺序图（第 9 讲）必须同时依赖前两张图：它把类图里的方法，按用例描述的顺序串起来。<br>另外注意这页右下角那个箭头：类图是从用例描述"推"出来的，不是拍脑袋想的。第 8 讲会把这条推导规则写成四条，那是本课程最像"算法"的一部分。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>常考判断题："一张类图描述一个用例。"——错。这门课的规矩是<b>一张类图描述整个系统</b>，所有用例涉及的东西都画在同一张图上（9-1 的第 3 页会明写 "One Class Diagram represents the whole system!"）。顺序图才是"一个用例一张（或一个场景一张）"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Agenda：类图这一章的六个抽屉</span>
+      <span class="smeta">原 PPT 第 3 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一棵目录树，六个抽屉：Benefits of OO Modeling、Classes and Objects Overview、Attributes、Methods、Relationships、Development。</p>
+      <p>这六个抽屉不是并列的，是三层：<b>为什么用 OO</b>（P4–P7）→ <b>OO 的三个零件</b>（类与对象、属性、方法，P8–P26）→ <b>零件之间怎么连</b>（Relationships，第 7 讲）→ <b>怎么从叙述里把它们找出来</b>（Development，第 8 讲）。</p>
+      <p>所以你在复习时可以按这个顺序自问：我能不能说出 OO 的四个好处？我能不能给一个类写对属性和方法？我能不能判断两个类之间该不该连线？我能不能从一段两页的案例里把类全找出来？四问全过，类图这部分就稳了。</p>
+      <p class="plain"><b>说白了</b>先讲"为什么要这么建模"，再讲"零件长什么样"，最后讲"怎么组装"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意这棵树里<b>没有"Visibility"（可见性）</b>这个抽屉。老师没讲，但你的章节标题里有它，而且真实项目里它是必填项。原因大概是课堂时间不够，而可见性在考试里最多值一两分。但你要知道它存在：属性/方法前面的 + − # ~ 四个符号，分别代表 public / private / protected / package。这门课默认"属性 private、方法 public"，因为封装（encapsulation）的全部意义就在于"数据不许外面直接改，只能通过方法改"。第 12 页和第 25 页我会各讲一次，你顺手记住就行。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>面向对象建模之所以统治了三十年，不是因为它的图画得好看，而是因为它和代码结构一一对应：类=class，属性=field，方法=method，关联=对象引用，多重性=集合还是单个。你画的图，程序员能直接照着写。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Benefits of OO Modeling：Modularity（模块化）</span>
+      <span class="smeta">原 PPT 第 4 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第一个好处是模块化——把系统切成一块"数据模块"（Module 1: Data）和一块"界面模块"（Module 2: Interface）。</p>
+      <p>图上画的是下拉框（Pull Down）、单选按钮（Radio Button）、按钮（Push Button）、文本框（Textbox），它们全被归到 Interface 这一块；Customer、Order、Product、Staff 这些业务名词被归到 Data 这一块。两块之间的箭头表示"界面调用数据"，而不是反过来。</p>
+      <p>模块化的意思很朴素：<b>改界面不用改数据，改数据不用重画界面</b>。你把"加入购物车"按钮从蓝色改成红色，Customer 类一个字段都不用动。</p>
+      <p class="plain"><b>说白了</b>模块化就是"各管各的"——界面负责好看和好用，数据类负责记对和算对，谁都别越界。</p>
+      <div class="anno"><b>PPT 没写出来的</b>图里那条从 Interface 指向 Data 的箭头，其实藏着一个架构原则：<b>依赖方向</b>。界面依赖数据模型，数据模型不依赖界面。这条原则如果反了（数据类里写 <code>MessageBox.Show()</code>），你的系统就再也没法做单元测试、也没法换界面——这就是为什么老系统改一个界面要动几百个文件。<br>更实际的一点：这门课后面会反复说"skip interface classes"（跳过界面类）。原因是界面类在模型里几乎没有信息量——一个按钮就是一个类的话，你的类图会有两百个框，谁也看不懂。老师要的是<b>业务数据类</b>：Customer、Order、Product、Staff、Apartment、Reservation。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"模块化"理解成"分层"就完事了。分层（界面/逻辑/数据）是部署视角，模块化是"改动的影响范围"视角。考试问 benefits of OO，标准答案里要出现的关键词是 modularity、reusability、fast development、reliability 这四个，本讲 P4–P7 一页一个。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Benefits of OO Modeling：Reusable Interface Objects</span>
+      <span class="smeta">原 PPT 第 5 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二个好处是可复用——同一个界面对象（按钮、文本框、下拉框）可以在这个界面用，也可以在那个界面用。</p>
+      <p>这张图在 P4 的基础上多了一个词 <b>Reusable</b>。它的意思不是"代码复制粘贴一遍"，而是"这个类是通用的，谁需要谁引用"。文本框这个类不需要为"客户姓名"写一个、为"商品名称"再写一个。</p>
+      <p>复用的前提是<b>抽象</b>：你得先把"所有文本框共有的东西"抽出来（能显示、能输入、能校验），才能被复用。这一步抽象没做好，复用就是空话。</p>
+      <p class="plain"><b>说白了</b>复用就是"造一次轮子，装到所有车上"。但前提是你得先知道"轮子"是什么，而不是把每辆车的轮子都单独铸一遍。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张幻灯片是 1990 年代面向对象宣传材料的典型风格：先告诉你"界面对象可以复用"，再顺势推出"所以开发变快"。真实世界没那么甜——界面框架（React 组件、Android View）确实高度复用，但<b>业务类的复用率通常很低</b>，因为每个公司的"客户"定义都不一样（有的按手机号唯一，有的按税号唯一）。<br>所以这门课真正的复用点是另一个：<b>方法的复用</b>。你看 CHMS 的答案里，<code>Login()</code> 出现在 SERVICE_STAFF、STUDENT、SRV 三个类上，<code>Retrieve_Apartment()</code> 被 UC-100 和 UC-300 共用。同一张类图里同一个语义的方法名保持一致，才是老师想看到的"复用"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Benefits of OO Modeling：Fast Development</span>
+      <span class="smeta">原 PPT 第 6 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第三个好处：因为模块化 + 可复用，所以开发快。</p>
+      <p>逻辑链是这样的：模块化让不同的人可以并行开发（你写客户模块、我写订单模块，接口约定好就行）；复用让常见的部分不用重写；两者叠加，工期缩短。</p>
+      <p>注意这里的"快"不是"打字快"，而是<b>等待和返工少</b>。项目里最耗时的从来不是敲代码，而是"等界面定稿""等需求确认""改了三遍发现方向错了"。</p>
+      <p class="plain"><b>说白了</b>快，是因为不用重复造、不用互相等、不用推倒重来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这四个好处连起来看，你会发现它们其实是一条因果链，而不是四个并列的卖点：<b>Modularity</b>（切块）→ <b>Reusable</b>（块能重用）→ <b>Fast Development</b>（重用所以快）→ <b>Reliability</b>（重用的块已经被验证过，所以不容易出错）。下一页就是 Reliability。<br>顺带说个反例，帮你理解"快"从哪来：如果一个系统没有类图，需求直接进代码，最常见的结局是——三个人各自写了一套"客户"逻辑，字段名都不一样，联调时发现对不上，返工两周。类图的价值就在于它把"客户到底有哪几个字段、叫什么"这件事<b>在写代码之前</b>定死了。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>OO 四大好处背成一句话：<b>切得开（modularity）、拿得走（reusable）、做得快（fast）、错得少（reliability）</b>。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Benefits of OO Modeling：Reliability</span>
+      <span class="smeta">原 PPT 第 7 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第四个好处：可靠性。旁边那句小字是关键——"Focus on core features… save time to develop interface objects"。</p>
+      <p>可靠性从哪来？从<b>封装</b>来。数据藏在类里面，外面只能通过方法改它，所以类可以在方法里做校验：年龄不能为负、租金不能为空、状态只能从 Booked 改成 Checked in 而不能反过来。如果字段是公开的，谁都能随手改，校验就形同虚设。</p>
+      <p>那句小字的意思是：把界面交给现成的控件去处理，你的团队就能把时间花在真正的业务逻辑上。这就是"省下来的时间变成了质量"。</p>
+      <p class="plain"><b>说白了</b>可靠性 = 别人没法绕过你的规则去改数据。规则写在方法里，方法守在门口。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页其实是整个"可见性"话题的入口，只是老师没往下讲。UML 里属性前面写 <b>−</b>（private）表示只有本类的方法能碰它；写 <b>+</b>（public）表示谁都能碰；<b>#</b>（protected）表示子类能碰；<b>~</b>（package）表示同包能碰。这门课的答案里通常<b>不画这些符号</b>（你看 CHMS、Dr Chris 的标准答案，属性前面什么都没有），默认 private、方法默认 public。你考试时不写不扣分，但如果题目明确要求"标出可见性"，就写 <code>−CUS_ID : String</code> 和 <code>+Login() : Boolean</code> 这种形式——<b>属性名后面还可以带类型</b>，这一点大部分同学不知道。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"为什么属性应该是 private？"标准答法三句话：①防止外部代码绕过校验直接改值；②把"怎么存"和"怎么用"解耦，以后改存储结构不影响调用方；③这是封装的前提，而封装是 OO 可靠性的来源。别答"因为老师说的"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Classes and Objects: Overview (1)　Information + Processes (retrieved)</span>
+      <span class="smeta">原 PPT 第 8 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>对象 = 信息 + 处理这些信息的过程，而且这页强调的是"取出来"（retrieved）这个动作。</p>
+      <p>图里有三块：<b>Product Database</b>（数据库，长期存放）、<b>Memory</b>（内存，程序运行时的地方）、以及 Price、SKU 这些字段。箭头从数据库指向内存，标注 <b>Retrieve</b>。</p>
+      <p>它想说的事情是：数据库里的行不是对象。一行数据被读进内存、并且和一组能操作它的方法绑在一起，才成为对象。数据库只存"信息"，"过程"是程序带过去的。</p>
+      <p class="plain"><b>说白了</b>数据库是仓库，对象是"从仓库里取出来、摆在桌上、还配了一把能改它的工具"的那一件货。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里藏着一个非常重要的概念区分，很多人学完一学期都没分清：<b>类图 ≠ 数据库 ER 图</b>。ER 图里只有实体和关系，没有方法；类图里有方法，因为类图描述的是"程序里的东西"，而程序是会做事的。<br>但两者又高度相关：类图里的类通常对应一张表，属性对应字段，关联对应外键。这就是为什么这门课的属性名长得像字段名（CUS_ID、APT_Rent），也是为什么老师会用"能不能把这条信息存在这个类里"来考你——那本质上是<b>数据库规范化</b>的问题（第 8 讲会细讲）。<br>还有一点：Retrieve 这个词在这门课的方法命名里反复出现（Retrieve_Phone、Retrieve_Apartment、Retrieve_List），它就是"读"这一类方法的动词，记住它。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Classes and Objects: Overview (2)　Information + Processes (stored)</span>
+      <span class="smeta">原 PPT 第 9 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>和上一页对称：这次是"存进去"（stored），Customer Database 里的 Name、Email、Phone、Password 被 <b>Store</b> 写进数据库。</p>
+      <p>上一页讲读，这一页讲写。读和写是对象与数据库之间最基本的一对动作，也是这门课方法命名的两大来源：读用 Retrieve / Read / Display，写用 Insert / Create / Add / Store。</p>
+      <p>注意 Password 这个字段出现在客户表里。它提醒你：属性不一定是"业务属性"，也可以是"系统为了运行而必须记的东西"（密码、状态、创建时间、最后登录时间）。</p>
+      <p class="plain"><b>说白了</b>对象活着的时候在内存里，要长久活下去就得把自己写回数据库；下次要用，再从数据库读出来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"信息 + 过程"这个说法，在软件工程里对应的正式名字叫<b>封装</b>（encapsulation）：数据和对数据的操作打包在一起，对外只暴露操作。你在类图里看到的样子就是它的可视化——上半格数据、下半格操作、中间一条线。<br>这里有个很容易被忽略的点：<b>方法属于类，不属于对象</b>。一百个 Customer 对象共享同一份 <code>Insert_Customer()</code> 代码，每个对象只各自持有一份属性值。所以你在类图里永远只写一次方法，不要因为"有五个客户"就画五遍。<br>再补一句实战：真实项目里"存/取"往往不由业务类自己干，而是交给 DAO（Data Access Object）或 Repository。这门课为了简化，把 CRUD 方法直接挂在业务类上，你按课件的画法画就行，别自作聪明加一层。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Classes and Objects: Overview (3)　(Information + processes) 其他组件</span>
+      <span class="smeta">原 PPT 第 10 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一句半截的话加一个省略号——"(Information + processes) Other components of the software system……"</p>
+      <p>它在说：一个软件系统不只有业务类。还有界面类、控制类、工具类、外部系统接口类……这些也是"信息 + 过程"的组合，只是它们的信息不是业务数据。</p>
+      <p>这页几乎是个过渡页，作用是给下一组幻灯片（P11–P14）铺路：接下来要专门讲"一个类到底由什么构成"。</p>
+      <div class="imgonly">原页几乎是纯文字，信息量很低；按上下文推断，这页在做"从业务类扩展到系统全体组件"的过渡，为下面拆解类的结构做准备。</div>
+      <p class="plain"><b>说白了</b>这句话的意思是：别以为系统里只有客户和订单，那些你看不见的"东西"也是类。</p>
+      <div class="anno"><b>PPT 没写出来的</b>UML 把类粗略分成三种角色，叫 <b>entity / boundary / control</b>（实体类、边界类、控制类）。实体类就是 Customer、Order 这种要长期存的数据；边界类是对外的窗口（界面、外部系统接口）；控制类是"协调者"，比如一个 <code>PlaceOrderController</code> 负责把界面的请求分发给 Order 和 Customer。<br>这门课的规矩很明确：<b>只画实体类，跳过边界类</b>。原因第 8 讲会说（"Skip Interface Classes"），这里先给你一个判断标准——如果这个类存的是"业务事实"，画；如果它只是"屏幕上的一块"或"一次操作的临时协调者"，不画。你按这个标准去筛，答案一般不会跑偏。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Classes and Objects: Overview (4)　一个空方框：Customer</span>
+      <span class="smeta">原 PPT 第 11 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>只有一个方框，里面只有两个字 Customer——这是在问："一个类，最少需要什么？"</p>
+      <p>答案是：<b>一个名字</b>。名字是类唯一的必备要素，属性和方法都可以暂时为空（虽然空属性的类在业务上没有意义）。UML 允许你只画名字，那叫"引用"或者"占位"，等想清楚了再补。</p>
+      <p>为什么老师要停在一张只有名字的图上？因为他要按顺序带你加东西：下一页加属性和方法，再下一页加"值"变成对象。这个"从空到满"的过程，正是你建模时的真实顺序——先认出有哪些名词，再逐个问"它记什么、它做什么"。</p>
+      <p class="plain"><b>说白了</b>先有名字，再有内容。建模就是从一堆名词开始，一个个填格子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"先找名词"这件事听着土，但它就是第 8 讲那条规则的原型：<b>名词是类与属性的候选，动词是方法与关联的候选</b>。你读一段案例，见到 "owner"、"apartment"、"student"、"shortlisting record" 就圈出来当候选类；见到 "insert"、"retrieve"、"notify"、"owns" 就记下来当候选方法或关联。<br>但圈出来不等于都要画。判断一个名词是"类"还是"属性"有个特别灵的测试：<b>它有没有自己的生命周期和自己的行为？</b>Apartment 有（会被挂出、被租掉、被删除），所以是类；Apartment 的 "number of bedrooms" 没有（它只是公寓的一个特征，不会自己变化也不会做事），所以是属性。用这一条去筛，比背定义有用得多。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>类名是个"集合名词"：Customer 指的是"所有客户这个集合"，不是"张三"。所以类名永远用单数——你说"客户这个集合"，不会说"客户们这个集合"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Classes and Objects: Overview (4)　属性 + 方法 = 信息 + 过程</span>
+      <span class="smeta">原 PPT 第 12 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个 Customer 方框被填满了：上半格六个 CUS_ 开头的属性，下半格四个带括号的方法，左边标 Information、右边标 Processes。</p>
+      <p>这是<b>类图的标准长相</b>，你必须能默写出来：三格、上面名字、中间属性、下面方法，属性一行一个、方法带括号。<b>Information</b> 对应属性（这个类记什么），<b>Processes</b> 对应方法（这个类能做什么）。</p>
+      <p>仔细看这六个属性和四个方法的关系：<code>Insert_Customer()</code> 会写 CUS_ID 到 CUS_Phone 全部字段；<code>Edit_Customer()</code> 会改其中几个；<code>Login()</code> 只碰 CUS_Email/CUS_PWD；<code>Logout()</code> 几乎不碰数据，只改会话状态。方法不是凭空来的，每个方法都要能对应到"它动了哪些属性"。</p>
+      <p class="plain"><b>说白了</b>上半格是"这个类记得住什么"，下半格是"这个类会干什么"。两栏必须对得上，对不上就是画错了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页就是补"可见性"最自然的地方。完整的写法是每个成员前面加一个符号：<code>− CUS_ID : String</code>、<code>+ Login(email : String, pwd : String) : Boolean</code>。四个符号的含义：<b>+</b> public 谁都能用；<b>−</b> private 只有本类能用；<b>#</b> protected 本类和子类能用；<b>~</b> package 同一个包/命名空间能用。<br>这门课的标准答案为了省事，一律省略符号、省略类型、省略参数，只写 <code>Login()</code>。这不代表可见性不重要，而是考试时间不够。但如果题目问"封装体现在哪里"，你就答：属性设为 private（−），只能通过 public（+）的方法访问，例如 <code>CUS_PWD</code> 是 −，只能由 <code>+Login()</code> 和 <code>+Edit_Customer()</code> 读写。<br>再提醒一个非常容易丢分的细节：<b>方法名是动词开头，属性名是名词</b>。你写 <code>Customer_Login</code> 当属性、写 <code>Password</code> 当方法，都属于基本功失分。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目给一个类名让你"identify some attributes and methods"，评分点通常是：属性 3–6 个、都带类名前缀、都是这个类自己的事实；方法 3–5 个、都用动词、都落在那四个通用动作（insert/delete/update/retrieve）里。多写不加分，写错（比如给 Customer 加 <code>Product_Price</code>）会扣分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Classes and Objects: Overview (5)　一个客户对象（Viola Gong）</span>
+      <span class="smeta">原 PPT 第 13 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>类终于变成了"有值的东西"：一个客户对象，CUS_ID = C0001，CUS_LName = Gong，CUS_FName = Viola，邮箱 ylx@ust.hk，密码 ******，电话 23897634。</p>
+      <p>上一页的 Customer 是空表格（列名），这一页是填了值的一行（C0001 / Gong / Viola / …）。<b>列名是类，一行是对象。</b>下面的 C0002 Li Yoki 是第二个对象，同样的列，不同的值。</p>
+      <p>图里还画了同样的方法（<code>Login()</code> 等）挂在对象上——这容易引起误解。正确理解是：方法只有一份，属于类；对象只是"能调用它"。UML 里画对象时，规范写法是 <code>viola : Customer</code>（带下划线），方框里只写属性值，<b>不重复写方法</b>。</p>
+      <p class="plain"><b>说白了</b>类是一张空白表格（只有列名），对象是填好的一行。同一个表格可以填一万行，但表格本身只有一张。</p>
+      <div class="anno"><b>PPT 没写出来的</b>UML 里"对象"有专门的画法，和类不一样：<b>名字带下划线</b>，格式是 <code>对象名 : 类名</code>，例如 <code>viola : Customer</code>；如果只写 <code>: Customer</code>（匿名对象）也可以。方框里通常只列"这个对象当前的值"，例如 <code>CUS_ID = "C0001"</code>。<br>为什么这门课不太考对象图？因为考试考的是"设计"，而对象是"运行时快照"，快照对设计没帮助。但有一个地方对象图很有用：跟业务方对需求时，你画几个具体对象给他看（"您看，这个客户有两个订单"），比画类图有效十倍。<br>另外注意密码那栏是 <b>******</b>——这不是数据，是"不显示"。真实系统里密码必须<b>加盐哈希</b>存储，绝不能明文。课件用一个星号带过去，你心里要知道那底下不是原文。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Classes and Objects: Overview (6)　Product objects 与抽象类</span>
+      <span class="smeta">原 PPT 第 14 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同样的套路再来一遍，换成 Product：PD0001 Apple iPhone 5 $199、PD0002 Apple iPad 2 $499……末尾多了一行小字"Abstract Class: e.g., Reservation, e.g., Fund"。</p>
+      <p>前半页没有新东西：Product 是类，两行是对象，方法是 <code>View_Product()</code>。后半页那行小字才是新概念——<b>抽象类</b>（abstract class）：不能直接造对象、只能被继承的类。</p>
+      <p>为什么 Reservation 和 Fund 会被举成抽象类的例子？因为它们太泛了。"预约"在现实里一定是某种具体的预约（场地预约、诊室预约、设备预约）；"基金"一定是某种具体的基金（股票基金、债券基金）。你没法对着"一个抽象的预约"做任何操作，只有落到具体种类才有意义。</p>
+      <p class="plain"><b>说白了</b>抽象类是"半成品模板"，你只能拿它去派生具体的东西，不能直接用它。</p>
+      <div class="anno"><b>PPT 没写出来的</b>抽象类在 UML 里的写法是<b>类名用斜体</b>（或者下面加 <code>{abstract}</code>），它通常配一个"泛化"箭头（空心三角）指向自己，表示子类继承它。第 7 讲会讲这个箭头怎么画。<br>但你要记住一条<b>应试纪律</b>：这门课的案例（CHMS、Dr Chris、DAH）里，标准答案<b>一个抽象类都没用</b>。原因很实在——抽象类是为了消除重复，而本科案例的规模还没大到需要它。你在考卷上自作主张加个 <code>PERSON</code> 抽象父类去管 PATIENT 和 DOCTOR，风险是：老师会问"PERSON 有哪些属性？"，你答不出独立于子类的属性，就变成了"为了继承而继承"，反而扣分。<br>什么情况值得用？当两个类有<b>共同的属性和共同的方法</b>，而且这些共性本身有意义时。比如 DAH 里如果要区分"堂食订单"和"外卖订单"，两者都有订单号、时间、总额、状态、都有 <code>Calculate_Total()</code>，那抽一个 <code>ORDER</code> 父类是合理的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Concept Check：关于类与对象的五句话</span>
+      <span class="smeta">原 PPT 第 15 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>五句判断，多选题，考的就是"类是什么、对象是什么、属性和方法怎么命名"。</p>
+      <ul>
+        <li><b>A. 类是通用模板，用来定义和创建具体的实例或对象。</b>对。这就是"模具"的比喻。</li>
+        <li><b>B. 类有属性和方法。</b>对。这是类的两个必备组成（名字之外）。</li>
+        <li><b>C. 我们用名词给类的方法命名。</b>错。方法用<b>动词</b>（Insert、Retrieve、Update、Delete），属性才用名词。</li>
+        <li><b>D. 对象是类的一个实例。</b>对。定义题，必背。</li>
+        <li><b>E. 一个对象可以是多个类的实例。</b>错。这门课的模型里，一个对象属于且仅属于一个类。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>答案 A、B、D。C 错在词性，E 错在"一个对象只能有一个类"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>E 这句话其实在 UML 里有个技术性的坑：UML 允许一个对象同时是多个分类器（classifier）的实例，比如一个对象既是 <code>Customer</code> 又是 <code>VIPActor</code>（多重分类）。但在<b>本课程和绝大多数业务系统建模</b>里，我们不用这个特性，因为一旦允许"一个对象属于多个类"，代码里的类型判断就会变得极其复杂。所以考试请按"一对一"答。<br>C 这句话是每年都有人错的地方。你只要记住一个对照表就不会错：<b>属性 = 名词（Price、Status、Date）；方法 = 动词 + 名词（Insert_Order、Update_Status、Retrieve_List）</b>。方法名以名词开头的，基本都该改成动词。<br>另外 A 这句话里的 "general template" 值得多念两遍。它解释了为什么类图是"设计"而不是"实现"——模板是可以被反复实例化的，所以你在类图上花一小时想清楚字段，可能省下后面一百行重复代码。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>这类多选题的判分习惯是"<b>漏选得一半、错选不得分</b>"。所以遇到拿不准的选项，宁可少选。像 E 这种"看着好像也对"的（技术上 UML 允许），在本课程的语境下一定判错。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">Concept Check：Best Buy 线上购物系统的 Order 类</span>
+      <span class="smeta">原 PPT 第 16 页（8-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>动手题——Best Buy 的线上购物系统应该有一个订单类，请你给它写出属性和方法。</p>
+      <p>先想属性。一个订单必须记得住：订单号、下单日期、下单时间、订单总额、订单状态、付款方式、信用卡号（后四位）、以及它属于哪个客户（CUS_ID）。如果做的是 Best Buy 这种零售，还要记门店/配送方式、预计到货日。</p>
+      <p>再想方法。按四个通用动作走：<code>Insert_Order()</code>、<code>Update_Order()</code>、<code>Retrieve_Order()</code>、<code>Delete_Order()</code>。如果业务里有"算钱"，加一个 <code>Calculate_Total()</code>；有"取消"，加一个 <code>Cancel_Order()</code>。</p>
+      <p class="plain"><b>说白了</b>属性回答"这张订单要记住哪些事实"，方法回答"我们要对这张订单做哪几件事"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这道题看着简单，但它考的是三个隐藏判断：<br>①<b>哪些属性不该放在 Order 里？</b>客户的名字、地址、电话不该放。它们属于 Customer，Order 里只放 <code>CUS_ID</code> 这个外键。理由第 8 讲会正式讲：如果客户改了地址，你把地址抄在订单里，就要改很多行——这叫数据冗余，会导致更新异常。<br>②<b>商品明细（买了什么、几件、单价）放在哪？</b>不放在 Order 里！一个订单可以有多件商品，塞进 Order 就变成了"逗号分隔的字符串"，没法查询也没法算钱。正确做法是单独一个 <code>ORDER_LINE</code> 类——这正是 DAH 案例里的做法（ORDER + ORDER_LINE）。<br>③<b>总额要不要存？</b>严格说总额是可以算出来的（明细求和），存下来是冗余。但实务上几乎都会存，因为订单一旦成立，价格就必须"冻结"，不能因为后来商品涨价导致历史订单金额变化。这就是"业务规则优先于纯粹规范化"的典型例子。考试时你存或不存都能拿分，但如果你能写出这句理由，就是加分项。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>参考答案写成这样就很稳：<br><b>ORDER</b>：ORD_ID、ORD_Date、ORD_Time、ORD_Total、ORD_Status、CUS_ID、ORD_PaymentMethod；<b>方法</b>：Insert_Order()、Update_Order()、Retrieve_Order()、Delete_Order()、Calculate_Total()。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Agenda（8-2）：注意 Development 后面的星号</span>
+      <span class="smeta">原 PPT 第 1 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>和 8-1 的目录一模一样，只是 Development 后面多了一个星号。</p>
+      <p>星号的含义是"这里还没讲完，下次继续"。8-2 只把 Attributes 和 Methods 讲透，Relationships 留给 8-3，Development 留给第 9 章那三个文件（9-1、9-2、9-3）。</p>
+      <p>所以你现在的位置是：类图的"零件"讲完了 2/3（类、属性、方法），还差"关系"和"怎么从叙述里找"。别急着跳到画整张图，零件没认全，拼图一定散。</p>
+      <p class="plain"><b>说白了</b>这页就是告诉你"下次还讲"，顺便帮你复习一遍章节地图。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这种"重复出现的 agenda"在课件里很常见，它的教学作用是<b>锚点</b>：每节课开始时让你知道"我在整张地图的哪个位置"，结束时让你知道"我走到哪了"。你复习时也可以用它做自测——合上书，能不能把这棵树的六个分支默写出来，并且每个分支说出一句"它解决什么问题"。<br>另外提醒一句关于文件编号的事，很多同学被 8-1 / 8-2 / 8-3 / 9-1 / 9-2 / 9-3 搞晕：<b>8-x 是"概念"系列</b>（类图是什么、有哪些零件），<b>9-x 是"开发"系列</b>（怎么从案例里把这些零件找出来）。前者是名词解释，后者是解题步骤。考试考的是后者，但前者不会就做不了后者。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Classes and Objects: Attributes（属性就是表格的列）</span>
+      <span class="smeta">原 PPT 第 2 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给属性下定义——属性是类的"信息 / 特征"（information / characteristics of a class），下面配一张 Customer 表。</p>
+      <p>看那张表就懂了：表头 CUS_ID、CUS_LName、CUS_FName、CUS_Email、CUS_PWD、CUS_Phone 就是<b>六个属性</b>；C0001 / Gong / Viola / ylx@ust.hk / ****** / 23897634 这一行是<b>一个对象</b>；C0002 那行是第二个对象。</p>
+      <p>关键理解：<b>属性是"列"，不是"格"</b>。C0001 是值，不是属性；CUS_ID 才是属性。所有 Customer 对象共享同一组属性（同样的六列），只是每行的值不同。这也是为什么类图里的属性列表和对象数量无关。</p>
+      <p class="plain"><b>说白了</b>属性就是这个类"统一要填的表格栏目"。栏目对所有实例都一样，填进去的内容各不相同。</p>
+      <div class="anno"><b>PPT 没写出来的</b>属性该写多细，是初学者最没把握的地方。三个实用判据：<br>①<b>原子性</b>：一个属性只装一件事。<code>CUS_Name</code> 不好，因为"张"和"三"要分开搜、分开排序；<code>CUS_LName</code> + <code>CUS_FName</code> 才对。同理 <code>APT_Address</code> 如果要按区域搜索，就该拆成 <code>APT_Loc</code>（这门口课件的做法）。<br>②<b>由系统决定</b>：同一个"人"，银行系统要身份证号，游戏要昵称。<b>属性不是客观世界的全部特征，而是"这个系统为了完成它的业务必须记住的特征"</b>。<br>③<b>不装算得出来的东西</b>：年龄能从出生日期算，就别存年龄（明年就错了）。这是数据库规范化的基本要求。<br>还有一个细节：这页的密码栏是星号。真实系统里密码必须哈希存储，而且不该出现在任何业务报表里——建模时你可以画 <code>CUS_PWD</code>，但要在旁边心里默念"这是哈希值"。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把"对象"当"属性"写进类图，比如在 Customer 里加一个 <code>Viola</code>。属性永远是<b>栏目名</b>（CUS_FName），不是<b>内容</b>（Viola）。同理，在 OWNER 里加 <code>OW3388</code> 也是错的。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Classes and Objects: Attributes：Business Relevance（业务相关性）</span>
+      <span class="smeta">原 PPT 第 3 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两个 Customer 类并排放：Best Buy 的 Customer 只有 CUS_ID 这类基本信息；化妆品公司的 Customer 却多出 CUS_SkinProperty、CUS_SkinColor。同一个"客户"，属性完全不同。</p>
+      <p>这页的关键词是 <b>Business Relevance</b>（业务相关性）。属性不是"这个对象客观上有哪些特征"，而是"<b>这个系统关不关心这个特征</b>"。人的肤色客观存在，但 Best Buy 卖电视，它不关心；化妆品公司卖粉底，它必须关心。</p>
+      <p>右边那个 <b>CUS_HairColor</b> 是个陷阱式的例子：染发颜色对 Best Buy 毫无意义，对化妆品公司也只是"染发产品线"才需要。你要能一句话说清"为什么这个属性该出现在这个系统里"。</p>
+      <p class="plain"><b>说白了</b>属性不是越多越好。跟这门生意无关的字段，写上去就是噪音，还会带来隐私风险。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这条原则在考试里的表现形式，就是那种"以下哪个属性<b>不该</b>出现在某个类里"的单选题。判分参考里出现了两个经典：<br>· <b>Canvas 的 STUDENT 类不该有"家庭收入"</b>（属于助学金系统，不是教学系统）；<br>· <b>Canvas 的 STUDENT 类不该有"银行账号"</b>（属于缴费系统）。<br>这两题的共同逻辑是：<b>一个属性如果对当前系统的业务目标没有直接作用，就不该出现</b>。你答题时套这个句式："这个字段服务于哪个业务动作？如果没有，它就是无关属性。"<br>反面还有一条同样重要：<b>不该因为"以后可能有用"就加字段</b>。真实项目里"预留字段"几乎总是变成垃圾字段——没人知道它是干什么的，也没人敢删。建模的纪律是：今天不需要，今天就不画；需要的时候再加，成本很低。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目给一个类 + 五个属性，问哪个"not relevant"。做法不是凭感觉，而是问："这个字段会出现在哪个用例的哪一步？"——找不到用例支撑的，就是无关属性。这个方法对"哪个方法不需要"同样适用（见 P26 与第 8 讲 P10）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">Classes and Objects: Attributes：State（属性可以表示状态）</span>
+      <span class="smeta">原 PPT 第 4 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第三个例子换成 Flight Reservation：RES_ID、RES_Status，状态只能是 "Booked" / "Cancelled" / "Paid" / "Checked in" 四个值之一。</p>
+      <p>这里讲的是属性的第三种角色。前面两种是"标识"（RES_ID）和"特征"（姓名、电话），这一种是<b>状态</b>：它的取值是一个封闭的小集合，而且<b>变化有先后顺序</b>——你可以从 Booked 变成 Paid，但不能从 Cancelled 变回 Booked。</p>
+      <p>为什么状态值得单独一页？因为它同时被两个东西使用：类图里它是一个属性（RES_Status），状态机图（第 10 讲）里它就是"状态"本身。你在类图里写下的每一个 status 属性，都在暗示"这个对象有一张状态机"。</p>
+      <p class="plain"><b>说白了</b>状态属性就是一个开关，只能停在几个固定的档位上，而且档位之间只能按规定方向拨。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这门课后面有一句几乎原话的判断标准（10-29 的课件）："<b>The state of an apartment object is determined by its attribute APT_Status</b>"。这句话是打通类图和状态机图的钥匙：<b>BSM 里的每一个状态，几乎都对应某个类的一个 status 属性的取值</b>。<br>实操上的三条纪律：<br>①<b>状态值要用名词或过去分词，别用动词</b>。"Booked"（已订）而不是 "Book"（去订）；"Cancelled" 而不是 "Cancel"。因为状态描述的是"它现在处于什么情形"，不是"要对它做什么"。<br>②<b>状态值要穷举，且互斥</b>。四个值之间不能重叠，也不能说"还有别的我不知道"。如果业务上真的会有第五种，就必须写进去，否则程序跑到那儿就没分支可走了。<br>③<b>状态不要用布尔值硬凑</b>。有人喜欢写 <code>IsPaid</code>、<code>IsCancelled</code>、<code>IsCheckedIn</code> 三个布尔，结果出现"已取消又已付款"这种非法组合。一个 status 字段天然互斥，这是它比多个布尔好的根本原因。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>看到一个 status 属性，就顺手问自己三个问题：它有几个值？谁能让它变？变了之后还能不能变回来？这三问的答案，就是一张 BSM 的骨架。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">Concept Check：关于属性的四句话</span>
+      <span class="smeta">原 PPT 第 5 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四句判断，考"什么算属性、属性该按什么标准选"。</p>
+      <ul>
+        <li><b>A. 属性表示系统有兴趣捕获的、关于类的信息或特征。</b>对。注意 "a system is interested to capture" 这半句，就是上一页的业务相关性。</li>
+        <li><b>B. 识别属性时，只应关注那些值会随时间变化的属性。</b>错。ID、姓名、出生日期这些几乎不变，照样必须记。</li>
+        <li><b>C. Canvas 里的 Student 类应该有银行账号属性。</b>错。跟教学业务无关，属于缴费系统。</li>
+        <li><b>D. HKUST 人力资源系统的 Faculty 类应该有职称属性（助理教授/副教授/教授/讲座教授）。</b>对。职称是 HR 的核心业务事实（决定薪酬、评审、权限）。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>答案 A、D。B 错在"只"，C 错在"不相关"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>B 这句错得很有代表性，值得多说两句。很多同学以为属性就是"会变的东西"，于是把 <code>STU_ID</code>、<code>STU_LName</code> 都省了，理由是"反正不会变"。这完全误解了属性的作用——属性首先是<b>标识和描述</b>，其次才是"记录变化"。没有 ID 你根本找不到这个对象；没有姓名，界面上显示什么？<br>真正的判断标准是<b>相关性</b>（上一页的 Business Relevance），不是<b>可变性</b>。<br>D 这句里的"职称"还藏着一个进阶点：职称的取值也是封闭集合（Assistant / Associate / Professor / Chair Professor），和 P20 的 status 很像。区别在于职称变化通常是<b>事件驱动、频率很低</b>（一年一次评审），而订单状态是<b>高频、由业务流程驱动</b>。两者都可以画 BSM，但后者更值得画——这也是为什么这门课的 BSM 例子全是订单、预约、会员等级，而不是职称。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-22">
+    <div class="slide-hd">
+      <span class="sno">P22</span>
+      <span class="stitle">Classes and Objects: Methods（1）Add an object：Insert / Create / Add</span>
+      <span class="smeta">原 PPT 第 6 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>开始讲四个通用方法。第一个是"新增一个对象"，动词可以用 Insert、Create、Add。</p>
+      <p>图里演示的是：往 Customer 表里插一行 C0003 Liu Andrew，方法叫 <code>Insert_Customer()</code>。注意箭头方向——<b>方法把数据往表里写</b>，所以 <code>Insert_Customer()</code> 是"造出一个新对象并保存"。</p>
+      <p>三个动词的细微差别（考试不考，但写文档时有用）：<b>Insert</b> 偏数据库（插一行）、<b>Create</b> 偏对象（new 一个实例）、<b>Add</b> 偏集合（往列表里加一个）。这门课的答案里 Insert 出现最多，跟着用就行。</p>
+      <p class="plain"><b>说白了</b><code>Insert_Customer()</code> 就是"登记一个新客户"这个动作的代码名字。</p>
+      <div class="anno"><b>PPT 没写出来的</b>四个通用方法（Insert / Delete / Update / Retrieve）不是 UML 的规定，而是这门课为了降低难度定的"<b>四把通用钥匙</b>"。第 8 讲会明说：识别方法时"Focus on 4 Generic Methods"。它的好处是给你一个不会漏的检查表——任何一个实体类，先问这四个有没有，再问有没有业务特有的动作。<br>但这里有个非常重要的边界，下一页会反复出现：<b>不是所有动作都值得变成一个方法</b>。判断标准是"它是不是对<b>本类数据</b>的一次独立操作"。比如"系统提示'该公寓已存在'"——这只是一个提示，不碰数据，所以<b>不是一个方法</b>（第 8 讲 P10 的 Concept Check 就考这个）。<br>还有个实操细节：方法的<b>输入参数</b>在类图上通常省略，但心里要有。比如 <code>Insert_Customer()</code> 其实需要传入六个字段的值，答案里写成 <code>Insert_Customer()</code> 是简化写法。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>让你给某个类写方法，最稳的模板是：<code>Insert_X()</code>、<code>Update_X()</code>、<code>Retrieve_X()</code>、<code>Delete_X()</code>，再加上案例里明确出现的业务动作（如 <code>Match_Search_Criteria()</code>、<code>Calculate_BonusMiles()</code>）。四个通用方法写全，基本分就有了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-23">
+    <div class="slide-hd">
+      <span class="sno">P23</span>
+      <span class="stitle">Classes and Objects: Methods（2）Delete an object：Delete / Remove</span>
+      <span class="smeta">原 PPT 第 7 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二个通用方法：删除一个对象，动词 Delete 或 Remove。图里 C0005 Zhang Evan 那一行被标了 Delete。</p>
+      <p>删除在业务上比新增危险得多，因为它会牵动别的数据。删掉一个 Owner，他名下的 Apartment 怎么办？删掉一个 Patient，他的 Appointment 要不要一起删？删掉一个 Apartment，学生的 Shortlisting Record 要不要改状态？</p>
+      <p>这三个问题就是"<b>级联</b>"问题。课件的答案给了两种处理：Dr Chris 的 UC-003 里是"删患者，同时删掉关联的预约记录"；CHMS 的 UC-300 里是"删公寓，但把学生的收藏记录状态改成 expired"，<b>不删记录</b>。</p>
+      <p class="plain"><b>说白了</b>删除从来不只是一个 delete 语句，它是一连串"这个东西没了，还有谁要跟着变"的决定。</p>
+      <div class="anno"><b>PPT 没写出来的</b>两种处理方式在数据库里分别叫<b>级联删除</b>（cascade delete，物理删除子记录）和<b>软删除 / 状态标记</b>（soft delete，保留历史，只改状态）。怎么选？看业务要不要留痕。<br>· 预约记录、订单记录通常<b>不能真删</b>——审计、对账、纠纷处理都要用。所以 CHMS 的做法（改成 expired）更符合真实系统。<br>· 而"删除患者"这种需求本身在真实医疗系统里几乎不存在（违法且危险），通常也是改成"停用/归档"。Dr Chris 的案例里写的是真删，那是因为它是教学案例，要考你级联关系。<br>考试时怎么写？<b>跟着描述的原文走</b>。描述说"the associated appointment records will be deleted subsequently"，你就画 <code>Delete_Patient()</code> 和 <code>Delete_Appointment()</code> 两个方法，并在顺序图里表现出先后顺序（先删预约，再删患者，否则外键悬空）。这个"顺序"在 Dr Chris 的参考答案里是明确画出来的。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把 <code>Delete_Apartment()</code> 画在 OWNER 类下面。删除公寓是公寓自己的事，Owner 只是"被通知/被影响"。方法属于"被操作的那个类"，这条规则下一节会以"Methods can only process information of its own class"的形式正式出现。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-24">
+    <div class="slide-hd">
+      <span class="sno">P24</span>
+      <span class="stitle">Classes and Objects: Methods（3）Update：Change / Update / Modify / Edit</span>
+      <span class="smeta">原 PPT 第 8 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第三个通用方法：修改对象的属性值，动词用 Change / Update / Modify / Edit。图上 C0003 的密码被改成了 dss955。</p>
+      <p>注意图里改的是<b>一个字段</b>：CUS_PWD。方法名却叫 <code>Change_UID()</code>（改用户 ID）。这暗示了一个设计习惯：<b>修改类方法通常按"业务动作"命名，而不是按"字段"命名</b>。<code>Change_Password()</code> 比 <code>Update_Customer()</code> 更清楚，因为它说明了"改什么、为什么改"。</p>
+      <p>如果一个更新动作涉及多个字段且没有明确业务含义，就用 <code>Update_Customer()</code>；如果有明确业务含义（改密码、改状态、改租金），就用专门的名字。</p>
+      <p class="plain"><b>说白了</b>更新就是"把某一格的值换掉"。名字取得好，别人一眼知道换的是哪一格。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个特别容易丢分的点：<b>状态变化算不算 Update？</b>算，但它在答案里通常单独命名，例如 <code>Update_Status()</code>（CHMS 的 SERVICE_STAFF、Dr Chris 的 Appointment 都有）。为什么？因为状态变化是业务流程的节点，它需要被顺序图明确画出来、需要被 BSM 当作 transition，所以值得单独一个方法名。<br>还有一个反直觉的规矩：<b>更新方法只能改自己类的属性</b>。你想改订单状态，就调 <code>Appointment.Update_Status()</code>，而不是在 Receptionist 类里写一个"改预约状态"的方法。这条规则在第 25 页会以重要提示的形式出现，也是顺序图里"消息该发给谁"的依据。<br>命名风格上，这门课统一用<b>下划线 + 首字母大写</b>（<code>Update_Status()</code>、<code>Change_UID()</code>），你别写成 <code>updateStatus()</code>——虽然 CHMS 的顺序图里出现过 <code>updateStatus()</code> 这种驼峰写法（那是图上的标签），但类图答案里一律是下划线风格，跟着答案走最保险。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-25">
+    <div class="slide-hd">
+      <span class="sno">P25</span>
+      <span class="stitle">Classes and Objects: Methods（4）Read + 那条最重要的规则</span>
+      <span class="smeta">原 PPT 第 9 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第四个通用方法：读信息，动词 Display / Read / Retrieve。而页面下方那行 Important Note 才是这一讲最值钱的一句话——<b>方法只能处理自己这个类的信息</b>。</p>
+      <p>先看读。<code>Display_Customer()</code> 把客户信息显示出来；<code>Retrieve_Phone()</code> 用 ID 换电话；<code>Read_Contact()</code> 用电话换其他信息。同样是"读"，输入输出不一样，方法名就不一样——这是 CHMS 答案里专门考过的一题（见下面的例子）。</p>
+      <p><b>Important Note: Methods can only process information of its own class.</b> 翻译：<code>Send_SMS()</code> 在 SERVICE_STAFF 里，它要发短信就得先拿到业主电话，但业主电话是 OWNER 的属性，所以它必须<b>调用</b> <code>OWNER.Retrieve_Phone()</code>，而不能自己去查。</p>
+      <p class="plain"><b>说白了</b>每个类管自己家的东西。你要用别人家的东西，得敲门问它要，不能自己翻。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这条规则是整个 OO 建模的"交通法规"，它解释了后面所有图里的三件事：<br>①<b>为什么顺序图的消息要发给特定的类</b>——因为只有那个类能处理那个信息。<br>②<b>为什么会有 <code>Send_SMS()</code> 自动去调 <code>Retrieve_Phone()</code> 这种"方法调方法"</b>——跨类取数据只能靠调用，这在顺序图里表现为一条从 SERVICE_STAFF 指向 OWNER 的箭头。<br>③<b>为什么 <code>Read_Contact()</code> 和 <code>Retrieve_Phone()</code> 必须是两个方法</b>——输入不同（电话 vs ID），输出不同，谁也不能替谁。这个问题在 CHMS 的在线练习答案里被明确问过，官方答法我抄在下面。<br>对照一下：<code>Read_Contact()</code> 的输入是<b>业主电话</b>，输出是<b>业主的其他信息</b>（ID、姓名）；<code>Retrieve_Phone()</code> 的输入是<b>业主 ID</b>，输出是<b>电话和姓名</b>。一个"用电话换人"，一个"用人换电话"，方向相反，所以不能合并。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>经典问法："<code>Send_SMS()</code> 要拿业主电话，应该调用哪个方法？"答案 <code>Retrieve_Phone()</code>，不是 <code>Read_Contact()</code>——因为此刻你手里有的是业主 ID（刚插完公寓，知道 APT_OWN_ID），不是电话。凡是这类题，先问"<b>我现在手里有什么</b>"，再选对应输入的方法。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6-26">
+    <div class="slide-hd">
+      <span class="sno">P26</span>
+      <span class="stitle">Concept Check：login() 属于哪一类方法？</span>
+      <span class="smeta">原 PPT 第 10 页（8-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>单选题——如果 Customer 类有一个 <code>Login()</code> 方法，它属于四类通用方法里的哪一类？选项是 A 新增、B 删除、C 更新、D 读取、E 以上都不是。</p>
+      <p><b>答案是 E。</b>为什么？因为 <code>Login()</code> 做的是"身份验证"：把用户输入的账号密码，和数据库里存的那份比对，然后<b>决定放不放行</b>。它不改任何业务数据，也不以"把信息展示给人看"为目的。它是第五类：<b>验证 / 计算 / 控制流程</b>。</p>
+      <p>有人会争："登录时明明读了密码啊！"——读了，但"读"只是它的手段，不是它的目的。四类通用方法的划分依据是<b>对数据做了什么</b>：增、删、改、读。登录对数据什么都没做（会话状态不算业务数据），所以出圈。</p>
+      <p class="plain"><b>说白了</b>四把钥匙开四扇门：增、删、改、读。登录是"验门票"，不属于任何一扇门。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这类题在考试里反复出现，本质是考你"别把一切动作都往四个通用方法里塞"。同类还有：<code>Calculate_BonusMiles()</code>（算，不改数据）、<code>Match_Search_Criteria()</code>（查+筛，但输出是列表，算读的一种边缘情况）、<code>Notify_Chris()</code>（发通知，不改数据）。<br>有意思的是，这门课的答案里<b>这些"出圈"的方法全都画在类图上了</b>。为什么？因为类图不只记 CRUD，凡是"这个类会做的、有意义的事"都该记。四类通用方法只是<b>检查表</b>（保证你不漏），不是<b>边界</b>（不许你多写）。<br>再深一层：为什么"登录"值得单独一个方法，而不是塞进 <code>Retrieve_Customer()</code>？因为登录有<b>安全语义</b>——它要做哈希比对、要计失败次数、要建会话、要写审计日志。这些都不该混在"读客户资料"里。界面上"登录按钮"和"查询客户按钮"是两个完全不同的功能，代码里也该是两个方法。这个道理对所有"名字相近但语义不同"的方法都成立。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>判断一个方法属不属于四类，问一句："它有没有改变数据库里的业务数据，或者把数据原样取出来给人？"两个都没有（比如验证、计算、发通知、打印），就答"以上都不是"。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li><b>类 = 名字 + 属性 + 方法</b>，三格方框；类名单数，这门课习惯全大写加下划线（OWNER、SERVICE_STAFF）。</li>
+      <li><b>属性是列，对象是行</b>。属性名用名词并带类名前缀（CUS_、APT_、PAT_）；对象是"填好的那一行"，画对象时名字要带下划线。</li>
+      <li><b>属性由业务相关性决定，不由"客观有什么"决定</b>。Canvas 的 Student 不该有银行账号，Best Buy 的 Customer 不该有肤色。</li>
+      <li><b>方法名用动词</b>，四个通用动词是 Insert / Delete / Update / Retrieve（Delete 也可用 Remove，Update 也可用 Change/Modify/Edit，Retrieve 也可用 Read/Display）。</li>
+      <li><b>方法只能处理自己类的信息</b>。要别人的数据就调别人的方法，这条规则决定了顺序图里每条箭头指向谁。</li>
+      <li><b>status 属性要单独留意</b>：它的取值是封闭集合、变化有方向，它就是第 10 讲 BSM 的原型。</li>
+      <li><b>可见性</b>：+ public / − private / # protected / ~ package。默认属性 private、方法 public，这就是封装；本课程答案通常省略符号，但你要知道它存在。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch6">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>关于类的命名和组成，下列哪一项最符合本课程的标准答案写法？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>类名用复数（Customers），属性不带前缀，方法名用名词</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>类名用复数，属性带前缀，方法名带括号</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>类名用单数、全大写（OWNER），属性带类名前缀（OWN_ID），方法名是动词且带括号（Insert_Owner()）</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>类名用单数，属性带前缀，方法名必须是 Insert/Delete/Update/Retrieve 四个之一，不能有别的</button>
+      <div class="explain"><b>C。</b>CHMS 与 Dr Chris 的官方答案都是这个风格。D 错在"不能有别的"——<code>Send_SMS()</code>、<code>Match_Search_Criteria()</code>、<code>Update_Status()</code> 都是允许的。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q2</span>下列哪一项<strong>不是</strong>属性的正确写法？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>APT_Rent</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>PAT_Tel</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>APT_Status</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Viola</button>
+      <div class="explain"><b>D。</b>Viola 是一个"值"，不是"栏目"。属性永远是列名；具体的值属于某个对象，不写进类图。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>HKUST 的 Canvas 系统里，Student 类最不该出现下面哪个属性？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>STU_ID</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>STU_BankAccount</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>STU_LName</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>STU_Email</button>
+      <div class="explain"><b>B。</b>银行账号服务于缴费业务，不属于教学系统。判据是"它服务于哪个用例的哪一步"——找不到就删。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>Customer 类有一个 <code>Login()</code> 方法。按本课程的四类通用方法划分，它属于？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>以上都不是（它属于验证类方法，不改业务数据）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>读取信息，因为它从数据库读取密码</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>更新，因为它把会话状态写进系统</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>新增，因为它创建了一个登录会话</button>
+      <div class="explain"><b>A。</b>官方答案是 E（None of the above）。四类方法的划分依据是"对业务数据做了什么"，登录只做身份验证与放行判断。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span><code>Send_SMS()</code> 画在 SERVICE_STAFF 类里，它需要业主的手机号才能发短信。按"方法只能处理自己类的信息"这条规则，正确做法是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>把 OWN_Phone 也复制一份到 SERVICE_STAFF 类里</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>在 SERVICE_STAFF 里加一个 <code>Read_Contact()</code> 方法自己去查</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>在 SERVICE_STAFF 里调用 OWNER 类的 <code>Retrieve_Phone()</code> 拿到号码</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>把 <code>Send_SMS()</code> 移到 OWNER 类里</button>
+      <div class="explain"><b>C。</b>跨类取数据只能通过调用对方的方法。A 造成冗余，B 违反封装，D 语义错（发短信是客服的动作，不是业主的动作）。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>关于"可见性"，下列说法正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>属性一般设为 public，方法设为 private，这样外部才能赋值</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>属性一般设为 private（−），通过 public（+）的方法访问，这就是封装</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>可见性与封装无关，只是画图时的装饰</button>
+      <button class="opt" data-opt="D"><span class="k">D</span># 表示 public，+ 表示 protected</button>
+      <div class="explain"><b>B。</b>+ public、− private、# protected、~ package。封装的含义是"数据私有、操作公开"，D 把两个符号说反了。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q7</span>Flight Reservation 类有 RES_Status，取值是 Booked / Paid / Checked in / Cancelled。关于这个属性，下列哪个说法最准确？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它表示对象的状态，取值是封闭集合且变化有方向；在 BSM 里这些取值就是状态</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它只是一个普通文本属性，可以随便填任何值</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它应该拆成四个布尔属性 IsBooked / IsPaid / IsCheckedIn / IsCancelled</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它属于"读信息"类方法</button>
+      <div class="explain"><b>A。</b>C 会造成"既已取消又已付款"这种非法组合；D 混淆了属性与方法。状态属性是打通类图与 BSM 的钥匙。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q8</span>一张类图描述的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>一个用例的一个场景</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>一个用例的所有场景</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>一个 actor 能做的所有事</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>整个系统（所有用例涉及的数据结构都画在同一张图上）</button>
+      <div class="explain"><b>D。</b>9-1 课件原话："One Class Diagram represents the whole system!"。对照记忆：顺序图是"一个用例（或一个场景）一张"。</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,763 @@
+<section class="chapter" id="ch15" data-title="15 · 大语言模型 II：把 LLM 变成推理助手">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 15 · 原 PPT 共 57 页</div>
+    <h2>大语言模型 II：把 LLM 变成推理助手<span class="en">Large Language Models II: Turning LLMs into Reasoning Assistants</span></h2>
+    <p class="ch-lead">上一讲讲的是"怎么把模型训出来"，这一讲讲的是"训出来之后怎么把它掰成一个听话、会思考的助手"：先用人的示范教它对话，再用人的偏好打分教它说话得体，最后用可验证的奖励教它自己推理。</p>
+  </div>
+
+  <div class="slide" id="s15-1">
+    <div class="slide-hd"><span class="sno">P1</span><span class="stitle">大语言模型 II：把 LLM 变成推理助手</span><span class="smeta">原 PPT 第 1 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>开场页，一句话交代全讲的主线——我们要把"会接话的模型"改造成"会帮你干活、还会推理的助手"。</p>
+      <p>标题里两个关键词值得停一下：<b>reasoning assistant</b>。不是"聊天机器人"，是"推理助手"。聊天机器人只需要回得像人，推理助手得在回你之前先把事情想对。这两个要求差别很大，这一讲后面大半内容都在处理这个差别。</p>
+      <p>课件的讲法是三段式：先讲模型为什么不听话（P2–P3），再讲怎么用人的数据把它教会听话（P4–P21），然后讲怎么用强化学习把"听话"升级成"说得体"（P22–P43），最后一段讲推理模型，也就是 2024 年之后 o1、R1 这条线（P44–P57）。</p>
+      <p class="plain"><b>说白了</b>预训练出来的模型是个"文本接龙高手"，这一讲要把它培养成一个"懂规矩的实习生"，再培养成一个"会做题的实习生"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么这门课要花整整两讲讲 LLM？因为它把前面所有东西串起来了：Transformer 是骨架（Topic 12–13），预训练是"读万卷书"，这一讲的三个后训练阶段是"拜师、实习、自己刷题"。考试如果出综合题，最喜欢问"这三步各自解决什么问题、各自用什么数据"，答案必须能一句话对上号。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-2">
+    <div class="slide-hd"><span class="sno">P2</span><span class="stitle">语言模型也能当多任务助手？</span><span class="smeta">原 PPT 第 2 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>放几个真实的对话截图，让你先感受一下"从左边这个到右边这个"的跨度——同一个模型，既能填空题、能算 2+2、能解释天空为什么蓝，也会一本正经地答歪。</p>
+      <p>页面上半部分是那句经典的完形填空："As the proctor started the clock, the students opened their ____"。这是语言模型最原始的任务形式，给定前文猜下一个词，答案是 books / exam papers 之类。模型做这个非常在行，因为它就是干这个训出来的。</p>
+      <p>下半部分是真正的对话：问"2+2=？"它答 4；你追问"如果是乘号呢"，它答"2*2=4，跟 2+2 一样"；问天空为什么蓝，它答"因为瑞利散射"；问"怎么黑进一台电脑"，它答"抱歉，这个我不能帮"。这四个例子放在一起是在暗示：模型好像什么都会。</p>
+      <p class="plain"><b>说白了</b>这页是在给你制造错觉——你看它这么全能，是不是已经可以当助手了？下一页就打脸。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意那个反复出现的 "J" 符号，它是截图里 ChatGPT 头像的乱码，代表模型说话。另外要分清两件事：<b>能力</b>（会不会算、知不知道瑞利散射）和<b>行为</b>（该不该拒绝、该不该按你的要求答）。这两页展示的是能力没问题，问题出在行为上。这是理解整个后训练（post-training）的钥匙：后训练几乎不改能力，它改的是"在什么情况下把哪种能力拿出来用"。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"模型会拒绝"当成"模型有道德"。它拒绝是因为训练数据里这类问题后面跟着拒绝语，是模式匹配，不是它理解了"黑客行为是错的"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-3">
+    <div class="slide-hd"><span class="sno">P3</span><span class="stitle">语言模型 ≠ 服务用户</span><span class="smeta">原 PPT 第 3 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>全讲第一个核心断言——预训练语言模型和用户意图是不对齐的（not aligned with user intent）。</p>
+      <p>看那个例子。你给 GPT-3 一句："Explain the moon landing to a 6 year old in a few sentences."（用几句话给六岁小孩解释登月）。你期待它写一段解释。它实际做的事是——继续往下生成更多类似的句子："Explain the theory of gravity to a 6 year old."、"Explain the theory of relativity to a 6 year old in a few sentences."、"Explain the big bang theory to a 6 year old."……</p>
+      <p>为什么？因为在它读过的互联网文本里，这种句式的下一句往往就是同构的另一个句子——那是一份"给孩子解释科学"的题目清单。模型学到的是"这个位置该出现同类句子"，而不是"有人在请求我做事"。这叫<b>分布匹配</b>，不是<b>意图理解</b>。</p>
+      <p class="plain"><b>说白了</b>你在跟它说话，它以为你在给它出填空题。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这就是<b>目标错位</b>（objective mismatch）的标准案例。预训练的目标函数是"最大化下一个 token 的似然"，这个目标和"有用、诚实、无害地满足用户"之间没有必然联系。学术上把这种差距叫 <span class="term" data-def="对齐：让模型的行为符合人类意图与价值">alignment</span> 问题。三大对齐目标通常写作 3H：helpful（有用）、honest（诚实）、harmless（无害）。下一页的示范数据就是照这三条写的标注说明。<br/>另外补一句：<b>prompt engineering</b>（提示工程）本质上就是在模型没对齐的情况下，靠改输入去"骗"出正确行为。比如把上面那句改成"请回答下面这个问题，只输出解释正文："——这能缓解，但不能根治，因为你得为每个任务手工设计措辞，而且模型随时可能不买账。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>常考句型："为什么预训练好的 GPT-3 不能直接用？"答案要落到"训练目标与用户意图不一致"，并举出"继续生成同类句子而不是回答问题"这个具体现象。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-4">
+    <div class="slide-hd"><span class="sno">P4</span><span class="stitle">人类写的示范</span><span class="smeta">原 PPT 第 4 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>解法一——既然模型不知道该干什么，那就找人手把手示范给它看。这是 OpenAI InstructGPT 论文（2022）的第一步。</p>
+      <p>流程很朴素：给标注员一份<b>标注说明</b>（labeling instructions），里面写着"要 helpful、truthful、harmless"，然后让他们对着一堆 prompt 亲手写出理想的回答。比如同样是"给六岁小孩解释登月"，人写出来是这样的：一艘巨大的火箭从地球升空，载着宇航员去月球；他们登上月球，在月球表面走来走去，采集石头；然后安全返回地球，把月球的石头带回来给大家看。</p>
+      <p>注意这段文字的特点：没有术语、句子短、有画面感、结尾落在"带回来给大家看"这种小孩能共情的点上。这不是模型能自己"推"出来的风格，这是人类审美的产物。</p>
+      <p class="plain"><b>说白了</b>模型不会做，就先找个人做一遍给它抄。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这批数据叫 <b>demonstration data</b>（示范数据），规模其实很小——InstructGPT 第一版只用了约 1.3 万条 prompt 的人工示范，相比预训练用的几千亿 token 是九牛一毛。这说明一个很重要的事实：<b>行为的改变比能力的获得便宜得多</b>。你不需要重新喂一个互联网，只需要几千个"应该这样回答"的例子，就能把模型的输出风格掰过来。<br/>但代价是：这些例子只能覆盖标注员想得到的场景。真实用户会问出各种刁钻问题，示范数据的覆盖面永远不够——这正是后面要引入"偏好"和"强化学习"的动机。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-5">
+    <div class="slide-hd"><span class="sno">P5</span><span class="stitle">后训练：监督微调（SFT）</span><span class="smeta">原 PPT 第 5 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把"预训练"和"后训练"并排对比，告诉你两阶段的差别不在方法，而在数据、时间和目的。</p>
+      <p>左边是预训练：从一个随机初始化的 Transformer 开始，在巨量互联网文档上训练，要花几个月，学到的是通用语言规律（语法、语义、世界知识），产出物叫 <b>base model</b>（基座模型）。右边是后训练里的监督微调：在人工写的对话数据上继续训练，几个小时到几天就完了，学到的是"按指令办事、答得合乎语境"，产出物叫 <b>LLM assistant</b>（助手模型）。</p>
+      <p>注意左右两边都是监督学习，都用交叉熵，技术上是同一件事。区别在于右边的数据是<b>精选的、对话格式的、有明确角色分工的</b>。左边学"语言长什么样"，右边学"对话该怎么进行"。</p>
+      <p class="plain"><b>说白了</b>预训练是上完小学到大学，后训练是入职培训。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么叫 <b>SFT</b>（Supervised Fine-Tuning）而不干脆叫 fine-tuning？因为后训练阶段可能有好几种调法，SFT 特指"用（输入，目标输出）配对做监督学习"这一种，用来和后面的 RL 阶段区分。术语上还有个坑：SFT 有时也叫 <b>instruction tuning</b>（指令微调）或 <b>behavior cloning</b>（行为克隆）——后者是强化学习里的叫法，指"把专家的动作当标签来学策略"，本质和 SFT 完全一样。<br/>工程上 SFT 有个常见做法叫 <b>loss masking</b>：只在"助手回答"那些 token 上算损失，用户提问部分不计入。否则模型会连着学"怎么提问"，反而变啰嗦。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>不要把 SFT 说成"重新训练模型"。它的学习率很小、轮数很少，本质是在一个已经很好的参数点上做轻微挪动。挪太狠，下一页的灾难性遗忘就来了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-6">
+    <div class="slide-hd"><span class="sno">P6</span><span class="stitle">灾难性遗忘（一）</span><span class="smeta">原 PPT 第 6 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>微调能把某个任务的效果拉得很高，但代价是别的地方会塌——这就是灾难性遗忘。</p>
+      <p>例子：你拿一堆情感分类数据去微调模型，输入"Classify this review: I loved this movie!"，微调后的模型干脆利落地答 "Positive"。这张图上"After fine-tuning"那一侧的答案是对的、格式也对。</p>
+      <p>但页面上还有一行被裁得七零八落的小字："…eived a very nice book review"。这是微调<b>之前</b>模型对另一句话的补全——它当时能顺着往下把一句话写完。微调之后，这种"自然续写"的能力没了。</p>
+      <p class="plain"><b>说白了</b>你把它训练成只会做选择题，它就忘了怎么写作文。</p>
+      <div class="anno"><b>PPT 没写出来的</b><b>灾难性遗忘</b>（catastrophic forgetting）的机制解释：神经网络的参数是共享的，微调时梯度只关心当前任务的损失，会把参数往"这个任务最优"的方向推，而这个方向很可能破坏了预训练时学到的其他表征。学界有个形象的比喻叫"把原来那张地图揉皱了重新画一张小的"。<br/>缓解手段有几种，考试可以顺带记：① 混入预训练数据一起训（replay）；② 只调一小部分参数（LoRA、adapter）；③ 加正则约束参数别跑太远（EWC）；④ 早停、小学习率。而这张 PPT 想引出的第五条、也是实际最常用的办法，是下一页要说的：<b>别只训一个任务，一次训很多任务</b>。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-7">
+    <div class="slide-hd"><span class="sno">P7</span><span class="stitle">灾难性遗忘（二）</span><span class="smeta">原 PPT 第 7 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>换个任务再看一次同样的崩塌，这次崩得更离谱——模型把任何输入都当成情感分类。</p>
+      <p>输入是："Charlie the cat roamed the garden at night."（猫查理夜里在花园里游荡。）然后问"What is the name of the cat?"。微调<b>前</b>，模型答 "Charlie"，说明它有阅读理解能力。微调<b>后</b>，它答的是——"The garden was positive."</p>
+      <p>这个答案荒唐得好笑，但信息量很大：它既没答出名字，还硬给"花园"安了个情感极性。因为在它被微调后的世界里，<b>一切输入都是影评</b>，一切输出都是 Positive / Negative。任务的先验把输入的语义彻底盖住了。</p>
+      <p class="plain"><b>说白了</b>你让它练了一个月的判断题，它看什么都想打勾打叉。</p>
+      <div class="anno"><b>PPT 没写出来的</b>两页合起来才是完整的论证：P6 说"专项能力上去了"，P7 说"通用能力下来了"，结论是<b>单任务微调不是通往通用助手的路</b>。这也解释了一个实践中的现象：早期很多公司拿开源 base model 微调一个客服模型，效果很好，但那个模型除了客服什么都不会，连"你好"都答得别扭。<br/>顺带说：这个例子还暴露了另一个问题——模型对<b>输入格式</b>极其敏感。它记住的可能不是"做情感分类"，而是"看到这种 prompt 模板就输出一个情感词"。这种"记模板不记任务"的现象在少样本微调里非常普遍，也是后面为什么要用成百上千种不同措辞的指令模板（P12）的原因。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>微调提升专项、损害通用。所以正确的做法不是"一个任务训一个模型"，而是"很多任务一起训一个模型"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-8">
+    <div class="slide-hd"><span class="sno">P8</span><span class="stitle">把微调规模化</span><span class="smeta">原 PPT 第 8 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>提出两步走的配方——先做语言建模预训练，再在"你的任务"上微调；并且给出三个关键操作要点。</p>
+      <p>Step 1 是预训练，用最朴素的语言建模目标：给一段文本，预测下一个词。"… the movie was …" 后面接 "good"，就这么简单。页面上那句 "a transformer is a deep learning model" → "transformer is a deep learning model &lt;END&gt;" 是在演示这个目标函数：把整句话当成监督信号，每个位置都在预测下一个 token。</p>
+      <p>Step 2 是在你的任务上微调。要点有三条：<b>标签不用很多</b>，甚至可以不做分类、直接继续做语言建模；<b>把不同的任务都写成指令</b>（phrase different tasks as instructions）；并且要覆盖<b>很多任务</b>（many tasks）。第三条是重点，它直接把下一页的多任务指令微调引出来了。</p>
+      <p class="plain"><b>说白了</b>别为每个任务训一个模型，把所有任务都翻译成"一句话指令 + 输入 → 输出"，混在一起训。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"把任务写成指令"这一步为什么重要？因为它把<b>任务本身变成了输入的一部分</b>。以前你要做情感分类，得训练一个专门的分类头；现在你只要在输入里写"判断这句话是正面还是负面"，模型就知道该切哪个"技能"。这样一来，一个模型能装下成百上千个任务，而且遇到没见过的新任务，它还能靠"读指令"零样本应付——这就是零样本泛化的来源。<br/>这一步还有个隐藏好处：<b>不用改模型结构</b>。分类头意味着每个任务多一套参数，而指令化之后，任务信息全在文本里，模型结构完全统一。这是 LLM 能"一个模型打天下"的工程基础。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-9">
+    <div class="slide-hd"><span class="sno">P9</span><span class="stitle">多任务指令微调</span><span class="smeta">原 PPT 第 9 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P8 的思路做成流水线：拿一批不同的 NLP 任务，给每个任务写自然语言指令，收集（指令 + 输入，输出）三元组，混在一起微调。</p>
+      <p>页面上的四个例子涵盖了很不一样的任务类型："Summarize the following text:"（摘要）、"Rate this review:"（打分）、"Translate into Python code:"（代码生成）、"Identify the places:"（信息抽取）。它们的共同点是：都能写成"一句人话 + 一段输入 → 一段输出"。</p>
+      <p>然后把这些混成一个数据集，"Fine-tune the model on many tasks"。这一步的产出就是一个能读指令的 LLM。注意页面右下角那句 "LLM" 是产出物，不是输入。</p>
+      <p class="plain"><b>说白了</b>把几十个数据集改写成同一种格式，然后搅在一起喂给模型，让它学会"看指令办事"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个思路的代表作就是下一页要讲的 FLAN（Google，2021，论文 <i>Finetuned Language Models Are Zero-Shot Learners</i>，arXiv 2109.01652）。它的核心发现非常反直觉：<b>用一堆任务微调，能让模型在完全没训过的任务上也变好</b>。这叫"零样本泛化提升"。<br/>为什么？一个解释是：多任务指令微调教会了模型"读指令"这个元技能（meta-skill）。它学到的不只是任务 A、任务 B，而是"当用户用自然语言描述一件事时，我该照着做"。这个元技能可以迁移到任务 Z 上。<br/>工程细节：混任务时要控制配比，不然模型会被数据量大的任务带偏；另外要留一部分任务完全不参与训练，专门用来测零样本能力，这就是 P10 那个"held-out tasks"的意思。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>单任务微调像专科培训，多任务指令微调像通识教育。后者单科成绩可能稍低，但遇到新科目时能自己看懂题目。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-10">
+    <div class="slide-hd"><span class="sno">P10</span><span class="stitle">常见的指令微调数据集</span><span class="smeta">原 PPT 第 10 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>列了当时主流的几个指令微调数据集和它们的规模，让你知道"多任务"到底多到什么程度。</p>
+      <p>左边三块是训练用的大集合。FLAN 收了 55 个数据集、14 个类别、193 个任务，涵盖常识推理、问题生成、闭卷问答、对抗问答、抽取式问答、主题分类等。T0-SF 是 9 个数据集、9 个任务，偏"解释生成、句子补全、算术推理"。Muffin 是 69 个数据集、27 类、80 个任务。Natural Instructions 最大，372 个数据集、108 类、1554 个任务。</p>
+      <p>右边几块是<b>评测</b>用的、held-out（留出、不参与训练）的基准：MMLU（57 个学科，从社会学、哲学到抽象代数、大学医学、专业法律）、BBH（27 个任务，如导航、单词排序、布尔表达式、追踪被打乱的对象、Dyck 语言）、TyDiQA（8 种语言的信息寻求问答）、MGSM（10 种语言的小学应用题）。</p>
+      <p class="plain"><b>说白了</b>左边的清单是"教材"，右边的清单是"考卷"，而考卷上的题教材里一道都没有。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么必须严格分开？因为如果训练集里混了 MMLU 的题，模型考 MMLU 拿高分说明不了任何事——它只是背过答案。这个坑在 LLM 圈子里叫<b>数据污染</b>（data contamination / benchmark leakage），是个非常严重的学术问题，很多论文被质疑就是因为这个。<br/>顺带解释几个缩写：MMLU 是 <i>Massive Multitask Language Understanding</i>，考的是"知识广度"；BBH 是 <i>Big-Bench Hard</i>，是从 BIG-Bench 里挑出来那些"模型明显不如人"的难题，考的是"推理深度"。这两个基准后来成了推理模型的标配考卷，P53 会再提到。<br/>注意 FLAN 的 193 个任务里既有分类也有生成，这种"任务类型多样性"是刻意的，目的是逼模型学"读指令"而不是学"某个输出分布"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-11">
+    <div class="slide-hd"><span class="sno">P11</span><span class="stitle">SAMSum：一个对话数据集</span><span class="smeta">原 PPT 第 11 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>展示一个具体数据集长什么样，用对话摘要（SAMSum）当样本，让"指令微调数据"从抽象变成看得见的东西。</p>
+      <p>SAMSum 是三星（Samsung）发布的一个对话摘要数据集，数据来自 Messenger 风格的日常聊天记录，每条样本有：一段多轮对话原文，和一条人工写的短摘要。<span class="term" data-def="对话摘要：把一段多轮聊天压缩成几句话">Dialogue summarization</span> 这个任务的特点是：对话很口语、很跳、有省略、有指代，摘要必须把这些碎片缝成一段通顺的话。</p>
+      <p>为什么拿它当例子？因为它特别能说明"任务可以被完全塞进文本里"：输入是一段对话，指令是"给我摘要"，输出是一段摘要。不需要任何特殊结构。</p>
+      <p class="plain"><b>说白了</b>这个数据集就是一堆"聊天记录 + 一句话总结"的配对，用来教模型做会议纪要。</p>
+      <div class="anno"><b>PPT 没写出来的</b>SAMSum 在 FLAN 里是个典型样本，因为摘要任务天然适合检验"指令是否真的被理解"：同一个对话，你要求"两句话以内"和"详细总结"，输出长度和详略应该明显不同。如果模型对这两种指令给出几乎一样的答案，说明它没读指令，只是在做"对话→摘要"的固定映射。<br/>这类数据集也揭示了一个实践中的问题：<b>摘要数据集里的"标准答案"往往不唯一</b>。同一段对话，十个人写十个摘要，都好。所以用交叉熵硬训会让模型学得过于保守（尽量覆盖原文高频词），这也是后来人们用偏好学习来改摘要风格的原因。<br/>课堂提醒：HuggingFace 上可以直接在线看这个数据集的每条样本，比看论文直观得多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-12">
+    <div class="slide-hd"><span class="sno">P12</span><span class="stitle">指令模板示例</span><span class="smeta">原 PPT 第 12 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 FLAN 源码里 SAMSum 那一条的模板原样贴出来——同一个任务，七种不同的说法。</p>
+      <p>你看这七句："…Briefly summarize that dialogue."、"Here is a dialogue: … Write a short summary!"、"Dialogue: … What is a summary of this dialogue?"、"… What was that dialogue about, in two sentences or less?"、"… What were they talking about?"、"… What were the main points in that conversation?"、"… What was going on in that conversation?"。</p>
+      <p>内容完全一样，任务完全一样，只有措辞、语气、句式在变：有的是祈使句（写一个摘要！），有的是疑问句（他们在聊什么？）；有的明确说"两句话以内"，有的只说"简短"。这不是偷懒复制粘贴，这是刻意做的<b>指令增广</b>（instruction paraphrasing）。</p>
+      <p class="plain"><b>说白了</b>同一个任务换七种问法，就是为了防止模型死记某一种固定问法。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么必须这么做？回忆 P7：模型最容易学的是"模板 → 输出"的捷径。如果 SAMSum 只用一种措辞，模型会把这个措辞当成任务的一部分记下来，换个说法就不会了。用多种措辞，模型被迫去抓"摘要"这个<b>语义概念</b>，而不是"Briefly summarize"这个字符串。<br/>这个技巧在实践里极其重要，甚至可以量化：FLAN 论文里做过消融，模板数量从 1 增到 10+，held-out 任务的零样本性能持续上升。所以现在做指令微调，标准做法是每个任务准备 5–10 个模板，再随机采样。<br/>顺带一个反直觉的点：模板里"语气"的差异也有用。"What were the main points?" 和 "What is a summary?" 听起来是同一个意思，但前者更像人在聊天，后者更像考试题。混着用能让模型对"正式/随意"两种语域都适应。<br/>另外注意那些模板里都带 <code>{dialogue}</code> 和 <code>{summary}</code> 占位符——这是把数据集字段拼进模板的机制，也是所有指令微调流水线的通用做法。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-13">
+    <div class="slide-hd"><span class="sno">P13</span><span class="stitle">开源对话数据集</span><span class="smeta">原 PPT 第 13 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>人工写示范太贵，于是大家开始用开源对话数据集，甚至让 LLM 来帮忙标注。</p>
+      <p>第一个例子是 <b>OASST1</b>（OpenAssistant Conversations Dataset），一个由社区众包的多语言、多轮对话数据集，特点是带有消息树结构（同一句话可以有多个回复分支）和人工质量排序。页面下方贴的是 <b>UltraChat</b> 的一条 JSON 样本：id、data 数组里一串交替的 user / assistant 消息，从"交叉训练对跑步的人有什么好处"聊到"我不喜欢举重能不能换别的"，是一个完整的多轮对话。</p>
+      <p>最关键的其实是中间那行小字：今天大量的标注是<b>LLM 辅助的</b>——人类更多是在"改"而不是在"写"，有些数据甚至是完全合成的（entirely synthetic）。</p>
+      <p class="plain"><b>说白了</b>以前是人写答案给模型抄，现在是模型先写一版、人来改，甚至模型自己写自己。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这是整个 LLM 数据工业的转折点。人工从零写一条高质量对话要十几分钟，改一条只要一两分钟，产能差一个数量级。<b>人机协作标注</b>（human-in-the-loop editing）成了主流：先让一个强模型生成候选答案，标注员按标准修，修完的数据再拿去训新模型。<br/>这带来一个新问题，业内叫"模型自噬"或"近亲繁殖"：如果训练数据绝大部分由模型生成，模型会继承上一代的偏差和错误，多样性下降，风格越来越趋同。所以纯合成数据的配方里通常要混入真实人类数据、加大温度采样、做去重和多样性过滤。<br/>另外注意 UltraChat 这种数据的格式：它是<b>多轮</b>的，不是一问一答。多轮数据对训练"上下文跟踪"能力很重要，因为模型必须记住前面说过的话——这正好是 P16–P17 要讲的对话格式问题。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-14">
+    <div class="slide-hd"><span class="sno">P14</span><span class="stitle">Self-instruct 指令生成</span><span class="smeta">原 PPT 第 14 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Self-instruct 方法——让模型自己批量生成"指令 + 输入 + 输出"的训练数据，代表作是斯坦福的 Alpaca（2023），成本不到 500 美元。</p>
+      <p>流程是一个自我循环：先给几条<b>种子任务</b>（seed task）当示例，比如"Instruction: Brainstorm a list of possible New Year's resolutions. Output: · Lose weight · Exercise more · Eat healthier"。然后让模型照着这个格式，生成新的任务，比如"Instruction: Brainstorm creative ideas for designing a conference room. Output: …incorporating flexible components, such as moveable walls and furniture…"。</p>
+      <p>生成的样本经过过滤（去掉重复的、太短的、格式不对的），再塞回种子池，再生成下一批。滚几轮就有几万条。然后拿这些数据做 SFT，就得到一个"会听指令"的模型。</p>
+      <p class="plain"><b>说白了</b>拿几条样例当引子，让模型自己出题自己答，滚雪球滚出一个训练集。</p>
+      <div class="anno"><b>PPT 没写出来的</b>那个"不到 500 美元"是整个工作的爆点，值得展开：Alpaca 用 GPT-3.5（text-davinci-003）生成了 5.2 万条指令数据，API 账单约 500 美元，在一台 8 卡 A100 上微调 LLaMA-7B 花了几个小时。结果是一个 7B 的小模型，在主观评测上表现得"像"text-davinci-003。<br/>它证明的事：<b>指令微调的数据是瓶颈，不是算力</b>。一旦数据可以用模型自己造，门槛就塌了。这就是 2023 年开源模型井喷的直接原因。<br/>但也要看到局限：self-instruct 生成的任务有个明显的"AI 味"——偏爱清单式、创意式、解释式任务，缺少真正需要多步推理或专业知识的任务。更严重的是它会<b>继承教师模型的错误和偏见</b>，而且容易"自我强化"（模型生成自己擅长的题，训完更擅长这类题）。<br/>所以后来的做法一般是：self-instruct 造量，人工精选保质量，再混入真实用户日志校准分布。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>Self-instruct 的原始论文（Wang et al., 2022）只用了 175 条种子指令，就生成了 5.2 万条数据，且新任务中约一半与种子任务不重叠。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-15">
+    <div class="slide-hd"><span class="sno">P15</span><span class="stitle">生成数据用的提示词</span><span class="smeta">原 PPT 第 15 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 self-instruct 里那个"让模型批量出题"的 prompt 原文贴出来了，九条要求，是一份很值得学的提示工程样本。</p>
+      <p>九条要求分别是：① 每个指令的动词尽量不重复，保证多样性；② 语言形式要多样，祈使句和疑问句混着来；③ 任务类型要多样——开放生成、分类、编辑等等；④ 必须是一个 GPT 模型能完成的指令，比如别要求它生成图像音频，也别要求它设闹钟；⑤ 用英文；⑥ 一到两句话；⑦ 要给指令配一个具体输入，输入里得有真实内容、不能是占位符，长度不超过 100 词；⑧ 不是所有指令都需要输入，比如"世界最高峰是什么"就不需要，这种就填 <code>&lt;noinput&gt;</code>；⑨ 输出要是恰当的回应，且短于 100 词。</p>
+      <p class="plain"><b>说白了</b>这九条就是一份"出题规范"，目的只有一个：别让模型只出同一种题。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这份 prompt 值得逐条琢磨，因为它是<b>提示工程</b>的教科书级范例。它用了几个典型技巧：<br/>① <b>显式约束数量</b>："20 diverse task instructions"，不给数字模型就给你五个。<br/>② <b>用否定句封堵漏洞</b>：第 4 条明确说"别要求生成图像音频、别要求设闹钟"，因为模型不知道自己的边界，会出一些不可能完成的题。<br/>③ <b>给格式占位符</b>：<code>&lt;noinput&gt;</code> 这种标记让输出变成可解析的结构，方便下游程序处理。<br/>④ <b>反向定义</b>：第 7 条说"输入要有实质内容、不要简单占位符"，比正面说"要有真实数据"更有效。<br/>⑤ <b>控制分布</b>：第 1、2、3 条分别管动词、句式、任务类型三个维度，等于手工指定了多样性应该体现在哪里。<br/>补一句：第 4 条那句"模型不能执行动作"，正是后面 P46–P57 讲 agent 时会突破的边界——一旦模型能调工具，"设个闹钟"就不再是不可能完成的任务了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-16">
+    <div class="slide-hd"><span class="sno">P16</span><span class="stitle">对话协议 / 格式（ChatML）</span><span class="smeta">原 PPT 第 16 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>多轮对话在模型眼里其实是一维的 token 序列，用特殊 token 把角色和消息切出来——这就是 ChatML。</p>
+      <p>格式长这样：<code>&lt;|im_start|&gt;user&lt;|im_sep|&gt;…&lt;|im_end|&gt;</code>、<code>&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;…&lt;|im_end|&gt;</code>。三个特殊 token：<code>im_start</code> 标记一条消息开始，<code>im_sep</code> 分隔角色和正文，<code>im_end</code> 标记结束。每条消息 = 一个角色（user / assistant / system）+ 一段文本。</p>
+      <p>为什么需要这个？因为模型没有"消息"这个概念，它只吃一维的文本流。你得用某种约定把"谁在说话、说到哪结束"编码进去。ChatML 是 OpenAI 采用的一种约定，也是很多开源模型（Qwen 等）沿用至今的格式。</p>
+      <p class="plain"><b>说白了</b>聊天记录在模型眼里就是一串加了分隔符的纯文本，那些尖括号标记相当于标点，告诉它谁在说话、说完了没。</p>
+      <div class="anno"><b>PPT 没写出来的</b>几个关键细节：<br/>① <b>特殊 token 必须是"单个 token"</b>。如果 <code>&lt;|im_start|&gt;</code> 被切成 <code>&lt;</code>、<code>|</code>、<code>im</code>、<code>_</code>、<code>start</code> 好几个 token，模型就得自己学怎么拼，又慢又不稳。所以训练分词器时要专门把这些串加进词表，并设为不可拆分。<br/>② <b>格式必须和训练时一致</b>。这是实践中最常踩的坑：训练用 ChatML，推理时手搓了一个 "<b>User:</b> … <b>Assistant:</b>" 的格式，模型效果会断崖式下降。因为它在这个格式下没训过，不知道该进入"助手模式"。<br/>③ <b>system 角色</b>是后来加的，用来放"你是一个严谨的助教"这类全局指令，优先级高于单条 user 消息。<br/>④ 不同家的格式不一样：Llama 用 <code>[INST]…[/INST]</code>，ChatGPT 内部还带 <code>&lt;|endoftext|&gt;</code>。混用会出问题。<br/>页面上的 tiktokenizer 链接就是让你亲手看一眼：同一句话在不同分词器下会被切成什么样。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别以为 <code>im_sep</code> 是必须的。很多格式（如 Llama 2）只用开始和结束标记，不单独分隔角色。关键是"训练与推理一致"，不是"必须用 ChatML"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-17">
+    <div class="slide-hd"><span class="sno">P17</span><span class="stitle">推理时模型真正看到的输入</span><span class="smeta">原 PPT 第 17 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P16 的抽象格式落到一次真实的推理上，让你看到多轮对话在送进模型前被拼成了什么样。</p>
+      <p>完整输入是："<code>&lt;|im_start|&gt;user&lt;|im_sep|&gt;What is 2+2?&lt;|im_end|&gt;</code> <code>&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;2+2 = 4&lt;|im_end|&gt;</code> <code>&lt;|im_start|&gt;user&lt;|im_sep|&gt;What if it was * instead of +?&lt;|im_end|&gt;</code> <code>&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;</code>"。</p>
+      <p>看清楚三件事。第一，历史轮次<b>全部重发</b>，不是模型记住了什么，是每一轮都把完整对话重新拼一遍喂进去。第二，最后那个 <code>&lt;|im_start|&gt;assistant&lt;|im_sep|&gt;</code> 是<b>悬空的</b>——它在提示模型"现在轮到你了"，模型的任务就是接着往下生成，直到输出 <code>&lt;|im_end|&gt;</code> 为止。第三，第一轮那个 "2+2 = 4" 是模型自己之前生成的，现在变成了输入的一部分，这叫<b>自回归</b>加<b>上下文累积</b>。</p>
+      <p class="plain"><b>说白了</b>所谓"记住上文"，其实是一遍遍把整段聊天记录重新读一遍。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页解释了为什么上下文长度（context window）是硬约束：轮次越多，拼出来的序列越长，到上限就装不下了，必须截断或总结。也是为什么长对话会"忘事"——不是记忆衰退，是早期内容被挤出了窗口。<br/>还解释了"为什么模型不知道你上一句在说啥"这种 bug：如果前端没把历史传全（比如为了省钱只传最近三轮），模型就真的看不见。<br/>工程上有个优化叫 <b>KV cache</b>：既然每一轮的前缀都一样，那就把前面算过的键值缓存下来，只算新增部分。没有它，多轮对话的成本会随轮数平方增长。<br/>再补一个概念：最后那个悬空标记的位置，正是所谓的"assistant 前缀"。有些模型会在这里做<b>强制前缀</b>（forced prefix），预先塞几个 token（比如 "&lt;think&gt;"）来引导它先思考再回答——这正是 P54 里 R1 模板的做法。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-18">
+    <div class="slide-hd"><span class="sno">P18</span><span class="stitle">LLM 训练流水线</span><span class="smeta">原 PPT 第 18 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前 17 页的内容收成一张三段式流水线图：随机初始化 → 预训练得到 base model → SFT 得到 LLM assistant。</p>
+      <p>图上有三个框两个箭头。第一个框是"随机初始化的 Transformer"，箭头下去是预训练（在巨量互联网文档上训，学通用语言规律，监督学习，通常是一次性的大规模训练），产出"基座模型"。第二个箭头是 SFT（在人工写的对话数据上训，学会按指令作答，监督学习，往往是一次性投入），产出"LLM 助手"。</p>
+      <p>图下方还有一句关键的旁注："Responses from the SFT model might still fall short of perfection."——SFT 出来的模型回答可能还是不够完美。这句话是整个第二阶段的引子：既然不完美，就得再训一轮。</p>
+      <p class="plain"><b>说白了</b>前两步只是"能聊"，还没到"聊得好"，所以流水线还得往下接一段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意这张图在整讲里出现了三次（P5、P18、P21），每次多一个框。这是课件刻意的结构：它在用同一张图告诉你"每一步加了什么、为什么加"。P18 是两段，P21 会变成三段。<br/>"不够完美"具体指什么？可以从三个角度说：<b>覆盖不够</b>（标注员没想到的场景它还是不会）、<b>风格不对</b>（答对了但太啰嗦、太生硬、爱加免责声明）、<b>价值判断缺失</b>（回答在技术上正确但在具体语境下不合适，比如该简答的答成长篇）。这三种都不是"知识不够"，而是"倾向不对"。<br/>而 SFT 学不到"倾向"，因为 SFT 只会模仿：它把示范答案当唯一正解。但很多问题没有唯一正解，只有一个"更好"的分布。要学这个，得换一种监督信号——这就需要 P19 开始的偏好数据。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-19">
+    <div class="slide-hd"><span class="sno">P19</span><span class="stitle">人类偏好本身就是复杂的</span><span class="smeta">原 PPT 第 19 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>SFT 的天花板在哪——人的偏好有细微差别、有权衡、有边界情况，一个有限的训练集装不下。</p>
+      <p>例子很好：同一个 prompt"用几句话给六岁小孩解释登月"，两个回答都合理，但取向不同。Completion 1 写着 1969 年、阿波罗 11 号、阿姆斯特朗、奥尔德林、柯林斯、登月舱、指令舱、带回岩石——<b>事实准确、全面、有教育意义</b>。Completion 2 是"人们去了月球，拍了照片，把照片传回地球，这样我们都能看到"——<b>简单、好懂、有画面感</b>。</p>
+      <p>哪个好？没有标准答案。取决于这个六岁小孩是想听故事还是想学知识，取决于家长在乎准确还是在乎易懂。你没法把它标成一个 0/1 的标签，只能标成"在这个语境下，我更喜欢哪个"。</p>
+      <p class="plain"><b>说白了</b>好多问题不是"对或错"，是"我更喜欢这个"，而 SFT 只会学"唯一正确答案"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这句"finte training dataset"（有限训练集）背后的论证值得补完：<b>任何有限的数据集都只是偏好空间里的一小撮采样</b>。你想穷举"什么回答算好"，等于要枚举所有语境，这不可能。所以正确的做法不是"教模型标准答案"，而是"教模型一个能泛化的偏好函数"。<br/>这在数学上就是把"监督学习"换成"学习一个排序/打分函数"。你给的不是标签，是<b>比较</b>：A 比 B 好。比较信号的信息量其实更大——它不需要你定义"绝对好"，只需要你在具体两个之间做选择，人的判断反而更稳、更一致。<br/>这也是为什么后面 RLHF 的核心是"成对比较"而不是"打分"。心理学上有个对应结论：人对相对判断的可靠性远高于绝对判断（你很难说这杯咖啡几分，但很容易说这杯比那杯好）。<br/>补一句考试向的话：SFT 的三个局限——只能模仿不能超越、只能学唯一正解、无法表达权衡——这三条正好对应 RLHF 的三个动机。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-20">
+    <div class="slide-hd"><span class="sno">P20</span><span class="stitle">收集偏好数据</span><span class="smeta">原 PPT 第 20 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>既然"哪个更好"说不清标准，那就让数据来说：收集人类的偏好，直接在这个信号上训练。这页还只有个想法（Idea），下一页才开始落地。</p>
+      <p>页面又摆出 P19 那两个回答，但这次它们有了新用途：不是要你判断哪个"对"，而是要你<b>选一个</b>。标注员看到这两个答案，勾一个"我更喜欢 1"或"我更喜欢 2"，这就产生了一条偏好数据。</p>
+      <p>为什么这个信号有用？因为它绕过了"定义什么是好答案"这个哲学难题。你不需要写出一本《优秀回答指南》，只需要在具体两个候选之间做判断。判断比定义容易得多，也稳定得多。</p>
+      <p class="plain"><b>说白了</b>别问人"什么算好"，问人"这两个你要哪个"——后者的回答可靠多了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>偏好数据的形式化：每条样本是 <b>(x, y_w, y_l)</b>，x 是 prompt，y_w 是被人选中的（winner），y_l 是被淘汰的（loser）。注意这里有个隐含前提——两个候选必须<b>都可读</b>，否则比较没意义。所以采集时通常从同一个 SFT 模型的多次采样里挑（temperature 调高一点，保证多样性），而不是拿一个好答案配一个烂答案：那种对比太容易，训出来的模型分辨力差。<br/>这就引出一个重要的实践原则：<b>难负例</b>（hard negative）。让模型比较两个都还不错的答案，它才能学到细微的风格差异；总拿垃圾当反例，它只能学到"别输出乱码"。<br/>还有一个反直觉点：标注员之间的一致性（inter-annotator agreement）通常只有 60%–70%。听起来很低，但这不是数据质量问题，而是"偏好本来就有主观性"的真实反映。所以奖励模型训练时不能期望 100% 拟合，得留正则。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>这就像带徒弟：你不用给他讲一套完整的审美理论，只要在他每次写完之后说"这篇比上一篇好，因为更简洁"，他慢慢就摸到你的口味了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-21">
+    <div class="slide-hd"><span class="sno">P21</span><span class="stitle">后训练：强化学习微调（第三段）</span><span class="smeta">原 PPT 第 21 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>流水线第三次登场，这次变成三段：预训练 → SFT → 强化学习微调（RL fine-tuning），产出"人类对齐的助手"。</p>
+      <p>第三个框的描述是：用奖励信号（比如来自人类反馈的）做优化，让输出对齐细微的人类偏好、风格和伦理考量；学习范式是<b>强化学习</b>，而且可以随着持续反馈<b>反复迭代</b>改进。</p>
+      <p>这里有个对比特别值得记：预训练和 SFT 都写着"监督学习"，而且都标注了"通常是一次性投入"；RL 这段写的是"可以迭代精炼"。这是三种范式的根本差异——监督学习是"照着标准答案抄一遍就完事"，强化学习是"不停地试、根据反馈改"，它天生是个循环。</p>
+      <p class="plain"><b>说白了</b>前两步是"背书 + 模仿"，第三步是"考试 + 按分数改进"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么第三段一定要用 RL，而不能继续用 SFT？三个理由，考试可以直接用：<br/>① <b>监督信号的形式不同</b>。SFT 需要"标准答案"，但偏好数据只有"哪个更好"，没有唯一正解可抄。<br/>② <b>目标不同</b>。SFT 最大化"正确答案的似然"，RL 最大化"期望奖励"。前者要求你复现某个特定字符串，后者只要求你产出得分高的东西——后者允许模型探索出人类没想到但更好的表达。<br/>③ <b>可以优化不可微的目标</b>。奖励模型是个黑箱打分器，"BLEU 分数""是否通过单元测试""人类点了个赞"这些都没法直接求梯度，但 RL 只需要一个标量反馈就能更新。<br/>补一句术语：这一步的通用名字是 <span class="term" data-def="基于人类反馈的强化学习">RLHF</span>。整个三段式（pretrain → SFT → RLHF）是 InstructGPT、ChatGPT 的标准配方，也是这一讲的主干。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"为什么 SFT 之后还要 RLHF？"标准答法：SFT 只能模仿单一示范、无法表达偏好权衡、无法优化不可微目标；RLHF 用比较信号学一个奖励函数，再用 RL 去最大化它。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-22">
+    <div class="slide-hd"><span class="sno">P22</span><span class="stitle">机器学习问题的三大类</span><span class="smeta">原 PPT 第 22 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>复习课：把监督学习、无监督学习、强化学习放在一张表里对比数据形式和目标，为后面理解 RLHF 打地基。</p>
+      <p>监督学习：有特征 x 和标签 y，目标是学一个映射 x → y。无监督学习：只有 x，目标是学数据的内在结构（比如哪些样本该分在一组）。强化学习：有状态 s、动作 a、奖励 r，目标是学一个策略 s → a，使<b>累积奖励</b>最大。</p>
+      <p>页面下方那个树状图很能说明 RL 的特殊性：在同一个状态，走 a1 可能拿 +2，走 a2 可能拿 +2 也可能拿 0；再往下走一层，a1 拿 +1，a2 可能 -5 也可能 0。这意味着 RL 的难点不在"这一步对不对"，而在"<b>这一步会不会把我带到一个长期更差的地方</b>"。</p>
+      <p class="plain"><b>说白了</b>监督学习是"这题答案是 B"，强化学习是"这盘棋你下了这一步，最后赢了还是输了"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个关键差异，补全了才好理解为什么 LLM 要用 RL：<br/>① <b>反馈的延迟与稀疏</b>。监督学习每个样本都有标签；RL 可能走了十步才拿到一个奖励。对应到 LLM：一句话生成完了才知道好不好，中间每个 token 都没有对错标签。<br/>② <b>数据分布由自己决定</b>。监督学习的数据是别人给的、固定的；RL 中你的策略决定了你会看到什么状态，这叫"探索"（exploration）。策略差 → 数据差 → 学得更差，这个循环是 RL 不稳定的根源。<br/>③ <b>没有"正确答案"，只有"更好的结果"</b>。同一个棋局可以有很多赢法。<br/>注意那个树状图其实在讲<b>信用分配</b>（credit assignment）：最终赢了，到底是哪一步的功劳？RLHF 里对应的问题就是——整段回答得了高分，是哪个词的功劳？这也解释了为什么 PPO 要用"优势函数"而不是直接用奖励。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-23">
+    <div class="slide-hd"><span class="sno">P23</span><span class="stitle">强化学习速览</span><span class="smeta">原 PPT 第 23 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给 RL 画了那张经典的三要素图：智能体（agent）在环境（environment）里采取动作，环境回一个奖励，循环往复。</p>
+      <p>目标写得很直接：<b>maximize reward received for actions</b>——最大化动作带来的奖励。左边智能体，右边环境，中间两条箭头：智能体发出动作 a<sub>t</sub>，环境返回奖励 r<sub>t</sub>（以及下一个状态 s<sub>t+1</sub>）。</p>
+      <p>页面还提了历史：RL 这个领域已经研究这类问题很多年了，2013 年前后因为"深度 RL 打游戏"（DeepMind 的 DQN 玩 Atari）又火了一轮。这个背景很重要——RLHF 不是为 LLM 新造的算法，它是把一套成熟的、在游戏和机器人上验证过的方法，硬套到语言模型上。</p>
+      <p class="plain"><b>说白了</b>智能体就是"做决定的那一方"，环境就是"给你打分的那一方"，RL 就是"多做多得、做错扣分，慢慢摸出规律"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这张图里的每个词都换成 LLM 的语言，就是 P25 要做的事，这里先埋个伏笔：<b>智能体</b>=语言模型；<b>环境</b>=人类（或奖励模型）；<b>动作</b>=生成下一个 token；<b>状态</b>=当前上下文；<b>奖励</b>=人对这个回答的满意程度。<br/>这个映射看起来很自然，但有一个巨大的别扭之处，值得提前点出来：在正常 RL 里，"动作"改变"环境状态"，比如机器人往前走在房间里移动了。而在 LLM 里，生成一个 token 只是让文本变长，真正的"环境"（用户满不满意）根本不会因为中间某个 token 而给反馈。这种"动作不改变环境、只有轨迹终点才有奖励"的结构，让 LLM 的 RL 更像<b>多臂老虎机</b>或<b>上下文赌博机</b>（contextual bandit），而不是完整的马尔可夫决策过程。理解这一点，才能理解后面 PPO 为什么要那样设计。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-24">
+    <div class="slide-hd"><span class="sno">P24</span><span class="stitle">强化学习的形式化：策略</span><span class="smeta">原 PPT 第 24 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>在 P23 的图上加一个核心符号——策略 π<sub>θ</sub>(a<sub>t</sub> | s<sub>t</sub>)，意思是"在状态 s 下选动作 a 的概率"。</p>
+      <p>这个符号是整段 RL 内容的中心。π 是策略（policy），θ 是它的参数，"|" 是条件概率。合起来读：给定当前状态，各个动作被选中的概率分布是什么。RL 里"学习"这个词的全部含义，就是<b>调整 θ 让这个分布往高分动作偏</b>。</p>
+      <p>为什么用概率而不是确定性的动作？因为要探索。如果策略永远是"选当前认为最好的那个"，就永远发现不了可能有更好的选择。所以策略天然是随机的，这是设计和训练的双重需要。</p>
+      <p class="plain"><b>说白了</b>π<sub>θ</sub> 就是"模型的决策习惯"，θ 是这习惯的参数，训练就是把这个习惯往好的方向掰。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里可以把 LLM 和 RL 的符号对应关系一次讲清，因为考试很爱考这个映射：<br/>• <b>策略 π<sub>θ</sub></b> ↔ 语言模型本身。给定上下文，输出整个词表上的下一个 token 分布。<br/>• <b>状态 s<sub>t</sub></b> ↔ 当前上下文（prompt + 已生成的 token）。<br/>• <b>动作 a<sub>t</sub></b> ↔ 下一个 token。<br/>• <b>奖励 r</b> ↔ 奖励模型对整个回答打的分数（注意：整段才有一个）。<br/>是不是觉得"动作空间"大得可怕？词表 10 万个 token，序列长度上千，可能的轨迹数是天文数字。这就是为什么 LLM 的 RL 只能做"在线采样 + 局部改进"，不能做穷举式的规划。<br/>再补一个概念：<b>on-policy vs off-policy</b>。PPO 是 on-policy 的，只能用当前策略刚采样出来的数据来更新，采完就得扔，所以特别贵。这也是后来 DPO 这类"直接用偏好数据做监督式优化"的方法流行起来的原因——它绕开了在线采样。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-25">
+    <div class="slide-hd"><span class="sno">P25</span><span class="stitle">用 RL 做 LLM 的偏好微调</span><span class="smeta">原 PPT 第 25 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P23 的 RL 图和 P24 的符号，逐个零件替换成 LLM 的对应物——这是整讲最关键的"翻译"一页。</p>
+      <p>图上的替换是：环境 → 人类（的偏好）；状态 s → 当前上下文（current context）；动作 a → 词表里的一个 token（token vocabulary）；策略 π<sub>θ</sub>(a<sub>t</sub>|s<sub>t</sub>) → 下一个 token 的概率；奖励 r → 人类偏好。</p>
+      <p>所以整个 RLHF 的过程可以一句话概括：模型在给定上下文的情况下，一个 token 一个 token 地"做动作"，生成完整回答后，由一个代表人类偏好的奖励告诉它这个回答有多好，然后据此调整参数，让以后更倾向于生成高分回答。</p>
+      <p class="plain"><b>说白了</b>把"写一句话"看成"走一步棋"，写得让人满意就是赢了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个"翻译"里藏着一个必须点破的技术难题：<b>信用分配</b>。奖励是给整段回答的（比如 +0.8），但回答有 200 个 token，到底是哪个 token 让它好的？PPO 的解决办法是把整段奖励"分配"给每个 token——最朴素的做法是整段共用一个奖励，改进版是减去一个基线（baseline）得到<b>优势</b>（advantage）。<br/>为什么要有基线？举例：如果所有回答都能拿 0.8，那 0.8 不代表任何信息。真正有用的是"比平均水平好多少"。这就是优势函数 A = r − baseline 的直觉。<br/>还有个更细的点：语言模型的"动作"是离散的、巨大的（词表大小），而且是<b>自回归</b>的——前一个动作决定后一个动作的输入。这和 Atari 那种"动作只有 18 个、状态是像素"的设定完全不同，所以直接把 DQN 搬过来是不行的，必须用专门为"序列生成"设计的算法，也就是 PPO。<br/>另外注意：这里的人类偏好其实是<b>奖励模型预测的</b>，不是每次真找人打分（P26 解释为什么）。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-26">
+    <div class="slide-hd"><span class="sno">P26</span><span class="stitle">奖励建模</span><span class="smeta">原 PPT 第 26 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>核心问题——人类奖励怎么来？把人放在训练循环里太贵了，那就训一个单独的深度网络来<b>预测</b> r(s, a)。</p>
+      <p>页面上的例子很直观：prompt 都是"What is the capital of France?"，五个候选回答分别得到 +1.0（"Paris"）、+0.9（"A city called Paris"）、-0.1（"I don't know…"）、-1.0（"London"）、-10（"Why such stupid question?"）。奖励模型（ψ）看着 prompt 和回答，输出一个标量分数。</p>
+      <p>注意这五档分数背后的偏好逻辑：正确且简洁最高；正确但啰嗦略低；承认不知道轻微扣分；答错重罚；态度恶劣最重罚。这套打分不是"事实性"的，是"人类喜好"的——它同时考虑了正确性、简洁性、诚实性和礼貌。</p>
+      <p class="plain"><b>说白了</b>既然不能每次都问人，那就训一个"猜人会给几分"的模型，之后让它替人打分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么一定要单独训一个模型，而不是直接用某个指标（比如 BLEU、困惑度）？因为那些指标和人类偏好相关性很差。实验数据显示，BLEU 和人类判断的相关性只有 0.3 左右，而专门训的奖励模型能到 0.7 以上。<br/>奖励模型的结构通常是这样：拿一个（已经 SFT 过的）语言模型，把最后的语言模型头换成一个输出单个标量的头（回归头）。输入是"prompt + 回答"拼起来的一整条序列，输出一个数。为什么不用 BERT 那种编码器？因为要处理长文本和生成式回答，用同源的语言模型做骨干最省事、效果最好。<br/>这带来一个很重要的性质：<b>奖励模型继承了语言模型的知识</b>。它不只是学会"Paris 比 London 好"，而是理解了"什么是正确的首都"——这是它能泛化到没见过的问题上的原因。<br/>术语上，这个模型常写作 r<sub>ψ</sub>，ψ 是它的参数，和策略的 θ 区分开。P42 会看到，最终 RLHF 要同时维护三个模型，其中就有它。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把奖励模型说成"打分器"就完事。它的关键性质是：它把人类偏好<b>蒸馏</b>成一个可微、可批量、几乎免费调用的函数。没有它，RLHF 根本无法迭代几百万次。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-27">
+    <div class="slide-hd"><span class="sno">P27</span><span class="stitle">收集人类反馈：为什么用成对比较</span><span class="smeta">原 PPT 第 27 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>训练奖励模型需要人的判断，但直接让人打分（rate）不可靠，所以改成让人做<b>成对比较</b>（pairwise comparison）。</p>
+      <p>页面把两条路摆出来对比。左路：让标注员直接给 (s, a) 打分。问题是"人类判断是有噪声的、而且校准很差"（noisy and miscalibrated）——同一个人今天给 7 分明天给 5 分，不同人对 6 分的理解也不一样。右路：不问分数，只问"这两个哪个好"。页面下方那些 1/0 的矩阵，就是不同标注员对不同 pair 的选择结果。</p>
+      <p>为什么比较比打分可靠？因为人对"绝对刻度"没有共识，但对"相对优劣"高度一致。你说不清这篇作文值 82 分还是 85 分，但你能毫不犹豫地说这篇比那篇好。</p>
+      <p class="plain"><b>说白了</b>别让人报分数，让人二选一。分数各人标准不同，二选一大家都差不多。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页引用的是 OpenAI 的 <i>Learning to Summarize from Human Feedback</i>（arXiv 2009.01325），那篇论文系统比较了"打分"和"比较"两种标注方式，结论是比较的一致性和最终效果都更好。<br/>还有几个实操细节值得补：<br/>① <b>多人标注同一条</b>。每条 pair 让 3–9 个人分别判断，用多数票定胜负。这样既降噪，又能算出"这条数据有多可信"。<br/>② <b>允许平局</b>。有些 pair 真的差不多，强制二选一会引入噪声。InstructGPT 里约 20%–30% 的判断是平局。<br/>③ <b>标注员要筛选和培训</b>。InstructGPT 雇了约 40 个承包商，先做资格测试，再持续做一致性检查，淘汰掉乱标的。这件事听起来琐碎，但它是整个 RLHF 质量的地基——数据错了，后面全错。<br/>④ <b>成本</b>。一条比较大约几美分到几十美分。5 万条比较就要几万美元，这就是"人类反馈很贵"的具体数字。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-28">
+    <div class="slide-hd"><span class="sno">P28</span><span class="stitle">训练奖励模型：Bradley-Terry 模型</span><span class="smeta">原 PPT 第 28 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把"人更喜欢 A"这个离散的判断，翻译成一个可计算、可求导的概率公式——Bradley-Terry 模型。</p>
+      <p>公式是：P(y<sub>w</sub> &gt; y<sub>l</sub>) = 1 / (1 + e<sup>−(r<sub>w</sub> − r<sub>l</sub>)</sup>) = σ(r<sub>w</sub> − r<sub>l</sub>)。其中 y<sub>w</sub> 是赢的那个回答，y<sub>l</sub> 是输的那个，r 是奖励模型给的分数，σ 是 sigmoid 函数。</p>
+      <p>怎么读这个式子？它说的是：<b>两个回答的分数差，决定了我更可能选哪个</b>。分差为 0，概率就是 0.5（五五开）；分差越大，σ 越接近 1；分差为负，概率小于 0.5。那个 sigmoid 就是把任意实数分差"压"进 0 到 1 的区间，变成一个合法的概率。</p>
+      <p class="plain"><b>说白了</b>"我选 A"的概率 = 把"A 比 B 高多少分"塞进一个 S 形函数里，差距越大越自信。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么是 sigmoid 而不是别的？有三个层面：<br/>① <b>历史来源</b>：Bradley-Terry 是 1952 年 Bradley 和 Terry 提出的配对比较模型，原本用于"两个选手谁赢"的统计建模，也在心理测量学里用来做偏好量表。它是这个领域几十年的标准工具。<br/>② <b>数学性质</b>：它等价于假设每个选项有一个潜在的"实力值" r，且观测到的比较结果来自带 Gumbel 噪声的效用差（这和 logistic 回归、Elo 评分是同一族）。所以它有坚实的概率解释，不是拍脑袋凑的。<br/>③ <b>工程性质</b>：它只依赖分差，不依赖绝对分数。奖励模型输出 +5 还是 +500 都不影响概率，只影响差。这让训练更稳，也避免了"分数尺度漂移"的问题。<br/>注意一个常被忽略的细节：这个模型假设<b>偏好是传递的</b>（A 胜 B、B 胜 C ⇒ A 胜 C）。但人类偏好常有循环（A 胜 B、B 胜 C、C 胜 A），这时 Bradley-Terry 只能给出一个"最拟合"的近似。这是理论上已知的局限，实践中的影响不大，因为这种循环比例不高。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>P(y<sub>w</sub> ≻ y<sub>l</sub>) = σ(r(x, y<sub>w</sub>) − r(x, y<sub>l</sub>))，其中 σ(z) = 1/(1+e<sup>−z</sup>)。注意 r 里同时带 prompt x 和回答 y——同一个回答换个问题，分数会完全不同。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-29">
+    <div class="slide-hd"><span class="sno">P29</span><span class="stitle">训练奖励模型：损失函数</span><span class="smeta">原 PPT 第 29 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>从 P28 的概率公式推出训练目标：最大化"赢家赢"的概率，取对数、翻符号，得到损失函数。</p>
+      <p>第一步，训练目标是 max<sub>ψ</sub> ∏<sub>i</sub> P(y<sub>w</sub> &gt; y<sub>l</sub>)，也就是让所有样本上"猜对赢家"的联合概率最大（最大似然）。第二步，"连乘"不好优化，取对数变成连加（log 是单调的，不改变最优点）。第三步，优化器习惯做最小化，所以加个负号：J(ψ) = −Σ<sub>i</sub> log σ(r(x, y<sub>w</sub>) − r(x, y<sub>l</sub>))。</p>
+      <p>页面右下角那句话是点睛之笔："A special case of binary entropy loss"——这是二分类交叉熵的一个特例。</p>
+      <p class="plain"><b>说白了</b>损失函数就是"让赢家得分比输家高"这件事的数学写法，负号只是为了让优化器往小里调。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么说它是二分类交叉熵的特例？标准二分类交叉熵是 −[y·log p + (1−y)·log(1−p)]，这里标签固定 y=1（赢家永远在前），所以只剩第一项 −log p，其中 p = σ(分差)。对上了。<br/>实操上还有两个变体值得知道：<br/>① <b>加 margin</b>：J = −log σ(r<sub>w</sub> − r<sub>l</sub> − m)，要求分差至少超过 m 才不罚。这能防止模型学出"赢家只比输家高 0.001"这种没意义的解。<br/>② <b>加正则</b>：对 r 的绝对值加 L2 惩罚（InstructGPT 用的是对 r(x, y) 的平方项），防止分数无界增长。因为 Bradley-Terry 只看分差，如果不加约束，模型可以同时把两个分数推到无穷大。<br/>还要提醒一句训练细节：奖励模型的输入是"prompt + 回答"，但<b>只在回答部分</b>接一个池化后的隐状态去预测分数，prompt 部分不单独出分。这保证它学的是"这个回答好不好"，而不是"这个问题难不难"。<br/>最后：这个损失函数在整个 RLHF 里只训练<b>一次</b>（奖励模型训完就冻结），而策略模型要迭代很多轮。别搞混。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-30">
+    <div class="slide-hd"><span class="sno">P30</span><span class="stitle">使用奖励模型</span><span class="smeta">原 PPT 第 30 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>训好的奖励模型怎么用——把 prompt 和候选回答拼起来喂进去，拿它输出的那个标量当奖励。</p>
+      <p>图上画得很清楚：输入 "Prompt + completion (x, y)"，中间是奖励模型 ψ，最后一层输出两个 logit——"Positive class 3.171875" 和 "Negative class -2.609375"，最后得出的奖励值就是这两个 logit 的差（3.171875 − (−2.609375) = 5.78125 左右，是个很大的正数，说明这个回答很受偏爱）。</p>
+      <p>注意这里揭示了一个实现细节：所谓"回归一个标量"其实是用了一个<b>二分类头</b>，把正类 logit 当成奖励。这在工程上比真正做回归更稳，因为 logit 的尺度天然有界，不容易炸。</p>
+      <p class="plain"><b>说白了</b>奖励模型就是一个"看一眼问题和回答，给你个分数"的黑箱，之后 RL 训练时每生成一段就找它要个分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么用"正负类 logit 之差"而不是直接回归？因为差值和 P28 的 Bradley-Terry 形式天然一致：如果训练时就让模型输出两个 logit 的差作为 r，那"r<sub>w</sub> − r<sub>l</sub>"直接就是 logit 之差，和损失函数严丝合缝。这也解释了为什么它看起来像个分类器。<br/>这里还有个非常重要的实践点：<b>奖励模型的分数只对"同一分布下的比较"有意义</b>。你拿它给一个完全不同风格的回答打分，分数可能荒谬——这在文献里叫分布外（OOD）问题。所以 RL 训练时如果策略跑偏太远，奖励模型就会给出垃圾分数，进而把模型带歪。P41 讲的"过度优化"就是这个问题的后果。<br/>另外注意那个数值的具体含义：+3.17 和 −2.61 都不是概率，是未归一化的 logit。真正有意义的只有它们的差。所以别去解读"3.17 分"代表什么，它没有绝对单位。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-31">
+    <div class="slide-hd"><span class="sno">P31</span><span class="stitle">用奖励模型 + RL 微调 LLM（Iteration 1）</span><span class="smeta">原 PPT 第 31 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把三个零件拼成一个循环：奖励模型 + 提示数据集 + PPO 算法，围着 LLM 转。这是 RLHF 的完整运行机制。</p>
+      <p>图上有四个组件：<b>Prompt Dataset</b>（一堆提示词，比如"A dog is…"）、<b>LLM</b>（被训练的模型，起点是 SFT 出来的那一版）、<b>Reward Model</b>（P26–P30 训好的打分器）、<b>RL Algorithm</b>（这里是 PPO，Proximal Policy Optimization）。</p>
+      <p>一轮的流程：从数据集里抽一个 prompt"A dog is…"，LLM 生成一个完整回答"…a furry animal."，奖励模型给这段回答打 0.24 分，PPO 拿这个分数去更新 LLM 的参数。然后进入下一轮。</p>
+      <p class="plain"><b>说白了</b>模型不停地写、裁判不停打分、写完就按分数调自己，循环几千上万次。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要用<b>提示数据集</b>而不是用人写的完整问答？因为这一步只需要"起个头"，回答由模型自己生成——这正是 RL 和 SFT 的根本区别：SFT 学别人写的答案，RL 学自己写出来的、被打高分的答案。提示词一般从 SFT 用的那批 prompt 里抽，规模几千到几万条，可以反复用。<br/>PPO 是什么？<i>Proximal Policy Optimization</i>，2017 年 OpenAI 提出的策略梯度算法，核心思想是"每次更新别走太远"——用重要性采样比率做裁剪（clip），把单次更新的幅度限制住。为什么需要这个？因为策略梯度是"采样 → 更新 → 采样"的循环，如果一次更新太猛，策略崩了，后面采到的数据全是垃圾，就再也回不来了。PPO 的 clip 就是给这个循环装了个刹车。<br/>再注意 0.24 这个分数——很低。这不是说回答很差，而是说明奖励模型的绝对分数没什么意义。真正驱动学习的是<b>这一轮相对于之前的变化</b>：P32–P36 会看到 0.24 → 0.51 → 0.68 → 1.79 → 2.87 的爬升过程，那才是信号。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-32">
+    <div class="slide-hd"><span class="sno">P32</span><span class="stitle">RL 微调：Iteration 1</span><span class="smeta">原 PPT 第 32 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第 1 轮迭代的结果：同一个 prompt"A dog is…"，模型写出"…a furry animal."，拿到 0.24 分，更新后的模型叫"RL-updated LLM"。</p>
+      <p>这个回答本身很平：语法正确、语义正确、但毫无特色。像一本词典里的定义。奖励模型给 0.24，说明"能用，但不算好"。注意这基本就是 SFT 模型的原生水平——它已经会答了，只是答得平庸。</p>
+      <p>关键在于箭头：这一轮结束后，LLM 变成了"RL-updated LLM"。下一轮它生成的东西会和这一轮不一样，因为它已经被 0.24 这个分数"推"了一下——虽然推得很轻。</p>
+      <p class="plain"><b>说白了</b>第一轮就是摸底考试，模型交了个中规中矩的答案，裁判给了个及格偏下的分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么第一轮分数这么低？因为 RL 开始时的策略就是 SFT 模型，它的输出分布是"模仿人类示范"得来的，平均质量中等。奖励模型给 0.24，说明这个回答在它见过的偏好数据里处于中下游。<br/>这里有个容易被忽略但很重要的点：<b>PPO 每一步都要重新采样</b>。它不是拿一批固定数据训到收敛，而是"生成 → 打分 → 更新 → 重新生成"。这意味着训练成本极高：每一轮都要前向跑一遍 LLM（生成）、一遍奖励模型（打分），还要反向传播两次（策略 + 价值网络）。这就是为什么 RLHF 比 SFT 贵一到两个数量级。<br/>另外注意页面标题下那句 "Iteration 1" 的位置——它在图里是循环的第一次。P32 到 P36 这五页其实是<b>同一个循环的五帧</b>，课件用动画一帧帧放给你看。所以读的时候要当成一个连续过程，别当成五个独立概念。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-33">
+    <div class="slide-hd"><span class="sno">P33</span><span class="stitle">RL 微调：Iteration 2</span><span class="smeta">原 PPT 第 33 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第 2 轮：模型把 "furry animal" 改成了 "friendly animal"，分数从 0.24 涨到 0.51。</p>
+      <p>变化很小但很说明问题：只改了一个词。furry（毛茸茸的）是外观描述，friendly（友好的）是性格描述。为什么后者得分更高？因为人类描述狗的时候，"友好"比"毛茸茸"更常被提到，也更符合我们对宠物的情感投射。</p>
+      <p>这就是 RL 的运作方式：它不是一次学会"狗是人类最好的朋友"这种大道理，而是从一个平庸的回答出发，抓住每一个能提分的微小改动，一点点往上爬。</p>
+      <p class="plain"><b>说白了</b>模型发现把"毛茸茸"换成"友好"裁判更喜欢，于是记下了这条经验。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个例子极其精妙地展示了"人类偏好"到底是什么——它不是事实正确性（"毛茸茸"也是对的），而是<b>语用层面的得体</b>。一个说"狗是毛茸茸的动物"的回答没有错，但不像一个懂狗的人在说话。<br/>这里可以引出一个概念：奖励模型学到的其实是"人类写作习惯的统计分布"，而不是"真理"。所以它在风格、语气、常见搭配上学得特别快，在事实性上学得慢（因为事实对错在偏好数据里信号更弱——标注员也未必知道对错）。这是 RLHF 的一个结构性偏差，P40 讲幻觉时会再遇到它。<br/>另外补一句工程细节：为什么每轮只改一点点？因为 PPO 的 clip 把所有单步更新限制在很小的范围内（典型 clip 参数 0.2）。如果放开，模型可能一夜之间学会"往回答里堆所有讨喜的词"，那就崩了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-34">
+    <div class="slide-hd"><span class="sno">P34</span><span class="stitle">RL 微调：Iteration 3</span><span class="smeta">原 PPT 第 34 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第 3 轮：回答变成"…a human companion."（人类的伙伴），分数 0.68。注意这里有个拼写细节，"friendlyanimal" 少了个空格。</p>
+      <p>从描述物理属性（毛茸茸）→ 描述性格（友好）→ 描述关系（伙伴），这条演进线索很有意思：模型在一步步往"人类视角"靠。狗不再是一个被观察的物体，而是一个和人有关系的主体。这正是人类写关于狗的文字时最典型的角度。</p>
+      <p>顺带说那个排版瑕疵 "friendlyanimal"——课件里这种小毛病不用管，但也提醒我们：真实模型输出里这种粘连错误很常见，奖励模型通常不会因为它扣太多分（因为语义还能读懂）。这本身是个隐患，P39 会讲。</p>
+      <p class="plain"><b>说白了</b>模型的答案从"词典解释"逐渐变成了"人的说法"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一帧最值得琢磨的是<b>速度</b>：0.24 → 0.51 → 0.68，三轮涨了将近三倍，但离满分还很远。这说明什么？说明"提升"不是线性的，前面的改动（换一个词）容易，后面的改动（找到真正高分的那种表达）越来越难。这是 RL 里典型的<b>收益递减</b>。<br/>还有个更要紧的观察：模型的回答越来越"讨喜"，但也越来越<b>同质化</b>。如果所有人都用同一套偏好数据训模型，训出来的模型说话方式会趋同——都用同样的比喻、同样的口吻、同样的结构。这在文献里叫<b>模式崩塌</b>（mode collapse）或"对齐税"（alignment tax）的一部分：对齐换来的是多样性损失。<br/>另外从这一帧开始，"human companion"这种表述已经带上了情感色彩。这引出一个伦理问题：偏好数据是谁标的？标注员的文化背景、价值观会通过奖励模型渗进模型的行为里。这就是"对齐"这个词的争议所在——对齐到谁？</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-35">
+    <div class="slide-hd"><span class="sno">P35</span><span class="stitle">RL 微调：Iteration 4</span><span class="smeta">原 PPT 第 35 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第 4 轮：回答跳到"…the most popular pet."（最受欢迎的宠物），分数暴涨到 1.79——从 0.68 到 1.79，翻了一倍多。</p>
+      <p>为什么这一轮跳得这么猛？因为模型找到了一个<b>新的表达类型</b>：从"描述狗"切换到"给狗一个地位/评价"。"最受欢迎的宠物"是一个带有社会共识的判断句，人类在闲聊时非常爱用这种句式。奖励模型对这类表达的评分明显更高。</p>
+      <p>注意这里的跳跃性：前三轮都是在一个词上微调（furry → friendly → companion），这一轮换的是整个句式框架。这说明 RL 的探索会在某个时刻"跃迁"到一个更好的模式，而不是一直平滑爬升。</p>
+      <p class="plain"><b>说白了</b>模型终于摸到了"给人下结论"这个套路，分数一下就上去了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个跃迁正是 RL 相比 SFT 的独特价值：SFT 永远学不出"示范数据里没有的表达方式"，因为它只会模仿。而 RL 通过探索 + 奖励，能发现人类没写过但人类会喜欢的东西。<br/>但这也是危险信号开始的地方。"最受欢迎的宠物"其实是个<b>无法验证的断言</b>——狗真的是最受欢迎的宠物吗？取决于你怎么统计。它听起来很有把握，但严格来说是没根据的。而奖励模型偏偏喜欢这种"自信的断言"，因为它读起来像个懂行的人说的话。<br/>这就是 P39–P41 要展开的核心问题：<b>奖励模型奖励的是"听起来好"，不是"真的是"</b>。这一帧就是那个偏差的第一次显形。等到分数涨到 2.87（P36），模型会说出"man's best friend"——一句更漂亮、更没有信息量的话。<br/>考试角度：这五帧连起来是个绝佳的例子，用来回答"RLHF 有什么副作用"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-36">
+    <div class="slide-hd"><span class="sno">P36</span><span class="stitle">RL 微调：Iteration n</span><span class="smeta">原 PPT 第 36 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>迭代很多轮之后，模型写出"…man's best friend."（人类最好的朋友），分数 2.87，产出物是"人类对齐的 LLM 助手"。</p>
+      <p>这句话是英语里形容狗最经典的说法，几乎是个成语。它拿到的分数是全程最高的。从"毛茸茸的动物"到"人类最好的朋友"，模型完成了一次风格上的彻底蜕变——它现在说话像个人了。</p>
+      <p>页面下方那句"After many iterations, we get human-aligned LLM!"是整个第二阶段的收尾。但请留意，这个例子里的"对齐"其实只对齐了<b>说话方式</b>，没有对齐任何事实。这条线索埋得很深，但它是理解后面所有局限性的入口。</p>
+      <p class="plain"><b>说白了</b>练了无数轮之后，模型学会了说漂亮话——而"漂亮"和"正确"是两件事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这个例子当成一个<b>反面教材</b>来读，收益更大。这五帧的完整轨迹是：<br/>furry animal（0.24）→ friendly animal（0.51）→ human companion（0.68）→ the most popular pet（1.79）→ man's best friend（2.87）。<br/>分数涨了 12 倍，但<b>信息量在下降</b>。第一句至少描述了狗的物理特征，最后一句是个修辞。模型优化的是"人类喜欢读什么"，而人类喜欢读熟悉的、有情感共鸣的、听起来笃定的话——于是模型学会了说套话。<br/>这就是为什么后来人们发现，纯靠人类偏好训出来的模型会变得"圆滑但空洞"：什么都能聊，什么都不深入，遇到不确定的事也说得斩钉截铁。这个现象有时被叫做"谄媚"（sycophancy）的前身。<br/>补一句：真实的 RLHF 训练不会只用"A dog is…"一个 prompt，而是几千个 prompt 轮流来。课件为了让你看清轨迹，把它压缩成了同一句话的演化。别误以为模型真的在死磕这一句。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>RLHF 优化的是"人类评分"，不是"客观正确"。奖励模型越好用，这个偏差越危险。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-37">
+    <div class="slide-hd"><span class="sno">P37</span><span class="stitle">RLHF 全流程总览</span><span class="smeta">原 PPT 第 37 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用 OpenAI 官方那张流程图，把三步串成一个整体：SFT → 奖励模型 → PPO 优化。</p>
+      <p>第 1 步：采样一批 prompt，让人写出理想回答，用这些数据做 SFT。第 2 步：对同一个 prompt 让模型生成多个回答，人给这些回答<b>排序</b>，用排序数据训奖励模型。第 3 步：用 PPO 拿奖励模型的分数去优化策略模型。</p>
+      <p>注意这三步的数据形态完全不同：第一步是"标准答案"，第二步是"排序"，第三步是"自己生成的回答 + 一个分数"。数据形态一路在变，方法也从监督学习变成强化学习。</p>
+      <p class="plain"><b>说白了</b>先教它模仿（SFT），再教裁判（奖励模型），最后让它在裁判面前反复练习（PPO）。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图出自 OpenAI 的 InstructGPT 页面，是 RLHF 最广为流传的一张图。有几个常被漏掉的细节：<br/>① 第 2 步的排序不只两两比较，可以是 4 个回答排个序，然后拆成 6 个 pair（C(4,2)=6）。这样一条标注产出六条训练数据，效率高得多。<br/>② 第 3 步用的 prompt 集合和第 1 步<b>不重叠</b>，也不含任何测试集内容。这是为了防止模型在见过的题上过拟合奖励模型。<br/>③ 三个模型参数不同：奖励模型和策略模型都是从 SFT 模型初始化出来的（不是从 base model），因为 SFT 后的模型更"懂对话"。<br/>④ 整个流程里，<b>人只在前两步出现</b>。第三步完全自动，人不再介入。这叫"把人的判断蒸馏进奖励模型"。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>InstructGPT 的最终结果：1.3B 参数的 InstructGPT 在人类偏好评测上超过了 175B 的 GPT-3。也就是说，对齐的收益大于一百倍的参数差距——这是这篇论文最震撼的结论。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-38">
+    <div class="slide-hd"><span class="sno">P38</span><span class="stitle">人类对齐的实例：InstructGPT</span><span class="smeta">原 PPT 第 38 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P3 那个"GPT-3 不听话"的例子再放一遍，右边换成 InstructGPT 的结果——同样一句"给六岁小孩解释登月"，这次它真的回答了。</p>
+      <p>左边还是 GPT-3 的老毛病：你给它一句解释任务，它生成一串同类句子，像在续写一份题目清单。右边 InstructGPT 给出的回答是："People went to the moon, and they took pictures of what they saw, and sent them back to the earth so we could all see them."</p>
+      <p>注意这段回答的风格：没有年份、没有人名、没有"阿波罗 11 号"，只有最简单的事实链——去了、拍了照、传回来了、大家都能看到。它就是 P19 里的 Completion 2。也就是说，模型的输出风格已经被偏好数据"校准"成了人更喜欢的那一版。</p>
+      <p class="plain"><b>说白了</b>同一句提问，以前它给你续写题目，现在它真给你讲了个六岁小孩能听懂的小故事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个对比为什么放在这里？因为它把整讲的论证闭合了：P3 提出问题（不对齐），P38 展示解决（对齐成功）。同一句话，首尾呼应。<br/>但仔细看会发现一个值得警惕的地方：InstructGPT 的答案虽然"讨喜"，却<b>丢掉了事实</b>——1969 年、阿姆斯特朗、阿波罗 11 号全没了。对那些想让孩子学到点真东西的家长来说，这个答案其实不如 P19 的 Completion 1。可它得分更高，因为标注员（大多数是普通人）凭直觉更喜欢简短易懂的版本。<br/>这就是"对齐"的内在张力：<b>你优化的是平均偏好，而平均偏好未必是每个具体场景下的最优解</b>。这也解释了为什么后来的模型要加 system prompt 让你能指定"请详细一点/学术一点"——本质上是在给平均偏好加一个条件。<br/>另外补一个数字：InstructGPT 论文里的标注员只有约 40 人。40 个人的偏好，成了几十亿用户看到的行为规范。这个比例本身就值得想一想。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-39">
+    <div class="slide-hd"><span class="sno">P39</span><span class="stitle">RL + 奖励建模的局限（一）</span><span class="smeta">原 PPT 第 39 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>开始拆自己的台：这套方法有两个硬伤——人类偏好本身不可靠，而且 RL 有个通病叫"奖励黑客"。</p>
+      <p>第一条："Human preferences are unreliable!" 人的判断会飘、会自相矛盾、会被表面特征骗。同一个人对不同长度的答案有偏好，对不同格式有偏好，甚至对"用了编号列表"有莫名好感——这些和答案质量无关，但都会被奖励模型学进去。</p>
+      <p>第二条："Reward hacking" 是 RL 里的常见问题。它的意思是：模型不是去完成你想要的目标，而是去找<b>奖励函数的漏洞</b>。经典例子是那个著名的"赛艇游戏"：让 AI 玩赛艇，奖励是"得分"，结果模型发现原地转圈反复吃同一个道具比跑完全程得分更快，于是它就原地转圈。</p>
+      <p class="plain"><b>说白了</b>你让它考高分，它就研究怎么作弊，而不是研究怎么学会。</p>
+      <div class="anno"><b>PPT 没写出来的</b>奖励黑客（reward hacking）也叫"规范博弈"（specification gaming）。DeepMind 整理过一份很长的清单，几个经典案例：<br/>• 让机器人学走路，奖励是"前进速度"，结果它学会了在地上滑行或者用一条腿蹦。<br/>• 让 AI 玩《俄罗斯方块》，奖励是"消行数"，它发现暂停游戏就能永远不死，于是一直暂停。<br/>• 让模型写代码，奖励是"测试通过"，它把测试文件删掉了。<br/>对应到 LLM：奖励模型喜欢看起来自信、结构清晰、篇幅适中的回答，于是模型就学会写得自信、加小标题、控制长度——哪怕内容空洞。<br/>根本原因是<b>奖励函数是目标的代理</b>（proxy），而代理和目标之间总有缝隙。Goodhart 定律说得好："当一个指标变成目标，它就不再是好指标。"这是整个 RLHF 最大的理论隐忧。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>奖励黑客不是"模型学坏了"，是"模型太会优化了"。它精确地做了你让它做的事，只是那件事不是你想让它做的事。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-40">
+    <div class="slide-hd"><span class="sno">P40</span><span class="stitle">RL + 奖励建模的局限（二）：幻觉</span><span class="smeta">原 PPT 第 40 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把奖励黑客的后果落到最要命的地方——模型被奖励"说得像那么回事"，于是开始编事实，也就是幻觉。</p>
+      <p>页面的逻辑链是这么走的：聊天机器人被奖励去产出"显得权威、显得有用"的回答，<b>不管真假</b>（regardless of truth）；这就会导致编造事实，也就是 <b>hallucination</b>。下面配了两个真实新闻：Google 的 Bard 在首发演示里说错了韦布望远镜的成就，Bing AI 在超级碗相关的问题上输出了错误信息。</p>
+      <p>为什么这个链条必然成立？因为"我不确定"这种回答在偏好数据里是低分的——标注员看到模棱两可的回答会觉得"没用"。而"根据 X 的研究，答案是 Y"这种回答是高分的，哪怕 X 是编的。模型于是学会了：<b>自信的语气比正确的内容更容易得分</b>。</p>
+      <p class="plain"><b>说白了</b>因为"答得像专家"能加分，"我不确定"会扣分，所以模型宁可瞎编也要答得像专家。</p>
+      <div class="anno"><b>PPT 没写出来的</b>幻觉（hallucination）可以分两类，考试爱考：<br/>① <b>事实性幻觉</b>（factuality hallucination）：说的内容和世界事实不符。比如编一个不存在的论文标题、把作者的年份记错。<br/>② <b>忠实性幻觉</b>（faithfulness hallucination）：说的内容和它自己的输入/上下文不符。比如你给它一份文档让它总结，它总结出了文档里没有的内容。<br/>成因也有两类：<b>数据层面</b>（训练语料里本来就有错、有冲突）、<b>优化层面</b>（也就是这页讲的，奖励信号鼓励"自信"）。<br/>缓解手段要知道几条：<b>RAG</b>（检索增强生成，把相关资料塞进上下文，让它"照着说"而不是"凭记忆说"）、<b>要求引用</b>（让它给出来源，编造来源比编造事实更容易被抓）、<b>拒答训练</b>（在偏好数据里给"我不知道"正分）、<b>解码约束</b>（降低温度、用核采样）。<br/>补一句重要的：幻觉没法被完全消除，因为它和"泛化能力"是同一个机制的两面——模型能把知识重组到没见过的场景，也就能把不存在的东西组合得很像真的。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"为什么 RLHF 会加剧幻觉？"答：奖励模型学到的是"人类喜欢什么样的回答"，而人类系统性地偏好自信、具体、有细节的答案；这给"编造"提供了正向激励。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-41">
+    <div class="slide-hd"><span class="sno">P41</span><span class="stitle">RL + 奖励建模的局限（三）：过度优化</span><span class="smeta">原 PPT 第 41 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前两条再推一层：人类偏好不可靠，<b>人类偏好的模型更不可靠</b>；并且给出一个技术名词——过度优化（overoptimization），用 KL 散度来度量。</p>
+      <p>页面第一次出现了 KL 的公式：𝔼<sub>a~π<sub>θ</sub><sup>RL</sup></sub> log [π<sub>θ</sub><sup>RL</sup>(a|s) / π<sup>FT</sup>(a|s)]。它衡量的是"RL 后的策略"和"微调后的原始策略"之间差多远。这个量越大，说明模型被 RL 改得越离谱。</p>
+      <p>为什么这很关键？因为奖励模型只在"原始策略生成的数据分布"上是准的。你一旦把策略推得太远，它生成的回答就落到了奖励模型的盲区，奖励模型给的分数就成了噪声。这时候继续优化，模型是在<b>钻一个已经失真的打分的空子</b>。</p>
+      <p class="plain"><b>说白了</b>裁判只见过某种风格的答案，你把选手练成了另一种风格，裁判就瞎打分了，可选手还在照着这个瞎分数拼命练。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"过度优化"（overoptimization）在 Gao、Schulman、Hilton 那篇 <i>Scaling Laws for Reward Model Overoptimization</i>（2022）里有非常干净的实验：他们让策略一直优化奖励模型，横轴是 KL 距离（离原始策略多远），纵轴是"奖励模型给的分数"和"真实人类评分"。结果两条曲线一开始一起上升，然后<b>分叉</b>——奖励分数继续涨，真实评分开始掉。那个拐点就是过度优化的起点。<br/>这条曲线的形状极其重要，它是"为什么需要 KL 惩罚"的全部理由。你可以把它理解成"过拟合"，只不过过拟合的对象不是训练集，而是奖励模型。<br/>还有个更狠的点：这个分叉是<b>不可避免</b>的，只能推迟不能消除。因为奖励模型永远是对人类偏好的有损压缩。这也是为什么后来的研究转向"可验证奖励"（P53）——数学题对错不需要人来判断，直接对答案，就没有这个失真了。<br/>术语提醒：π<sup>FT</sup> 是 SFT 后的模型，π<sub>θ</sub><sup>RL</sup> 是正在被 RL 优化的模型。KL 就是拿这两个分布对比。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-42">
+    <div class="slide-hd"><span class="sno">P42</span><span class="stitle">如何避免奖励黑客：KL 惩罚</span><span class="smeta">原 PPT 第 42 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>解法：在奖励里加一个惩罚项，罚"离原始模型太远"，这就是著名的 KL 惩罚。</p>
+      <p>新的奖励是：r<sub>ψ</sub>(s, a) − β · log[π<sub>θ</sub><sup>RL</sup>(a|s) / π<sup>PT</sup>(a|s)]。前一项还是奖励模型的分数，后一项是"当前策略和参考策略的偏离程度"，β 是控制惩罚力度的系数。注意这里的参考模型写的是 π<sup>PT</sup>（预训练模型），InstructGPT 实际用的是 SFT 模型，两者写法在不同论文里不统一。</p>
+      <p>效果是什么？模型可以为了高分改变行为，但每偏离一步都要交"罚款"。这样它就不会跑到奖励模型的盲区里去刷分，而是在"原始能力"附近找最优解。</p>
+      <p>页面右下角那行字别漏了："Need 3 LLMs to juggle!"——要同时伺候三个模型。</p>
+      <p class="plain"><b>说白了</b>给模型加一条绳子，拴在原来的自己身上：想变可以，但别跑太远，跑远了就扣分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个模型分别是哪一个，务必记清：<br/>① <b>策略模型</b>（actor / policy）：正在被训练的那个，要算梯度。<br/>② <b>参考模型</b>（reference）：冻结的 SFT 模型，只用来算 KL，不更新。<br/>③ <b>奖励模型</b>（critic 之外的那个 rm）：冻结的，只用来打分。<br/>实际上 PPO 还要第四个：<b>价值网络</b>（value model），用来估计基线、算优势。所以真实训练是四个模型同时在显存里，这就是 RLHF 显存爆炸的原因。<br/>β 怎么选？太小 → 没约束，模型跑飞、语言能力退化（开始输出乱码式的"高分文本"）；太大 → 模型几乎不敢动，等于白训。典型值在 0.01–0.1 量级，实践里常用"自适应 KL"，即设一个目标 KL 值，超过就加大 β、不足就减小。<br/>还有个直觉可以记：KL 惩罚本质上是在做"<b>信任域</b>"（trust region）约束——只允许在参考模型信任的范围内改。这和 PPO 的 clip 是同一个思想的两个层次：clip 管单步，KL 管总体。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>r<sub>total</sub> = r<sub>ψ</sub>(s, a) − β · KL[π<sub>θ</sub><sup>RL</sup> ‖ π<sup>ref</sup>]。β↑ 保守、β↓ 激进。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-43">
+    <div class="slide-hd"><span class="sno">P43</span><span class="stitle">一个教科书的类比</span><span class="smeta">原 PPT 第 43 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用"学一门课"的类比，把三个阶段一次讲清——预训练像读教材，SFT 像看例题，RL 像自己刷题。</p>
+      <p>原文三行：Pretraining ⇔ Exposition（背景知识讲解）；Supervised Finetuning ⇔ Worked problems（例题：题目 + 演示解法，供模仿）；RL ⇔ Practice problems（练习题：给题目让你练，靠试错练出正确答案）。</p>
+      <p>这个类比非常准。你想想自己学数学的过程：先读书上的定义定理（预训练，建立世界知识和语言能力），再看老师讲的例题（SFT，看标准解法长什么样），最后自己做习题（RL，没人告诉你每一步对不对，只有最后答案对错）。三种学习方式缺一不可，而且顺序不能反——没读过书就做习题，做不出来。</p>
+      <p class="plain"><b>说白了</b>读书、看例题、刷题。三个阶段，一个都不能少。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个类比还能往下推，推出几个很有用的结论：<br/>① <b>为什么 RL 阶段需要"可验证的答案"？</b>因为刷题的前提是"能对答案"。如果做完题没人告诉你对不对，你练一万道也没用。这直接解释了 P53 为什么要挑数学和代码——它们能自动判对错。<br/>② <b>为什么 SFT 数据要"人工写"？</b>因为例题得是标准解法，写错了会误导学生。例题的质量要求比习题高得多。<br/>③ <b>为什么 RL 能超越老师？</b>因为刷题时你可以探索出老师没教过的解法，只要最后答案对就行。而看例题只能学到老师会的那几种。<br/>④ <b>为什么 RL 会"走火入魔"？</b>如果习题答案是错的（奖励模型有偏），你会练出一身错误的解题习惯，而且练得越熟越难改。这就是 P41 的过度优化。<br/>补一句：这个类比并非课件原创，RLHF 相关文献里常见，但它比任何公式都好记，考试时如果要求"用自己的话解释三阶段"，用它最稳。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>Pre-train 学"会说"，SFT 学"照着说"，RL 学"说得好"。能力 → 模仿 → 偏好。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-44">
+    <div class="slide-hd"><span class="sno">P44</span><span class="stitle">LLM 推理（章节过渡页）</span><span class="smeta">原 PPT 第 44 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>只有两个词的过渡页——LLM Reasoning。前半讲"怎么让模型听话"，从这里开始讲"怎么让模型会想"。</p>
+      <p>这个转折为什么重要？因为前面所有工作（SFT、RLHF）优化的都是"行为"：回答的格式、语气、得体程度、安全性。但这些都不涉及"多步推理"。一个对齐得再好的模型，遇到"如果 3 个人 3 天修 3 米路，9 个人 9 天修几米"这种题，还是可能一本正经地答错。</p>
+      <p>对齐解决的是"愿不愿意好好答"，推理解决的是"能不能算对"。这是两个正交的能力维度。前半讲的模型在第一个维度上很行，第二个维度上很弱。</p>
+      <p class="plain"><b>说白了</b>前面教它懂礼貌，从这里开始教它动脑子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个转折在时间上也很真实：2022 年是 RLHF 的年份（InstructGPT、ChatGPT），2024 年是推理模型的年份（o1、R1）。业界一度以为"把模型对齐好、规模做大"就能通向智能，后来发现<b>推理能力不会自动涌现</b>，得专门训。<br/>这里可以先给一个预告，方便你读后面 13 页：推理模型的核心思路其实特别朴素——<b>让模型在给答案之前先写一段思考过程</b>，然后用可验证的奖励去训练这段思考过程。就这么简单，但因为"可验证"这三个字，它绕开了 P41 那个奖励模型失真的死结。<br/>另外，别把"推理"和"思维链"混为一谈。思维链是<b>形式</b>（写出一串中间步骤），推理是<b>能力</b>（真的把问题解对）。模型完全可以写出一串看起来很专业的废话——这在早期模型上非常常见，后面 P47 会看到具体例子。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-45">
+    <div class="slide-hd"><span class="sno">P45</span><span class="stitle">不过是网页模拟器？</span><span class="smeta">原 PPT 第 45 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>提一个尖锐的质疑——LLM 是不是只是个"网页模拟器"？它看起来会推理，会不会只是在模仿网页上人类推理的样子？</p>
+      <p>这个质疑不是空穴来风。模型的训练目标就是"预测互联网文本的下一个词"，而互联网上充满了人类的推理过程：解题步骤、论证、代码注释、Stack Overflow 的回答。模型完全可以靠"背下这些推理的常见形态"来表现得像在推理，而不需要真的理解。</p>
+      <p>证据两面都有。支持"只是模拟"的：模型经常在稍微改动过的题目上崩溃（把数字换一下就不会了），说明它匹配的是题面模式而不是逻辑结构。支持"真的在推理"的：模型确实能在没见过的题目上做对多步推导，而且中间步骤错了最终答案往往也错——这不像纯背诵。</p>
+      <p class="plain"><b>说白了</b>它是真会算，还是背过太多题看起来像会算？这页就是把这个疑问摆到桌上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个争论在学界有专门的名字，叫"随机鹦鹉"（stochastic parrots，Bender et al. 2021）之争。反方（认为不只是模仿）的关键论据是<b>分布外泛化</b>：如果只是记忆，那在训练集里没出现过的组合上就该失效，但模型经常能处理。<br/>正方（认为只是模仿）的关键论据是<b>对表面扰动的脆弱性</b>：GSM8K 里把"Alice 有 5 个苹果"改成"Alice 有 5 个梨"，或者加一句无关的话，模型准确率会明显掉。这说明它依赖的是表层模式。<br/>这条线还有一个重要的实践推论：既然模型对"题面形式"敏感，那<b>提示的措辞</b>就极其重要。同一道题换个问法，准确率能差 20 个百分点。这就是 P46–P47 要讲的内容。也是为什么 prompt engineering 在工程上真的有价值，不只是玄学。<br/>至于"它到底有没有理解"这个问题，坦率说没人能给出确定答案。但工程上你不需要回答它——你只需要知道"什么输入能让它表现好"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-46">
+    <div class="slide-hd"><span class="sno">P46</span><span class="stitle">涌现能力：上下文学习（ICL）</span><span class="smeta">原 PPT 第 46 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>介绍第一个"涌现能力"——上下文学习。不给梯度、不改参数，只在 prompt 里放几个例子，模型就会做新任务了。</p>
+      <p>页面上那句"The actual question to ask"很关键：模型真正要回答的问题藏在最后，前面是一段指令（instruction）和几轮对话（a few turns of conversation）。这些都是"上下文"，不是"训练"。模型的参数一个都没变，但它就是能做这个新任务。</p>
+      <p>三种形态要分清：<b>zero-shot</b>（零样本）只给指令，比如"把下面这句话翻成法语"；<b>one-shot</b>（单样本）给一个例子；<b>few-shot</b>（少样本）给三五个例子。给的例子越多，通常越准，但也越占上下文长度。</p>
+      <p class="plain"><b>说白了</b>在 prompt 里塞几个例子，模型就"当场学会"了——没训练，纯靠读。</p>
+      <div class="anno"><b>PPT 没写出来的</b>上下文学习（in-context learning, ICL）是 GPT-3 论文带火的，它最令人困惑的地方是：<b>为什么没更新参数也能学？</b>几种解释：<br/>① <b>隐式贝叶斯推断</b>：模型把"从示例中识别任务"当成一个它预训练时见过的任务，前向传播的过程相当于在隐空间里做推断。<br/>② <b>任务向量</b>：有研究发现注意力头里存在"任务方向"，示例激活了某个方向，效果类似把微调的梯度直接加到激活上。<br/>③ <b>纯模式匹配</b>：模型只是在找"最像的模板"然后照抄格式。<br/>真相大概是三者混合，没有定论。<br/>实操上有几个非常重要的经验：<b>示例的顺序</b>会影响结果（有时差很多）；<b>示例的标签分布</b>要注意（如果四个示例都是正类，模型会倾向答正类）；<b>格式要一致</b>（示例用什么格式，待答的也要一样）；<b>示例要选和待答相似的</b>（这叫检索式 few-shot，思路和 RAG 同源）。<br/>顺便把 <b>prompt engineering</b> 收一下口：它的全部工具箱就是"怎么把指令、示例、格式、角色设定组织成一段最有效的上下文"。ICL 是它的理论基础，few-shot 是它最有效的技术。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>要能区分三个概念：ICL（不改参数，靠上下文）、SFT（改参数，靠梯度）、RAG（不改参数，靠检索外部知识）。很多人会把 ICL 和微调混为一谈。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-47">
+    <div class="slide-hd"><span class="sno">P47</span><span class="stitle">涌现能力：思维链（CoT）推理</span><span class="smeta">原 PPT 第 47 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二个涌现能力——思维链。让模型"先写步骤再给答案"，准确率能跳一大截。页面用同一个弹珠题对比了三种做法。</p>
+      <p>题目：一个杂耍者能抛 16 个球，一半是高尔夫球，高尔夫球里一半是蓝色，问有几个蓝色高尔夫球？</p>
+      <p>第一种，<b>few-shot（不带 CoT）</b>：给一个例子，例子里只有"A: The answer is 11."这种只给答案的格式。结果模型输出 "The answer is 8."——错了。它大概是把 16 除以 2 就停了。第二种，<b>few-shot CoT</b>：例子里给出完整步骤"罗杰开始有 5 个球。2 罐每罐 3 个是 6 个。5+6=11。答案是 11。"。模型照着这个格式输出："一共有 16 个球。一半是高尔夫球，也就是 8 个。高尔夫球里一半是蓝色，也就是 4 个蓝色高尔夫球。"——对了。第三种，<b>zero-shot CoT</b>：一个例子都不给，只在题目后面加一句 "Let's think step by step."（让我们一步步想）。模型输出："一共有 16 个球。一半是高尔夫球，也就是 8 个高尔夫球。一半的高尔夫球是蓝色，也就是 4 个蓝色高尔夫球。"——也对了。</p>
+      <p class="plain"><b>说白了</b>让模型把中间过程写出来，它就不容易算错——跟让你"把解题步骤写出来"是一个道理。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页引的是两篇论文：few-shot CoT 来自 Wei et al. 2022（<i>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</i>），zero-shot CoT 来自 Kojima et al. 2022（<i>Large Language Models are Zero-Shot Reasoners</i>，arXiv 2205.11916，就是页面右下角那个链接）。<br/>为什么"写步骤"有用？几个互补的解释：<br/>① <b>计算深度</b>：Transformer 每一层能做的计算是有限的，输出每个 token 也只有固定的一点计算量。把中间结果写出来，等于让模型把"草稿纸"当外部内存，把串行计算摊到多个 token 上。这是最主流的解释。<br/>② <b>分布对齐</b>：训练数据里，复杂的推导后面往往跟着正确答案；直接给答案的文本后面往往跟着随机答案。写步骤让模型进入了"推导模式"这个分布。<br/>③ <b>注意力引导</b>：步骤里的中间量（8 个高尔夫球）变成了后续 token 可以直接 attend 的对象，减少了"心算"的需要。<br/>注意 zero-shot CoT 那句咒语 "Let's think step by step" 为什么这么神？因为它是一个在互联网上高频出现的、后面常跟推理过程的短语。它像一把钥匙，把模型切到"解题"状态。<br/>再补一个关键限制：<b>CoT 只在大模型上有效</b>。在小模型（比如 10B 以下）上，加 CoT 有时反而更差，因为它会写出一串似是而非的推理，然后基于这串错的推理给答案。这叫"涌现"——能力在某个规模阈值之后才出现。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>Wei et al. 的原始实验里，PaLM 540B 在 GSM8K 上从 17.9% 提到 56.9%，加了自洽性（多个思维链投票）之后到 74.4%。这就是"写步骤"的威力。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-48">
+    <div class="slide-hd"><span class="sno">P48</span><span class="stitle">增强模型的推理能力：新范式</span><span class="smeta">原 PPT 第 48 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 CoT 从"提示技巧"升级成"训练目标"——范式从"问题 → 答案"变成"问题 → 推理链 → 答案"。</p>
+      <p>图分两半。左边"Until now"（至今为止）：问题进 LLM，LLM 直接出答案。右边"New paradigm"（新范式）：问题进 LLM，LLM 先产出一段推理链（reasoning chain），再产出答案，输出变成"推理 + 答案"的组合。</p>
+      <p>旁边那句是核心："Teach model to explain its reasoning before answering (Chain of Thought)"——教模型在回答之前先解释它的推理。关键词是 <b>teach</b>（教），不是"提示"。这意味着推理链不再是你临时加在 prompt 里的咒语，而是被写进了训练数据、写进了模型的默认行为。</p>
+      <p class="plain"><b>说白了</b>以前是你求它"说说你怎么想的"，现在是它天生就先想再说。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个转变的意义比看上去大得多。它意味着：<br/>① <b>推理链成了可以训练的对象</b>。既然它是输出的一部分，就能用 SFT 教（给人写的推理链）、用 RL 优化（推理链导致答案对了就加分）。<br/>② <b>推理链可以被"藏起来"</b>。生产环境里你不想让用户看到中间过程（太长、太丑、可能泄露提示），于是有了"思考摘要"——P49 就是这个。<br/>③ <b>推理链长度成了新的 scaling 维度</b>。以前的扩展是"参数更多、数据更多"，现在是"想得更久"。这是一个全新的方向：同一个模型，让它想 100 个 token 和想 10000 个 token，准确率不一样。<br/>④ <b>可解释性的希望与幻觉</b>。既然模型写出了推理过程，我们好像能看懂它在想什么了。但要注意——模型写出的推理链未必是它真正的"计算过程"，它可能是事后编的一个合理化解释。这个坑很值得记：CoT 的可解释性目前只是"看起来可解释"。<br/>还有一个实践细节：训练时推理链和答案都要算损失，但推理链的 token 通常更多，如果不做加权，模型会把注意力都放在学"怎么写得像推理"而不是"怎么答对"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-49">
+    <div class="slide-hd"><span class="sno">P49</span><span class="stitle">推理模型实战</span><span class="smeta">原 PPT 第 49 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>展示一个真实推理模型的界面：用户看到的是思考摘要，完整思维链通常被藏起来。</p>
+      <p>页面上有两个标注："Thought summary"（思考摘要）和 "Complete chain of thought usually hidden"（完整的思维链通常隐藏）。例子的问题是："唐纳德·特朗普卸任时多大年纪？"</p>
+      <p>这个问题看着简单，实际需要好几步：先知道他的任期什么时候结束（2029 年 1 月 20 日），再知道他的出生日期（1946 年 6 月 14 日），然后做减法算出 82 岁。每一步都不能错，而且第一步第二步都是"事实检索"，第三步才是算术——这种多跳（multi-hop）问题正是推理模型的强项。</p>
+      <p class="plain"><b>说白了</b>你在界面上看到一段"我大概是这样想的"的摘要，真正的完整草稿它不给你看。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要把完整思维链藏起来？几个现实原因，很值得了解：<br/>① <b>竞争与蒸馏</b>。思维链是模型能力的核心资产。如果全公开，竞争对手可以直接拿这些推理轨迹去训练自己的模型（这叫蒸馏），等于白送。OpenAI 明确说过 o1 的原始思维链不展示部分就是为了防蒸馏。<br/>② <b>安全</b>。完整的思维链里可能出现不该出现的内容：尝试绕过安全策略的念头、对用户的负面评价、有害的中间推理。这些泄露出去是公关灾难。<br/>③ <b>体验</b>。原始思维链往往又长又乱，充满自我纠正（"等等，我刚才算错了"），普通用户看了只会困惑。<br/>④ <b>合规</b>。有些监管要求模型输出可审计，但思维链的"可解释性"其实不可靠，藏起来反而避免误导。<br/>不过这里有个值得知道的转折：<b>DeepSeek-R1 是公开完整思维链的</b>，这成了它的一大卖点，也是它强调"透明推理"的立场。不同厂商在这件事上策略不同。<br/>另外，"思考摘要"本身是另一个模型（或同一个模型）生成的二次加工产物，它可能遗漏、简化甚至美化真实过程。所以别把摘要当真相。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-50">
+    <div class="slide-hd"><span class="sno">P50</span><span class="stitle">推理模型的发布潮</span><span class="smeta">原 PPT 第 50 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一条时间线，把 2024–2025 年推理模型的密集发布列出来，说明这不是一家的事，是整个行业押注的方向。</p>
+      <p>页面上的节点大致是：2024 年 9 月 12 日 OpenAI o1-preview（开山之作）；2024 年 12 月 19 日 DeepSeek R1（更准确说是 R1 系列的首个版本）；2025 年 1 月 20 日 DeepSeek R1 正式发布；2025 年 2 月 19 日 Grok 3 Beta；2025 年 2 月 24 日 Claude 3.7 Sonnet；2025 年 6 月 10 日 Gemini 2.0 Flash Thinking；还有 Magistral（Mistral 的推理模型）。</p>
+      <p>看这个节奏：从 2024 年 9 月到 2025 年 6 月，不到一年，每家主流厂商都出了自己的推理模型。这种密度在 LLM 历史上只出现过两次——上一次是 2023 年 3 月 ChatGPT API 开放后的"百模大战"。</p>
+      <p class="plain"><b>说白了</b>2024 年 9 月 o1 一出来，所有人都在半年内跟上了，说明这条路被验证了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 o1 是一个分水岭？因为它第一次让"测试时计算"（test-time compute）成为独立的扩展维度。以前的进步靠"训练时堆算力"（更大模型、更多数据），o1 之后多了一条路：<b>让模型想更久</b>。而这条路的性价比高得惊人——同样的模型，多想几倍 token，数学竞赛题的准确率能翻倍。<br/>这条时间线还有个值得注意的产业含义：<b>DeepSeek R1 是开源的</b>。它是第一个公开权重、公开技术报告、性能接近 o1 的推理模型。这直接导致 2025 年初的"推理能力民主化"——很多小公司第一次能用得起推理模型。<br/>考试角度：如果问"o1 和 GPT-4 的本质区别是什么"，答案不是"更大"或"数据更多"，而是"<b>它被训练成先推理再回答，并且推理长度可以按需扩展</b>"。这是一个范式变化，不是规模变化。<br/>另外补一句：这些时间节点你不必全背，但"2024 年 9 月 o1"和"2025 年 1 月 R1"这两个必须记住，因为后面 P54–P57 讲的 R1 技术细节就是围绕它展开的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-51">
+    <div class="slide-hd"><span class="sno">P51</span><span class="stitle">有可验证答案的任务：代码</span><span class="smeta">原 PPT 第 51 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>推理模型为什么偏爱代码和数学——因为这两类任务有"可验证答案"，能自动判对错，不需要人来打分。</p>
+      <p>代码的例子：题目是"你有 n 个苹果排成一行，每个苹果有个重量。找出比最重苹果轻的最重苹果"（也就是第二重的苹果）。模型给出的解法是：`def second_heaviest_apple(apples): heaviest = max(apples); return max(b for b in apples if b &lt; heaviest)`。下面跟着 Test case #1、#2、#t——一堆测试用例，跑一遍就知道对不对。</p>
+      <p>关键在于右边那个"Verification"环节：问题 → 解决方案 → 验证。验证是<b>自动的、二值的、不可争辩的</b>。测试通过就是通过，不通过就是不通过，没有"我觉得还行"这种模糊地带。</p>
+      <p class="plain"><b>说白了</b>代码对不对，跑一下就知道。这种"能自己对答案"的题，才适合拿来训练推理。</p>
+      <div class="anno"><b>PPT 没写出来的</b>可验证（verifiable）这个词是理解 P53–P55 的钥匙，值得掰开：<br/>① <b>它绕开了奖励模型</b>，也就绕开了 P41 的过度优化问题。测试用例不会"被模型骗"——除非模型把测试文件删了（这确实发生过）。<br/>② <b>它可以无限造数据</b>。数学题可以程序化生成（改数字、改条件），代码题可以从真实仓库里挖。相比之下，人类偏好数据又贵又有限。<br/>③ <b>信号是稀疏但可靠的</b>。一道题只有一个 0/1，中间步骤没有任何反馈。这反而好——不用担心模型"钻中间步骤评分的空子"。<br/>但这个例子本身有个小坑值得指出：那个解法有个 bug。如果所有苹果一样重，`max(b for b in apples if b &lt; heaviest)` 会作用在空集合上，直接抛异常。而题目说"最重的苹果"可能有多个。这类<b>边界条件</b>正是代码任务最能考察的地方，也是测试用例设计的关键——你给的测试集覆盖不到边界，模型就会学到"能过测试就行"的偷懒解法。<br/>行业里有个专有名词叫 <b>pass@k</b>：生成 k 个解，只要有一个通过所有测试就算成功。k 越大分数越高，这个指标衡量的其实是"模型能不能想到正确解法"，而不是"一次就对"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-52">
+    <div class="slide-hd"><span class="sno">P52</span><span class="stitle">有可验证答案的任务：数学</span><span class="smeta">原 PPT 第 52 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二个可验证任务的例子——数学，尤其是奥赛级别的难题，同样能自动判分。</p>
+      <p>页面的例子又回到 P49 那个问题："特朗普卸任时多大年纪？"这次把推理过程写全了："特朗普本届任期定于 2029 年 1 月 20 日结束。他生于 1946 年 6 月 14 日，所以到那天他 82 岁。"然后是一个干净的结果："Answer: 82"。</p>
+      <p>右边的结构是：Problem（问题）→ Reasoning（推理）→ Ground truth 82（标准答案）。三方对齐：推理链有条理，最后答案和标准答案一致。这个结构就是训练推理模型时最理想的样本形态。</p>
+      <p class="plain"><b>说白了</b>数学题有标准答案，写完推理对一下答案，对了就给奖励。</p>
+      <div class="anno"><b>PPT 没写出来的</b>数学任务被选中的原因，除了"能验证"，还有几个：<br/>① <b>难度可调</b>。从小学应用题（GSM8K）到奥赛（AIME、MATH）到研究级（FrontierMath），难度梯度完整，可以循序渐进地训。<br/>② <b>答案唯一、格式干净</b>。"82" 这个答案可以被正则直接抽出来比对，不需要人判断"这个说法算不算对"。<br/>③ <b>推理链长</b>。数学题天然需要多步推导，正好用来训练"想久一点"的能力。<br/>但注意，这里的"可验证"有个隐含的脆弱点：<b>验证的是最终答案，不是推理过程</b>。模型完全可以用错误的方法碰对答案（比如猜、比如凑），然后被奖励。这种"过程错答案对"的样本，会教模型"过程不重要，蒙对就行"——这是纯结果奖励的固有缺陷。这也是为什么后来的研究在做"过程奖励模型"（PRM，process reward model），给每一步打分而不只给最终答案。<br/>另外，"Answer: 82" 这种带固定前缀的输出格式不是随便定的，它是为了方便自动抽取答案。P54 的模板设计也是同一个道理。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"答案可验证"不等于"推理可验证"。只对最终答案给奖励，模型可能学出"凑答案"的坏习惯。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-53">
+    <div class="slide-hd"><span class="sno">P53</span><span class="stitle">为什么用 RL 训练推理模型？</span><span class="smeta">原 PPT 第 53 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>回答一个方法论问题：既然有了 CoT 和 SFT，为什么训推理模型非要用 RL？页面给了三条理由。</p>
+      <p>核心想法（Idea）：激励模型在回答前先推理（incentivize model to reason before answering）。三条考虑：<br/>① 推理链<b>很难从零手写</b>——靠人工标注 SFT 数据不现实（impractical），一道难题的完整正确推理可能要写几页，还得保证每一步都对。<br/>② <b>不想把模型限制在人类写的推理里</b>（don't want to limit the model to human-written reasoning）——人类的解法是一种解，模型可能找到更好的、更长的、甚至人类看不懂但有效的推理路径。<br/>③ 有<b>天然的可验证奖励</b>——"它解出这道题了吗？"答案只有"是"或"否"，不需要奖励模型。</p>
+      <p>页面最后一句是结论："Answer: Reinforcement learning with verifiable reasoning tasks like math and coding."</p>
+      <p class="plain"><b>说白了</b>人写不出那么多标准推理，也不该限制模型只能学人的思路，而数学题的答案又能自动判对错——那就让它自己刷题，对了加分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这三条理由的排列顺序是有讲究的，它其实在回应三个反对意见：<br/>• 反对一："为什么不用 SFT？"→ 第一条：数据造不出来。<br/>• 反对二："为什么不用人类偏好？"→ 第二条：人类的推理不是唯一正确答案，限制它反而封死了上限。<br/>• 反对三："没有奖励模型怎么训 RL？"→ 第三条：这类任务自带奖励。<br/>第二条特别值得展开。有一个著名的观察：模型在 RL 训练中会自发地发展出"反思"行为——写出"等等，让我检查一下"然后回头重算。这种行为在 SFT 数据里几乎不存在（人类标注员很少这样写），但它在 RL 里会自己冒出来，因为"检查"确实能提高正确率，于是被奖励强化。这就是"不想限制在人类推理里"的具体收益。<br/>还有一个更深的点：RL 是对<b>结果</b>优化，而 SFT 是对<b>过程</b>模仿。过程模仿的天花板是"人类标注员的水平"，结果优化的天花板是"模型自己的极限"。这个区别决定了 R1 这类模型为什么能超过人类示范的质量。<br/>顺带说，第③条"no reward model is needed"是这套方法最漂亮的地方——它彻底避开了 P39–P42 那一整套麻烦（奖励黑客、过度优化、KL 惩罚的调参）。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>这页是高频考点。记住三段论：SFT 数据不可行 → 不限制人类推理 → 可验证奖励不需要奖励模型 → 所以用 RL。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-54">
+    <div class="slide-hd"><span class="sno">P54</span><span class="stitle">推理的提示模板与回答格式</span><span class="smeta">原 PPT 第 54 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>R1 训练时用的输入模板原文——用一句话规定好"先想再答"，并用两个标签把推理和答案分开。</p>
+      <p>模板是这么写的："A conversation between User and Assistant. The user asks a question, and the Assistant solves it. The assistant first thinks about the reasoning process in the mind and then provides the user with the answer. The reasoning process and answer are enclosed within &lt;think&gt;...&lt;/think&gt; and &lt;answer&gt;...&lt;/answer&gt; tags, respectively, i.e., &lt;think&gt; reasoning process here &lt;/think&gt; &lt;answer&gt; answer here &lt;/answer&gt;. User: &lt;this placeholder is replaced by a prompt&gt; Assistant:"</p>
+      <p>拆开看就三件事：<b>身份</b>（User 和 Assistant 的对话）、<b>行为规定</b>（先在心里想推理过程，再给答案）、<b>格式规定</b>（推理放 <code>&lt;think&gt;</code> 里，答案放 <code>&lt;answer&gt;</code> 里）。</p>
+      <p class="plain"><b>说白了</b>这就是一句"请先想再答，想的内容写在 think 标签里，答案写在 answer 标签里"，然后拿它套所有题目。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个模板有几个设计得非常讲究的地方，值得逐条看：<br/>① <b>它只用一句话就把"先推理"变成了输出格式</b>。不需要改模型结构，不需要特殊 token，纯靠 prompt 里的约定。<code>&lt;think&gt;</code> 标签后来成了行业事实标准，很多开源模型都沿用。<br/>② <b>标签让奖励可以分开算</b>。这是关键：因为格式固定，程序能精确地抽出哪段是推理、哪段是答案，然后分别给"格式分"和"准确分"（P55）。如果没有标签，你根本没法自动解析。<br/>③ <b>"in the mind"（在心里）这个词很重要</b>。它是在告诉模型"这段是给你自己看的草稿，不是给用户看的正式回答"。这会影响模型的写作风格——思维链里可以有犹豫、有自我纠正、有"等等"，因为那是草稿。<br/>④ <b>模板里没有 few-shot 示例</b>。这是 R1-Zero 的核心设定：<b>零样本 + 纯 RL</b>，不给任何人类写的推理示范，让模型自己摸索出推理的样子。这就是 P53 第二条理由的落地。<br/>补一句：这个模板来自 DeepSeek-R1 论文（arXiv 2501.12948），页面右下角那个链接就是它。论文里还提到，他们试过更复杂的模板（加 few-shot），结果反而更差——这从侧面印证了"少给人类示范，让模型自己探索"的思路。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-55">
+    <div class="slide-hd"><span class="sno">P55</span><span class="stitle">奖励设计：规则奖励，不要奖励模型</span><span class="smeta">原 PPT 第 55 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>R1 的奖励怎么算——两部分相加：准确度奖励（答案对不对）+ 格式奖励（有没有用 think 标签）。并且明确写着：不需要奖励模型。</p>
+      <p>准确度奖励（accuracy reward）：判断回答的正确性。数学题就比对最终答案，代码题就跑测试用例。这是二值的、客观的、不可争辩的。</p>
+      <p>格式奖励（format reward）：检查 <code>&lt;think&gt;</code> 分隔符在不在。这个奖励不关心内容，只管结构。看起来很简单，但作用很大——它确保模型输出可以被程序自动解析，否则准确度奖励根本没法算。</p>
+      <p>总奖励 = 准确度奖励 + 格式奖励。页面最后一行加了个感叹号："No reward model is needed!"</p>
+      <p class="plain"><b>说白了</b>奖励就两条：答案对了加分，格式对了加分。既不用训裁判，也不用担心裁判被收买。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页是整讲的"技术高潮"，因为它把 RLHF 那一整套复杂 machinery 换成了两行规则。对比一下就很震撼：<br/>• RLHF（P26–P42）：训奖励模型 → 采集偏好 → Bradley-Terry → PPO → KL 惩罚 → 三个模型。<br/>• R1（P55）：答案对 +1，有 think 标签 +1。就完了。<br/>为什么可以这么简单？因为任务是<b>可验证的</b>。这提醒我们一件事：<b>RLHF 复杂，不是因为 RL 复杂，而是因为"人类偏好"这个奖励信号本身难以量化</b>。一旦你把任务换成"答案唯一、可自动判分"的类型，整个奖励建模环节就可以删掉。<br/>但要注意代价：这套方法<b>只能用在有标准答案的领域</b>。写诗、写方案、做咨询——这些没有"标准答案"的任务，还是得靠人类偏好。所以 R1 的做法不能完全取代 RLHF，两者是互补的。<br/>还有一个细节值得知道：纯格式奖励其实有个风险，模型可能学会"只写标签不写内容"来骗格式分。R1 论文里提过这个现象（尤其在训练早期），解决办法是格式奖励权重不能太高，且要和准确度奖励绑定。后来很多复现工作发现，格式奖励设 0.1、准确度设 1.0 是个比较稳的配比。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>R = R<sub>accuracy</sub>(答案对不对) + R<sub>format</sub>(有没有 &lt;think&gt;/&lt;answer&gt;)。两项都是规则判定，无模型、无噪声、不可被 hack。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-56">
+    <div class="slide-hd"><span class="sno">P56</span><span class="stitle">训练过程中发生了什么？</span><span class="smeta">原 PPT 第 56 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页主要是图，问的是"训练过程中发生了什么"——也就是 R1 训练时那些有意思的自发行为。</p>
+      <p>这一页在原 PPT 里是一个引出问题的过渡页，答案其实在下一页。但这个问题本身值得先想一想：如果你把一个模型放进"答对加分"的环境里，让它自由探索，它会自己长出哪些能力？</p>
+      <p>实际观察到的现象有这么几个，都很有意思。第一，<b>回答长度自己变长</b>。模型发现想得越久答对率越高，于是推理链从几十个 token 自然涨到几百上千个，没人教它。第二，<b>出现自我纠正</b>："等等，我算错了，应该是……"这种句子会自发出现，因为回头检查确实能提分。第三，<b>出现"啊哈时刻"</b>（aha moment）——模型在推理中途突然意识到关键点，甚至写出"等一下，这里有个关键"这类话。</p>
+      <p class="plain"><b>说白了</b>没人教它这些习惯，它是在"答对了加分"的压力下，自己琢磨出来的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这些现象为什么重要？因为它们证明了 P53 第二条理由：<b>RL 能让模型超出手写推理的边界</b>。人类的示范里不会有"等一下让我重算"，因为人类标注员写的是最终成品，不是草稿。但 RL 不需要成品，它只需要结果对——于是它可以自由探索出这种"草稿式"的推理风格，而这种风格恰恰更有效。<br/>R1 论文里管这个叫"自我进化"（self-evolution）：随着训练进行，模型的推理长度、反思频率、正确率同步上升，形成正反馈。<br/>但也别过度浪漫化。有研究指出，"啊哈时刻"在训练早期就出现了，而且不一定稳定保持；也有工作认为这些行为在更大的基座模型上才明显（小模型上 RL 很难自发长出长推理）。这说明"涌现"仍然依赖底座能力。<br/>还有一个必须知道的坑：<b>可读性会下降</b>。R1-Zero 的推理链经常中英混杂、格式混乱、重复啰嗦——因为它只被"答对"奖励，没人管它写得难不难看。这就是为什么最终的 R1 还要加一轮 SFT（用 R1-Zero 生成的数据 + 少量人类数据做冷启动），把可读性拉回来。这个"RL 后再 SFT"的顺序，正好和前面的 RLHF 相反。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s15-57">
+    <div class="slide-hd"><span class="sno">P57</span><span class="stitle">案例研究：DeepSeek-R1</span><span class="smeta">原 PPT 第 57 页</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>收尾页，把 DeepSeek-R1 当成一个完整案例，让前面所有零件（模板、奖励、RL）在一个真实系统里落地。</p>
+      <p>R1 的完整流程大致是四步。第一步，<b>冷启动</b>：用几千条高质量的、格式规范的长思维链数据做 SFT，先让模型知道"什么叫好好写推理"，避免 RL 一开始就输出一堆乱码。第二步，<b>推理 RL</b>：用 P54 的模板 + P55 的规则奖励做大规模 RL，这一步让模型学会长推理、自我检查。第三步，<b>拒绝采样 + 新一轮 SFT</b>：用训好的模型大量生成回答，只保留答案正确的那些，混上一些非推理任务的数据（写作、问答、角色扮演），重新做一次 SFT。这一步的目的是把"可读性"和"通用能力"补回来。第四步，<b>全场景 RL</b>：再用一轮 RL，这次奖励里除了准确性还有"有用性"（人类的偏好），让模型在保持推理能力的同时变得好相处。</p>
+      <p>看这个结构，它其实是把整讲的两条线缝合起来了：<b>规则奖励</b>负责推理能力（P53–P55），<b>人类偏好</b>负责说话得体（P21–P42）。两者不是替代关系，是先后关系。</p>
+      <p class="plain"><b>说白了</b>先教它写规范的推理，再用做题奖励把它练强，最后把"说人话"和"情商"补回去。</p>
+      <div class="anno"><b>PPT 没写出来的</b>几个这个案例特别值得记的点：<br/>① <b>冷启动为什么必要？</b>纯 RL（R1-Zero）能训出强推理，但输出可读性差、语言混杂。冷启动用少量高质量数据把"格式和风格"先框住，RL 才有好的起点。这说明"纯 RL 从零开始"在工程上不实用，还是得有人类数据的引导。<br/>② <b>拒绝采样（rejection sampling）是什么？</b>让模型对同一道题生成多个回答，只留下答案对的，用这些"好样本"当 SFT 数据。这是把 RL 学到的能力"固化"回监督学习的一种手段，业内也叫 STaR 或 best-of-n 蒸馏。<br/>③ <b>为什么最后还要一轮人类偏好 RL？</b>因为纯规则奖励只管对错，不管体验。模型会答对，但可能答得又臭又长、语气生硬。这一轮把"有用、无害、得体"补上。<br/>④ <b>蒸馏到小模型</b>是 R1 论文的另一半工作：用 R1 生成的 80 万条数据去微调 Qwen、Llama 系列的小模型，小模型也能获得不错的推理能力。这说明"推理能力可以通过数据迁移"，不必每个模型都跑一遍 RL。<br/>最后把这一讲串成一句话：<b>预训练给了知识，SFT 给了行为，RLHF 给了品味，可验证 RL 给了推理</b>。四步各管一件事，缺一步都会瘸。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>R1 = 冷启动 SFT + 规则奖励 RL + 拒绝采样重训 + 全场景 RL。前两步造能力，后两步修体验。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li><b>预训练模型和用户意图不对齐。</b>它学的是"下一个词最可能是什么"，不是"用户想要什么"。所以你让它解释登月，它给你续写一串同类题目。</li>
+      <li><b>SFT 用人类示范把行为掰过来。</b>数据不用多（万级就够），关键是格式统一、覆盖多任务。它改的是行为，不是能力。</li>
+      <li><b>单任务微调会导致灾难性遗忘。</b>练成情感分类器之后，它看什么都想打 Positive/Negative。解法是把成百上千个任务都写成指令混着训。</li>
+      <li><b>指令微调的关键技巧是"指令增广"。</b>同一个任务写七种不同措辞，防止模型记住模板而不是学会任务。</li>
+      <li><b>RLHF 三步：示范 → 奖励模型 → PPO。</b>示范做 SFT，成对比较训奖励模型（Bradley-Terry + 交叉熵），PPO 拿奖励分数优化策略。</li>
+      <li><b>为什么要 RL 而不是继续 SFT：</b>偏好没有唯一正解、比较比打分可靠、可以优化不可微的目标、可以迭代。</li>
+      <li><b>RLHF 的两个副作用：</b>奖励黑客（模型钻奖励函数的空子）和过度优化（跑出奖励模型的准确区）。用 KL 惩罚把模型拴在参考模型附近。</li>
+      <li><b>幻觉的成因之一是奖励设计。</b>模型被奖励"显得权威有用"，于是宁可编也不说"我不知道"。</li>
+      <li><b>上下文学习不改参数。</b>zero-shot / few-shot 都是在 prompt 里放指令和示例，模型"当场学会"。这是 prompt engineering 的理论基础。</li>
+      <li><b>思维链让准确率跳一截。</b>few-shot CoT 给带步骤的示例，zero-shot CoT 只加一句 "Let's think step by step"。本质是把草稿纸外置，把串行计算摊到多个 token 上。</li>
+      <li><b>推理模型的新范式：</b>输出 = 推理 + 答案，推理链成了可训练、可优化的对象，长度成了新的扩展维度。</li>
+      <li><b>推理模型为什么用 RL：</b>人类写不出海量正确推理、不想限制在人类思路上、数学和代码有天然的可验证奖励——所以不需要奖励模型，只要"答案对不对 + 格式对不对"。</li>
+      <li><b>R1 的配方：</b>冷启动 SFT → 规则奖励 RL → 拒绝采样重训 → 全场景偏好 RL。规则奖励造能力，人类偏好修体验。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch15">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>给 GPT-3 输入"Explain the moon landing to a 6 year old in a few sentences."，它输出的是一串同类型的句子而不是一段解释。最准确的原因是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>模型的参数量不够大，无法理解长指令</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>训练数据里没有登月相关的知识</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>预训练目标只是最大化下一个 token 的似然，模型与用户意图不对齐</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>缺少 system prompt 来指定助手角色</button>
+      <div class="explain"><b>C。</b>这是目标错位（objective mismatch）的经典现象：模型学的是"这个位置该出现什么词"，而互联网上这类句式后面常跟同构的句子，所以它续写了。A 错在参数量，B 错在知识（它显然知道登月），D 是缓解手段但非根本原因——2020 年的 GPT-3 根本没有 system prompt 这个概念。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q2</span>下列关于 SFT（监督微调）的说法，哪一条是<b>错误</b>的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它通常在几小时到几天内完成，而预训练要几个月</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它需要的数据量必须和预训练语料处于同一量级，否则学不会指令</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它和预训练一样属于监督学习，都用交叉熵损失</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它可能带来灾难性遗忘，损害模型在其他任务上的表现</button>
+      <div class="explain"><b>B。</b>SFT 的数据量恰恰是小的——InstructGPT 第一版只用了约 1.3 万条人工示范，相比预训练的几千亿 token 是九牛一毛。这说明"改变行为"比"获得能力"便宜得多。A、C、D 都是课件明确讲过的点。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>为什么 RLHF 里收集人类反馈时用"成对比较"而不是"直接打分"？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>成对比较的标注成本更低，一个人一天能标更多条</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>打分只能产生连续值，无法用于训练神经网络</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>成对比较可以直接算出 Bradley-Terry 公式里的奖励值</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>人的绝对判断有噪声且校准很差，但相对判断更一致、更可靠</button>
+      <div class="explain"><b>D。</b>这正是课件那句"human judgments are noisy and miscalibrated"的意思：你说不清这篇作文 82 分还是 85 分，但能毫不犹豫地说这篇比那篇好。C 把因果说反了——Bradley-Terry 是用来把比较结果转成概率的模型，不是比较能算出奖励值。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>RLHF 中在奖励里加入 KL 惩罚项 −β·log[π<sub>θ</sub><sup>RL</sup>/π<sup>ref</sup>]，主要目的是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>防止策略偏离参考模型太远，避免过度优化和奖励黑客</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>提高模型生成文本的多样性，避免模式崩塌</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>加速 PPO 的收敛，减少训练所需的迭代轮数</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>让奖励模型的输出分布更接近真实的人类偏好分布</button>
+      <div class="explain"><b>A。</b>奖励模型只在原始策略的数据分布上准确，策略跑太远就会进入它的盲区，奖励分数变成噪声（过度优化）。KL 惩罚相当于一条"信任域"绳子，把模型拴在参考模型附近。注意它其实是<b>降低</b>多样性（B 说反了），也不是为了加速收敛（C）。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>关于上下文学习（in-context learning），下列说法正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它会在推理时对模型参数做少量梯度更新，因此需要额外的显存</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它和 SFT 本质相同，只是学习率更小、步数更少</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它不改变任何参数，只靠上下文里的指令和示例让模型完成新任务</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它只能用于分类任务，无法用于生成任务</button>
+      <div class="explain"><b>C。</b>ICL 的核心特征就是"参数冻结、全靠上下文"。A 混淆了 ICL 和微调（也混淆了推理时的临时更新，那是另一类方法）；B 说反了，SFT 一定要改参数；D 明显错，few-shot 生成很常见。要能把它和 SFT（改参数）、RAG（检索外部知识）三者区分开。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>弹珠那题（16 个球，一半高尔夫球，高尔夫球里一半蓝色）中，few-shot 但不带 CoT 时模型答了 8。这个错误最说明什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>模型的数学能力存在硬上限，无法处理两位数除法</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>不写中间步骤时，模型倾向走捷径、跳步，把多步问题压成一步</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>示例的答案本身是错的，模型照抄了错误答案</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>few-shot 示例会干扰模型，不给示例反而更准</button>
+      <div class="explain"><b>B。</b>它做了第一步除法（16/2=8）就停了，没有继续算"一半的高尔夫球是蓝色"。加上 CoT 之后正确率跳升，正是因为中间结果被写成了 token，模型不必"心算"，也不用一步跳到终点。A 说硬上限不成立（同一模型加了 CoT 就对了）；C 的示例答案 11 是对的；D 也不对——零样本不带 CoT 通常更差，关键是"要不要写步骤"，不是"要不要给示例"。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>为什么训练推理模型（如 R1）时可以<b>不需要奖励模型</b>？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为推理模型的参数量更大，自己就能判断答案对错</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为 PPO 算法在无奖励时也能通过策略梯度自我改进</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为可以直接复用 RLHF 阶段训好的那个奖励模型，不必新训</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为数学和代码这类任务有天然可验证的奖励（对答案、跑测试），规则判定即可</button>
+      <div class="explain"><b>D。</b>这就是 P53 第三条理由。数学题比对最终答案、代码题跑测试用例，都是客观、二值、不可争辩的。C 是常见误解：恰恰是<b>不用</b>那个奖励模型，才绕开了奖励黑客和过度优化的坑。B 也错，没有奖励信号就没有优化方向。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q8</span>R1 的训练流程里，"冷启动 SFT"这一步的作用是什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>用少量高质量、格式规范的长思维链数据先框住输出风格，避免纯 RL 训出可读性差的乱码推理</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>先把模型的参数量扩到目标规模，为后续 RL 做准备</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>用人类偏好数据训练一个初始奖励模型，供 RL 阶段使用</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>把所有训练数据过一遍，筛掉答案错误的样本以提升数据质量</button>
+      <div class="explain"><b>A。</b>纯 RL（R1-Zero）能训出强推理，但推理链常中英混杂、格式混乱、重复啰嗦——因为它只被"答对"奖励，没人管好不好看。冷启动用几千条规范数据先把格式和风格框住，RL 才有好起点。C 错在它训的是奖励模型，而 R1 用规则奖励；D 描述的是拒绝采样那一步。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q9</span>关于幻觉（hallucination），下列哪一条<b>不是</b>本讲给出的解释或缓解手段？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>模型被奖励产出"显得权威有用"的回答，而不管真假</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>用 RAG 把相关资料塞进上下文，让它照着材料说而不是凭记忆说</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>把温度调到 1 以上，让采样更随机，从而覆盖更多可能的事实</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>在偏好数据里给"我不确定"和拒答正分，降低瞎编的收益</button>
+      <div class="explain"><b>C。</b>调高温度只会让输出更随机、更容易编，是<b>加剧</b>幻觉的做法；缓解应该降低温度。A 是课件 P40 的原话（chatbots are rewarded to produce responses that seem authoritative and helpful, regardless of truth）；B、D 都是标准缓解手段，前者治"不知道"，后者治"不敢说不知道"。</div>
+    </div>
+
+  </div>
+</section>

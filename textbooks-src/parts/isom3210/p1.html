@@ -1,0 +1,2004 @@
+<section class="chapter" id="ch1" data-title="1 · 课程导论与项目启动：SDLC、可行性与 System Request">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 1 · 原 PPT 共 17 页</div>
+    <h2>课程导论与项目启动：SDLC、可行性与 System Request<span class="en">Course Introduction and Project Initiation</span></h2>
+    <p class="ch-lead">这一讲干两件事：一是把整门课的"地图"给你——四个阶段、四张图、考试怎么考；二是把项目从"想法"推进到"立项"，也就是系统开发生命周期里的 Planning 阶段。别小看这 17 页，里面有 8 页是课程行政信息，但剩下 9 页是全学期所有内容的骨架。</p>
+  </div>
+
+  <div class="slide" id="s1-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Course Introduction and Project Initiation</span>
+      <span class="smeta">原 PPT 第 1 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面，两个词——课程导论、项目启动。这两个词合起来就是第一讲的全部内容。</p>
+      <p>标题里的 <b>Project Initiation</b>（项目启动）在真实的软件公司里是一个有明确交付物的阶段，不是"大家开个会聊聊要做个什么系统"。它的产物通常是一份立项文档：为什么要做、谁出钱、大概做什么、值不值得做。</p>
+      <p class="plain"><b>说白了</b>这学期你会被当成一个刚进项目组的分析师：先搞清楚公司要什么，再画图，最后交一份别人能照着做的说明书。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这门课（ISOM 3210）在 IS 专业里的定位是"方法论课"，不是编程课。整学期你几乎不写代码，但你要反复做同一件事：把一段用自然语言写的业务叙述，翻译成标准化的图（用例图、类图、顺序图、状态机图）和结构化的表格（用例描述表）。考试的画图题就是直接考这个翻译能力。所以从第一页开始，你脑子里的问题应该是"这段话里，谁是 actor？哪些是系统要做的事？哪些是外部系统？"，而不是"这系统用什么技术实现"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Agenda</span>
+      <span class="smeta">原 PPT 第 2 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>今天两块内容——课程介绍（Course Introduction）和项目启动（Project Initiation）。</p>
+      <p>注意这个议程在 P14 又出现了一次，一模一样。这不是老师偷懒，而是刻意的"路标"：前半场讲规则，后半场讲专业内容，中间给你一个换脑子的机会。</p>
+      <p class="plain"><b>说白了</b>前 40 分钟告诉你"这门课怎么玩"，后 40 分钟告诉你"项目怎么开始"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>课程行政信息之所以要占掉半节课，是因为这门课的评分里有 35% 是团队项目（15% proposal + 20% final report），而项目是 6 人组队、跨整个学期、有硬 deadline 的。老师必须在这一讲把规则讲清楚，否则后面每周都有人来问"能不能换组""报告晚交一天行不行"。你作为学生，最实际的做法是把 P11 到 P13 那三页（评分、组队、日期）截图存下来，它们是这学期的时间轴。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Create Business and/or Social Values</span>
+      <span class="smeta">原 PPT 第 3 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>整门课只有一行字——"创造商业价值和/或社会价值"。这是信息系统的存在理由。</p>
+      <p>为什么第一页专业内容是这个？因为如果系统不创造价值，那它就不该被做。后面你会学 System Request、可行性分析，本质上都在回答同一个问题：这个系统到底给谁、创造了什么价值。</p>
+      <p class="plain"><b>说白了</b>写代码不是目的，让俱乐部少雇两个前台、让会员不用排队、让经理每周少花三小时做报表，才是目的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"Business value" 和 "Social value" 分开写是有讲究的。商业价值好理解：降成本、增收入、提效率、控风险。社会价值指的是系统对非股东群体的影响，比如政府系统要让老人也能用（无障碍）、医疗系统要保证病人隐私、选举系统要可审计。ISOM 3210 的案例里两者都有：CHMS 主要是商业价值，但"会员只能看自己的预约"这类要求背后其实是隐私保护的社会期待。真实项目里，价值主张写不出来或者写得很虚（"提升管理水平"），基本等于这个项目会被砍。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>一个系统能不能活下来，不取决于它技术多先进，而取决于有没有人愿意为它付钱或者为它改变工作习惯。前者是商业价值，后者是组织可行性——这两个词你后面会反复见到。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Key Course Objectives</span>
+      <span class="smeta">原 PPT 第 4 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三条学习目标——理解业务与 IS 的对齐、用分析性的开发方法解决业务问题、培养职业发展必需的能力。</p>
+      <ul>
+        <li><b>Business-IS alignment</b>：系统要贴着业务走，不是业务迁就系统。</li>
+        <li><b>Analytical IS development methodologies</b>：这里的方法论就是 SDLC + UML 那一套建模语言。</li>
+        <li><b>Skills essential for career advancement</b>：说人话就是沟通、结构化表达、把模糊需求变清楚。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>这门课真正训练的是"把一团乱麻说清楚"的能力，画图只是说清楚的手段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这三条其实对应了三种考试题型。第一条对应"功能需求 vs 非功能需求"的判断和 System Request 的价值论证；第二条直接对应四张图的画图题（用例图、详细用例、类图、顺序图、状态机图）；第三条最隐蔽，但它体现在你的用例描述写得是否"可执行"——步骤是不是主谓宾、有没有写清谁做什么、异常有没有处理。很多同学图会画，但用例表的步骤写成"处理订单"，这种答案在老师眼里就是没学会，因为开发人员看了根本没法做。判断标准很简单：换一个人拿着你的表，能不能照着做出界面和逻辑。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Systems Development Life Cycle（SDLC）</span>
+      <span class="smeta">原 PPT 第 5 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四个方框——Planning、Analysis、Design、Implementation。整个学期的内容全挂在这四个框上。</p>
+      <p>这四个阶段的划分依据不是"工作量"，而是"回答的问题不一样"：</p>
+      <ul>
+        <li><b>Planning</b>：要不要做？值不值得做？（System Request + 可行性分析）</li>
+        <li><b>Analysis</b>：系统要做什么？（需求、用例模型）</li>
+        <li><b>Design</b>：系统怎么做？（类图、顺序图、状态机图、数据库设计）</li>
+        <li><b>Implementation</b>：做出来、测、上线、维护。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>Planning 决定"做不做"，Analysis 决定"做什么"，Design 决定"怎么做"，Implementation 才是"动手做"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>SDLC 有很多变体（瀑布、迭代、螺旋、敏捷），但这门课只讲最经典的瀑布式骨架，原因是它最适合教学：每一阶段的输入输出边界清楚，考试也好考。真实项目里，纯瀑布已经很少见了，但即使你用 Scrum，需求分析、建模、设计这些活动依然存在，只是被压缩进一个个 sprint。还有一个数字你一定要记住：需求阶段的错误如果拖到上线后才被发现，修复成本大约是需求阶段的 100 倍（业界常引用的 1:10:100 曲线）。这就是为什么老师反复强调"系统在真正被建造之前就必须被定义清楚"。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>最典型的送分题是"以下哪个活动属于 Analysis 阶段"。记忆锚点：凡是"搞清楚要做什么"的（需求收集、用例建模、可行性分析以外的需求定义）都是 Analysis；凡是"确定技术方案、类、接口、数据库表"的都是 Design。可行性分析属于 Planning，因为它回答的是"要不要做"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Business Analyst</span>
+      <span class="smeta">原 PPT 第 6 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张图，配一个职位名——Business Analyst（业务分析师）。这页是在告诉你：这门课在培养什么岗位的人。</p>
+      <p>BA 站在业务和技术之间。业务方说的话是模糊的（"我希望会员体验好一点"），开发方要的是精确的（"这个字段必填吗？长度多少？为空时显示什么？"）。BA 的工作就是把前者翻译成后者。</p>
+      <p class="plain"><b>说白了</b>BA 就是那个既听得懂人话、又写得出规格书的人。他不能只会画图，也不能只会聊天。</p>
+      <div class="anno"><b>PPT 没写出来的</b>BA 的日常工作大致是四块：需求获取（访谈、观察、问卷、看现有单据）、建模（用例图、活动图、类图）、写文档（用例描述、需求规格说明书）、以及协调（跟开发对方案、跟业务对验收）。它在组织里常常和另外两个角色混：Project Manager 管进度、预算、风险，不管需求内容；Systems Analyst 更偏技术方案，可能还要写 SQL。BA 最核心的产出是"共识"——业务方点头、开发方点头、测试方照着能写用例。CHMS 那个案例就是典型 BA 作业：一段两页的叙述，你要从中抽出 6 个用例、2 个扩展用例、2 个包含用例，还要填表。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Instructors</span>
+      <span class="smeta">原 PPT 第 7 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>授课老师 Xiaojun Zhang（LSK 4043，周四上午 9:00–12:00 office hours），lab 是 Chris S H TSE（LSK 4065，需预约）。</p>
+      <p>注意分工：lecture 讲概念和方法论，lab 讲工具和画图实操。建模这种技能，光听 lecture 是不够的，lab 才是你动手画图、被 TA 挑错的地方。</p>
+      <p class="plain"><b>说白了</b>概念不懂去问 lecture 老师，图画不出来、软件不会用去问 Chris。</p>
+      <div class="anno"><b>PPT 没写出来的</b>office hours 的正确用法不是"老师这题答案是什么"，而是带着你自己的尝试去："我把 CHMS 这段读成了三个用例，但 'check in' 和 'check out' 我不确定该不该拆开，因为描述里是同一个管理员在做。"这种问题才会得到真正有用的回答。另一种高价值问法是拿你的用例表给老师看步骤编号——编号混乱、异常没有回跳目标，是初学者最常犯也最容易当场被指出的错误。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Class Hours and Venues</span>
+      <span class="smeta">原 PPT 第 8 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三个 lecture section（L1/L2/L3，周二周四）和四个 lab section（LA1–LA4，周四周五），以及一句很重要的"Unofficial swap is NOT allowed"。</p>
+      <p>为什么这句要单独列出来？因为这门课的 lab 出勤算 in-class assessment（10%），而 lab 是按 section 点名和计分的。你私自跟同学换班，签到记录对不上，分数就没了。</p>
+      <p class="plain"><b>说白了</b>想换班就走去官方流程，别私下换，换了等于白上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这类规定背后是教务系统的硬约束：每个 section 的容量、教室座位数、TA 人手都是固定的，系统里没有"临时旁听"这种状态。放大一点看，这其实是一个很典型的"信息系统约束业务流程"的例子——规则不是老师想出来的，是选课系统的数据模型决定的。你以后做需求分析时会不断遇到同类情况：业务方提的"灵活需求"，撞上系统已有的实体关系就变不灵活了。这时候 BA 的工作是解释约束、找替代方案，而不是拍胸口说"都能做"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Blended Learning</span>
+      <span class="smeta">原 PPT 第 9 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>混合式教学——周二自学或答疑（看录播视频、做线上练习），周四上面授，做进阶练习和案例讨论。</p>
+      <p>这个安排的含义是：知识输入（概念、定义、模板）放在线上，知识输出（画图、判分、讨论）放在线下。也就是说，周四的课默认你已经看过视频了。</p>
+      <p class="plain"><b>说白了</b>周二是"自己看视频"，周四是"来被虐"，顺序反了你会很痛苦。</p>
+      <div class="anno"><b>PPT 没写出来的</b>反转课堂（flipped classroom）之所以在技能课上有效，是因为"听懂"和"会做"之间隔着大量练习。视频讲一遍用例表的字段，你点头说懂了；真给你一段 CHMS 的描述让你填表，你会发现连第一步该写"会员点击 Reserve facilities"还是"系统显示设施列表"都要想很久。有效的预习方式是：看视频时暂停，自己先把图或表画一遍，周四带着错误来。带着错误来的人，一节课能改掉五六个坏习惯；空手来的人，只能记笔记。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Course Website</span>
+      <span class="smeta">原 PPT 第 10 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>所有材料在 Canvas（canvas.ust.hk）：lecture 视频、slides、公告都在上面，公告也会发到 HKUST 邮箱。</p>
+      <p>这里有个隐含信息：这门课的材料是"分层"的——录播视频（概念）、slides（骨架）、线上练习（自测）、lab（工具）、suggested solutions（标准答案）。其中最有价值的是最后一类。</p>
+      <p class="plain"><b>说白了</b>想看老师心里"标准答案长什么样"，就去翻那些 suggested solutions，比看十遍 slides 有用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么 suggested solutions 这么重要？因为建模题的评分不是"对不对"，而是"是否符合规范"。同一个业务场景，可以画出五种都能跑通的用例图，但只有一种符合课程的编号习惯、命名习惯、箭头方向。这些东西 slides 上讲不全，但答案里全都体现出来了：用例编号是 UC-001 三位数、actor 后面要标 [P] 或 [S]、异常处理后要写"Go back to step X"或者"Exit use case"、扩展用例的箭头一定是从扩展指向基用例。你要是只看 slides 不看答案，画出来的图大概率"逻辑对、格式错"，而格式分在这种课里占大头。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Grading</span>
+      <span class="smeta">原 PPT 第 11 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>总分构成——综合评估 45%（期中 20% + 期末 25%）、课堂参与 10%、线上学习与练习 10%、系统提案 15%、团队项目报告 20%。</p>
+      <p>把数字重新组合一下，你会看到两个 35%：考试 45%，项目 35%（提案 + 报告），剩下 20% 是参与和线上练习。</p>
+      <p class="plain"><b>说白了</b>这门课没有"临时抱佛脚"的空间：项目占了三分之一，是一整个学期慢慢攒出来的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>从这个权重能反推出复习策略。考试 45% 里，画图题和表格题是主力，这类题靠"肌肉记忆"——你得在纸上把同一类图重复画到不用想。项目 35% 里，15% 的 proposal 是"低投入高回报"的部分：它只要 4 页左右，但写得清楚就能拿高分，而且它会决定你后面 20% 报告写什么，所以 proposal 阶段偷懒等于给期末挖坑。10% 的线上练习是最容易漏的：它按次计分，错过就没有补。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>考试 45% + 项目 35% + 参与 20%。任何一个模块崩了都不致命，但线上练习这种"低成本分"丢了最亏。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Team Formation</span>
+      <span class="smeta">原 PPT 第 12 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>每组约 6 人，按 lecture + lab 的选课组合组队，9 月 15 日前交名单，组好后不许换组。</p>
+      <p>为什么要按"lecture + lab 组合"组队？因为组员必须在同一个 lab section，否则没法一起做 lab 里的团队练习，也没法统一被评分。</p>
+      <p class="plain"><b>说白了</b>第一周就要开始找人，别等到 9 月 14 号晚上。</p>
+      <div class="anno"><b>PPT 没写出来的</b>6 人组是这门课的一个隐含难度：人越多，协调成本越高，而项目只需要 4–5 个角色（需求/建模、文档、画图工具、汇报）。真实项目组也是这个毛病，所以第一件事应该是分工而不是讨论题目。分工时可以按"图的种类"分：一个人主攻用例（图 + 表），一个人主攻类图，一个人主攻顺序图，一个人管文档格式和提交，剩下两人做需求获取和汇报。按图分的好处是每个人的产出边界清楚，最后拼起来自然衔接——因为用例图的用例名会变成顺序图的对象行为，类图里的类会变成顺序图里的生命线。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Important Dates</span>
+      <span class="smeta">原 PPT 第 13 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>9 月 15 交组队名单，9 月 29 期中（18:30–21:30，地点待定），10 月 14 交项目提案，11 月 25 交最终报告，期末待定。</p>
+      <p>把这几个日期连起来看，你会得到一个很紧的节奏：第 4 周期中，第 6 周交提案，第 13 周交终稿。也就是说，你必须在期中之前就把建模的基本功练熟，因为提案里的用例图会直接暴露你的水平。</p>
+      <p class="plain"><b>说白了</b>期中之前是"学"，期中之后是"用"，提案正好卡在中间当分水岭。</p>
+      <div class="anno"><b>PPT 没写出来的</b>期中 3 小时（18:30–21:30）说明题量不小，通常包含多道画图和填表题。真实项目里的时间约束也是这个逻辑：需求阶段拖久了会挤压设计和开发，最后的锅还是项目组背。所以老师把 proposal 卡在第 6 周，本质上是逼你在"还没完全学会"的时候先交一版，让你体验真实项目的"不完美交付"。别指望 proposal 一次到位，它的作用是让老师及早纠正你的方向。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Agenda（后半场）</span>
+      <span class="smeta">原 PPT 第 14 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个议程，第二次出现。现在进入第二块：项目启动。</p>
+      <p>这个重复本身是个教学信号：前面半小时讲的是"规则"，后面讲的是"专业内容"，两者不是同一层级的东西。</p>
+      <p class="plain"><b>说白了</b>规则部分结束，现在开始讲正课。</p>
+      <div class="anno"><b>PPT 没写出来的</b>很多同学会把议程页当成"没有内容"而跳过，其实议程页透露的是老师的组织逻辑：他把"项目启动"和"课程导论"并列，说明在他看来项目启动不是课程的附属品，而是课程内容的第一块。这也解释了为什么 project 占 35%——这门课希望你在做项目的过程里学方法论，不是一个学期学完再做项目。后面每一讲的案例（CHMS 系列）都在强调同一件事：方法是给项目用的，不是用来背的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Systems Development Life Cycle（再讲一次）</span>
+      <span class="smeta">原 PPT 第 15 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同样的四个方块，但在"项目启动"这一块重讲。这次的重点不是"有哪四个阶段"，而是"我们现在站在第一格"。</p>
+      <p>站在 Planning 里，你要产出的东西是：一份 System Request（说明为什么要做），一份可行性分析（说明能不能做），以及一个粗略的项目计划。</p>
+      <p class="plain"><b>说白了</b>这页在给你定位：我们还在楼梯的第一级，别急着画图。</p>
+      <div class="anno"><b>PPT 没写出来的</b>同一个图看第二遍，看的东西应该不一样。第一遍你看的是"阶段名称"，第二遍该看的是"阶段之间的依赖关系"：Planning 的输出是 Analysis 的输入，Analysis 的输出（用例模型）是 Design 的输入，Design 的输出是 Implementation 的输入。这种依赖有个可怕的性质——上游一个错误会放大成下游十个错误。所以 Planning 阶段多花一周，可能省下后面一个月。这也是为什么老师要把 SDLC 讲两遍：一次当"目录"，一次当"路标"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">Case Discussion: Scan and Go</span>
+      <span class="smeta">原 PPT 第 16 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个视频案例（Scan and Go，即拿了就走、无收银台的购物体验），用来讨论"系统是怎么改变业务流程的"。</p>
+      <p>这类案例在课上的问法通常是三连：它解决了什么痛点？它靠什么技术实现？它对业务流程做了哪些改变？</p>
+      <ul>
+        <li>痛点：排队结账耗时、收银人力成本、高峰期拥堵。</li>
+        <li>技术：货架传感器/摄像头识别、账户绑定、自动扣款、防损模型。</li>
+        <li>流程改变：付款动作从"结账台"前置到"进门扫码"，收银员这个角色消失了，但出现了新的角色——设备维护和异常处理。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>"不用排队"不是一个功能，是一次流程重设计。系统只是让这个重设计变得可能。</p>
+      <div class="anno"><b>PPT 没写出来的</b>用 SDLC 的眼光看这个案例，你会发现最有意思的是 Planning 阶段。技术上"拿了就走"在实验室早就能做，但它要落地，必须过三关：技术可行性（识别准确率够不够，误判的代价谁承担）、经济可行性（改造一家店的成本 vs 省下的人力）、组织可行性（顾客愿不愿意被摄像头全程追踪，员工会不会抵制）。这三关就是下一讲 feasibility analysis 的三个维度。另外注意一个细节：这类系统最难的从来不是"识别商品"，而是"处理异常"——顾客把商品放回货架、两人同行、拿了又退。这正好呼应后面用例建模的核心：正常流程谁都会写，异常流程才见功力。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>把 Amazon Go 的"拿了就走"翻译成用例语言：actor 是顾客（primary）和支付网关（secondary）；use case 是"进店扫码""取货""自动结账""离店"；其中"自动结账"的异常流至少有：识别失败、余额不足、商品放回。你会发现，写异常流比写主流程长得多。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Next Class</span>
+      <span class="smeta">原 PPT 第 17 页（9-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>下一讲：System Request 和可行性分析（Feasibility Analysis）。</p>
+      <p>这两样东西是 Planning 阶段的标准交付物：System Request 说明"要做什么、为什么值得做"，可行性分析说明"这件事在技术、经济、组织三个维度上做不做得成"。</p>
+      <p class="plain"><b>说白了</b>下一讲就是教你怎么把"我想做个系统"写成一页能让老板签字的纸。</p>
+      <div class="anno"><b>PPT 没写出来的</b>提前给你打个底，System Request 通常包含五块：项目名称与发起人（project sponsor）、业务需求（business need，为什么要做）、业务要求（business requirements，做出来要能满足什么）、业务价值（business value，量化收益）、特殊问题（special issues，比如法务、工期、依赖的外部系统）。可行性分析则是三张清单：technical（技术上有把握吗）、economic（投入产出划算吗，常用 ROI/NPV 算）、organizational（组织里有人支持吗，会不会有人抵制）。这三张清单里，最容易翻车的是 organizational——技术能做成、账也算得过来，但业务部门不配合，项目照样死。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>如果考 System Request，答题结构就按五要素写，并且<b>一定要有量化数字</b>。写"提高效率"是零分，写"每位前台每天节省 40 分钟登记时间，一年约 170 小时"才是答案。可行性分析三类缺一不可，且每类都要给出一条具体的判断依据（例如经济可行性给出一年回本期）。</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>SDLC 四阶段：Planning 决定做不做、Analysis 决定做什么、Design 决定怎么做、Implementation 才是动手。</li>
+      <li>这门课的主线是"把业务叙述翻译成标准图与表"，考试以画图题为主，格式规范比创意重要。</li>
+      <li>Business value 是系统存在的理由；写不出价值的项目会被砍。</li>
+      <li>BA 站在业务与技术之间，核心产出是"共识"和"可执行的规格"。</li>
+      <li>需求阶段的错误越晚发现越贵（1:10:100），所以"建之前先定义清楚"。</li>
+      <li>评分结构：考试 45%、项目 35%（提案 15% + 报告 20%）、参与与线上 20%。</li>
+      <li>关键日期：9/15 组队、9/29 期中、10/14 提案、11/25 终稿。</li>
+      <li>suggested solutions 是这门课最重要的复习材料，标准写法都藏在里面。</li>
+      <li>Scan and Go 这类案例的关键不是技术，而是流程重设计和异常处理。</li>
+      <li>下一讲：System Request 五要素 + 可行性三张清单。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch1">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>以下哪个活动属于 SDLC 的 Planning 阶段？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>绘制用例图，确定系统的功能范围</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>编写 System Request 并做可行性分析</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>识别类与类之间的关系，画出类图</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>编写测试用例并执行系统测试</button>
+      <div class="explain"><b>B。</b>Planning 阶段回答的是"要不要做、值不值得做"，交付物就是 System Request 加可行性分析；A 属于 Analysis，C 属于 Design，D 属于 Implementation。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>关于 SDLC 各阶段的关系，下列说法正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>四个阶段可以任意顺序执行，只要最后都做完</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Design 的输出是 Analysis 阶段的主要输入</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>上游阶段的错误会在下游被放大，修复成本递增</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Implementation 阶段发现问题应当回头重写全部需求</button>
+      <div class="explain"><b>C。</b>阶段之间有严格的方向性依赖：上一阶段的输出是下一阶段的输入，所以上游错误会被下游继承并放大（业界常用的 1:10:100 成本曲线）。B 把方向说反了。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>课程评分中，与"团队项目"直接相关的比重合计是多少？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>15%</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>20%</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>30%</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>35%</button>
+      <div class="explain"><b>D。</b>System proposal 15% + Team project report 20% = 35%。这个比重说明项目不是附属品，而是课程主线之一。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>可行性分析通常不包括以下哪个维度？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>可维护性（maintainability）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>技术可行性（technical）</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>经济可行性（economic）</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>组织可行性（organizational）</button>
+      <div class="explain"><b>A。</b>可行性分析的标准三维是技术、经济、组织。可维护性属于非功能需求里的 operational 维度，不是可行性分析的类别——这是很常见的混淆点。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>关于 Scan and Go（无收银台结账）案例，下列理解最准确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它的核心创新是识别算法，所以属于纯技术问题</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它重构了付款流程，收银员角色消失但新增了设备维护与异常处理角色</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它只是把收银台换成了自助机器，流程没有变化</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它的主要障碍是网络带宽不足</button>
+      <div class="explain"><b>B。</b>信息系统的价值往往来自流程重设计而不是技术本身：付款动作前置、收银员消失、新增异常处理角色。A 忽略了组织可行性，D 把障碍想得太技术了。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q6</span>为什么说"只看 slides 不看 suggested solutions"是危险的复习方式？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为 slides 里的内容是错的</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为 suggested solutions 会给出考试的原始题目</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为建模题考的是规范写法（编号、字段、箭头方向），这些细节主要在答案里体现</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为 slides 每年都会改，答案不会改</button>
+      <div class="explain"><b>C。</b>建模题评分看的是"是否符合规范"，例如 UC-001 这样的编号、actor 标注 [P]/[S]、异常流的回跳写法、extend/include 箭头的方向。这些在 slides 上只有零星一页，答案里却是完整示范。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2" data-title="2 · 需求分析：功能需求 vs 非功能需求">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 2 · 原 PPT 共 25 页（3-1 十六页 + 9-10 九页）</div>
+    <h2>需求分析：功能需求 vs 非功能需求<span class="en">Requirements Analysis</span></h2>
+    <p class="ch-lead">这一讲回答一个看似简单、实际最难的问题：系统到底要做什么？答案被切成两半——"系统要提供哪些功能"（functional）和"系统要具备哪些特性"（nonfunctional）。后面所有的用例、类图、顺序图，都是从这两半里长出来的。最后还给你一个敏捷时代的写法：user story。</p>
+  </div>
+
+  <div class="slide" id="s2-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Requirements Analysis</span>
+      <span class="smeta">原 PPT 第 1 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三个对话气泡——"我要下单""我要加会员""给我生成销售报表"，然后一个大问号：Requirements of the system？</p>
+      <p>这三个气泡代表三个不同的利益相关者在提要求。注意它们全都是"我要什么"，没有一句在说"系统应该具备什么"。这就是需求分析第一步要做的转换：把"我要"翻译成"系统要"。</p>
+      <p class="plain"><b>说白了</b>用户说的从来不是需求，是愿望。你的活儿是把愿望翻译成系统能验收的条目。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这三个气泡其实还埋了一个更深的坑：它们互相冲突。"我要下单"是顾客视角，"加会员"是市场部视角，"生成销售报表"是财务/管理视角。三者的优先级、数据口径、甚至对"订单状态"的定义都可能不一样。真实项目里，需求分析最难的部分不是写下来，而是让这三方对同一件事达成一致。有经验的做法是：先把每个气泡追问三层"为什么"（为什么需要生成销售报表？→ 为了知道哪个品类卖得好 → 为了决定下季度进货），问到第三层，你才拿到真正的业务需求；只停在第一层，你拿到的只是界面上的按钮。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">SDLC 与 Planning 阶段的交付物</span>
+      <span class="smeta">原 PPT 第 2 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>还是那四个方块，但这次在 Planning 下面标了两个词——System Request、Feasibility Analysis。</p>
+      <p>这是上一讲的收尾，也是这一讲的开场：Planning 已经交完作业了，现在往右挪一格，进入 Analysis。</p>
+      <p class="plain"><b>说白了</b>老板已经批了预算，现在轮到你搞清楚"到底要做成什么样"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要在讲需求之前先回看 Planning？因为这两个阶段之间有严格的"继承"关系。System Request 里写的 business requirements 会成为需求分析的起点，可行性分析里认定的技术约束会变成非功能需求的来源。举个具体的：如果可行性分析里写了"必须复用现有的物业管理系统数据库"，那么需求分析里就会多出一条非功能需求——"系统须与物业管理系统共享会员数据，不重复录入"。很多同学写需求时凭空想象，写出来的东西跟立项文档毫无关系，这就是没做继承。真实项目里，需求规格说明书的每一节几乎都能追溯到立项文档的某一条。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Moving to Analysis Phase</span>
+      <span class="smeta">原 PPT 第 3 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>进入 Analysis 阶段，要回答两个问题——"What is the system?"（系统是什么）和"What are the requirements?"（需求是什么）。</p>
+      <p>这两个问题看着像同义反复，其实不一样。第一个问的是<b>边界</b>：哪些事归系统管、哪些不归。第二个问的是<b>内容</b>：归它管的事具体有哪些。</p>
+      <p class="plain"><b>说白了</b>先划圈（哪些东西算这个系统），再往圈里填东西（这个系统要干哪些事）。</p>
+      <div class="anno"><b>PPT 没写出来的</b>画圈这件事在 UML 里有个专门的符号：system boundary（一个大方框）。左边框外放 actor，框内放 use case。凡是放不进框里的，就是"系统不负责"的部分。CHMS 里有个绝妙的例子：会员欠费这件事，是 CHMS 判断还是物业管理系统判断？案例原文说 reservation 信息发给 Property Management Fee System，由它验证会员并检查是否有欠费。所以"判断欠费"在 CHMS 的边界之外——CHMS 只是发数据、收结果。你要是把"检查欠费"画成 CHMS 的一个 use case，就跑出了边界。边界划错的代价很大：开发会照着做一个本来该由别人提供的功能，最后接口对不上，返工。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目给一段描述，问"哪些是系统外部的"。判断口诀：<b>这个动作由谁执行</b>。由人或其他系统执行、或数据由别的系统维护，就在边界外。CHMS 里 Property Management Fee System、barcode reader 都是外部。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Analysis Phase Is Our Focus</span>
+      <span class="smeta">原 PPT 第 4 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三条理由说明为什么 Analysis 是重点——它是设计和开发的关键输入、是最有挑战的阶段、系统必须在真正建造之前被正确定义（这句在页面上重复了两遍）。</p>
+      <p>重复两遍的那句"the system should be defined properly before we actually build it"是整门课的口号。它听着像废话，但违背它的项目遍地都是。</p>
+      <p class="plain"><b>说白了</b>先想清楚再做，别边做边想。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么说这是"最有挑战"的阶段？四个原因。第一，你要跟人说人话，但对方说的经常是矛盾的、模糊的、带情绪的。第二，很多需求是隐性的——没人会主动告诉你"我们每周三要做月结，那天系统不能停机"，你得问出来。第三，需求会蔓延（scope creep）：每加一个"顺便也支持一下"，工期就往后推。第四，需求没有"正确答案"，只有"共识答案"——三个 stakeholder 都点头，它就是对的。所以这个阶段的产出质量，几乎完全取决于分析师的提问能力和表达能力，而不是技术能力。这也是为什么这门课把大量篇幅放在画图和写表上：图和表是把模糊变精确的工具。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"最有挑战"理解成"最难画图"。画图是手艺，难的是从一段自然语言叙述里判断出"哪些是需求、哪些是实现细节、哪些是假设"。比如"系统用 MySQL 存储"不是需求（是实现选择），"系统须在 3 秒内返回查询结果"才是需求。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Agenda：Functional / Nonfunctional</span>
+      <span class="smeta">原 PPT 第 5 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>议程只有一行——需求，分成 Functional 和 Nonfunctional 两类。</p>
+      <p>这页等于给整讲定了分类框架：先把需求切成两类，再分别往下细分。注意这个结构会一直用到期末：用例图对应 functional，用例表里的 Non-Functional Requirements 那一栏对应 nonfunctional。</p>
+      <p class="plain"><b>说白了</b>一讲只讲一个二分法，但这个二分法你整学期都得用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么需求分析的第一刀要切在这里？因为这两类需求的"验收方式"根本不同。功能需求可以演示：点一下这个按钮，能查到课表，通过。非功能需求没法演示，只能测量：并发 500 人时响应时间是否小于 2 秒。所以功能需求写进用例的主流程，非功能需求写进用例表的一个专门字段，或者写成全局的质量约束。真实项目的需求规格说明书里，两类需求通常分在不同章节，因为要交给不同的人验证——功能给业务方做 UAT，非功能给测试和运维做性能测试。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Requirements：Functions vs Characteristics</span>
+      <span class="smeta">原 PPT 第 6 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>需求分两种——function（功能）对应 business users 关心的"系统能做什么"；characteristic（特性）对应 system developers 关心的"系统做得怎么样"。</p>
+      <p>页面上的箭头很关键：<b>Functional requirements</b> 指向 Functions / Business users，<b>Nonfunctional requirements</b> 指向 Characteristics / System developers。也就是说，这两类需求天然对应两类读者。</p>
+      <p class="plain"><b>说白了</b>功能是"有没有这个能力"，特性是"这个能力好不好用、快不快、安不安全"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个"两类读者"的划分不是学术洁癖，它解释了文档为什么会写崩。业务方评审时只看功能："能下单吗？能退款吗？"开发方评审时只抓特性："并发多少？数据要加密吗？离线能用吗？"如果你把两类需求混在一张表里，业务方会觉得你在讲天书，开发方会漏掉关键约束。所以标准做法是：功能需求按用例组织，每个用例一个描述表；非功能需求单独列一节，编号 NF-01、NF-02，并且每一条都要能被测量。另一个常见误解是"非功能需求不重要"——恰恰相反，非功能需求塌了，功能再全也没人用。一个响应要 30 秒的订票系统，功能满分也等于零分。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>功能需求决定"系统能不能活"，非功能需求决定"系统能活多久、有多少人愿意用"。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Functional Requirements of SIS（模板）</span>
+      <span class="smeta">原 PPT 第 7 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>给了一个"功能需求清单"的样子——Functional requirement 1 到 n，配两句示例："Allow students to enroll in courses""Allow professors to view class roster"。</p>
+      <p>注意示例的句式：<b>Allow + 谁 + to + 动词 + 什么</b>。这个句式不是随手写的，它是功能需求的行业标准写法：主语是角色、动词是动作、宾语是业务对象。</p>
+      <p class="plain"><b>说白了</b>一条功能需求 = 谁 + 能做什么事。别的都是多余。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么句式这么死板？因为功能需求要能"一一映射"到用例。写成"Allow students to enroll in courses"，你立刻知道这是一个 use case：Enroll in courses，primary actor 是 Student。写成"系统要智能化地管理学生选课事务"，你就没法映射——它可能是三个用例，也可能一个都不是。粒度是这里的第二个坑：太粗（"管理选课"）没法做，太细（"点击搜索按钮"）就变成了界面设计。合适的粒度是"一个对 actor 有业务价值、能独立开始和结束的完整任务"。SIS 这个例子就是好粒度：选课、查课表、取消选课、看名单，每一条都是学生或教授能说"我做完了"的事。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>给一段叙述要你"列出功能需求"，就按"Allow [actor] to [verb] [object]"一条一行写，每条对应后面可能画的一个用例。老师批改时看两点：actor 是否出现在叙述里、动词是否是业务动作（不是"点击""输入"这种界面动作）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Functional Requirements (2)：把清单填满</span>
+      <span class="smeta">原 PPT 第 8 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把上一页的空模板填成了五条具体需求：选课、查课程信息、注册课程、取消课程、教授看名单。</p>
+      <p>这五条其实分属两类角色：前四条是 Student 的，最后一条是 Professor 的。也就是说，一张功能清单天然是按 actor 组织的。</p>
+      <p class="plain"><b>说白了</b>先把人列出来，再列每个人想干什么，清单自然就出来了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这五条里藏着一个初学者绝对会踩的坑：第 1 条 "enroll in courses" 和第 3 条 "register for courses" 到底是不是一回事？在 HKUST 的语境里，register 是"注册到某个 section"（占一个位），enroll 是"正式选上"（可能还要抽签、要满足先修）。如果在需求阶段不区分，开发就会做出两个功能重叠的界面，用户也搞不清该点哪个。这就是"术语不一致"造成的需求缺陷，是需求评审里最常被挑出来的问题。解决办法很土但有效：先做一份术语表（glossary），规定"课程/section/选课/注册"各指什么，之后所有文档统一用词。真实项目里，术语表通常放在需求规格说明书的附录，但它的重要性不亚于正文。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Functional Requirements (3)：Process 与 Information</span>
+      <span class="smeta">原 PPT 第 9 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把"Allow students to search for course information"拆成四个步骤（登录 → 点 Search for classes → 输入条件 → 点 Search），并标出两条线：Process 和 Information。</p>
+      <p>页面上那两个符号其实是说：一个功能需求背后，既有"流程"（谁先做什么、后做什么），也有"信息"（要显示什么字段、要按什么条件查）。</p>
+      <p class="plain"><b>说白了</b>同一个功能，一半是"怎么走"，一半是"看什么数据"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页是全讲最"技术"的一页，因为它提前泄露了后面几讲的结构。"Process"这一半，后面会变成用例描述里的 Flow of Events（编号步骤），再往后变成顺序图里的消息序列；"Information"这一半，后面会变成类图里的属性、以及顺序图里在对象之间传递的数据。所以你现在写需求时如果只写流程不写数据，后面画类图就会没素材。举个具体的：写"学生输入搜索条件"，你得顺手记下来条件是哪些——课程代码、课程名、教授名、时间、名额状态；这些就是后面 Course 类的属性候选。这种"一边写需求一边记数据项"的习惯，是分析师和纯粹的需求记录员之间的区别。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Nonfunctional Requirements (1)：四个维度</span>
+      <span class="smeta">原 PPT 第 10 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>非功能需求分四类：Operational、Performance、Security、Cultural &amp; Political。</p>
+      <p>四个词先记死，因为后面四页一个一个展开，考试也基本在这个框架里出题。</p>
+      <ul>
+        <li><b>Operational</b>：运行环境的约束（物理、技术）。</li>
+        <li><b>Performance</b>：速度、容量、易用性、可靠性。</li>
+        <li><b>Security</b>：谁能看、谁能改、数据怎么保护。</li>
+        <li><b>Cultural &amp; Political</b>：语言、法规、组织政治。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>功能是"做什么"，这四类是"在什么条件下做、做得多好"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这套四分法是 Dennis《Systems Analysis and Design》的分类，业界并没有唯一标准。你可能会在其他资料里看到"可用性、可维护性、可移植性、可扩展性"这种分法，它们大多能被塞进这四类里：可用性和可维护性属于 operational，可扩展性常常体现在 performance 的容量指标上。分类本身不重要，重要的是<b>每一条都要有可测量的指标</b>。这是非功能需求唯一真正的评分标准：写了"系统应快速响应"是废话，写了"95% 的查询在 2 秒内返回"才是需求。这个"可测量"的要求，下一讲（9-10）会用一个概念检查题再锤一遍。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Nonfunctional Requirements (2) — Operational</span>
+      <span class="smeta">原 PPT 第 11 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Operational 下面分两支：Physical（物理属性）和 Technical（技术属性，包括兼容性）。</p>
+      <p>Physical 说的是"系统跑在什么物理环境里"：设备形态、屏幕尺寸、是否有触摸屏、是否要在嘈杂环境用。Technical 说的是"跟哪些技术栈共存"：操作系统、数据库、已有的其他系统、网络条件。</p>
+      <p class="plain"><b>说白了</b>Operational 就是"系统得穿多大的鞋"——场地和接口都是给定的，不是你来挑。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Operational 是最容易被漏掉的一类，因为它不像功能那样出现在业务叙述里，而是藏在"环境"里。CHMS 就有一个教科书级的例子：管理员要用 barcode reader 扫会员卡。这句话翻译成非功能需求就是——"系统须支持条码扫描设备输入，扫描后 1 秒内显示会员信息"，同时它还隐含了"管理员工作站必须配备可用的 USB/串口"。这类需求如果漏了，做出来的系统在办公室跑得好好的，到了前台发现扫码枪接不上，项目当场翻车。真实项目里，operational 需求通常由运维和 IT 支持团队提出，因为他们最清楚"现场有什么"。你去访谈时，除了问业务人员，一定要问一句"你们现在用什么设备、什么系统、什么网络"。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 operational 需求可以写成：① 管理员端须运行在俱乐部前台现有的 Windows 工作站上，支持条码扫描枪输入；② 会员端须支持手机浏览器访问，无需安装 App；③ 须与 Property Management Fee System 通过既有接口交换数据，不得重复维护会员地址。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Nonfunctional Requirements (3) — Performance</span>
+      <span class="smeta">原 PPT 第 12 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Performance 下面四个子项——Speed、Capacity、Ease of use、Reliability，并且强调要有 Indicators（指标）和 Examples（例子），例如"≤ 2 secs"。</p>
+      <p>页面右下角那个 "≤ 2 secs" 是这一页的灵魂：性能需求必须带数字。Speed 是响应时间/吞吐量，Capacity 是能装多少人多少数据，Ease of use 是学习成本，Reliability 是不出错的概率（可用性）。</p>
+      <p class="plain"><b>说白了</b>性能需求 = 一个形容词 + 一个数字 + 一个测量条件。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"一个数字加一个条件"这个格式值得展开。完整的性能需求长这样："在 200 个并发用户的情况下，95% 的设施查询请求在 2 秒内返回结果。"它包含四个要素：指标（响应时间）、阈值（2 秒）、分位数（95%，不是平均值——平均值会掩盖长尾）、负载条件（200 并发）。少任何一个，测试都没法执行。Ease of use 也有量化办法：新用户完成一次预约的首次成功率、平均完成时间、需要几次求助。Reliability 通常写成可用性百分比（99.9% 意味着一年停机不超过 8.76 小时）或 MTBF。CHMS 的官方答案里给了两条很典型的："Login process should be less than 2 seconds"和"CHMS will be available 24 x 7"——后者就是 reliability/availability，而且它还有个隐含约束：24x7 意味着维护窗口必须设计成不停机。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>让你"补充非功能需求"，每条都套模板：<b>[维度] + [对象] + [指标] + [阈值] + [条件]</b>。例如"Security：会员只能查看自己的预约记录，越权访问须被拒绝并记录日志"。只写"要安全"必定扣分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Nonfunctional Requirements (4) — Security</span>
+      <span class="smeta">原 PPT 第 13 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Security 的四类例子——Private Information（隐私信息）、Confidential Information（机密信息）、Authorization（授权）、Virus Protection（防病毒）。</p>
+      <p>这四类其实对应三种不同的问题：<b>保护什么</b>（隐私/机密数据）、<b>谁可以做什么</b>（授权）、<b>怎么防止被破坏</b>（病毒/攻击）。</p>
+      <p class="plain"><b>说白了</b>安全需求就是三句话：什么数据不能外泄、谁能操作什么、系统怎么不被搞坏。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"Private" 和 "Confidential" 的区别值得说清：private 是"关于个人、只有本人和必要人员能看"（HKID、地址、病历），confidential 是"关于组织、只有特定角色能看"（利润率、员工薪资、投标底价）。这两类在实现上常常对应不同的访问控制策略：前者按"数据主体"授权（row-level），后者按"角色"授权（role-level）。CHMS 的两条官方安全需求正好各占一边："Members can only access their own personal information"（private，行级）、"The reservation information is sensitive and therefore should be encrypted"（传输加密）。再补一个容易漏的点：安全需求不只有"防外人"，还有"防内鬼"——审计日志（谁在什么时候查了谁的记录）往往是最容易被忽略、出事时最救命的一条。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"需要登录"不是一个安全需求，它只是授权机制的一部分。真正的安全需求要说明：认证方式（密码/双因素）、失败处理（几次锁定）、会话超时、权限粒度、日志留存。写"要有登录功能"通常只能拿一半分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Nonfunctional Requirements (5) — Cultural &amp; Political</span>
+      <span class="smeta">原 PPT 第 14 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Cultural &amp; Political 两个例子：一个是"Select country"（多国/多语言/多币种），一个是"Medical System — Medical Rules and Standards"（行业法规与标准）。</p>
+      <p>这一类的共同点是：需求不是来自用户"想要"，而是来自环境"必须"。你没法跟法规谈判。</p>
+      <p class="plain"><b>说白了</b>这类需求是"你不做就违法/就不合规/就得罪人"，跟好不好用无关。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Cultural &amp; Political 是最"软"但最能杀死项目的一类。具体包括：语言与本地化（简繁中文、日期格式、货币、地址结构——香港没有"省"，内地有）、法规合规（GDPR 的数据删除权、香港的 PDPO、医疗系统的 HL7/FHIR、财务系统的审计要求）、组织政治（某个部门不愿意共享数据、工会反对自动化、上线时间要避开选举或财报）。CHMS 里也有一条隐性的：官方答案的 Assumptions 写着"Resident understands Chinese and English"——这就是把文化/语言问题显式化成假设。如果实际情况是只有中文，那么"双语界面"就变成一条 cultural 需求，而"居民懂英文"这个假设就不成立。写假设不是为了省事，是为了让风险可见：假设一旦不成立，这条需求就要重谈。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Concept Check：五句话判类型</span>
+      <span class="smeta">原 PPT 第 15 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>五句关于销售系统的话，让你判断是 functional 还是 nonfunctional，若是后者还要说出属于哪个维度。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>句子</th><th>判断</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>1. Integrate with the accounting system</td><td>Functional</td><td>"集成"是一个系统能力，可以演示"数据能过去"</td></tr>
+          <tr><td>2. Restrict access to profitability information</td><td>Nonfunctional · Security</td><td>谁能看什么，属于授权</td></tr>
+          <tr><td>3. Provide management reports</td><td>Functional</td><td>产出报表是一个功能</td></tr>
+          <tr><td>4. Two-second max response for predefined queries, ten-minute for ad hoc</td><td>Nonfunctional · Performance</td><td>带了指标和阈值，典型性能需求</td></tr>
+          <tr><td>5. Provide monthly rankings of salesperson performance</td><td>Functional</td><td>算排名、出榜单是功能</td></tr>
+        </tbody>
+      </table></div>
+      <p class="plain"><b>说白了</b>判断标准只有一条：这句话说的是"系统会不会做这件事"，还是"系统做这件事时要满足什么条件"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>第 4 句是全场唯一"显然"的非功能需求，因为它带数字；第 2 句是第二明显的，因为它讲权限；第 1、3、5 句都容易被误判成非功能，因为它们的措辞很"抽象"。这里有个非常实用的判别技巧：<b>加一个"能不能演示"的测试</b>。你能不能在验收会上点给人看？"生成月度排名"—能，点一下出榜单，功能。"两秒内返回"—不能，得上工具测，非功能。"与会计系统集成"—能，看数据有没有同步过去，功能（尽管它也有非功能的一面，比如同步时延）。另一种思路是问"如果这条不满足，是系统少了个能力，还是系统能力不达标"：少了能力是功能，不达标是非功能。这两个测试在考试里够用了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">Summary：需求的树状结构</span>
+      <span class="smeta">原 PPT 第 16 页（3-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张小树：Requirement 分成 Functional 和 Nonfunctional，到此为止。</p>
+      <p>这棵树简单到有点可爱，但它是整讲的压缩包。你在脑子里要能把它展开成：Functional → 一条条 "Allow X to do Y"；Nonfunctional → Operational / Performance / Security / Cultural &amp; Political 四个抽屉。</p>
+      <p class="plain"><b>说白了</b>考试时先在草稿纸上画这棵树，再把题目里的句子一条条塞进叶子，就不会漏。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这棵树还有一个"跨分支"的性质值得注意：同一句业务描述，可能同时产生一条功能需求和一条非功能需求。比如"会员可以在手机上预约设施"——功能是"预约设施"，非功能是"支持手机浏览器、页面在 3 秒内加载"。真实项目里，这叫作"需求的分解"：一条业务需求向下分解成若干功能需求和非功能需求，直到每条都可测试。写需求规格说明书时，这个分解关系常常用编号体现（BR-01 → FR-01.1、NFR-01.1），好处是任何一个测试用例都能追溯到最初那条业务需求。这套"可追溯性"（traceability）在受监管行业（医疗、金融）是强制要求。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Requirements Analysis (2)</span>
+      <span class="smeta">原 PPT 第 1 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>第二讲的封面。同一主题的第二场，说明今天不再是讲定义，而是讲"怎么用"。</p>
+      <p>第一节（3-1）给的是分类框架，第二节（9-10）给的是三样东西：真实案例、敏捷写法（user story）、课堂练习。</p>
+      <p class="plain"><b>说白了</b>上次教你"什么是需求"，这次教你"怎么把需求写出来"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把两节连起来看，你会发现课程设计的一个规律：概念课（online video）负责给框架，面授课（Thursday）负责给案例和练习。9-10 这一节的四块内容——概念回顾、NFR 案例、user story、MCL 练习——正好是"复习 → 看别人怎么做 → 学新工具 → 自己动手"。这个节奏值得你复制到复习里：先默写框架，再看标准答案，再自己重做一遍。只看不做的复习，在建模题上几乎无效。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Agenda（9-10）</span>
+      <span class="smeta">原 PPT 第 2 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四块——Concept Review、几个非功能需求的案例、需求技术：User Stories、小组练习 MCL（用 Mentimeter）。</p>
+      <p>注意最后那个括号里的 Mentimeter：说明这个练习是即时投票/上墙的，属于 in-class assessment 的一部分，会记参与分。</p>
+      <p class="plain"><b>说白了</b>今天有互动环节，别坐着不动，那是 10% 课堂分。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"用 Mentimeter 做小组练习"这个细节透露了这门课的评分哲学：参与分不是靠点名，而是靠产出。你在 Mentimeter 上提交的 user story 会显示在大屏上，被老师和同学当场点评——这比交一份没人看的作业有效得多。真实项目里的对应物是需求工作坊（requirements workshop）：把 stakeholder 关在一个房间里，白板 + 便利贴，当场写、当场吵、当场收敛。它的效率远高于挨个访谈，因为冲突会当面暴露。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Agenda：Concept Review</span>
+      <span class="smeta">原 PPT 第 3 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>议程高亮到第一块：概念回顾。</p>
+      <p>同一个议程出现了四次（P3、P5、P7 各高亮一块，P2 是总览），这是典型的"进度条"式幻灯片：让你随时知道讲到哪了。</p>
+      <p class="plain"><b>说白了</b>这页没有新知识，它是个进度条。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这类"高亮议程"页在精读时容易被当成废页，但它其实有信息量：它告诉你每一块大概占多少时间。四块内容、一节课 80 分钟，概念回顾大概 10 分钟，案例 15 分钟，user story 25 分钟，练习 25 分钟。也就是说，user story 才是今天的主角，前面的回顾和案例都是铺垫。你复习时可以按这个权重分配精力：user story 的三段式模板必须能默写，四类 NFR 能举例即可。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">A Few Cases on Nonfunctional Requirement</span>
+      <span class="smeta">原 PPT 第 4 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四个维度的真实案例，页面上给了两条外链：一条是 2012 年关于 iPhone 屏幕的报道，一条是 2016 年关于竞选团队技术团队的报道。</p>
+      <p>这两个案例的共同点是：非功能需求不是技术细节，而是能直接决定产品成败、甚至决定一场选举的东西。</p>
+      <p class="plain"><b>说白了</b>iPhone 的"看不见像素"和竞选团队的"数据要快"，都是非功能需求当武器用的例子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这两个案例往四个维度里放，能放得很漂亮。iPhone 的 Retina 屏：表面看是 performance（显示精度），实质是 ease of use 和品牌价值——乔布斯那场发布会的论点是"人眼在正常距离分辨不出单个像素"，也就是把一条技术指标翻译成了用户能感知的体验承诺。这是非功能需求最理想的写法：有指标，但指标对着体验。竞选团队的案例：cultural &amp; political 的极致——系统要在极短时间内处理海量选民数据、要能快速试错（A/B 测试不同话术）、还要在组织内部跨越"数据团队 vs 竞选经理"的政治边界。这里能看到一个规律：越是高压、越是多角色协作的系统，非功能需求越像"组织需求"而不是"技术需求"。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>功能性需求让产品"能用"，非功能需求让产品"被爱用"或"被信任"。发布会的卖点、选举的胜负，常常由后者决定。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">Agenda：User Stories</span>
+      <span class="smeta">原 PPT 第 5 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>进度条走到第三块——需求技术：User Stories。</p>
+      <p>注意它叫"requirement technique"（需求技术），不叫"需求文档格式"。这个措辞暗示它是敏捷里的一种<b>做法</b>，不是一种<b>模板</b>。</p>
+      <p class="plain"><b>说白了</b>接下来要学的不是"怎么写文档"，而是"怎么用一句话把需求说清楚"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么在讲完传统的 FR/NFR 分类之后，还要插一段敏捷的 user story？因为这两套东西解决的是不同问题。FR/NFR 分类解决"需求的全不全、测不测得了"，适合写规格说明书；user story 解决"需求有没有人愿意读、能不能排优先级"，适合快速迭代。真实项目里两者常常并用：用 user story 做需求池和排期，用用例描述做详细设计前的细化。考题如果让你"用 user story 表达"，你就用三段式；让你"列功能需求"，你就用 Allow 句式。别混着写。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-22">
+    <div class="slide-hd">
+      <span class="sno">P22</span>
+      <span class="stitle">User Stories：三段式与 Story Card</span>
+      <span class="smeta">原 PPT 第 6 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>敏捷里的需求技术：story card + task list（产品待办），模板是 "As a &lt;role&gt;, I want to &lt;function&gt; so that &lt;objective&gt;"。</p>
+      <p>页面上给了教授的例子，并且特意对比了同一个故事的两种写法：</p>
+      <ul>
+        <li>功能型：As a professor, I want to share course information with students so that I can support their learning.</li>
+        <li>非功能型：As a professor, I want to share course information with <b>registered</b> students so that I can establish effective <b>access and security controls</b>.</li>
+      </ul>
+      <p class="plain"><b>说白了</b>同一个故事，加一个"只给注册学生看"，功能需求就变成了安全需求。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三段式的三段各有作用，缺一段就残废。"As a role"逼你想清楚谁需要它——没有角色的故事通常是"系统需要"，而系统不需要任何东西。"I want to"是功能，但必须写成用户的目的形态，不是"我要一个下拉框"。"So that"是最容易被省略、也最重要的一段：它是价值论证，也是排优先级的依据。如果写不出 so that，这个故事很可能不该做。真实项目里，一个合格的产品待办会有几十条故事，靠 so that 里体现的价值来排序，再靠估算的工作量做取舍。另外注意"task list"这个词：story 是"要什么"，task 是"怎么实现"（建表、写接口、做界面），两者不要混在一张卡上——这是敏捷实践里最常见的错误之一。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>用 user story 答题，三段式必须齐全，且 role 要是叙述里出现过的人（CHMS：Resident / Member / Administrator / Manager）。写成 "As a user" 一般扣分，因为叙述里明明给了具体角色。另外，非功能型 story 的识别点是 so that 里出现安全/性能/合规的字眼。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-23">
+    <div class="slide-hd">
+      <span class="sno">P23</span>
+      <span class="stitle">Agenda：Group Exercise</span>
+      <span class="smeta">原 PPT 第 7 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>进度条走到最后一块：小组练习。</p>
+      <p>同一页议程第四次出现，意味着讲授结束，接下来是你动手。</p>
+      <p class="plain"><b>说白了</b>该你们写了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>课堂练习的形式（小组 + Mentimeter + 当场点评）其实是需求工作坊的缩小版。它训练的是一个很具体的能力：在 10 分钟内，针对一个陌生系统写出 5 条像样的需求。这个能力在面试里非常吃香——很多 BA 面试就是给你一个场景，让你现场提需求。练的方法是固定的：先列角色（谁会用），再列每个角色的目标（他想达成什么），再补条件（什么时候、什么限制），最后检查每条能不能测。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-24">
+    <div class="slide-hd">
+      <span class="sno">P24</span>
+      <span class="stitle">Exercise 1: MCL</span>
+      <span class="smeta">原 PPT 第 8 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>练习：为 MCL 影院网站（mclcinema.com）写 user story，填 story card，可以包含网站现在还没有的新功能，并且要同时识别功能需求和非功能需求。</p>
+      <p>这个练习的设计很讲究："可以加现在没有的功能"意味着你不受现状限制，考的是想象力 + 结构化表达；"同时识别 FR 和 NFR"意味着每条故事之后还要追问一句"这条要做好，需要满足什么条件"。</p>
+      <p class="plain"><b>说白了</b>给你一个真网站，让你当一次产品经理，写五张卡片。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这类题的高分写法有套路。先列角色：观众（一般顾客）、会员、影院营运人员、市场部。再写故事，每个角色两三条，例如："As a moviegoer, I want to see which seats are still available in a session so that I can pick a seat with my friends." 然后补非功能："As a member, I want my payment details to be masked after booking so that my card information is not exposed on a shared device."（security）"As a moviegoer, I want the seat map to load within 2 seconds so that I don't lose the seat while waiting."（performance）"As an operations staff, I want the seat inventory to sync with the box office within 5 seconds so that we never double-sell a seat."（performance + reliability）。注意最后这条：它同时是功能（同步）和非功能（5 秒内）。这不是矛盾，而是提醒你——现实需求常常是"功能 + 质量"的复合体，答题时把两半都写出来最稳。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>影院场景天然适合练 NFR：座位锁定要防并发（capacity/reliability）、票价要分平日/周末/学生（cultural &amp; business rules）、取票码要防伪（security）、购票流程要能在手机上单手完成（ease of use）。随便挑三条就能凑出一道完整的答案。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2-25">
+    <div class="slide-hd">
+      <span class="sno">P25</span>
+      <span class="stitle">Next Week：进入 UML 与用例建模</span>
+      <span class="smeta">原 PPT 第 9 页（9-10）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>下周开始 UML 与用例建模：先讲 use case modeling 的基础（base use case），再讲 elaborated use case（条件流/替代流）。</p>
+      <p>这句预告把后面三讲的结构说清楚了：用例图（actor + use case）→ 基本用例（正常流程）→ 细化用例（条件流）→ 扩展/包含用例。</p>
+      <p class="plain"><b>说白了</b>需求写完了，接下来学怎么把需求画成图、填成表。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个非常重要的衔接：功能需求清单里的每一条，接下来会变成一个 use case；非功能需求里的性能、安全条目，会变成用例描述表里的 Non-Functional Requirements 那一行。所以如果你上一节的 FR 清单写得好（每条都是"角色 + 业务动作"），下一节画用例图就是机械劳动；如果写得糊，画图时就会卡住——因为你不知道该画几个圈。这也是为什么老师把 FR/NFR 放在 UML 之前：图是从需求清单里"长"出来的，不是凭空想出来的。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>需求分两半：functional（系统能做什么）和 nonfunctional（做得怎么样）。</li>
+      <li>功能需求的句式固定："Allow [actor] to [verb] [object]"，粒度是"一个完整的业务任务"。</li>
+      <li>非功能需求四个抽屉：Operational、Performance、Security、Cultural &amp; Political。</li>
+      <li>每条非功能需求都要可测量：指标 + 阈值 + 测量条件（如"95% 查询 2 秒内返回"）。</li>
+      <li>"需要登录"不算安全需求；安全需求要说清认证、授权、失败处理、日志。</li>
+      <li>Analysis 阶段先划边界（system boundary），再填内容。</li>
+      <li>功能需求背后同时有 process（流程）和 information（数据），后者是类图的素材。</li>
+      <li>user story 三段式：As a &lt;role&gt;, I want to &lt;function&gt; so that &lt;objective&gt;，三段都不能省。</li>
+      <li>同一个故事可以写成功能型或非功能型，区别在限定条件（如"只给注册学生看"）。</li>
+      <li>功能需求清单是下一节用例图的原料，写糊了后面画不出来。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch2">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>"系统须在 300 个并发用户下，让 95% 的设施查询在 2 秒内返回结果。"这条需求属于？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Functional requirement</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Nonfunctional · Operational</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Nonfunctional · Performance</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Nonfunctional · Cultural &amp; Political</button>
+      <div class="explain"><b>C。</b>有指标（响应时间）、有阈值（2 秒）、有分位数（95%）、有负载条件（300 并发），是教科书级的性能需求。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q2</span>以下哪一条<b>不是</b>好的非功能需求写法？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>系统在营业时间内的可用性不低于 99.5%</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>会员只能查看自己的预约记录，越权访问须记录日志</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>管理员扫码后 1 秒内显示会员信息与预约详情</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>系统界面应友好、操作应便捷</button>
+      <div class="explain"><b>D。</b>"友好""便捷"无法测量，验收时无法判定通过与否。其他三条都带可测指标或明确规则。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>CHMS 中"会员在预约时须通过物业管理系统检查是否欠费"，对 CHMS 而言这个检查动作位于？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>系统边界内，是 CHMS 的一个 use case</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>系统边界外，由 Property Management Fee System 负责</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>系统边界内，但属于非功能需求</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>既不在内也不在外，属于假设</button>
+      <div class="explain"><b>B。</b>案例原文说 reservation 信息发给 Property Management Fee System，由它验证会员并检查欠费。CHMS 只是发送数据、接收结果，所以这项职责在边界外，该系统是 secondary actor。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>关于 user story 三段式，下列说法正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>"so that" 段提供价值论证，也是排优先级的依据，不应省略</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>"as a role" 段可以统一写成 "as a user"，效果相同</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>story 与 task 应该写在同一张卡上，方便开发</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>user story 只能表达功能需求，无法表达非功能需求</button>
+      <div class="explain"><b>A。</b>so that 是价值所在，写不出来往往说明这条故事不该做。B 丢掉了角色差异，C 混淆了"要什么"和"怎么实现"，D 与 PPT 上"registered students + access controls"那个非功能型故事矛盾。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>"系统须能在现有的 Windows 工作站上运行，并兼容前台已有的条码扫描枪。"这属于哪一类非功能需求？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Performance</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Security</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Operational</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Cultural &amp; Political</button>
+      <div class="explain"><b>C。</b>运行环境、设备、兼容性都属于 operational（technical/physical）。这类需求最容易漏，因为业务叙述里通常只是一句"用扫码枪扫会员卡"。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>为什么说 Analysis 是"最有挑战"的阶段？以下解释<b>不正确</b>的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>需求常是隐性、模糊、彼此冲突的</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为这一阶段要写最多代码，技术难度最高</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>需求会蔓延，每加一条都要重新评估影响</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>需求没有唯一正确答案，只有多方共识</button>
+      <div class="explain"><b>B。</b>Analysis 阶段几乎不写代码，它的难度来自沟通与建模，不是技术实现。其余三条都是课上列出的真实难点。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>把功能需求拆成 "Process" 和 "Information" 两部分，这个区分在后面对应什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Process → 类图，Information → 顺序图</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Process → 状态机图，Information → 用例图</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两者都只对应用例图</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Process → 用例流程/顺序图的消息序列，Information → 类图的属性</button>
+      <div class="explain"><b>D。</b>流程那一半会变成 Flow of Events 再到顺序图的消息；数据那一半（要显示什么字段、按什么条件查）会变成类的属性。写需求时顺手记数据项，后面画类图才有素材。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q8</span>为 MCL 影院写需求时，下列哪一条最像"合格的非功能需求"？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>座位库存在下单后 5 秒内与票房系统同步，避免重复售出同一座位</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>网站要有高级感，配色要时尚</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>用户可以选座位</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>系统使用云服务器部署</button>
+      <div class="explain"><b>A。</b>有指标（5 秒）、有后果（防重复售出），属于 performance/reliability。B 不可测，C 是功能需求，D 是实现选择（部署方案），不是需求。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch3" data-title="3 · UML 与用例建模入门：actor 与用例图">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 3 · 原 PPT 共 12 页</div>
+    <h2>UML 与用例建模入门：actor 与用例图<span class="en">Introduction to UML and Use Case Modeling (1)</span></h2>
+    <p class="ch-lead">从这一讲开始，你的产出从"文字清单"变成"标准图"。第一张图是用例图：一个小人（actor）、一个椭圆（use case）、一个大方框（system boundary），再加几条连线。听起来简单，但考试里丢分最多的地方，恰恰是"谁该画成 actor""哪个该拆成两个用例"。</p>
+  </div>
+
+  <div class="slide" id="s3-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Introduction to UML and Use Case Modeling (1)</span>
+      <span class="smeta">原 PPT 第 1 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面。两个关键词：UML（一门画图语言）和 Use Case Modeling（要画的第一种图）。</p>
+      <p>"(1)"说明还有第 (2) 讲，事实上后面 4-2、4-3、5-1、5-2 四份材料全在讲用例。也就是说，用例这一块占了将近三分之一的课时——它是整门课的地基。</p>
+      <p class="plain"><b>说白了</b>接下来五份 slides 都在说同一件事：怎么把"谁要做什么"画成标准图、写成标准表。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么用例这么重要？因为它在 SDLC 里是"需求"到"设计"的桥。往左看，它承接功能需求清单；往右看，每一个用例都会被展开成顺序图（这个用例内部的对象怎么交互）、状态机图（这个用例里某个对象的状态怎么变）、甚至类图里的方法。所以用例画错了，后面三张图全错。真实项目里，用例模型常常是需求评审的唯一材料——业务方看用例图确认"我要的功能都在圈里"，开发方看用例描述估工作量。一页图能同时服务两类人，这是它不可替代的地方。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">Use Case Modeling 的四个组成部分</span>
+      <span class="smeta">原 PPT 第 2 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四个词——Use Case Diagram、Actors、Use Cases、Use Case Descriptions。用例建模就这四样东西。</p>
+      <p>注意顺序：先有图，图里有两类元素（actor 和 use case），然后每个 use case 还要配一段描述。所以"画完图就完事"是错的，图只是目录，描述才是正文。</p>
+      <p class="plain"><b>说白了</b>图告诉你"有哪些事"，描述告诉你"这件事具体怎么做"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这四个词在 UML 规范里的地位不一样。Actor 和 Use Case 是"模型元素"（有明确的图形符号和语义），Use Case Diagram 是"视图"（把这些元素摆在一起），Use Case Description 严格来说不是 UML 标准的一部分——UML 只说"用例可以用文字描述"，具体用什么模板由方法论决定。这门课用的模板（Use Case ID / Actors / Pre-conditions / Flow of Events / Post-conditions / Alternative Flows / Priority / NFR / Assumptions）来自 Dennis 那本教材，你要按这个模板答题，不要自创字段。考试时多写的字段不加分，漏写的字段一定扣分。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Introduction to UML</span>
+      <span class="smeta">原 PPT 第 3 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>UML 的三个身份——OMG 认可的标准、面向对象的共同语言、贯穿 SDLC 从分析到实现；以及它包含的技术：用例建模、类图、顺序图、行为状态机图。</p>
+      <p>三个身份其实回答三个问题：谁定的（OMG）、给谁用的（所有做 OO 的人）、用在哪（SDLC 全程）。</p>
+      <p class="plain"><b>说白了</b>UML 就是软件行业的"工程图纸标准"，有了它，你画的图换个人也看得懂。</p>
+      <div class="anno"><b>PPT 没写出来的</b>UML 的历史值得一提：1990 年代中期，Booch、Rumbaugh、Jacobson 三个人各自有一套面向对象的建模方法，互相不兼容；1997 年他们合并成 UML 1.0 提交给 OMG，之后一路演进到 UML 2.5。所以你会看到同一张图在不同教材里符号略有差异，原因就是版本。完整的 UML 2.5 有 14 种图，分"结构图"和"行为图"两大类；这门课只教四张——用例图（需求）、类图（结构）、顺序图（交互）、状态机图（行为）。为什么不教全？因为这四张覆盖了"需求 → 结构 → 交互 → 状态"这条主线，足以支撑一个中小型项目的分析设计。别在考试里画 UML 里其他图（比如活动图、组件图），除非题目明确要求。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>UML 是"语言"不是"方法"。它规定了符号怎么画，但没规定你先画哪张、画多细。那部分由 SDLC 和老师的要求决定。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Agenda</span>
+      <span class="smeta">原 PPT 第 4 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两块：UML 简介、用例建模；用例建模下面又分用例模型、用例图、actors、use cases、用例描述（打星号，说明是重点或稍后细讲）。</p>
+      <p>那个星号很关键：Use Case Descriptions 是"后面几讲要展开"的部分。这一讲只到"图"为止。</p>
+      <p class="plain"><b>说白了</b>今天先学会画圈，下节课再学圈里写什么。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把整个用例系列（4-1 到 5-2）的路线图先给你：4-1 画图（actor + use case + 边界），4-2 给每个圈写"正常流程"（base use case），4-3 给流程加"异常分支"（conditional/alternative flows），5-1 学"可选功能怎么挂上去"（extend），5-2 学"重复功能怎么抽出来"（include）。这四步走完，你就能处理几乎任何一段业务叙述。考试如果出一道 20 分的用例大题，它的标准答案通常就是"图 + 两个描述表 + 一处 extend 或 include"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Use Case Model = 图 + 描述</span>
+      <span class="smeta">原 PPT 第 5 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用例模型由两半组成：Diagrams（图）和 Description Forms（描述表）；描述表又分 Base use cases 和 Elaborated use cases。</p>
+      <p>这是这一讲最该记住的结构图。它告诉你：一个完整的用例模型不是一张图，而是"一张图 + N 张表"。</p>
+      <p class="plain"><b>说白了</b>图是目录，表是每一章的正文。目录只有名字，正文才有细节。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么不能只画图？因为图能表达的信息量极小：它只能说"这个 actor 和这个 use case 有关系"，说不出"他怎么用、系统怎么回应、出错怎么办"。而开发真正需要的是后者。有经验的项目里，用例图的用途是"范围确认"和"汇报"，用例描述的用途是"开发依据"和"测试用例来源"。这也解释了为什么这门课的考试反复考描述表：图谁都能画得像，表才分得出水平。另外注意 "Elaborated use cases" 这个词——它不是"更详细的另一种用例"，而是"在 base 之上追加了条件流/扩展/包含的用例"。同一个 UC-100，先写 base 版，再加异常流变成 elaborated 版，是同一份文档的演进，不是两份文档。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Use Case Diagram：ATM 例子</span>
+      <span class="smeta">原 PPT 第 6 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张银行系统的用例图：左边 Customer 和 Bank manager 两个小人，中间大方框 "CUSTOMER BANKING SYSTEM"，框里四个椭圆 UC-100 取款、UC-200 转账、UC-700 申请信用卡、UC-800 生成报表；连线上标着 Requests/Responses。</p>
+      <p>四个元素一次看全：actor（小人）、use case（椭圆带编号）、system boundary（方框）、association（连线）。</p>
+      <p class="plain"><b>说白了</b>框外是人，框里是事，线表示"这个人会做这件事"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图里有三个细节值得抄下来当模板。第一，用例编号写在名字前面（UC-100、UC-200），编号用百位跳号（100、200、700、800），留出插入空间——你以后加用例不用重排全部编号，这是工程习惯。第二，方框顶上写了系统名，而且标了 "(Partial)"，意思是"这只是部分用例"——真实文档里很常见，因为一张图放不下全部。第三，连线没有箭头。这一点最容易错：actor 与 use case 之间是 association，不是数据流，所以不画箭头（要画也只表示"谁发起"，课程里通常不画）。但 Requests/Responses 那两个词提醒你：这条线代表的是双向交互，actor 发请求、系统给回应，而不是单向调用。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>画用例图的四条硬规矩：① actor 画在方框外，use case 画在方框内；② actor 与 use case 之间用<b>直线</b>相连，不加箭头；③ 每个 use case 都要有编号（UC-001 起）；④ 方框上方写系统名字。做到这四条，格式分先拿到。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Concept Check (1)：关于用例图的五个判断</span>
+      <span class="smeta">原 PPT 第 7 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>五个关于用例图的陈述，让你判断对错：A 边界用椭圆表示；B 软件、硬件、网络在边界外；C 连线表示交互次数；D actor 在边界外；E use case 代表系统的功能。</p>
+      <p>正确答案是 <b>D 和 E</b>。</p>
+      <ul>
+        <li>A 错：边界是矩形（方框），椭圆是 use case。</li>
+        <li>B 错：这是最容易误判的一项。硬件、网络如果是这个系统要用的资源，属于系统内部实现；把它们当成 actor 是错的。</li>
+        <li>C 错：连线只表示"有交互"，不表示次数。次数是顺序图里的循环或条件，不是用例图的信息。</li>
+        <li>D 对：actor 定义上就在系统外部。</li>
+        <li>E 对：use case 就是系统对外提供的功能单元。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>方框里放"系统要做的事"，方框外只放"跟系统打交道的人或别的系统"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>B 这一项值得多讲两句，因为它在不同教材里确实有分歧。严格说，UML 的 system boundary 圈的是"被建模的系统"，如果你把整个软硬件环境都算作系统，那硬件就在里面；但用例建模通常只建模"软件系统"，于是硬件、网络就成了"环境"。课程采用后一种理解，所以 B 判错——但理由不是"硬件属于系统"，而是"硬件/网络既不是 actor，也不该被画进用例图里讨论"。考试时如果遇到这种模糊选项，判断标准是：<b>它在图上有没有对应的符号？</b>没有符号的东西，就不是这张图的元素。硬件在用例图里没有符号，所以它不参与这个判断。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Actors：角色、内外部、主次</span>
+      <span class="smeta">原 PPT 第 8 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>actor 的几个维度：是角色还是具体身份（role or identity）、是人还是非人（human or non-human）、直接还是间接交互（direct or indirect）、是外部还是内部（external）、以及最重要的——primary 还是 secondary。</p>
+      <p>例子是 CANVAS：Student、Professor、Teaching Assistant 是人在框外；Student Information System (SIS) 是另一个系统，也在框外。</p>
+      <p class="plain"><b>说白了</b>actor 不是"人"，是"角色"。同一个真人可以扮演多个 actor，一个 actor 也可以由很多真人扮演。</p>
+      <div class="anno"><b>PPT 没写出来的</b>四个维度里，考试最常考的是 primary / secondary，其次是 human / non-human。给你三条判断规则。第一，<b>primary actor</b> 是"为了达成自己的目标而发起用例的人"，他直接受益；<b>secondary actor</b> 是"为了完成这个用例而被动参与的其他系统或角色"，它提供服务但不从中获益。第二，判断"人还是系统"看它有没有自己的意志——SIS、支付网关、条码扫描枪都是非人 actor（扫描枪算设备，有时建模成 actor，有时算接口）。第三，"role or identity" 的区别：Student 是角色，张三不是；画图时永远写角色名，不写具体人名或部门名。CHMS 的官方答案里，Resident 和 Member 是两个不同的 actor——同一个人注册前是 Resident，注册后是 Member，这在图上要分开画，因为他们的权限不同。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 actor 清单（官方答案）：Resident（注册）、Member（预约/查预约/特殊请求）、Administrator（签到/签退）、Manager（生成报表）、Property management fee system（外部系统，secondary）。注意 Administrator 和 Manager 都是俱乐部员工，但是两个 actor，因为目标不同。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Concept Check (1)：客户打电话给股票经纪</span>
+      <span class="smeta">原 PPT 第 9 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>客户打电话给股票经纪，让经纪用交易系统替他买股票。问：客户和经纪分别是什么类型的 actor？</p>
+      <p>答案是 <b>C：客户是 primary，经纪是 secondary</b>。</p>
+      <p>为什么？因为系统（股票交易系统）是为客户的目标服务的——赚钱、建仓。客户是那个"目标的主人"，虽然他根本没碰过系统。经纪是操作键盘的人，但他的动作是替客户完成目标，他自己不因这笔交易获得服务。</p>
+      <p class="plain"><b>说白了</b>primary 看的是"谁的目标"，不是"谁动手"。客户动嘴，经纪动手，但目标是客户的。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个例子是整门课最容易被做错的一道题，因为直觉会告诉你"按键盘的人才是主要用户"。要点在于：primary/secondary 的定义不是按"操作频率"或"是否直接接触系统"，而是按"谁从这个用例中获得业务价值"。真实的系统里这种"代理"结构非常常见：秘书替老板订机票（老板 primary，秘书 secondary）、家属替老人挂号（老人 primary，家属 secondary）、机器人替仓库管理员拣货（管理员 primary，机器人 secondary）。判断时问一句：如果这个用例成功，谁最开心？最开心的那个是 primary。还有一个延伸点：一个 actor 在不同用例里可以扮演不同角色——客户在"查询余额"里是直接操作的 primary，在"电话下单"里是间接的 primary，这取决于你画的是哪个用例。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把"间接交互"等同于 secondary。间接交互说的是"不直接操作系统"（客户打电话），primary/secondary 说的是"谁受益"。两者是不同维度，考试会故意把它们混在一起考。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Concept Check (2)：信用卡清算中心</span>
+      <span class="smeta">原 PPT 第 10 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>顾客在网店买东西用信用卡付款，系统要跟信用卡公司的清算中心核对卡号、有效期、额度。问：清算中心是哪种 actor？</p>
+      <p>答案是 <b>B：secondary</b>。</p>
+      <p>清算中心是个"非人 actor"，它在系统边界外，被调用、提供验证服务，但它的目标不是"帮顾客买东西"——它只是被卷进来的第三方。</p>
+      <p class="plain"><b>说白了</b>凡是"系统要去求它办事"的外部系统，基本都是 secondary。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这道题和上一题并排看，你会得到 secondary 的完整画像：它可以是人（经纪、秘书），也可以是系统（清算中心、物业费系统、SIS）；它可能直接交互（经纪敲键盘），也可能间接交互（客户打电话）。共同点是"为别人的目标服务"。再多走一步：secondary actor 在用例图里怎么画？画在框外，用连线连到它参与的那个 use case。比如 CHMS 里 Property management fee system 连到 UC-002 Reserve facilities，因为预约时要发数据过去。不要因为它"不是人"就画成方框或数据库符号——在用例图里，非人 actor 也用小人（或者左上角标 «system» 的小人），课程答案用的是普通小人，你就跟着用。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Use Cases：从 actor 的目标到用例</span>
+      <span class="smeta">原 PPT 第 11 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>actors 下面挂 goals，goals 下面挂 use cases。例子是教授：Goal 1 "Notify Students" 下面有 Make Announcement、Email Notification；Goal 2 "Grade Assignments" 下面有 Grade Assignments Online、Download Assignments；Goal 3 下面还有 Upload Grades 等等。</p>
+      <p>这页给出的是"用例的来源"：不是拍脑袋想功能，而是先问"这个 actor 想达成什么目标"，再把目标拆成具体用例。</p>
+      <p class="plain"><b>说白了</b>actor → 目标 → 用例，是一条从"人"推到"系统功能"的链子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这条链子有个专门的判断标准：一个 use case 应该是"对 actor 有价值的一个完整任务"，也就是 actor 做完之后可以说"我完成了"。用这个标准看页面上的例子会发现问题："Email Notification" 是不是一个独立用例？如果它只是"发公告"这个目标下的一种通知手段，那它更可能是"发公告"这个用例的一个步骤，或者一个扩展用例（extend）。这就是为什么同一段业务，不同的人会画出不同数量的圈——差异不在对错，而在粒度。课程的判分标准通常看两件事：圈的名字是不是"动词 + 宾语"的业务动作（Make Announcement 好，"通知模块"不好），以及每个圈是不是有明确的 actor 发起。另一个实用技巧：把目标写成"我希望……"，如果这句话能填进 user story 的 so that，它就够格当一个用例。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目给业务叙述让你"识别 use case"，做法是逐句找"谁做了什么"，把<b>业务动作</b>抽出来命名（动词开头 + 业务对象），然后回头检查：这个动作有没有明确的发起者？做完之后有没有可观察的结果？两个都是"是"，才算一个用例。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Summary</span>
+      <span class="smeta">原 PPT 第 12 页（4-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>四行总结：用例建模 = Use Case Model（Diagram + Actors + Use Cases + Descriptions）。</p>
+      <p>和这一讲开头的 P2 完全对应——首尾呼应，说明这一讲只解决"结构"问题，还没进入"内容"。</p>
+      <p class="plain"><b>说白了</b>今天你学会了画框、画小人、画椭圆、连直线。明天开始往椭圆里填内容。</p>
+      <div class="anno"><b>PPT 没写出来的</b>自查一下你现在的水平：拿到一段 CHMS 那样的描述，你能不能在 10 分钟内画出：5 个 actor（4 个人 + 1 个系统）、6 个 use case、正确的边界和连线？如果能，这一讲就过关了。如果卡住，卡点通常在两个地方：一是把"管理员签到"和"会员到达"混成一个用例（其实 actor 是管理员，会员不操作），二是漏掉外部系统这个 actor（因为叙述里它只是"系统把数据发给……"）。这两个卡点，正是下一讲要解决的——用例描述会逼你把"谁做什么"写清楚，写不清楚就说明图没画对。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>用例模型 = 一张用例图 + N 张用例描述表，图是目录、表是正文。</li>
+      <li>用例图四要素：actor（框外）、use case（框内椭圆）、system boundary（方框）、association（直线不画箭头）。</li>
+      <li>actor 是角色不是人；同一个真人可以是多个 actor，一个 actor 可以有多人扮演。</li>
+      <li>primary 看"谁的目标/谁受益"，secondary 看"为别人目标服务"，跟是否亲手操作无关。</li>
+      <li>外部系统也是 actor（非人 actor），例如清算中心、物业费系统。</li>
+      <li>用例编号 UC-100 起，百位跳号留插入空间，写系统名并标 (Partial) 是常见做法。</li>
+      <li>用例的来源是 actor 的目标链：actor → goal → use case。</li>
+      <li>好用例的标准：动词开头、有明确发起者、做完有可观察结果。</li>
+      <li>UML 是符号标准不是方法；这门课只考四张图：用例、类、顺序、状态机。</li>
+      <li>下一讲进入 base use case：给每个圈写正常流程。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch3">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q1</span>用例图中，system boundary 通常用什么图形表示？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>椭圆</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>小人</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>矩形方框</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>虚线箭头</button>
+      <div class="explain"><b>C。</b>方框是边界（框内放 use case），椭圆是 use case，小人是 actor，虚线箭头留给 «include» / «extend»。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q2</span>客户打电话请股票经纪代为下单，关于两人的 actor 类型，正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>两人都是 primary</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>两人都是 secondary</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>客户 secondary，经纪 primary</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>客户 primary，经纪 secondary</button>
+      <div class="explain"><b>D。</b>primary 按"谁的目标/谁受益"判断，不按"谁动手"。客户是目标主人，经纪是代为操作者，属于 secondary。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q3</span>网上商店调用信用卡清算中心验证卡片信息，清算中心属于？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>primary actor，因为它直接参与交易</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>secondary actor，且是非人 actor</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>不是 actor，因为它在系统边界外</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>是 use case，因为它提供验证功能</button>
+      <div class="explain"><b>B。</b>它是被调用、提供验证服务的外部系统，为顾客的目标服务，所以是 secondary 的非人 actor。C 把"在边界外"当成了"不是 actor"，恰好相反。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>关于 actor 与 use case 之间的连线，正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>用直线表示关联，不表示交互次数</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>用箭头表示数据流向</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>线上写数字表示交互次数</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>必须用虚线并标注 «use»</button>
+      <div class="explain"><b>A。</b>association 只表达"该 actor 参与该用例"。箭头和数量都不属于用例图的信息（数量/顺序在顺序图里表达）。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>CHMS 中 Resident 与 Member 被画成两个不同 actor，最合理的理由是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为他们是两个不同的自然人</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为一个是人一个是系统</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为注册前后的角色与权限不同，参与的用例不同</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为 Resident 是 secondary actor</button>
+      <div class="explain"><b>C。</b>actor 是角色：Resident 只用"注册"用例，Member 用"预约/查预约/特殊请求"。同一个真人，两个角色。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>下列哪个最像一个合格的 use case 名称？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>通知模块</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Reserve facilities</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>点击提交按钮</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>数据库连接</button>
+      <div class="explain"><b>B。</b>好的用例名是"动词 + 业务对象"，是 actor 能做完并验收的任务。A 是模块名，C 是界面动作，D 是技术实现。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4" data-title="4 · 基本用例与条件流">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 4 · 原 PPT 共 19 页（4-2 十二页 + 4-3 七页）</div>
+    <h2>基本用例与条件流<span class="en">Base Use Case and Conditional Flows</span></h2>
+    <p class="ch-lead">上一讲画完了圈，这一讲往圈里填内容。核心是一个表格模板：Use Case ID、Actors、Pre-conditions、Flow of Events、Post-conditions、Alternative Flows、Priority、NFR、Assumptions。前半段写"一切顺利"的正常流程，后半段教你怎么把"出错怎么办"插进编号里——别小看编号顺序，顺序错了逻辑就死循环。</p>
+  </div>
+
+  <div class="slide" id="s4-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Use Case Modeling: Base Use Case and Conditional Flows (1)</span>
+      <span class="smeta">原 PPT 第 1 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面。两个词：Base Use Case（基本用例）和 Conditional Flows（条件流）。</p>
+      <p>这两个词就是两节课的内容：先用一节课写"正常情况下的完整流程"，再用一节课把"异常情况"缝进去。</p>
+      <p class="plain"><b>说白了</b>先把顺利的路径写通，再补"万一下雨怎么办"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么要把"正常"和"异常"分成两讲？因为初学者的通病是"一上来就写异常"，结果主流程写不完整。正确的做法是先假设一切顺利，把主流程（happy path / sunny-day scenario）写到滴水不漏——每步都有主语、每步都有结果、编号连续——然后再问"这一步如果失败会怎样"。这个顺序在真实项目里也一样：先跑通再健壮，先 MVP 再补边界。反过来的话，你会陷入"异常里套异常"的泥潭，写出来的表没人看得懂。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">图有了，然后呢？</span>
+      <span class="smeta">原 PPT 第 2 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>还是那张 ATM 用例图，但这次右边多了两个问题："要发什么样的请求？""ATM 该怎么回应客户？"</p>
+      <p>这两个问题就是用例描述的起点。用例图告诉你"有取款这件事"，但没说取款要经过哪些步骤、系统在每一步怎么反应。</p>
+      <p class="plain"><b>说白了</b>图上只有一个椭圆"取款"，可现实里取款有十几个步骤。这就是图不够用的地方。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"要发什么样的请求"和"该怎么回应"这两问，其实对应了用例描述里 Flow of Events 的一问一答结构：actor 做一件事（请求），系统做一件事（回应），交替往下。写成这样有个巨大的好处——它天然对应后面的顺序图：每一个"请求"变成一条从 actor 到系统的消息，每一个"回应"变成一条返回消息。所以你现在写流程时越接近"一问一答"的节奏，后面画顺序图就越省事。反过来说，如果你写的是"系统处理取款"，那这句话在顺序图里根本没法落地——谁调用谁？返回什么？都得重想。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>用例描述写得好不好，有一个残酷的检验法：把每一行念出来，能不能想象出界面上的动作。念不出来，就是写虚了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Use Case Descriptions of UC-800</span>
+      <span class="smeta">原 PPT 第 3 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张图，标题换成"UC-800 的用例描述"。意思是：从这四个圈里挑一个（生成报表），开始填表。</p>
+      <p>为什么挑 UC-800？因为"生成报表"这种用例最典型：actor 一个、步骤不多、但要写清楚"报表包含哪些字段、按什么条件筛选、给谁看"。</p>
+      <p class="plain"><b>说白了</b>先拿最简单的一个圈练手，把表格骨架搭起来。</p>
+      <div class="anno"><b>PPT 没写出来的</b>选用例练手其实有个门道：挑"中等复杂度"的。太简单（查询余额）练不到异常流，太复杂（转账）一开始就会写崩。判断标准是：这个用例有没有 2 到 3 个可预见的失败点？UC-800 生成报表的失败点至少有：没有权限、时间段内没有数据、报表生成超时。三个失败点刚好够你练"在编号里插 IF"。CHMS 的官方练习也是这个思路：让你从六个用例里任选两个填表，其中 UC-001 注册（有用户名重复、信息无效两个异常）和 UC-002 预约（有五个异常）是最有代表性的两个。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Use Case Descriptions 的两种形态</span>
+      <span class="smeta">原 PPT 第 4 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用例描述分两类：Base Use Cases（基本用例）和 Elaborated Use Cases（细化用例）；后者又包含 Conditional/Alternative Flows（条件/替代流）、Extending use case（扩展用例）、Included use case（包含用例）。</p>
+      <p>这是一张"全景图"：你今天先学左半边（base），下一讲学右边两个（extend / include），中间的条件流是这一讲的第二半。</p>
+      <p class="plain"><b>说白了</b>用例描述有四个层级：正常流程 → 加异常分支 → 抽出公共部分 → 挂上可选功能。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这四个层级不是"必须全用"，而是"按需用"。一个简单的用例可能只写到 base 就够了；一个复杂的用例可能四样都用上。判断依据是<b>复杂度</b>和<b>复用</b>：流程有分叉就加条件流；多个用例有相同的开头就抽成 include；有"用户可选要不要"的附加功能就做成 extend。真实项目里最常见的错误是"过度细化"：把每个 if 都写成独立的扩展用例，结果图上挂了二十个椭圆，谁也看不懂。经验法则是：一张用例图的椭圆数量控制在 10 到 15 个以内，超过就说明你该分子系统了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Agenda</span>
+      <span class="smeta">原 PPT 第 5 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>议程：用例描述 → 基本用例（定义 + 关键组成部分）→ 细化用例（条件/替代流）→ 扩展用例、包含用例（星号标注：下一段视频再讲）。</p>
+      <p>星号那两个正好是第 5 讲的内容。所以这条议程其实是整个"用例描述"模块的目录。</p>
+      <p class="plain"><b>说白了</b>今天的重点是中间那两块：base 的定义和它的九个字段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意这个议程把"定义"和"关键组成部分"分开列——这是老师的教学习惯：先给你一句话定义（base 是什么），再逐个字段讲（base 里要写什么）。你在复习时也该按这个顺序：先能一句话说清 base 和 elaborated 的区别（是否包含条件流/扩展/包含），再去背九个字段。反过来先背字段，很容易记混"Pre-conditions 和 Post-conditions 到底写状态还是写步骤"这类问题。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Base Use Case：定义</span>
+      <span class="smeta">原 PPT 第 6 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>定义一句话：base use case 提供"正常的那组主要交互"的完整描述。围绕它的三组对比：complete vs do not miss important steps；sunny-day（正确的卡信息）vs rainy-day（错误的卡信息）；primary interaction（提供卡信息）vs non-primary（保存卡信息供以后用）。</p>
+      <p>例子是"网购刷卡"：正常情况是卡信息正确、付款成功；下雨情况是卡被拒；而"保存卡信息"是一个非主要交互——不做也能完成购买。</p>
+      <p class="plain"><b>说白了</b>base 只写"一切顺利时，一步都不能少"的那条路。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有两个词要拆开理解。"Complete"说的是<b>不能漏步骤</b>：从 actor 发起，到系统给出可观察的结果，中间每一步都要有，不能跳。"Primary"说的是<b>不能掺入非必要步骤</b>：比如"保存卡信息""打印小票""发送营销邮件"，这些都属于 non-primary，应该放到扩展用例或干脆不写。所以 base 的判据是双向的：既要全，又不能多。这个"不多"的判据特别容易错——很多人觉得"打印收据也是取款的一部分啊"，但对 ATM 取款这个目标来说，拿到现金就是完成，收据是可选的。判断方法：把这一步删掉，主目标还达成吗？达成，就是 non-primary。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把 "rainy-day scenario" 当成 base 的一部分写进主流程。base 只写 sunny day；下雨的情况要么写在 Alternative Flows 字段里，要么在后面的 conditional flows 里以 IF 的形式插进主流程。两者不要混着写在同一段里。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">Concept Check (1)：哪一步不是 primary？</span>
+      <span class="smeta">原 PPT 第 7 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 ATM 取款拆成 15 步，问你哪一步不是 primary interaction。</p>
+      <p>15 步里包含了：插卡、输密码、验证、选菜单、选取款、选账户、输入金额、校验余额、出钞扣款、打收据、打印余额、登出。答案指向的是<b>第 14 步"打印账户余额"</b>——它跟"取到钱"这个目标没有必然关系，是额外的信息服务。</p>
+      <p class="plain"><b>说白了</b>取款的目标是"拿到钱"，"顺便告诉你余额"是赠品，赠品不算主流程。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页有个必须点出来的细节：紧接着的官方用例表（P9）里，Flow of Events 只有 13 步，而且最后一个动作是"System logs customer out"。也就是说，除了"打印余额"，"System prints a receipt"（打收据）也被拿掉了。为什么？因为对"取款"这个目标来说，现金到手就完成了，收据是凭证类需求，可以放到扩展用例（比如 EUC 打印凭条）里。所以这道题的完整答案应该是<b>第 13 步和第 14 步都不是 primary</b>，第 14 步最明显。考试时如果只让选一个，选"打印账户余额"；如果让"列出所有非主要步骤"，把打收据也写上，并说明理由（对目标非必要、属可选服务）。这种"答案取决于判据"的情况，把判据写出来比选对更重要。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>判断 primary 的黄金问题：<b>删掉这一步，actor 的目标还能达成吗？</b>能，就是 non-primary。答题时把这句话写出来，即使选项判断有争议也能拿到过程分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">Concept Check (2)：哪个是 rainy-day scenario？</span>
+      <span class="smeta">原 PPT 第 8 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>五个选项，问哪些属于 ATM 取款的"下雨天场景"。答案是 <b>A（密码输错）和 C（取的金额超过余额）</b>。</p>
+      <ul>
+        <li>A：密码错 → 认证失败，主流程走不下去。</li>
+        <li>B：选账户 → 正常步骤，不是异常。</li>
+        <li>C：超额取款 → 校验失败，主流程中断。</li>
+        <li>D：系统出钞 → 正常步骤。</li>
+        <li>E：以上都不是 → 错。</li>
+      </ul>
+      <p class="plain"><b>说白了</b>凡是"系统本该继续，但卡住了"的，就是下雨天。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意 A 和 C 的性质其实不一样，这个区别在下一讲会变成两种不同的写法。密码错（A）是"可以重试"的异常——系统通常会让你再输一次，最多三次；超额取款（C）是"必须中止"的异常——你不能重试，只能改金额或退出。所以写条件流时：A 类异常要写"Go back to step 2"（回跳），C 类异常要写"重新输入金额"或"Exit use case"（中止）。如果你在 base 阶段就把这两类混成一类，后面加条件流时就会写不出合理的回跳目标。这也是为什么老师先让你"识别"下雨天，再让你"插入"处理逻辑——先分类，再编码。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Base Use Case 的关键字段（完整表）</span>
+      <span class="smeta">原 PPT 第 9 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张完整的 UC-100 取款用例表，九个字段全填了：ID、名称、Actors (P)、Description、Pre-conditions、Flow of Events（13 步）、Post-conditions、Alternative Flows、Priority、NFR、Assumptions。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>字段</th><th>这一页填的内容</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>Use Case ID</td><td>UC-100</td><td>唯一编号，供追溯</td></tr>
+          <tr><td>Use Case</td><td>Withdraw Funds from ATM</td><td>与用例图上的椭圆名一致</td></tr>
+          <tr><td>Actors (P)</td><td>Customer</td><td>(P) = primary</td></tr>
+          <tr><td>Description</td><td>登录、选取款、输金额、拿到现金</td><td>一句话概括，给不看细节的人</td></tr>
+          <tr><td>Pre-conditions</td><td>Welcome screen is on</td><td>开始前系统必须处于的状态</td></tr>
+          <tr><td>Flow of Events</td><td>1–13 步</td><td>正常流程（只有 sunny day）</td></tr>
+          <tr><td>Post-conditions</td><td>Welcome screen is back on</td><td>结束后系统处于的状态</td></tr>
+          <tr><td>Alternative Flows</td><td>未认证、余额不足</td><td>列出可能的异常（此页只列不处理）</td></tr>
+          <tr><td>Priority</td><td>High</td><td>排期依据</td></tr>
+          <tr><td>NFR</td><td>输入金额后 10 秒内出钞</td><td>这一条功能的质量约束</td></tr>
+          <tr><td>Assumptions</td><td>Customer reads English</td><td>对外部环境的假设</td></tr>
+        </tbody>
+      </table></div>
+      <p class="plain"><b>说白了</b>这张表就是"一个功能的施工说明书"，九个格子缺一不可。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个最容易写错的字段，逐个说。Pre-conditions 写的是<b>状态</b>不是<b>步骤</b>——"Welcome screen is on"是状态，"客户插入卡"是步骤（那是 flow 的第一步，不是前置条件）。Post-conditions 同理，写"结束后系统回到欢迎界面"，不写"客户拿到钱"（那是结果/收益，不是系统状态）。Assumptions 写的是<b>你不能再追问、只能假设的外部条件</b>——"客户看得懂英文"就是典型：如果这个假设不成立，整个用例的界面设计都要改。真实项目里，assumptions 是风险清单的来源，每一条假设都该有人去验证。另外注意 Actors 后面的 "(P)"：如果这个用例有 secondary actor，就写成 "Customer [P], Property management fee system [S]" 这种形式，CHMS 的官方答案就是这么写的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">Key Components：步骤要写主谓宾</span>
+      <span class="smeta">原 PPT 第 10 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张表，但右下角加了一条批注：numbered steps，并给了两个例子——"Customer (subject) inserts (verb) card (object)"、"System (subject) prompts (verb) customer (object)"。</p>
+      <p>这是在说：Flow of Events 的每一步都必须是一个完整的"主语 + 动词 + 宾语"句子，主语只能是 actor 或 system。</p>
+      <p class="plain"><b>说白了</b>每行都要回答"谁做了什么"，不能写"进行处理""完成操作"这种没主语的句子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个要求看着像小学语文，实际是整套建模的地基。原因在于：Flow of Events 的每一行，在顺序图里都会变成一条消息，而消息必须有"发送方"和"接收方"。你写"Customer inserts card"，顺序图里就是 Customer → System 的一条消息；你写"系统处理取款"，顺序图里就画不出来，因为不知道是谁调谁。所以"主谓宾"不是为了好看，是为了可转换。第二个细节：主语只有两种——actor 的名字（Customer）或 System（整个系统，不写具体模块）。不要在 base 阶段写"数据库插入记录"或"界面刷新"，那是设计阶段的事，属于实现细节。第三个细节：一步只做一件事。"系统验证密码并显示菜单"应该拆成两步，因为它们是两个可观察的动作，出问题时你要能分别说"验证失败"和"菜单没出来"。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>用例描述题的评分点里，Flow of Events 通常占一半分。三个检查项：① 每步有主语（actor 或 System）；② 每步一个动作，用一般现在时；③ 编号连续无跳号（加了条件流之后要重编号）。做到这三点，格式分稳了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">Key Components：异常、NFR、假设</span>
+      <span class="smeta">原 PPT 第 11 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>还是那张表，但加了三条批注：Alternative Flows 要 focus on user errors；NFR 要覆盖 operational / performance / security / cultural &amp; political；Assumptions 是对外部环境的假设。</p>
+      <p>三句话分别修正三个常见错误：异常流只写"用户做错事"，不写系统内部故障；NFR 要按四个维度想全；假设要写"外部环境"，不写"我们自己会做好"。</p>
+      <p class="plain"><b>说白了</b>异常流写"人会怎么用错"，NFR 写"系统要多好"，假设写"外面的世界是什么样"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"Focus on user errors" 这条限定很实用，但也被很多人误解成"只写用户错误"。它的意思是：在<b>这个用例的描述层面</b>，你主要处理用户可预见的操作错误（输错密码、金额非法、选了不存在的座位）；至于"数据库宕机""网络中断"这种系统级故障，属于非功能需求里的 reliability，写在 NFR 字段或者系统的整体架构文档里，不写在每个用例的异常流中。否则每个用例都要重复写一遍"如果服务器挂了"，毫无意义。这条区分在考试里很好用：题目给的是"用户输错"就写进 Alternative Flows；给的是"系统响应时间"就写进 NFR；给的是"居民都懂中英文"就写进 Assumptions。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 UC-001 注册表里，Alternative Flows 只列了两条：个人信息无效、用户名已被占用——都是用户可预见的操作错误。而 NFR 写的是"此功能 24 小时可用"，Assumptions 写的是"居民懂中英文"。三个字段各司其职，边界非常清楚，值得当模板背。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">Summary on Base Use Case</span>
+      <span class="smeta">原 PPT 第 12 页（4-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两行：Base Use Case → Definition、Key components。收尾。</p>
+      <p>也就是说，4-2 这份材料只解决两件事：base 是什么（正常+主要交互的完整描述），base 里写什么（九个字段）。</p>
+      <p class="plain"><b>说白了</b>正常流程写全、字段填满，base 就过关了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>别急着翻页，这里有个值得自问的问题：base 里已经有 "Alternative Flows" 这个字段了，那它和下一讲的 conditional flows 有什么区别？答案是：base 里的 Alternative Flows 只是<b>罗列</b>（"客户可能认证失败；可能余额不足"），不写怎么处理；conditional flows 才是在 Flow of Events 里<b>插入 IF 和编号</b>，具体写系统怎么应对。所以 base 版的表是"知道有问题"，elaborated 版的表是"知道怎么解决"。这个区分在考试里常常直接考："base 和 elaborated 的区别是什么？"标准答案就是这句话。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">Agenda（4-3）</span>
+      <span class="smeta">原 PPT 第 1 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>和 4-2 的议程一模一样，只是这次要讲的是中间那格：Elaborated Use Case → Conditional/Alternative Flows。</p>
+      <p>同一张议程图出现在两份材料里，说明这两份材料是一节课的两半，不是两节课。</p>
+      <p class="plain"><b>说白了</b>上节课写完了正常流程，这节课给流程装"如果……就……"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>用"议程复用"这个信号可以推出老师的课堂安排：4-2 大概讲 40 分钟（定义 + 九个字段 + 两个概念检查），4-3 讲 40 分钟（三个版本的同一张表演进 + 一个反面教材）。也就是说，条件流这一块的重点不是"知道有 IF"，而是"看同一张表怎么一步步改对"——老师会用三个版本的对比，让你看见"改坏了"和"改对了"的差别。这正是 P17 那个死循环例子存在的意义。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">Conditional/Alternative Flows (1)：先列异常</span>
+      <span class="smeta">原 PPT 第 2 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用例表里 Flow of Events 还是 13 步的正常流程，但 Alternative Flows 那一栏被加粗了：客户可能没通过认证、取的金额超过余额、ATM 里现金不够。旁边批注："Handle this exception"。</p>
+      <p>这一步只做一件事：把能想到的异常列出来。列的时候用"可能……"的句式，一条一个逗号分开。</p>
+      <p class="plain"><b>说白了</b>先把所有"可能出岔子"的地方写成一清单，还没到写解决方案的时候。</p>
+      <div class="anno"><b>PPT 没写出来的</b>列异常有个系统性的方法，别靠灵感。按"人、数据、环境"三层扫一遍：人（输错密码、忘密码、操作超时、误点取消）、数据（金额非法、账户不存在、余额不足、用户名重复、信息格式错误）、环境（ATM 现金不足、外部系统无响应、网络断）。CHMS 的 UC-002 就是按这个思路列的，列了五条：密码不匹配、忘记密码、没有可用时段、找不到合适时段、欠费。五条里三条是"人"，两条是"数据/业务规则"。你写的时候如果只想到"输错密码"，说明只扫了第一层。还有一个实用技巧：把主流程每一步都问一遍"如果这步失败会怎样"，能问出来的就是候选异常，问不出来的说明这步不会失败（比如"系统显示菜单"基本不会失败）。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>题目常要求"识别至少三个异常"。答题时按"人/数据/环境"三层各写一条，覆盖面立刻显得专业。只写"用户输入错误"一种的答案，通常被判为考虑不全。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">Conditional Flows (2)：把 IF 插进编号</span>
+      <span class="smeta">原 PPT 第 3 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张表演进成"细化版"：在第 4 步"System verifies the customer"之后插入第 5 步 "If password is incorrect"，下面挂 5.1（连错三次 → 吞卡并通知用户、跳转第 14 步退出）、5.1.1、5.1.2，以及 5.2（回到第 2 步重新输入）。后面步骤全部重新编号，最后一步变成 14。</p>
+      <p>这就是条件流的标准写法：<b>IF 语句占一个主编号</b>，里面的分支用 x.1、x.1.1 这样嵌套；正常路径继续作为下一个主编号。</p>
+      <p class="plain"><b>说白了</b>IF 也是一个步骤，它自己占一个号，里面的"如果怎样"再往下编号，正常路径接着往后排。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有三个必须记住的规范。第一，<b>IF 要占主编号</b>，不能写成"4a"或"4.1"挂在被判断的步骤下面——因为它本身是一个新的判断动作，逻辑上独立。第二，<b>正常路径（else）不需要写"else"</b>，它直接作为下一个主编号继续；页面上批注的 "Else statement: Sunny-day scenario" 就是在提醒你：IF 之后接着写的那一步，就是"否则"的情况。第三，<b>每条异常分支的出口必须明确</b>：要么"Go back to step 2"（回跳重试），要么"Go to step 14 / Exit use case"（中止）。漏了出口，开发不知道异常处理完之后流程往哪走，这个用例就是不可执行的。第四，改完要<b>重新编号</b>，页面上特意批注了 "Re-number the steps"——插入一步，后面所有编号都要加一，最后的登出从 13 变成 14。这活儿很枯燥，但考试里编号跳号是常见扣分点。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>条件流插入 = 定位失败点 → 在该步之后新增 IF 主编号 → 分支用 x.1 / x.1.1 嵌套 → 每个分支写出口（回跳 or 中止）→ 后续步骤整体重编号 → 检查 Step 1 的 Pre-condition 与最后一步的 Post-condition 仍然成立。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">同一页再来一次：为什么要重复</span>
+      <span class="smeta">原 PPT 第 4 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>内容和上一页完全相同。表面看是重复，实际是课堂节奏：老师讲完一遍，停一下让你们抄/消化，再往下走。</p>
+      <p>这类"重复页"在课件里很常见，尤其是需要学生跟着改表的课。它的存在说明这一页是"要动手跟着做"的，不是"听着就行"的。</p>
+      <p class="plain"><b>说白了</b>这页的意思是"别抄了，先看懂，我们马上要改它"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>遇到这种重复页，最好的复习动作是：遮住答案，自己拿一张空白表，从 13 步的正常流程开始，把"密码错"这个条件流插进去。插完对照一下——你的 5、5.1、5.1.1、5.2 编号对不对？5.1.2 写的是"Go to step 14"还是"Go to step 13"？后面步骤有没有漏改号？这个练习做三遍，条件流就成肌肉记忆了，考试时不用想。往深一层说，这种"手改表格"的训练在真实项目里也很必要：需求变更时，你要能准确判断"插入这一步会影响后面哪些步骤、哪些测试用例、哪些接口"。编号不只是编号，它是变更影响的坐标系。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">反面教材：顺序一颠倒就死循环</span>
+      <span class="smeta">原 PPT 第 5 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同样的表，但 5.2 被放到了 5.1 前面。批注写得很凶："Incorrect password? Always 'Go back to step 2'. Never reach 'If password is incorrect for 3 times'!!! Poor design!"</p>
+      <p>逻辑是这样的：如果先判断"回退重输"，那每一次密码错都直接回第 2 步，永远走不到"连错三次吞卡"那个分支——因为流程根本没机会往下执行。</p>
+      <p class="plain"><b>说白了</b>先把人赶回队首，再检查"他排了几次队"，永远查不到。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个例子是整门课最好的一课，因为它是"形式正确但语义错误"的典范：编号规范、缩进整齐、语句通顺，但逻辑是死的。它教给你一条通用原则——<b>嵌套条件的顺序必须"从特殊到一般"，或者说"先判断终止条件，再判断重试"</b>。原因很实在：一旦回跳，本次流程就结束了，后面所有判断都不会执行。所以凡是有"重试次数上限"的场景（密码、验证码、支付密码、登录尝试），正确顺序永远是：先判"是否已达上限 → 是则锁定/吞卡并退出"，再判"本次是否正确 → 否则回跳重试"。这个 bug 在真实系统里叫"账户锁定失效漏洞"，是可以被暴力破解利用的，属于安全问题。所以老师批"Poor design"不是苛刻，是在说一个能造成安全事故的错误。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把"回跳"写在"计数判断"之前，是条件流里最致命的错误。检查方法：读一遍 IF 块，问自己"在什么情况下流程会跳过 x.1 直接执行 x.2？"如果答案是"任何情况"，就写反了。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">改对之后的版本</span>
+      <span class="smeta">原 PPT 第 6 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>又回到正确顺序的那一版：5.1 先判"连错三次"，5.1.1 吞卡、5.1.2 跳转第 14 步退出；5.2 才是"回到第 2 步重输"。</p>
+      <p>顺序对了，逻辑就活了：第一次错 → 走 5.2 回去重输；第二次错 → 5.2；第三次错 → 命中 5.1，吞卡退出。</p>
+      <p class="plain"><b>说白了</b>先问"是不是已经错三次了"，是就吞卡；不是才让他重输。这样第三次一定能被抓住。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这个正确版本和 CHMS 的官方答案对照，你会发现写法完全一致。CHMS 的 UC-001 里写的是："3. If the username is taken by others / 3.1 System notifies resident the username cannot be used / 3.2 Back to Step 2"——先判异常，异常里给出"提示 + 回跳"，然后正常路径继续往下。UC-002 里更复杂："4. If username and password does not match / 4.1 System notifies member / 4.2 Go to step 2"，以及 "10. If there are no free timeslots available for the coming 3 days / 10.1 ... / 10.2 Back to step 8"。注意这里回跳的目标是"step 8"（选设施），不是"step 1"——回跳要回到<b>能修正错误的最近一步</b>，跳太远会让用户重复劳动。这个"回跳到哪一步"的选择，是条件流里第二难的部分（第一难是顺序）。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>CHMS 标准写法三件套，直接背：① 异常用 "If ..." 占主编号，分支用 x.1 缩进；② 分支内先给提示（System notifies ...），再给去向（Back to step N / Exit use case）；③ 回跳目标选"能修正该错误的最近一步"（用户名重复回填表那步，不是回注册首页）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Summary on Conditional/Alternative Flows</span>
+      <span class="smeta">原 PPT 第 7 页（4-3）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两行：Elaborated Use Case → Conditional/Alternative Flows。收尾。</p>
+      <p>也就说，"细化用例"这一层在这一讲只学了条件流，扩展和包含留给第 5 讲。</p>
+      <p class="plain"><b>说白了</b>现在你的表能处理"出错了"，下一步学"可选功能"和"公共步骤"怎么写。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把两讲连起来看，用例描述的演进路线是这样的：v1 只有正常流程（base）→ v2 加 IF 处理异常（conditional flows）→ v3 把可选功能摘出去（extend）→ v4 把公共步骤抽出去（include）。每往上一版，表就变短、图就变复杂——因为细节被搬到了别的地方。这是个很值得体会的权衡：<b>单张表越详细，整体越难读；拆成多个用例，单张表简单了，但你要维护图上的关系</b>。真实项目里，团队通常会约定一个"停在 v2"的复杂度上限，只有当某段流程被三个以上用例重复时，才升级到 v4（include）。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>base use case = 正常那组主要交互的完整描述：不能漏步骤（complete），也不能掺非必要步骤（primary only）。</li>
+      <li>删掉这一步主目标还能达成 → 它是 non-primary，不该写进 base。</li>
+      <li>九个字段：ID、名称、Actors(P)、Description、Pre-conditions、Flow of Events、Post-conditions、Alternative Flows、Priority、NFR、Assumptions。</li>
+      <li>Pre/Post-conditions 写<b>系统状态</b>，不写步骤、不写收益。</li>
+      <li>Flow of Events 每步必须"主语（actor 或 System）+ 动词 + 宾语"，一步一个动作。</li>
+      <li>base 的 Alternative Flows 只<b>罗列</b>异常，conditional flows 才写<b>怎么处理</b>。</li>
+      <li>条件流写法：IF 占主编号，分支用 x.1 / x.1.1 嵌套，每条分支必须有出口（回跳或中止）。</li>
+      <li>插入条件后必须重新编号，全文步骤号要连续。</li>
+      <li>嵌套顺序：先判"是否达上限/终止条件"，再判"是否回跳重试"；反了就是死循环。</li>
+      <li>回跳目标选"能修正错误的最近一步"，别一路跳回开头。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch4">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>关于 base use case 的描述，最准确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>包含正常流程与所有异常流程的完整描述</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>提供正常那组主要交互的完整描述，不含异常处理</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>只写最重要的三步，其余省略</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>包含所有可选功能（如打印收据）</button>
+      <div class="explain"><b>B。</b>base 要完整（不漏步骤）但只含 primary interactions（不掺可选功能），异常只在 Alternative Flows 里罗列，不处理。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>ATM 取款的 15 步中，最典型的 non-primary 步骤是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Customer enters password</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>System dispenses cash and debits the account</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>System prints the account balance</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>System logs customer out</button>
+      <div class="explain"><b>C。</b>打印余额对"取到钱"这个目标不是必需的（官方表里连"打印收据"也去掉了）。判断标准：删掉它，目标还能达成。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>条件流中，IF 语句在编号上应该如何处理？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>写成上一编号的 a 分支，如 4a</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>不占编号，作为注释写在步骤下方</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>放到 Alternative Flows 字段里即可，主流程不动</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>占一个主编号，分支用 x.1、x.1.1 嵌套，后续步骤重编号</button>
+      <div class="explain"><b>D。</b>IF 本身是一个判断动作，逻辑上独立，要占主编号；分支用嵌套编号；插入后后续步骤整体加一。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>为什么把"Go back to step 2"写在"连错三次则吞卡"之前是错误设计？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为一旦回跳，本次流程结束，永远执行不到计数判断，三次锁定永不触发</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为编号不连续</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为"吞卡"不属于用户错误，应写进 NFR</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为 step 2 不存在</button>
+      <div class="explain"><b>A。</b>这是"形式正确、语义错误"：编号规范但逻辑死掉。正确顺序是先判终止/上限条件，再判是否回跳重试。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>用例表的 Pre-conditions 字段应该写什么？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>第一个步骤，例如"客户插入银行卡"</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>开始前系统必须处于的状态，例如"欢迎界面已显示"</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>该用例带来的业务收益</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>参与该用例的所有 actor 列表</button>
+      <div class="explain"><b>B。</b>Pre/Post-conditions 写状态，不写步骤（A 是 flow 的第一步）、不写收益（C）、不写 actor（D 有专门字段）。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q6</span>CHMS 的 UC-001 中，"用户名已被占用"这一异常，回跳目标最合理的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Back to step 1（点击"注册成为会员"）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Exit use case，让用户重新进入系统</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Back to step 2（重新选择用户名和密码）</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Back to step 4（填写个人信息）</button>
+      <div class="explain"><b>C。</b>回跳要回到"能修正该错误的最近一步"。用户名重复只需换个用户名，回 step 2 即可；回到 step 1 或重进系统都是让用户重复劳动。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>关于 base 版与 elaborated 版用例表的区别，正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>base 版没有 Alternative Flows 字段</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>elaborated 版不需要 Post-conditions</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两者完全相同，只是叫法不同</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>base 只在 Alternative Flows 里罗列异常，elaborated 在 Flow of Events 中用 IF 具体处理</button>
+      <div class="explain"><b>D。</b>base 是"知道有问题"，elaborated 是"知道怎么解决"。这是最常被直接考的一句话。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5" data-title="5 · 扩展用例与包含用例（EUC / IUC）">
+  <div class="ch-head">
+    <div class="ch-kicker">Topic 5 · 原 PPT 共 28 页（5-1 十七页 + 5-2 十一页）</div>
+    <h2>扩展用例与包含用例（EUC / IUC）<span class="en">Extending and Included Use Cases</span></h2>
+    <p class="ch-lead">这一讲解决用例模型里两个"怎么摆位置"的问题：一个功能是"用户可要可不要"的，就做成扩展用例（EUC）；一段流程是"好几个用例都要重复走一遍"的，就抽成包含用例（IUC）。两者在图上都画虚线箭头，但方向正好相反——这也是考试最爱挖的坑。</p>
+  </div>
+
+  <div class="slide" id="s5-1">
+    <div class="slide-hd">
+      <span class="sno">P1</span>
+      <span class="stitle">Use Case Modeling: Extending and Included Use Cases (1)</span>
+      <span class="smeta">原 PPT 第 1 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>封面。两个新概念：Extending（扩展）和 Included（包含）。</p>
+      <p>注意标题里的 "(1)"：这份只讲扩展，包含用例在 5-2。也就是说，28 页里有 17 页在讲"可选功能怎么挂"，11 页讲"公共步骤怎么抽"。</p>
+      <p class="plain"><b>说白了</b>上一讲解决"出错了怎么办"，这一讲解决"可有可无的怎么办、重复的怎么办"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这两个概念的共同点是"把细节从主用例里挪出去"，但动机完全相反。extend 的动机是<b>可选性</b>：这个功能不是每个人都用，塞进主流程会让主流程变得又长又难读。include 的动机是<b>重复性</b>：这段流程每个用例都要走一遍，复制粘贴就变成维护噩梦——改一处要改五处。所以判断时问两个问题："是不是所有人都必须做？"不是 → 可能该 extend。"是不是好几个用例都在做同样的事？"是 → 可能该 include。这两个问题答反了，箭头就画反了，这是最典型的丢分场景。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-2">
+    <div class="slide-hd">
+      <span class="sno">P2</span>
+      <span class="stitle">两个动机：打印对账单、验证登录</span>
+      <span class="smeta">原 PPT 第 2 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>左边问"要不要打印对账单？"——这是一个可选项，所以做成 EUC-100 Print Bank Statement，用 «extend» 挂到 UC-100 取款上。右边问"所有 ATM 功能都要验证登录吗？"——是的，所以抽成 IUC-100 Verify Login，用 «include» 被各个用例引用。</p>
+      <p>两个问句，一个答案是"可选"，一个答案是"都必须"，正好对应两种关系。</p>
+      <p class="plain"><b>说白了</b>"要不要"型 → extend；"是不是每次都要"型 → include。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页的图其实已经把整讲的答案画出来了，你需要记住的是箭头方向：从 EUC-100 指向 UC-100（扩展指向被扩展），从 UC-100 指向 IUC-100（使用方指向被使用者）。可以这样记：<b>箭头永远指向"被依赖的那一方"</b>。取款不依赖打印（不打也能取），所以打印依赖取款，箭头朝取款。取款依赖登录（不登录不能取），所以取款依赖登录，箭头朝登录。这个"谁离不开谁"的判断法，比背口诀可靠得多。另外注意两个箭头的线型：都是虚线，标签都用双尖括号 «extend» / «include»——写成 &lt;&lt;extend&gt;&gt; 这种双尖括号写法在考试里通常也算对，但规范是双尖括号。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>把两个用例之间的关系想成"依赖"：谁没了谁就活不成，箭头就从依赖方指向被依赖方。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-3">
+    <div class="slide-hd">
+      <span class="sno">P3</span>
+      <span class="stitle">Agenda</span>
+      <span class="smeta">原 PPT 第 3 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>细化用例三块：条件流（已讲）、扩展用例（定义与符号、描述表、用例图）、包含用例（同样的三块）。</p>
+      <p>注意每块的内部结构都一样：先讲符号、再讲描述表、最后回到图上。这个"符号 → 表 → 图"的顺序，就是这类题的答题顺序。</p>
+      <p class="plain"><b>说白了</b>先知道长什么样，再知道表怎么填，最后知道图怎么改。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个顺序值得记住，因为考试题往往只给一段叙述，让你"完成用例图和用例描述"。你的作答顺序应该是：先在图上圈出可选项/重复段（定关系），再改主用例的流程（加 IF 或 Include 行），最后填新用例的表。顺序反了会很痛苦：先填 EUC 的表，你会发现不知道该写"扩展了谁"，因为图还没定。这也是为什么这门课的作业都要求"先画图再填表"——图是骨架，表是肉。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-4">
+    <div class="slide-hd">
+      <span class="sno">P4</span>
+      <span class="stitle">Extending Use Case：定义与符号 (1)</span>
+      <span class="smeta">原 PPT 第 4 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张示意图：Base Use Case A 和 Base Use Case B 之间，Extending Use Case 1 用箭头挂上去，周围标了三个词——Optional（可选）、Non-primary（非主要）、Relevant（相关），以及 "Extension or Enhancement"。</p>
+      <p>这四个词就是 EUC 的定义：它是一个可选的、非主要的、但跟基用例相关（能增强它）的功能。</p>
+      <p class="plain"><b>说白了</b>EUC = 锦上添花的功能。不做也能用，做了更好。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"Relevant" 这个词容易被忽略，但它是判断 EUC 是否成立的第三条腿。一个功能即使"可选"又"非主要"，如果跟基用例毫无关系，它就不该 extend 这个基用例，而应该是一个独立的用例。举个例子：ATM 取款之后"打印对账单"是相关的（都在同一次交易里）；但"申请信用卡"虽然也能在 ATM 上做，它跟取款不相关，所以 UC-700 是独立用例，不是 UC-100 的 EUC。这个区分在考试里会以"下列哪个应该是 EUC"的形式出现：能挂上去的必须共享同一个业务场景，而不是只共享同一台机器。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>"可选"不等于"很少用"。EUC 的判定关键是"<b>不做也能完成基用例的目标</b>"，而不是"使用频率低"。反过来，一个天天被用的功能（比如每次取款都打印凭条）只要不是目标必需，也可以是 EUC——只是它的 Priority 要写高一点。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-5">
+    <div class="slide-hd">
+      <span class="sno">P5</span>
+      <span class="stitle">Extending Use Case：音乐系统例子</span>
+      <span class="smeta">原 PPT 第 5 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>数字音乐系统：UC-001 Search Tunes（搜索歌曲）是基用例，EUC-001 Preview the music for 30 sec（试听 30 秒）用 «extend» 挂上去。</p>
+      <p>页面批注 "Optional: can choose to listen or not listen"——搜索到歌之后，你可以试听，也可以直接买。试听是可选的。</p>
+      <p class="plain"><b>说白了</b>搜索本身是必需的，试听是"顺手点一下"的增值服务。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个例子的精妙之处在于：试听必须发生在"搜到歌之后"，它天然依附于搜索的结果。所以它是一个典型的 extend——你不能脱离搜索结果去"试听"，但你可以搜到歌之后不试听。这种"依附于某个基用例的中间结果"的功能，几乎都该做成 EUC。再看 CHMS 的官方答案：EUC-002 "Make a special request"（提出特殊要求，比如关掉羽毛球场空调、打开电子记分牌）extend 的是 UC-002 "Reserve facilities"——因为特殊要求必须依附于某个预约，没有预约就没有特殊要求。这个结构跟试听依附于搜索一模一样。你在考试里遇到"某个动作必须在主流程进行到一半时才能做"的功能，优先考虑 extend。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-6">
+    <div class="slide-hd">
+      <span class="sno">P6</span>
+      <span class="stitle">Extending Use Case：为什么这个功能值得做</span>
+      <span class="smeta">原 PPT 第 6 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一个例子，加了商业理由："Objective: Attract window shoppers to real buyers → Growth in sales"，并再次标注 Non-primary。</p>
+      <p>这页在教一件很关键的事：写 EUC 也要写清<b>它为什么存在</b>。不是为了技术完整性，而是为了商业目标——试用带来转化，转化带来收入。</p>
+      <p class="plain"><b>说白了</b>试听 30 秒不是"顺便加个功能"，它是把"随便看看的人"变成"付钱的人"的手段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么老师要在一个技术课上反复讲商业目标？因为 EUC 的数量是没有上限的——任何一个功能都能找出"可选"的理由。如果不问"它带来什么价值"，你会做出一个挂着二十个扩展用例的系统，开发成本翻倍，用户还找不到重点。真实项目的做法是给每个 EUC 打分：商业价值（高/中/低）× 实现成本，先做"高价值低成本"的。这也是用例表里 "Priority" 字段的用途——页面上 EUC-100 打印对账单的 Priority 就写了 Low，因为它是便民功能，不影响核心收入。而音乐试听这种直接影响转化的，就该写 High。考试时如果让你给 EUC 定优先级，理由要落在"对基用例目标/商业目标的贡献"上，不能写"因为简单"。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 EUC 候选，按价值排序：① Show facility details（看设施详情，帮助决策，高价值）；② Make a special request（特殊要求，提升体验，中价值）；③ 打印使用记录（低价值）。三个都能 extend 到预约流程上，但优先级不同——这就是"同样符合语法，价值不同"的现实。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-7">
+    <div class="slide-hd">
+      <span class="sno">P7</span>
+      <span class="stitle">符号方向：到底谁指向谁</span>
+      <span class="smeta">原 PPT 第 7 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两组图并排。左边：Base Use Case B 在上，Extending Use Case A 在左，箭头从 A 指向 B。右边：同样的两个框换了位置摆放，箭头依然从 Extending 指向 Base。</p>
+      <p>这页的核心信息只有一句：<b>不论怎么摆，箭头都从扩展用例指向基用例</b>。位置可以变，方向不能变。</p>
+      <p class="plain"><b>说白了</b>扩展方永远"指着"被扩展方，就像插头指着插座。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么老师要专门用一页讲"摆放位置"？因为在白板上，人很容易把图摆成"基用例在左、扩展在右"然后顺手从左往右画箭头——方向就反了。考试里这是最高频的失分点之一。记住三条：① 虚线；② 开放箭头（不是实心三角）；③ 箭头端落在<b>基用例</b>上。旁边标注 «extend»（尖括号包住 extend）。另外有一个进阶细节：UML 允许在 «extend» 箭头上加条件（condition），写成 «extend» [customer requests statement]，表示"满足这个条件时才扩展"。课程答案通常不加，但如果你写了条件，说明你想得更细，一般不会扣分。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>画图时的自检口诀：<b>虚线 + 开放箭头 + «extend» + 箭头落在基用例</b>。四样缺一样都算错。反过来 include 是：虚线 + 开放箭头 + «include» + 箭头落在被包含的用例。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-8">
+    <div class="slide-hd">
+      <span class="sno">P8</span>
+      <span class="stitle">图上的实际样子：保险与会员申请</span>
+      <span class="smeta">原 PPT 第 8 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>从真实用例图里截出来的一块：基用例 "Process Consumer Purchase"（处理消费者购买），下面挂着两个扩展用例——Process Product Insurance Application（处理产品保险申请）和 Process Membership Application（处理会员申请）。</p>
+      <p>一个基用例可以挂多个扩展用例，这是允许的，也是常见的。</p>
+      <p class="plain"><b>说白了</b>一次购买之后，可以顺便买保险，也可以顺便办会员卡，两个都是"要不要"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张图值得多看两眼，因为它展示了"一对多"的扩展结构，而且这两个 EUC 的性质略有不同：保险是"买了东西再加购服务"（往上加价值），会员申请是"买东西顺手注册"（横向扩场景）。在真实零售系统里，这两个功能很可能由不同部门提需求、不同时间上线——这正是 extend 的工程价值：<b>它让新功能可以独立挂到老流程上，不用改动老流程</b>。想象一下如果不用 extend，而是把"保险申请"直接写进"处理购买"的主流程，那以后每加一个增值服务（延保、以旧换新、礼品包装），主流程就要改一次、测一遍。用了 extend，主流程只需要留一个触发点。这就是"开闭原则"在需求建模里的体现：对扩展开放，对修改关闭。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>extend 是给系统留的"插座"。以后想加电器，插上就行，不用重新布线。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-9">
+    <div class="slide-hd">
+      <span class="sno">P9</span>
+      <span class="stitle">Concept Check：买笔记本电脑还有哪些扩展？</span>
+      <span class="smeta">原 PPT 第 9 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>基用例 "Order a Laptop Computer"（订购笔记本电脑），下面两个问号，让你想可能的扩展用例。</p>
+      <p>这题的思路是：下单过程中，有哪些"可做可不做"的附加动作？</p>
+      <ul>
+        <li>Add gift wrapping（礼品包装）</li>
+        <li>Purchase extended warranty（延保）</li>
+        <li>Trade in old device（以旧换新）</li>
+        <li>Customize configuration（定制配置：加内存、换硬盘）</li>
+        <li>Apply discount code / use loyalty points（用优惠码或积分）</li>
+      </ul>
+      <p class="plain"><b>说白了</b>凡是"下单时顺手可以加"的服务，都是候选 EUC。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这道题有个陷阱：不要把"支付"写成扩展用例。支付是下单的必需部分，缺了它订单不成立，所以它是主流程的一步，不是 extend。同理"选择配送地址"也是主流程。区分方法是回到定义：<b>不做也能完成基用例的目标</b>——不延保，电脑照样买到；不包装，电脑照样送到；但不支付，订单不成立。另外注意"定制配置"这个候选：它更像是"在不同配置之间选择"，属于下单流程内的一个分支（用条件流表达），而不是独立用例。所以同一个候选，可能落进三种不同的建模手段里：主流程一步、条件流分支、扩展用例。选哪个取决于"它是不是一个独立的、有自己完整流程的功能"——延保有自己的报价、条款确认、支付，够格做用例；选颜色只是几个单选按钮，不够格。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-10">
+    <div class="slide-hd">
+      <span class="sno">P10</span>
+      <span class="stitle">EUC 描述表：两步走</span>
+      <span class="smeta">原 PPT 第 10 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>做扩展用例只有两步：① 在基用例里"触发"这个扩展；② 填写扩展用例自己的描述表。</p>
+      <p>这两步一件都不能少。只填表不触发，图上和流程里都看不出这个扩展什么时候发生；只触发不填表，开发不知道这个扩展具体做什么。</p>
+      <p class="plain"><b>说白了</b>先在对的地方插一句"如果要 X，就去做 EUC-Y"，再单独给 EUC-Y 写一张表。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"触发"这个动作具体长什么样，下一页会给出模板，这里先说原理：基用例里的触发必须写成<b>一个 IF 步骤</b>，放在"用户可能想扩展"的那个位置，格式是"If [条件], extend to EUC-XXX [名称]"。为什么必须是 IF 而不是普通步骤？因为扩展是可选的，它不是流程的必经之路，用 IF 才能表达"条件满足才走"。这一步插进去之后，后面的步骤要重新编号——和上一讲的条件流是同一套规矩。所以你如果上一讲学扎实了，这一讲只是把"处理异常"换成"跳去另一个用例"，机械动作是一样的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-11">
+    <div class="slide-hd">
+      <span class="sno">P11</span>
+      <span class="stitle">在基用例里触发：第 14 步</span>
+      <span class="smeta">原 PPT 第 11 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>UC-100 取款的表，原来的 14 步"System logs customer out"被顶到第 15 步，中间插入新的第 14 步。旁边批注："Print bank statement"。</p>
+      <p>也就是：在登出之前，插入一个触发点——客户如果想打印对账单，就转去 EUC-100。</p>
+      <p class="plain"><b>说白了</b>在流程快结束、还没登出的位置，留一个"要不要顺便……"的口子。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么插在"登出前"而不是"出钞后"？因为对账单要包含这次交易，必须等交易完成（出钞扣款）才能打；而登出之后就回不到这个会话了。所以触发点的位置有业务含义：<b>它必须在"数据已就绪"之后、"会话结束"之前</b>。这个位置判断在考试里常常是隐性考点——你把触发点插在第一步，逻辑上"还没取钱就打对账单"就不通了。CHMS 的官方答案给了一个更精确的例子：EUC-002（特殊请求）要"在 UC-002 的 step 10 之后"触发，因为 step 10 是"系统显示可用时段"，此时用户已经选好设施、正考虑具体安排，正好可以提"关空调"这类要求。官方答案还特意说明"subsequent steps should be increased by 1"——插入一步，后面全部加一。这句话请当作模板背下来，答题时写出来就是加分点。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>CHMS 官方措辞："Add an IF statement, e.g., 'If member wants to make a special request for the reservation, extend to EUC-002', to trigger EUC-002 right after step 10 of UC-002. The subsequent steps after step 10 should be increased by 1." 这段几乎可以直接套到任何 EUC 题上。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-12">
+    <div class="slide-hd">
+      <span class="sno">P12</span>
+      <span class="stitle">在主步骤上用 IF 的两个条件</span>
+      <span class="smeta">原 PPT 第 12 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张表，批注："Two conditions of using IF on main step"——在主流程上用 IF，要满足两个条件。</p>
+      <p>这两个条件可以理解为：(1) 这个 IF 表达的是<b>选择</b>（可选分支、异常分支），不是必做动作；(2) 这个 IF 必须有<b>明确的去向</b>——要么转到某个扩展用例，要么回跳到某一步，要么退出。</p>
+      <p class="plain"><b>说白了</b>IF 不是随便加的：它得是一个"要不要"的判断，而且判断完必须告诉读者"往哪走"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这两条其实是在防两种烂写法。第一种烂写法：把必做动作写成 IF。比如"5. If customer selects account, system asks for amount"——选账户是必做的，不该用 IF，直接写"5. Customer selects account / 6. System asks for amount"就行。滥用 IF 会让流程看起来处处是分支，读者无法判断主路径。第二种烂写法：IF 里没有去向。比如"5. If password is incorrect / 5.1 System notifies member"——然后呢？没有"回到第 2 步"也没有"退出"，这个分支就悬空了。开发看到这种写法只能自己猜，猜错就是 bug。所以判断标准很实用：写完一个 IF，检查它有没有"能修正错误的回跳"或"明确的终止"。两条都有，才是合格的 IF。这套要求对 extend 的触发同样适用：`If customer wants to print bank statement, extend to EUC-100` 里，"条件"是客户想要，"去向"是 EUC-100，两个要素齐了。</div>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>合格的 IF 步骤 = [If + 可判断的条件] + [明确的去向：extend to EUC-xxx / Include IUC-xxx / Go back to step N / Exit use case]。缺去向 = 悬空分支 = 扣分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-13">
+    <div class="slide-hd">
+      <span class="sno">P13</span>
+      <span class="stitle">EUC-100 描述表：多了一个字段</span>
+      <span class="smeta">原 PPT 第 13 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>EUC-100 打印对账单的表。跟普通用例表比，多了一行 "Use Cases being Extended"：UC-100 取款、UC-200 转账、UC-300 存款、UC-400 查询余额——一个扩展用例可以扩展多个基用例。</p>
+      <p>其余字段照旧：Description（含 $1 收费）、Flow of Events（5 步：告知收费 → 询问继续/取消 → 取消则退出 → 打印并扣费 → 致谢）、Alternative Flows NA、Priority Low、NFR（20 秒内打印完）、Assumptions NA。</p>
+      <p class="plain"><b>说白了</b>EUC 的表就是普通用例表 + 一行"我扩展了谁"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张表有四个细节值得抄。第一，<b>"Use Cases being Extended" 是 EUC 的身份证</b>，没有这一行，读者不知道它挂在哪；CHMS 官方答案的 EUC-002 里，这个字段写的是 "UC-002 (Reserve facilities)"。第二，"Alternative Flows: NA" 和 "Assumptions: NA" 是允许的——CHMS 的官方答案甚至专门加了一句注释："There is no specific non-functional requirements for EUC-002 and therefore the row is left blank"，说明<b>留空也要写 NA，不能直接不写这个字段</b>。第三，扩展用例自己的流程是"从触发点开始"的，所以它的第一步不是"客户插卡"，而是"系统通知客户收费"——不要重复基用例的前面步骤，那已经走过了。第四，Priority 写 Low 的理由是"便民附加服务"，这个理由要能说出来。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>EUC 表的字段清单：Use Case ID / Use Case / Actor(s) / Description / <b>Extended Use Case(s)</b> / Flow of Events / Alternative Flows / Priority / Non-Functional Requirements / Assumptions。少写 "Extended Use Case(s)" 这一行，通常直接扣该题一半分。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-14">
+    <div class="slide-hd">
+      <span class="sno">P14</span>
+      <span class="stitle">同一张表：Future Extensions 的价值</span>
+      <span class="smeta">原 PPT 第 14 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张 EUC-100 的表，但右侧批注加了 "Future Extensions"，并列出三条：Marketing Strategy（营销策略）、Resources Constraints（资源约束）、Ideas Development（创意发展）。</p>
+      <p>意思是：这个扩展点不只为"打印对账单"存在，它是未来一系列增值服务的入口——今天是打印，明天可能是短信提醒、电子对账单、积分兑换。</p>
+      <p class="plain"><b>说白了</b>这个插座今天插的是台灯，明天可以插别的，不用改电路。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页是整讲里最"产品经理"的一页，值得展开。它讲的是<b>可扩展性作为一种设计资产</b>：如果你在需求阶段就把"交易结束后可以追加服务"识别成一个扩展点，那么以后加十种服务都不用动主流程；如果你没想到，每次都要改取款流程，改一次测一次，成本高十倍。真实项目里，团队会在用例图上标出这些"未来可能挂东西"的节点，甚至在需求文档里专门写一节 "Future extensions"，列出候选功能并标注优先级——这就是产品路线图的雏形。三个批注词也各有含义：Marketing Strategy（这些扩展是营销抓手，比如"打对账单时顺便推荐信用卡"）、Resources Constraints（不是所有扩展都能做，受预算和人力限制）、Ideas Development（扩展点本身就是创意孵化器）。这段话放到 CHMS 上完全成立：今天的"特殊请求"是关空调，明天可以变成订餐、租器材、请教练。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>需求阶段的"扩展点"识别，是给未来省钱的。识别得早，后面加功能是插拔；识别得晚，后面加功能是手术。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-15">
+    <div class="slide-hd">
+      <span class="sno">P15</span>
+      <span class="stitle">EUC 的用例图：一个扩展挂四个基用例</span>
+      <span class="smeta">原 PPT 第 15 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>银行系统的用例图：Customer 一个 actor，框里五个椭圆——UC-100 取款、UC-200 转账、UC-300 存款、UC-400 查余额，以及 EUC-100 打印对账单；四条虚线从 EUC-100 分别指向四个 UC。</p>
+      <p>这是"一对多扩展"的完整样子：一个扩展用例，四条 «extend» 箭头。</p>
+      <p class="plain"><b>说白了</b>同一个"打印对账单"，在取款、转账、存款、查余额之后都能用，所以画四条箭头。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个很容易被忽视的问题：画四条箭头好看，但维护成本高。如果以后加第五个基用例（比如"修改密码"），你还要再加一条箭头，并且回去改那个用例的流程表加触发步。所以真实项目里，如果扩展点要挂到很多基用例上，团队会考虑反过来处理：把这个功能做成一个独立用例，让各个基用例主动"调用"它（也就是 include），或者做成一个公共入口。什么时候用 extend、什么时候用 include，判断依据又回到最初那两个问题：<b>这个功能是"用户可选"还是"流程必需"</b>？打印对账单是用户可选，所以是 extend。但假如银行规定"所有交易后必须打印凭条"，那它就变成必需，就应该用 include（每个基用例都包含"打印凭条"）。同一段功能，规则一变，关系就变——这是理解两者的最好方式。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-16">
+    <div class="slide-hd">
+      <span class="sno">P16</span>
+      <span class="stitle">同一张图：New Actor</span>
+      <span class="smeta">原 PPT 第 16 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张图，批注多了一个 "New Actor"。意思是在加了扩展用例之后，可能需要在图上新增一个 actor。</p>
+      <p>为什么？因为扩展用例可能服务一个原本不需要用系统的人。比如"打印对账单"如果由柜台职员代客打印，那就要多一个 Teller 的 actor。</p>
+      <p class="plain"><b>说白了</b>加了新功能，可能就多了新用户；多了新用户，图上就得多画一个小人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页提醒的是一个系统性检查动作：每次新增用例（不管是 EUC 还是 IUC），都要问三句话——<b>谁发起它？谁受益？它要连哪些外部系统？</b> 三个问题任何一个有新答案，图就要改。CHMS 的官方答案里就有这个现象：加了 EUC-001 "Show facility details"、EUC-002 "Make a special request"、IUC-001 "Login and authenticate member"、IUC-002 "Login and authenticate staff" 之后，图上的 actor 结构变了——因为"员工登录"这个 IUC 服务的对象是 Administrator，而原来 Administrator 只连签到签退。"Login and authenticate staff" 这一条尤其实用：它说明 include 常常会把"原来隐含在每一步里的登录动作"显式化，而登录的主体可能是不同的人（会员 vs 员工），于是同一件事要拆成两个 IUC。这个观察在考试里非常吃香：如果题目里既有会员又有管理员都要登录，你写两个 IUC 并说明理由，比写一个更专业。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>新增用例后的三连检查：actor（是否新增/关系是否变化）、边界（是否引入外部系统）、图（箭头方向与 «extend»/«include» 标签是否都补上）。漏改图是常见扣分点，尤其是一对多的时候容易只画一条箭头。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-17">
+    <div class="slide-hd">
+      <span class="sno">P17</span>
+      <span class="stitle">Summary on Extending Use Case</span>
+      <span class="smeta">原 PPT 第 17 页（5-1）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三行：扩展用例 → 定义与符号、描述表、用例图。</p>
+      <p>三样东西对应三个考点：会不会判断该不该 extend、会不会填表（多一个字段）、会不会画箭头（方向）。</p>
+      <p class="plain"><b>说白了</b>知道什么时候用、表怎么填、箭头怎么画，EUC 就完了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>自查清单，五条，答不出来就回去看：① 什么样的功能该做成 EUC？（可选、非主要、与基用例相关）② 箭头从谁指向谁？（扩展 → 基用例）③ 基用例里怎么触发？（IF 步骤 + extend to EUC-xxx，后续重编号）④ EUC 表多哪个字段？（Extended Use Case(s)）⑤ 一个 EUC 能扩展几个基用例？（可以多个，画多条箭头）。五条都能答，这部分就稳了。接下来 5-2 的 include 完全是镜像结构，你可以用同一套问题去预习：什么时候用、箭头方向、基用例里怎么写、表多哪个字段、能包含几个。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-18">
+    <div class="slide-hd">
+      <span class="sno">P18</span>
+      <span class="stitle">Agenda（5-2）</span>
+      <span class="smeta">原 PPT 第 1 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>和 5-1 完全相同的议程，这次高亮的是最后一块：Included Use Cases（定义与符号、描述表、用例图）。</p>
+      <p>同样的三段式：符号 → 表 → 图。你可以直接套用上一讲的思路。</p>
+      <p class="plain"><b>说白了</b>镜像课：上一讲学 extend，这一讲学 include。</p>
+      <div class="anno"><b>PPT 没写出来的</b>因为结构镜像，很多人会以为两者可以互换，这是最危险的理解。它们解决的是完全相反的问题：extend 是为了"不让可选功能污染主流程"，include 是为了"不让重复流程污染所有用例"。一个往外摘，一个往上抽。考试里最经典的一道题就是给你两个场景让你判断该用哪个——判断的关键词是"可选"和"重复"。看到"用户可以自行选择是否……"，想 extend；看到"每次都要先……"，想 include。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-19">
+    <div class="slide-hd">
+      <span class="sno">P19</span>
+      <span class="stitle">Included Use Case：定义与符号 (1)</span>
+      <span class="smeta">原 PPT 第 2 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两个基用例 A 和 B，都指向同一个 Included Use Case 1；周围标了三个词——Identical behaviors across base use cases（跨基用例的相同行为）、Primary interactions（主要交互）、MULTIPLE base use cases（多个基用例）。</p>
+      <p>三个词的组合就是定义：把"多个用例里都要做的、主要的那段相同流程"抽出来，做成一个被共享的用例。</p>
+      <p class="plain"><b>说白了</b>IUC = 公共步骤。三个用例都要"先登录"，就把登录抽出来做成一个。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意 "Primary interactions" 这个限定，它跟 extend 的 "Non-primary" 正好相反。意思是：被包含的那段流程，对每个基用例来说都是<b>必做的</b>，不是可选的。这带来一个重要推论：如果基用例 A 一定要登录、基用例 B 可以不登录，那登录就不该做成它们共同的 IUC——因为你没法把"可选"塞进"必做"的位置。这时候要么拆成两个 IUC，要么把 B 的登录改成可选（但那通常说明 B 的规则有问题）。CHMS 的官方答案正好是这个逻辑：IUC-001 "Login and authenticate member" 只被 UC-002（预约）和 UC-003（查预约）包含，因为只有这两个用例要求会员登录；UC-001（注册）不需要登录，所以不包含它。这个"只在真正需要的地方 include"的克制，是评分时看专业度的地方。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-20">
+    <div class="slide-hd">
+      <span class="sno">P20</span>
+      <span class="stitle">例子：Verify Login</span>
+      <span class="smeta">原 PPT 第 3 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>IUC-001 Verify login，配一段"登录流程"：插卡 → 提示输密码 → 输入 → 验证 → 如果密码错（错三次则吞卡并退出，否则回到第 2 步）。图上取款和转账两个用例都指向它，批注 "Insert card…" "Login Process"。</p>
+      <p>这就是"相同行为被抽出来"的样子：取款要插卡登录，转账也要插卡登录，两条流程的头五步一模一样。</p>
+      <p class="plain"><b>说白了</b>既然每次都要插卡输密码，就别在两个用例里各写一遍，写一次，两边调用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这段登录流程本身还藏着一个知识点：它内部也用了条件流（密码错、错三次、回跳）。所以 IUC 不是一个"简化版用例"，它和普通用例一样可以有完整的流程、异常和 NFR。CHMS 的 IUC-001 就是这样：里面有"忘记密码"分支（点 Forget Password → 填信息 → 系统核对 → 信息不对就提示到现场办理 → 退出；对了就发邮件 → 退出），还有"用户名密码不匹配 → 提示 → 回 step 2"。这段流程比很多"主用例"还复杂。所以别把 IUC 当成"小用例"，它只是"被共享的用例"。这也是为什么 IUC 也需要完整的表——它自己就是一个独立的用例，只不过它的存在理由是"被别人用"。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 IUC-001 表里，"Including Use Cases" 写的是 "UC-002 Reserve facilities; UC-003 View reservations"——两个基用例。表里的流程包含"忘记密码"和"密码不匹配"两个分支。这就是一个 IUC 的完整形态。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-21">
+    <div class="slide-hd">
+      <span class="sno">P21</span>
+      <span class="stitle">符号方向：include 反过来</span>
+      <span class="smeta">原 PPT 第 4 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>基用例 A、B、C 分别用虚线箭头指向 Included Use Case 1 和 Included Use Case 2，标签 «include»。</p>
+      <p>跟 extend 正好相反：箭头从<b>使用方（基用例）</b>指向<b>被使用方（包含用例）</b>。</p>
+      <p class="plain"><b>说白了</b>谁用到它，谁就伸箭头过去。取款用了登录，所以取款指向登录。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把两个箭头放在一起记，最不容易混：<b>extend 是"挂上去"，箭头向上；include 是"用进去"，箭头向下</b>。换一种说法：箭头永远指向"被依赖/被使用"的那个用例，也就是"如果没有它，我就做不成"的那个。取款没有登录做不成 → 取款指向登录（include）。打印对账单没有取款也做不成（它依附于一次交易）→ 打印指向取款（extend）。两种关系里，箭头都指向"被依赖方"，这个统一规律比分别背两个方向可靠。另外注意：include 的箭头是<b>虚线 + 开放箭头 + «include»</b>，跟 extend 的视觉完全一样，只有标签不同。所以考试画图时，标签千万别写错——写反了，方向再对也是零分。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>一句话记住两组：<b>«extend»：可选的那一方 → 基用例；«include»：基用例 → 必做的那一方。</b> 两条都是虚线 + 开放箭头，区别只在标签和方向。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-22">
+    <div class="slide-hd">
+      <span class="sno">P22</span>
+      <span class="stitle">图上的实际样子：三个用例共享登录</span>
+      <span class="smeta">原 PPT 第 5 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>银行系统里，Withdraw Funds from ATM、Transfer Funds using ATM、Deposit Funds using ATM 三个基用例，都用 «include» 指向 Verify Login。</p>
+      <p>这是"一对多被包含"的标准图：三个箭头汇到一个点。</p>
+      <p class="plain"><b>说白了</b>三个功能都要先验身份，所以三条线都汇到"验证登录"这一个圈。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么"查余额"（UC-400）没出现在这三个里面？这其实是个可以讨论的点：查余额通常也需要登录。如果它也要，图上就该有第四条箭头。官方答案里 UC-400 确实包含登录（"Including Use Cases" 列了 UC-100 到 UC-400 四个）。所以这页的图是"部分图"（partial），只画了三个。这提醒你一件事：<b>看图要看它是不是 partial</b>，不要用一张局部图去推断全部关系。考试里如果你不确定某个用例是否也 include，最稳的写法是把它写上并说明理由（"查余额同样要求身份认证，故亦包含 IUC-100"），因为漏画比多画更容易被扣分——多画顶多是冗余，漏画是模型不完整。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-23">
+    <div class="slide-hd">
+      <span class="sno">P23</span>
+      <span class="stitle">Concept Check：值机场景的 IUC</span>
+      <span class="smeta">原 PPT 第 6 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>两个基用例——Check in Online（网上值机）和 Check in at Airport Counter（柜台值机），下面两个问号，让你想可能的 included use cases。</p>
+      <p>思路：这两种值机方式，有没有"都要做一遍"的步骤？</p>
+      <ul>
+        <li>Verify identity / passport（验证身份与证件）</li>
+        <li>Select seat（选座位）</li>
+        <li>Check baggage allowance and pay excess baggage fee（行李额度与超重付费）</li>
+        <li>Issue boarding pass（出登机牌）</li>
+        <li>Collect frequent flyer number（累积里程）</li>
+      </ul>
+      <p class="plain"><b>说白了</b>网上值机和柜台值机长得不一样，但里面有一大段是一样的：验身份、选座、出牌。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这道题是真机考思维的典范，因为它揭示了一个重要判断：<b>两个用例"看起来不同"，但内部可能有 60% 是相同的</b>。这种情况下，include 的价值最大——把公共的 60% 抽出来，两个基用例各自只写自己独有的 40%。反过来，如果两个用例只有 10% 重叠，硬抽一个 IUC 反而增加复杂度（多一个圈、多条箭头、多一张表）。所以 include 也有"值不值得"的问题：一般重叠步骤超过三步、且会独立变化时，才值得抽。另外一个细节：这五个候选里，"出登机牌"在柜台是打印纸质牌、在网上是生成电子牌，实现不同但目标相同——这种"目标相同、实现有差异"的步骤，抽成 IUC 时要在 Flow of Events 里写清差异（用 IF 分支），或者干脆拆成两个 IUC。这是设计取舍，考试时说明理由即可。</div>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p>include 判断法：把两个用例并排写，把相同的步骤高亮。高亮部分够长、够独立，就抽出来做 IUC。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-24">
+    <div class="slide-hd">
+      <span class="sno">P24</span>
+      <span class="stitle">IUC 描述表：也是两步走</span>
+      <span class="smeta">原 PPT 第 7 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>做包含用例也是两步：① 在基用例里"触发"（Include）；② 填写包含用例的描述表。</p>
+      <p>跟 extend 的两步结构一样，只是触发方式不同：extend 用 IF 触发，include 直接写一行 "Include IUC-xxx"。</p>
+      <p class="plain"><b>说白了</b>extend 是"如果他要，就转过去"，include 是"这里直接去做那件事，做完回来"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"做完回来"这个说法很关键，它解释了 include 的执行语义：<b>被包含的用例执行完，流程回到基用例继续走</b>。所以基用例的第一步如果写 "1. Include IUC-100 Verify Login"，那么第 2 步就是登录完成之后的动作，中间不需要写"返回"。而 extend 不一样：扩展用例执行完之后，通常也是回到基用例的下一步（比如打印完对账单，继续登出），但因为有 IF 分支，所以要写清"如果没扩展，直接跳下一步"。这个语义差异在写表时体现得很具体：include 就是把原来那几步替换成一行，extend 是插入一个 IF 步骤。CHMS 的官方答案对 include 的处理说得非常清楚："Add the INCLUDE statement 'Include IUC-001 login and authenticate member' to trigger IUC-001 and <b>remove steps 1 to 5</b> of both UC-002 and UC-003, with subsequent steps renumbered accordingly."——注意"remove"这个词，不是"保留"，是删掉。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-25">
+    <div class="slide-hd">
+      <span class="sno">P25</span>
+      <span class="stitle">基用例改写：把 1–5 步换成一行</span>
+      <span class="smeta">原 PPT 第 8 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>UC-100 取款的表被改写了：原来 13 步（插卡、输密码、验证……）变成 10 步，第 1 步是 "Include IUC-100 Verify Login"，然后从"系统显示菜单"继续。</p>
+      <p>原来占据前五步的登录流程，现在压缩成一行。步骤总数减少，但信息没有丢——细节搬到了 IUC-100 的表里。</p>
+      <p class="plain"><b>说白了</b>把五步搬走，原地留一句"去执行登录"，然后接着往下写。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个改写动作有三条规矩，考试常考。第一，<b>Include 那一行要放在原来登录流程开始的位置</b>——通常是第 1 步，因为登录是流程的起点；如果登录发生在中间（比如"提交订单前才要求登录"），就放在中间那一步。第二，<b>被搬走的步骤要删掉，不能保留</b>，否则读者会以为登录做了两遍。第三，<b>后面的步骤全部重新编号</b>——原来是 6 到 13，现在变成 2 到 10。CHMS 官方答案的说法是 "with subsequent steps renumbered accordingly"，这句话建议原样记住。另外有个容易忽略的点：Pre-conditions 可能也要改。原来 UC-100 的 Pre-condition 是"欢迎界面已显示"，加了 include 之后，登录在 IUC 里完成，基用例的 Pre-condition 可能变成"会员已登录"——不过这取决于你把 IUC 放在流程第几步。这种"改一处、连带改三处"的连锁反应，就是需求文档要版本管理的原因。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>改写基用例的三步：① 在触发位置插入 "Include IUC-xxx [名称]"；② <b>删除</b>原来对应的那些步骤；③ 后续步骤重新编号，并检查 Pre/Post-conditions 是否需要调整。只写第一步不删旧步骤，是典型扣分点。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-26">
+    <div class="slide-hd">
+      <span class="sno">P26</span>
+      <span class="stitle">IUC-100 的表：Including Use Cases</span>
+      <span class="smeta">原 PPT 第 9 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>IUC-100 Verify Login 的表：多了一行 "Including Use Cases"，列出 UC-100 取款、UC-200 转账、UC-300 存款、UC-400 查余额；Flow of Events 五步含密码错的分支；NFR 写"输密码后 20 秒内完成认证"；Priority High。</p>
+      <p>跟 EUC 的镜像结构：EUC 写"我扩展了谁"，IUC 写"我被谁包含"。</p>
+      <p class="plain"><b>说白了</b>表还是那张表，只是多一行"谁在用它"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意 "Including" 和 "Included" 这两个词的微妙差别，很容易写反。EUC 的字段是 "Use Cases being Extended"（被扩展的用例，即基用例）；IUC 的字段是 "Including Use Cases"（包含它的用例，即基用例）。两边指的都是基用例，但一个从扩展方看、一个从被包含方看。如果你记不住英文，就记中文意思：<b>两个字段填的都是"基用例是谁"</b>。CHMS 官方答案的 IUC-001 里写的是 "Including Use Cases: UC-002 Reserve facilities; UC-003 View reservations"——就是那两个基用例。另外这张表的 Priority 写 High，理由是登录是所有功能的前置，挂了全挂；而 EUC-100 打印对账单写 Low。这个对比很能说明优先级怎么定：<b>看失败的影响面，不看功能本身的大小</b>。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>CHMS 的 IUC-001 表还有一条很值得学的 NFR："Login process should be less than 2 seconds"——注意它和 UC-002 基用例里的 NFR 是同一条。抽成 IUC 之后，这条 NFR 只写一次，所有基用例共享，这也是 include 的一个隐性收益：非功能约束不用重复定义。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-27">
+    <div class="slide-hd">
+      <span class="sno">P27</span>
+      <span class="stitle">完整用例图：extend 与 include 同框</span>
+      <span class="smeta">原 PPT 第 10 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>完整图：Customer 一个 actor；框内 UC-100 取款、UC-200 转账、UC-300 存款、UC-400 查余额、EUC-100 打印对账单、IUC-100 验证登录；EUC-100 用四条 «extend» 指向四个 UC，四个 UC 用四条 «include» 指向 IUC-100。</p>
+      <p>两种关系同时出现，正好用来做最后的对比：一堆箭头指向中间，一堆箭头指向右边。</p>
+      <p class="plain"><b>说白了</b>EUC 在左、基用例在中间、IUC 在右，箭头一路往右指——这就是一张标准的"三层图"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把这张图和 CHMS 的官方答案图对照着看，你会发现结构惊人地相似：左侧 EUC-001 Show facility details、EUC-002 Make a special request（都扩展 UC-002 预约），右侧 IUC-001 Login and authenticate member、IUC-002 Login and authenticate staff（被多个用例包含）。为什么真实系统的图会自然长成这样？因为业务功能的组织方式就是"核心流程 + 可选增强 + 公共步骤"这三层。这也给了你一个画图的实用布局建议：<b>基用例放中间一列，EUC 放左边，IUC 放右边，actor 放最左和最右</b>。这样箭头方向统一，阅卷人一眼就能看懂，不会因为线条交叉而误判。考试画图时，布局清晰能省下不少印象分。</div>
+      <div class="box win"><div class="box-title">✓ 记住</div><p>一张成熟的用例图通常是三层：左边 actor 与 EUC，中间基用例，右边 IUC。箭头方向要么向左（extend 指向基用例），要么向右（include 指向 IUC）。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5-28">
+    <div class="slide-hd">
+      <span class="sno">P28</span>
+      <span class="stitle">Summary：扩展 vs 包含</span>
+      <span class="smeta">原 PPT 第 11 页（5-2）</span>
+    </div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三行：包含用例 → 定义与符号、描述表、用例图。到这里，用例描述的四层（base、条件流、extend、include）全部讲完。</p>
+      <p>把这个系列（4-1 到 5-2）收个尾：你已经有能力对任何一段业务叙述，做出"图 + 表 + 关系"的完整模型。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>对比项</th><th>Extend（EUC）</th><th>Include（IUC）</th></tr></thead>
+        <tbody>
+          <tr><td>触发条件</td><td>可选，用户可要可不要</td><td>必做，每个基用例都要走</td></tr>
+          <tr><td>交互性质</td><td>Non-primary（非主要）</td><td>Primary（主要）</td></tr>
+          <tr><td>箭头方向</td><td>EUC → 基用例</td><td>基用例 → IUC</td></tr>
+          <tr><td>基用例里怎么写</td><td>插入 IF 步：If …, extend to EUC-xxx</td><td>写一行：Include IUC-xxx</td></tr>
+          <tr><td>基用例原步骤</td><td>保留，后面步骤重编号</td><td>删掉，替换成 Include 那一行</td></tr>
+          <tr><td>专属字段</td><td>Use Cases being Extended</td><td>Including Use Cases</td></tr>
+          <tr><td>动机</td><td>不让可选功能污染主流程</td><td>不让重复流程污染所有用例</td></tr>
+        </tbody>
+      </table></div>
+      <p class="plain"><b>说白了</b>一个往外挂，一个往上抽；箭头一个朝基用例，一个朝公共段。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这张表是这一讲最该背下来的东西，因为考试里"判断该用哪个"和"画出正确的图"都靠它。最后补一个真实项目的视角：extend 和 include 在需求阶段画得漂亮，到了设计阶段会变成实实在在的代码结构——include 对应的通常是"公共方法/公共类"，extend 对应的通常是"策略模式/插件点"。所以你现在画错，不只是图表分丢了，是将来实现时会绕远路。反过来，如果你在需求阶段就画对了，写代码的人会感谢你，因为结构已经替他分好层了。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>CHMS 标准答案的两句话必须会背：EUC —— "Add an IF statement 'If member wants to make a special request for the reservation, extend to EUC-002' right after step 10 of UC-002, and increase subsequent steps by 1."；IUC —— "Add the INCLUDE statement 'Include IUC-001 login and authenticate member' and remove steps 1 to 5 of UC-002 and UC-003, renumbering subsequent steps."</p></div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>判断该用哪个：<b>可选</b> → extend；<b>重复且必做</b> → include。</li>
+      <li>extend 的定义三要素：Optional、Non-primary、Relevant（与基用例相关）。</li>
+      <li>include 的定义三要素：相同行为跨多个基用例、Primary interactions、可被多个基用例共享。</li>
+      <li>箭头都指向"被依赖方"：«extend» 从 EUC 指向基用例，«include» 从基用例指向 IUC。</li>
+      <li>两条都是虚线 + 开放箭头，唯一区别是标签和方向，标签写反等于零分。</li>
+      <li>extend 在基用例里用 IF 触发，插一步、后面重编号；include 写一行 Include，并<b>删除</b>原步骤后重编号。</li>
+      <li>EUC 表多 "Use Cases being Extended"，IUC 表多 "Including Use Cases"，两者填的都是基用例。</li>
+      <li>一个 EUC 可以扩展多个基用例（画多条箭头），一个 IUC 可以被多个基用例包含。</li>
+      <li>新增用例后要检查三件事：actor、外部系统、图上的箭头是否补齐。</li>
+      <li>扩展点是资产：识别得早，以后加功能是插拔；识别得晚，就是手术。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch5">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>在用例图中，«extend» 的箭头应该从哪指向哪？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>从基用例指向扩展用例</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>从扩展用例指向基用例</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>从 actor 指向扩展用例</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>双向箭头连接两者</button>
+      <div class="explain"><b>B。</b>扩展用例依赖基用例，箭头指向被依赖方。«include» 则相反：基用例指向被包含的用例。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>以下哪个场景最适合做成 included use case？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>用户可以选择在取款后打印对账单</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>用户在搜索歌曲后可以试听 30 秒</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>取款、转账、存款、查余额之前都必须验证登录</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>用户下单时可以加购延保服务</button>
+      <div class="explain"><b>C。</b>必做且被多个用例重复的流程才适合 include。A、B、D 都是"可要可不要"，属于 extend。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>在基用例中引入 include 之后，原来的步骤应该怎么处理？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>原步骤保留，另加一行 Include 作为注释</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>原步骤保留，但编号不变</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>原步骤改成 IF 分支</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>删除原步骤，替换成 "Include IUC-xxx"，后续步骤重新编号</button>
+      <div class="explain"><b>D。</b>CHMS 官方答案："remove steps 1 to 5 ... with subsequent steps renumbered accordingly"。保留会造成"登录做两遍"的误解。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>EUC 的描述表比普通用例表多出的字段是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Use Cases being Extended</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Including Use Cases</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Post-conditions</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Priority</button>
+      <div class="explain"><b>A。</b>EUC 多 "Use Cases being Extended"（我扩展了谁）；IUC 多 "Including Use Cases"（我被谁包含）。两者填的都是基用例。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q5</span>CHMS 中新增 EUC-002 "Make a special request" 后，官方做法是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>在 UC-002 的第 1 步前插入 Include 语句</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>把 UC-002 整个改成 EUC-002</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>在 UC-002 第 10 步之后加 IF "extend to EUC-002"，后续步骤加一</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>删除 UC-002 中与特殊请求有关的步骤</button>
+      <div class="explain"><b>C。</b>官方答案：在第 10 步之后加 IF 触发扩展，后续步骤各加一。这是 extend 的标准改法（注意与 include 的"删除"相反）。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q6</span>关于 EUC 的 "Relevant" 这一条件，下列理解正确的是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>只要功能有用，就能挂到任何基用例上</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>扩展必须与基用例处于同一业务场景、能增强其目标，否则应为独立用例</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Relevant 指使用频率高</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Relevant 指技术实现相同</button>
+      <div class="explain"><b>B。</b>ATM 的"申请信用卡"（UC-700）出现在同一台机器上，但与取款不是同一业务场景，所以是独立用例而不是 UC-100 的 EUC。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>在基用例流程中插入 IF 触发扩展，必须满足的要求是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>IF 只写在 Alternative Flows 字段里</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>IF 不占编号，作为附注</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>IF 后面不必写去向，读者能推断</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>IF 占一个主编号，条件可判断，且必须写清去向（extend to EUC-xxx / 回跳 / 退出）</button>
+      <div class="explain"><b>D。</b>没有去向的 IF 是"悬空分支"，开发无法执行。这也是上一讲条件流留下来的通用规矩。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q8</span>CHMS 的 IUC-001 "Login and authenticate member" 只被 UC-002 与 UC-003 包含，而不包含 UC-001（注册），原因是？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>注册用例不需要登录，include 只应放在真正需要该流程的基用例上</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为 UC-001 编号更小</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为注册是 Resident 而不是 Member 做的，所以不能登录</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为一个 IUC 最多只能被两个用例包含</button>
+      <div class="explain"><b>A。</b>include 的语义是"必做"，注册流程本身不需要先登录，硬加会制造虚假依赖。一个 IUC 可以被任意多个基用例包含（D 错）。</div>
+    </div>
+  </div>
+</section>

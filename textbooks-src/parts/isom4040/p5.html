@@ -1,0 +1,657 @@
+<section class="chapter" id="ch12" data-title="12 · DevOps 与数字能力">
+  <div class="ch-head">
+    <div class="ch-kicker">Session 18 &amp; 19 · 原 PPT 共 41 页</div>
+    <h2>DevOps 与数字能力：数据资本、AI 资本<span class="en">DevOps &amp; Digital Capabilities</span></h2>
+    <p class="ch-lead">这一讲分两半。前半段（Session 18）讲 DevOps 怎么把开发和运维从"互相甩锅"变成一条流水线，顺着 CALMS、三个 Way、SIAM、精益和 5S 一路铺下来；后半段（Session 19）把镜头拉远，讲企业手里的五种资本——实体、金融、人力、数据、AI，以及"数字能力"为什么本质上是把数据变成资本的能力。</p>
+  </div>
+
+  <div class="slide" id="s12-1">
+    <div class="slide-hd"><span class="sno">P1</span><span class="stitle">DevOps 是从哪来的</span><span class="smeta">原 PPT 第 1 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>DevOps 不是一套工具，而是 IT 社区为了修补"开发"和"运维"两拨人之间的裂缝，长出来的一套文化和协作方式。</p>
+      <p>先看传统做法，它像接力赛。开发写完代码，打包扔给测试；测试过了，再扔给运维上线。每一棒交接都要写文档、开会、等排期。代码在开发机器上跑得好好的，一上生产环境就炸——这种事每个公司都发生过。</p>
+      <p>问题不在技术，在责任断了。开发只对"功能做出来"负责，运维只对"线上别挂"负责。出了故障，开发说"我这测过了，是你环境问题"，运维说"你这代码内存泄漏，别甩给我"。两边都没说谎，但两边都不为最终结果负责。</p>
+      <p>DevOps 的解法是把接力线拧成一个闭环：跨职能团队从需求一直管到线上运行，同一个人既写代码也值班。页面上那句 "solutions built, deployed and operable with minimal delays"，重点在 minimal delays——把等待时间当成敌人。</p>
+      <p class="plain"><b>说白了</b>DevOps 就是把"写代码的人"和"守服务器的人"塞进同一间屋子，让他们的考核指标变成同一个：这个东西好不好用、稳不稳。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个名字有个明确出生点。2009 年 Velocity 大会上，Flickr 的两位工程师 John Allspaw 和 Paul Hammond 做了个演讲叫《10+ Deploys Per Day》，讲他们怎么做到一天上线十几次还不炸。同年 Patrick Debois 在比利时组织了第一届 DevOpsDays，"DevOps"这个词就是这么被凑出来的。所以你注意，它一开始是运维圈的自救运动，不是厂商的产品概念。后来才被工具化：Chef、Puppet、Jenkins、Docker、Kubernetes 一层层叠上去，很多人现在一听 DevOps 就想到一堆工具链，其实顺序反了——先有文化诉求，工具是后来配上的。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>NovaTech 早年就是典型的重灾区：开发团队二十人，运维三人。每次发版运维要熬夜手工部署，出问题开发第二天才上班。后来他们做了件很小的事——把运维的 on-call 手机轮流交给开发拿一周。一个月后，开发自己主动开始写健康检查接口了。这就是文化先行的样子。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-2">
+    <div class="slide-hd"><span class="sno">P2</span><span class="stitle">CALMS：DevOps 的五根柱子</span><span class="smeta">原 PPT 第 2 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用五个词把 DevOps 拆开——Culture（文化）、Automation（自动化）、Lean（精益）、Measurement（度量）、Sharing（共享），首字母拼起来就是 CALMS。</p>
+      <p>Culture 排第一不是随便排的。页面写的是 "communication, collaboration and teamwork in operating behaviors"——注意最后那个 operating behaviors，指的是日常干活时的行为习惯，不是墙上贴的价值观。文化是：出了问题第一反应是查日志还是找责任人。</p>
+      <p>Automation 的价值页面讲得很实在：去掉手工步骤，减少错误、提高速度、保证标准一致。人做重复操作，第一遍和第一百遍一定不一样；脚本第一遍和第一百遍一模一样。这就是"一致性"的来源。</p>
+      <p>Lean 说的是 flow 和 pull：用更少的资源创造更多价值。Measurement 强调的是"能证明价值"，而且要定期复盘、针对问题采取行动——只测不动，等于没测。Sharing 是把沟通、协作变成持续改进的燃料。</p>
+      <p class="plain"><b>说白了</b>CALMS 就是：先让两拨人愿意说话，再把能交给机器的交给机器，然后砍掉不创造价值的环节，拿数据证明你确实变好了，最后把经验摊开给所有人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>CALMS 这个缩写一般认为是 Jez Humble 一派人整理的，后来写进了《The DevOps Handbook》。它最有用的地方是当诊断表用：一个团队 DevOps 搞了半年没效果，你按五个字母逐个问——文化上是不是还在互相甩锅？自动化是不是只做了 CI 没做 CD？精益上有没有人真的画过价值流图？度量是不是只有"上线次数"没有"恢复时间"？共享是不是只有一个 wiki 没人看？通常问到第二个就露馅了。另外补一句：这五个不是并列关系，文化是地基，另外四个是柱子，地基塌了柱子立不住。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-3">
+    <div class="slide-hd"><span class="sno">P3</span><span class="stitle">三个 Way 与四个"连续"</span><span class="smeta">原 PPT 第 3 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>DevOps 的三条核心哲学（流动、反馈、持续实验），加上四个落地手段：持续测试、持续交付、自动化提速、基础设施即代码。</p>
+      <p>第一个 Way 是 flow（流动）：从左到右看价值怎么流到用户手里，把瓶颈找出来掐掉。注意"左到右"这个方向——从需求到代码到测试到上线到用户，任何一段堵住，整条流就慢。</p>
+      <p>第二个 Way 是 feedback（反馈）：把反馈回路缩短。以前一个 bug 从用户报障到开发知道要三天，现在监控告警五分钟就推到手机上。回路越短，改进越快，这是控制论里最基本的一条。</p>
+      <p>第三个 Way 是持续实验和学习："fail fast and move on, without fear"。这里的关键词是 without fear——不怕失败的前提是失败成本足够低，而失败成本低恰恰靠前两个 Way 撑起来。</p>
+      <p>四个手段：持续测试是让测试自动响应变更；持续交付是变更一发生就自动部署；自动化提速是覆盖整个应用生命周期；基础设施即代码（又叫声明式配置管理）是把服务器、网络、环境用代码描述出来，可自动化构建和供给。</p>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>部署前置时间（Lead Time for Changes）= 代码提交 → 跑在生产环境的时间。部署频率 × 前置时间 × 变更失败率 × 恢复时长，这四个指标就是业界常说的 DORA 四指标。</p></div>
+      <p class="plain"><b>说白了</b>三个 Way 就是：让活流得快、让消息回得快、让试错便宜到敢试。四个"连续"是让这三件事自动化跑起来的机器。</p>
+      <div class="anno"><b>PPT 没写出来的</b>三个 Way 出自 Gene Kim 的《The Phoenix Project》和《DevOps Handbook》，作者自己承认偷师了精益生产的 value stream 和丰田的改善。这里最容易被误解的是第三个 Way：很多人以为"fail fast"是鼓励乱来，其实它要求你把实验做成可回滚的——能一键回滚，才敢快速失败。所以基础设施即代码和持续交付，本质是在给"敢失败"买保险。NovaTech 的做法是每条发布流水线都强制带一个开关：新功能默认关着，出问题三十秒内关掉，不需要回滚代码。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>把"持续交付"和"持续部署"当一回事。持续交付是随时可发布（发布动作仍由人按按钮），持续部署是每次通过测试就自动上线。前者是能力，后者是选择。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-4">
+    <div class="slide-hd"><span class="sno">P4</span><span class="stitle">SIAM：服务集成与管理</span><span class="smeta">原 PPT 第 4 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>当一个公司把 IT 服务外包给一堆供应商之后，需要一套办法把这些碎片"缝"起来，这就是 SIAM（Service Integration and Management）。</p>
+      <p>SIAM 是一组管理实践和原则，目标是管理、集成、治理、协调来自多个供应商的服务交付。注意这四个动词是有层次的：管理是日常运营，集成是把接口对齐，治理是定规则和边界，协调是让多方节奏同步。</p>
+      <p>它有两个关键角色。Service integrator（服务集成商）是"单一、公正的联系点"，负责最大化供应商的钱效比——关键词是 impartial，它不能偏向任何一家供应商，否则就没法公正调度。Service broker（服务经纪人）则是管多家服务商的供给，像一个总代理。</p>
+      <p>为什么需要这两个角色？因为多供应商环境下，最怕的不是某家做得差，而是"接口处没人负责"。A 说是 B 的接口问题，B 说是 C 的配置问题，最后用户在那儿干等。</p>
+      <p class="plain"><b>说白了</b>SIAM 就是给"外包了一大堆供应商"的公司请一个总管家，用户只找这一个人，剩下的由他去跟各家扯。</p>
+      <div class="anno"><b>PPT 没写出来的</b>SIAM 的兴起和 ITIL 的衰落是同一件事的两面。ITIL 假设 IT 是一个内部部门，流程统一、层级清晰；但云计算之后，一家公司的服务可能跑在 AWS 上、数据库用某家 SaaS、客服系统又是另一家，流程根本统一不了。SIAM 就是承认"统一不了"，改而追求"可协调"。它和 DevOps 的关系也值得说一句：DevOps 管的是"自家团队内部怎么快"，SIAM 管的是"跨公司边界怎么不乱"，两者一个向内一个向外，不冲突。考试如果问"DevOps 能否替代 SIAM"，答案是不能，因为 DevOps 的前提是你对生产环境有完全的掌控权，外包场景下你没有。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>区分 integrator 和 broker：integrator 面向"治理与协调"，对结果负总责；broker 面向"供给与撮合"，是把多家能力打包成一项服务交付。前者是裁判兼教练，后者是采购代理。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-5">
+    <div class="slide-hd"><span class="sno">P5</span><span class="stitle">服务接收方、内部技能与治理</span><span class="smeta">原 PPT 第 5 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张三方关系图——服务接收方（service receiver）、内部技能（in-house skills）、治理与管理（governance and management），说明外包不等于把脑子也外包出去。</p>
+      <p>服务接收方是最终用服务的那一方，可能是一个业务部门，也可能是终端客户。内部技能是公司自己保留的能力，通常不多，但必须覆盖关键判断：架构怎么定、供应商怎么选、安全底线在哪。</p>
+      <p>治理和管理这一层是横跨两者的。治理定规则——谁能改生产环境、数据能不能出境、事故分级怎么定；管理执行规则——SLA 怎么考核、变更怎么审批、账单怎么核对。</p>
+      <p>这三者的关系是个三角形：接收方提需求，内部技能做判断，治理层定边界。任何一角缺失都会出问题。缺内部技能，就变成供应商说什么是什么；缺治理，就变成各家自己定标准；缺接收方的话语权，就变成 IT 自嗨。</p>
+      <div class="imgonly">原页为示意图，文字信息有限；按上下文推断这页在强调"外包场景下企业必须保留的三样东西"——需求侧的话语权、内部的关键技能、以及跨供应商的治理层。</div>
+      <p class="plain"><b>说白了</b>你可以把做饭外包给餐厅，但你得知道自己想吃什么、能尝出好坏、还得管住预算。这三件事外包出去，你就只能任人宰割。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这一页其实在回答一个很现实的问题：外包省了钱，省下的钱该投到哪？答案是投到"内部技能"上，但只投那几样"不可外包"的。业界有个经验说法叫"保留架构与安全，外包运维与开发"。为什么？因为架构决定未来三年的选择空间，安全决定公司会不会上新闻，这两样一旦外包，你就失去了判断供应商好坏的基准。反过来，日常运维、一线客服、标准化的功能开发，外包出去边际收益最高。这也解释了很多公司外包失败的原因：把该留的也外包了，最后连验收都验不了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-6">
+    <div class="slide-hd"><span class="sno">P6</span><span class="stitle">服务经纪人与外包的两面</span><span class="smeta">原 PPT 第 6 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 service broker 讲透，并列出 SIAM 从外包演化出来的好处和代价。</p>
+      <p>Service broker 的定义是：提供一个单一联系点，让用户能访问一系列产品和服务；它的机制是把多家供应商的组件"抽"出来，组装成满足某个客户需求的东西，通过一个入口交付。这其实很像云市场上的"聚合层"。</p>
+      <p>好处页面列得很全：让组织专注核心业务；降低成本；省时间、省人力、省运营和培训开销；减少资本支出；共享业务风险；甚至永久性减少编制。</p>
+      <p>代价也写了两条，但都很重：服务供给更复杂、要克服的挑战更多；安全威胁更大。第二条尤其值得停一下——供应商越多，攻击面越大，任何一家的漏洞都可能变成你的漏洞。</p>
+      <p>注意"共享业务风险"这一条。它听起来很美，但风险共享的前提是合同写清楚了谁承担什么。合同没写清，风险不是被分担了，是被转移到了链条上最弱的那一环，通常就是你的用户。</p>
+      <p class="plain"><b>说白了</b>外包像拼乐高：零件从各家买，拼出来的东西更便宜更快，但接口越多越容易散架，而且任何一块零件有毒，整座城堡都有毒。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个经济学解释值得补：外包的收益来自规模经济和专业化，成本来自协调成本和交易成本。企业规模越大、业务越标准，协调成本占比越低，外包越划算；业务越非标、变化越快，协调成本会指数上升，外包反而更贵。Coase 的企业边界理论说的就是这个。所以你会看到一个反直觉的现象：同一家公司在成熟业务上疯狂外包，在新业务上却坚持自建——不是它精神分裂，是它在下两种不同的赌注。NovaTech 就把客服系统外包了，但推荐算法坚持自研，因为前者是成本中心，后者是差异化来源。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-7">
+    <div class="slide-hd"><span class="sno">P7</span><span class="stitle">Shift Left：把质量往左推</span><span class="smeta">原 PPT 第 7 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Shift Left 就是把支持、测试、实施这些环节从生命周期末端往左挪，挪到需求阶段就开始做。</p>
+      <p>"左"指的是时间轴。把一条从需求到运维的流水线画成横线，左边是早期，右边是晚期。传统做法是测试在右侧（开发完之后），Shift Left 就是把它拖到左边。</p>
+      <p>页面上列了三件可以左移的事。Support（支持）：别等用户报障才建知识库，设计阶段就把常见问题想清楚。Testing（测试）：单元测试、接口测试前移到编码阶段，而不是等集成完再测。Implement（实施）：环境准备、部署脚本在开发阶段就写好，而不是上线前临时搭。</p>
+      <p>为什么左移划算？因为缺陷修复成本随时间指数上升。需求阶段发现一个歧义，改一句话；上线后发现，要改代码、改数据、发公告、赔客户。</p>
+      <div class="box intuition"><div class="box-title">◆ 直觉</div><p> bug 是越养越贵的。第一天改是改文档，第十天改是改代码，第一百天改是改合同。Shift Left 就是把改的时机锁在它最便宜的那一天。</p></div>
+      <p class="plain"><b>说白了</b>别等东西做完了才检查，边做边检查。听起来是常识，但大部分团队的流程图上，测试那一段还是画在最右边。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Shift Left 有个常被忽略的代价：它把压力从测试团队转移到了开发团队。开发本来只写功能，现在要写单测、写集成测试、写部署脚本，短期产能一定下降。所以真正做成的公司，几乎都同时做了两件事——把测试自动化（让开发写一次、机器跑一千次），以及把质量指标写进开发的考核（否则开发会用"我功能做完了"来抵抗）。另外还有配套的 Shift Right：在生产环境做灰度、做混沌工程、做真实用户监控。左移防"造错"，右移防"想错"，两个方向都要有。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>NovaTech 在支付模块推行左移，第一件事不是买工具，是把测试环境的搭建时间从三天压到二十分钟——因为环境搭不起来，开发根本没法自己测。这一步做完，单元测试覆盖率三个月从 12% 涨到 61%。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-8">
+    <div class="slide-hd"><span class="sno">P8</span><span class="stitle">知识管理、自助服务与自动化</span><span class="smeta">原 PPT 第 8 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>支撑 DevOps 运转的三个底层机制——知识要在内外共享、用户要能自助、重复劳动要自动化，以及自动化到底能带来什么。</p>
+      <p>知识管理：页面说"requires shared knowledge both within and external to the organization"。对内是团队之间别各建各的 wiki，对外是用户和供应商也得能拿到知识。知识不共享的后果是同一类事故被三个人独立排查三遍。</p>
+      <p>自助服务：让消费者直接访问并获取服务。它的价值不只是省人力，更是把"等待审批"这段时间彻底删掉。一个申请流程从三天变三分钟，用户体验就换了一个量级。</p>
+      <p>自动化：好处列了六条——任务完成更快、成本降低、人为错误减少、能力提升、一致性、适应性。后面还有四条适用场景，说白了就是：想更快改进、想改善开发测试运维之间的协作、想解决测试和质量保证的瓶颈、想降低修缺陷的成本。这四条其实是四个"什么时候该自动化"的判断标准。</p>
+      <p class="plain"><b>说白了</b>知识管理是让答案能找到，自助服务是让答案自己送上门，自动化是让根本不需要答案。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这三件事有明确的优先级顺序，搞反了会浪费很多钱。先做知识管理，再做自助，最后才自动化。为什么？因为知识没有沉淀，自动化只是把混乱固化下来——你会得到一个飞快地做错事的系统。很多公司一上来就买 RPA 工具，结果自动化的是一套本来就不合理的审批流，三个月后流程一改，机器人全废。另一个补充：自服务的成熟度其实有三级——第一级是能查到状态（我的工单到哪了），第二级是能自己操作（我能自己重置密码），第三级是能自己配置（我能自己开通一套环境）。大部分公司停在第一级，就以为自己做完了。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>自动化"降低人为错误"和"提高一致性"是两件事，别混。前者说的是人偶尔手滑，后者说的是人每次做法都不一样。审计场景下后者更重要。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-9">
+    <div class="slide-hd"><span class="sno">P9</span><span class="stitle">客户体验与用户体验</span><span class="smeta">原 PPT 第 9 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把镜头从"团队内部怎么协作"转到"用户到底感受到了什么"，区分 Customer Experience 和 User Experience。</p>
+      <p>Customer Experience（CX）覆盖用户和一家公司打交道的全部接触点：看到广告、下单、付款、收货、退货、找客服。它是一条完整旅程，横跨市场、销售、履约、售后好几个部门。</p>
+      <p>User Experience（UX）窄得多，通常指用户在使用某个产品界面时的感受：按钮好不好找、流程绕不绕、报错看得懂不懂。</p>
+      <p>为什么 DevOps 的课要讲这个？因为所有工程实践的终点都是体验。你把部署时间从两小时压到十分钟，用户感知不到；但因为你部署得快，一周能上线三个小改进，三个月后用户就发现这产品好用了。技术指标是中间变量，体验才是结果变量。</p>
+      <p class="plain"><b>说白了</b>CX 是"你跟这家公司打交道的全程感受"，UX 是"你点这个界面时的感受"。UX 是 CX 的一段，但 CX 还包括快递慢不慢、客服态度好不好。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里有个常见的组织病：公司里 CX 归市场部管，UX 归产品部管，IT 谁都不管。结果就是每一段单独看都还行，连起来就是一坨。举例：App 下单体验流畅（UX 好），但支付失败后要找客服排队四十分钟（CX 差），用户记住的一定是后者。有个说法叫"峰终定律"——用户对一段体验的记忆，主要取决于最高峰和结尾那一下。所以优化体验不该平均用力，该找那一个峰值和一个终点。NovaTech 的客服系统改造就是照这个思路做的：不优化平均等待时间，专攻"最后一个环节"——把退款到账时间从七天压到两小时，满意度涨得比前面所有优化加起来都多。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-10">
+    <div class="slide-hd"><span class="sno">P10</span><span class="stitle">NPS：净推荐值</span><span class="smeta">原 PPT 第 10 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Net Promoter Score，用一个问题衡量客户忠诚度——"你有多大可能把我们推荐给朋友或同事？"</p>
+      <p>算法很简单：0 到 10 分打分。9 到 10 分叫推荐者（Promoters），7 到 8 分叫被动者（Passives），0 到 6 分叫贬损者（Detractors）。NPS = 推荐者百分比 − 贬损者百分比。范围从 −100 到 +100。</p>
+      <p>注意被动者被完全排除在计算之外。这是 NPS 最有争议也最巧妙的地方：它不在乎"还行"，只在乎"会不会主动替你说好话"。主动推荐是唯一能带来低成本增长的信号。</p>
+      <p>页面上只有三个词，说明这页是引出概念，重点在后面的案例和应用。NPS 之所以流行，是因为它简单到 CEO 能记住，且跨行业可比。</p>
+      <div class="box formula"><div class="box-title">ƒ 公式</div><p>NPS = (推荐者人数 ÷ 总回答人数 − 贬损者人数 ÷ 总回答人数) × 100。例：100 人里 60 个推荐者、25 个被动者、15 个贬损者 → NPS = 60% − 15% = 45。</p></div>
+      <p class="plain"><b>说白了</b>NPS 就是问一句"你会不会推荐我们"，然后拿说"会"的人减去说"不会"的人。中间那批"看情况"的不算数。</p>
+      <div class="anno"><b>PPT 没写出来的</b>NPS 是 Fred Reichheld 2003 年在《哈佛商业评论》上提出来的，后来成了 SaaS 行业的标准指标。但它有三个坑要记住。第一，它不能跨行业直接比：航空公司的 NPS 常年个位数，软件公司四十多很正常，比数字没意义，只能跟自己比趋势。第二，它容易被"刷"：客服挂电话前软磨硬泡要个十分，分数就上去了，但业务没变。第三，它不告诉你为什么——所以真正有用的不是分数，是那个开放题"你为什么打这个分"。另外补一个常见误解：NPS 高不等于增长快，它测的是意愿不是行为，中间还隔着价格、渠道、竞品。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-11">
+    <div class="slide-hd"><span class="sno">P11</span><span class="stitle">NPS 的落地：从分数到行动</span><span class="smeta">原 PPT 第 11 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>按上下文推断，这页应该是把 NPS 从"一个数字"落到"一套动作"上——怎么采、怎么分、怎么闭环。</p>
+      <p>先猜结构。NPS 讲完定义之后，课件通常会跟一张图，展示调查怎么触达用户、分数怎么分群、以及不同分群对应什么动作。这三步是 NPS 真正起作用的地方。</p>
+      <p>采集环节的关键是时机。发在用户刚完成一次成功交易之后，分数会虚高；发在用户刚遇到问题之后，分数会偏低。所以成熟做法是固定抽样，不挑时机，保证可比性。</p>
+      <p>闭环环节的关键是"谁来看"。分数给管理层看趋势，逐条反馈给一线看具体问题。如果只上报分数不上报原话，一线永远不知道该改什么。</p>
+      <div class="imgonly">原页为图表/示意图，文字信息有限；按上下文推断这页在讲 NPS 的操作流程，即调查投放、分群统计、反馈闭环这套动作。</div>
+      <p class="plain"><b>说白了</b>NPS 这个数字本身没用，有用的是"谁在什么时候看到哪条反馈，然后改了什么"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补一个真实行业做法：很多公司会把 NPS 和"客户终身价值"绑在一起看，做一张二维图——横轴 NPS，纵轴客单价。落在"高价值低推荐"那一格的客户最值得救，因为他们走了损失最大；落在"低价值高推荐"那一格的客户最值得挖，因为获客成本最低。这张图比单看 NPS 有用得多。另一个坑：别把 NPS 当成部门 KPI 硬压。一旦压下去，一线会开始"管理"调查结果，你测到的就不是客户的声音，是员工的手艺。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-12">
+    <div class="slide-hd"><span class="sno">P12</span><span class="stitle">从指标到组织：敏捷转型的引子</span><span class="smeta">原 PPT 第 12 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>按上下文推断，这页是从"度量体验"过渡到"改造组织"的转折页，为后面瀑布 vs 敏捷的对比做铺垫。</p>
+      <p>逻辑链条是这样的：你测了 CX 和 NPS，发现体验不好；往根上追，发现是响应太慢；再往根上追，发现是组织按职能切成了竖井，一个需求要走五个部门的审批。这时候问题就从"指标"变成了"结构"。</p>
+      <p>所以要改的不是某个流程，是组织的切法。按职能切（市场部、产品部、开发部、运维部），每个部门优化自己的局部指标，全局一定次优；按客户切（一个团队端到端负责一类客户），局部可能不最优，但全局对齐。</p>
+      <p>这就是后面几页要展开的主题：传统瀑布模型和敏捷模型的根本差异，不在要不要写文档，而在组织怎么切、权力给谁。</p>
+      <div class="imgonly">原页为过渡/图示页，文字信息有限；按上下文推断这页在把话题从"客户体验度量"引向"组织结构与交付模式"。</div>
+      <p class="plain"><b>说白了</b>你发现服务不好，查到最后发现不是人的问题，是"谁向谁汇报"这张图画错了。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里值得补一个管理学的经典结论，叫康威定律（Conway's Law）：系统的架构会不可避免地映射出组织的沟通结构。四个团队写编译器，你得到的就是四遍编译器。它的推论很狠——你想改系统架构，先改组织架构，否则新架构会被旧沟通结构慢慢拽回去。这也是为什么很多公司"敏捷转型"失败：他们改了流程（加站会、加看板），没改汇报线，一年后一切照旧。真正的转型都是动组织图的，而动组织图是会得罪人的，所以它从来不是技术问题。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>康威定律常考反向应用："逆向康威"/Inverse Conway Maneuver——先设计你想要的组织沟通结构，系统架构会跟着长成那样。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-13">
+    <div class="slide-hd"><span class="sno">P13</span><span class="stitle">瀑布 vs 敏捷：组织怎么切</span><span class="smeta">原 PPT 第 13 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张对照表，核心差异只有一句——瀑布按职能切竖井、自上而下管理；敏捷按客户需求组跨职能团队、自下而上生长。</p>
+      <p>表格左列是传统瀑布模型：组织结构分成功能性竖井（silos），自上而下管理。需求从上面下来，一层层分解，每个部门做完自己那段交给下一段。这种结构在需求稳定、变化慢的时代极其高效，因为专业化程度高、责任清晰。</p>
+      <p>右列是敏捷模型：跨职能团队自下而上围绕客户需求组建。一个团队里有产品、开发、测试、运营，为了同一类客户目标一起干活。它牺牲了专业化的深度，换来了端到端的响应速度。</p>
+      <p>表格最后一行提到"Scaling oriented on results, 100% payback and focus"——规模化时以结果为导向，追求完全的回报和专注。这句话的意思大概是：敏捷扩张的时候不要按人数扩，要按结果扩，每个新增的团队都得能独立交付价值。</p>
+      <div class="table-wrap"><table>
+        <tr><th>维度</th><th>传统瀑布</th><th>敏捷</th></tr>
+        <tr><td>组织切法</td><td>按职能分竖井</td><td>按客户需求组跨职能团队</td></tr>
+        <tr><td>管理方向</td><td>自上而下</td><td>自下而上生长</td></tr>
+        <tr><td>交付节奏</td><td>一次大交付</td><td>小步快跑、持续交付</td></tr>
+        <tr><td>需求变化</td><td>视为成本</td><td>视为常态</td></tr>
+        <tr><td>规模化方式</td><td>加人、加层级</td><td>按结果、按价值流复制小队</td></tr>
+      </table></div>
+      <p class="plain"><b>说白了</b>瀑布是"按工种分组，活从上游流到下游"；敏捷是"按客户分组，一队人从需求干到上线"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>别把这张表读成"敏捷一定比瀑布好"，那是外行话。瀑布在两类场景里仍然是对的：一是需求和边界极度明确且不会变（比如航天、桥梁、合规系统），二是变更成本极高（硬件、嵌入式）。敏捷的前提是"变更便宜"——软件之所以能敏捷，是因为改一行代码的成本接近零。所以真正该问的问题不是"该用哪个"，而是"我这东西的变更多不多、改起来贵不贵"。两个维度画个二二矩阵，答案就出来了。另外补一句：大部分所谓"敏捷"，实际是"每个迭代做一次小瀑布"，因为组织还是按职能切的，只是把交付周期缩短了。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-14">
+    <div class="slide-hd"><span class="sno">P14</span><span class="stitle">De-bossing：产品负责人取代老板链</span><span class="smeta">原 PPT 第 14 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用一张对比图说明权力结构的迁移——瀑布里是"老板的层级向下派活"，敏捷里是"产品负责人被授权对产品待办列表做决定"。</p>
+      <p>左边画的是 Boss 1、Boss 2、Boss 3 一条链，任务沿着层级往下传。这套结构的问题是信息每传一层就衰减一次：老板说要"提升用户活跃"，传到第三层变成"加个签到功能"，再传下去变成"改一下按钮颜色"。目标在传递中丢了。</p>
+      <p>右边是 Product Owner，一个被明确授权的人，对 product backlog（产品待办列表）有决定权。注意"empowered to make decisions"这个说法——不是"参与讨论"，是"能拍板"。</p>
+      <p>中间那个词 "De-bossing" 是这页的灵魂：不是不要领导，是把"派活的老板"换成"定优先级的负责人"。前者决定你做什么，后者决定先做什么。</p>
+      <p class="plain"><b>说白了</b>以前是老板告诉你今天干什么，现在是有一个明确的人告诉你"这堆事里先干哪个"，而且他说话算数。</p>
+      <div class="anno"><b>PPT 没写出来的</b>Product Owner 这个角色在实际落地时最容易变形。常见的有三种假 PO：一是"传声筒型"，老板说什么他记下来，自己不判断；二是"项目经理型"，只管排期和催进度，不管价值；三是"需求翻译型"，把业务语言翻译成文档，但不为结果负责。真 PO 的标志是：他敢砍需求，而且砍了没人能翻盘。另一个常被忽略的点是，De-bossing 之后"谁来定优先级"这个问题必须有唯一答案，否则团队会被多个利益方拉扯，比原来更慢。Scrum 里之所以强调一个产品一个 PO，就是为了堵这个口子。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>NovaTech 做会员体系时，一开始三个部门各提各的需求，排期会开了六次没定下来。后来指定了一个 PO，给了她一句话的授权："这个产品做什么由你定，做不出来你负责。" 第一次 backlog 梳理会她砍掉了 40% 的需求，项目反而提前两周上线。</p></div>
+    </div>
+  </div>
+  <div class="slide" id="s12-15">
+    <div class="slide-hd"><span class="sno">P15</span><span class="stitle">角色与仪式的骨架</span><span class="smeta">原 PPT 第 15 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>按上下文推断，这页应该是把"跨职能团队"落到具体角色和例会上，为下一页的 MVP 做铺垫。</p>
+      <p>从上下文看，前面刚讲完 De-bossing，接着讲 MVP，中间这一页很可能是一张 Scrum 或敏捷团队的框架图：三个角色（产品负责人、敏捷教练、开发团队）、四五个仪式（计划会、每日站会、评审会、回顾会）。</p>
+      <p>这些仪式看着像形式主义，其实各有各的作用。站会解决"信息不同步"，评审会解决"做的东西没人认可"，回顾会解决"同样的坑反复踩"。砍掉任何一个，对应的问题就会以别的方式冒出来。</p>
+      <p>团队规模也值得说一句：经典建议是 5 到 9 人。少于 5 人，技能覆盖不全；多于 9 人，沟通路径从十条涨到三十六条，靠吃饭聊天已经同步不过来了。</p>
+      <div class="imgonly">原页为框架图/角色示意图，文字信息有限；按上下文推断这页在交代敏捷团队的角色分工与例行会议。</div>
+      <p class="plain"><b>说白了</b>这一页就是告诉你：一个敏捷小队里有几种人、每天开几个会。会不是重点，会背后要解决的问题才是。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补一个反直觉的观点：这些仪式最有价值的不是内容，是节奏。每日站会真正的功能不是汇报进度，是让所有人每天在同一个时间点对齐全队状态，形成一种"共同呼吸"。一旦这个节奏断了，团队会退回到各自为战。另一个常见误区是把"敏捷教练"当成项目经理的改称。Scrum Master 不排期、不催活、不分资源，他只干一件事：把障碍搬走，让流程跑顺。如果一个人既要交付结果又要保证流程，他在冲突时一定会牺牲流程，因为结果更硬。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-16">
+    <div class="slide-hd"><span class="sno">P16</span><span class="stitle">MVP：面对客户理解需求，面对团队理解项目</span><span class="smeta">原 PPT 第 16 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>MVP（最小可行产品）是两种视角的交汇点——对外要真的解决客户问题，对内要真的能被团队做出来。</p>
+      <p>页面上两组短句：Facing customers 对应 understand requirements（面向客户，理解需求）；Facing members 对应 understand projects（面向成员，理解项目）。中间那个圆点是 MVP。这个画法很聪明，它说明 MVP 不是"砍到最少的版本"，而是"两个理解的交集"。</p>
+      <p>只从客户出发，会做出一堆漂亮但做不出来的需求；只从团队出发，会做出一堆技术上很酷但没人要的功能。MVP 要求你同时握住两头。</p>
+      <p>MVP 的 "viable" 是关键。它不是"能跑就行"的原型，而是"能独立成立"的最小闭环——用户能靠它完成一件有完整价值的事，哪怕这件事很小。</p>
+      <p class="plain"><b>说白了</b>MVP 是"能验证想法的最小完整产品"，不是"功能删掉一半的残次品"。用户拿它得能完整地办成一件事。</p>
+      <div class="anno"><b>PPT 没写出来的</b>MVP 被误用得最狠的一个词。常见三种假 MVP：一是"技术上最难的那部分"（为了验证可行性），那叫技术原型，不是 MVP；二是"内部觉得简单的功能堆"，那叫 v0.1，没人验证过假设；三是"半成品demo"，用户用完什么也没办成。真 MVP 必须绑一个可证伪的假设。比如你要验证"用户愿不愿意为自动记账付费"，MVP 可以是一张问卷加一个手动记账的表格，只要它能回答那个问题就算数。Ries 在《精益创业》里的原意就是这个：MVP 的唯一目的是用最小成本换取最大的学习量。所以判断一个 MVP 好不好，不看功能多不多，看它能不能让你在两周内改变一个想法。</div>
+      <div class="box case"><div class="box-title">▣ 例子</div><p>NovaTech 做智能补货，第一版只有一张 Excel 导出加一个规则引擎，连界面都没有，只服务三家门店。跑了六周，证明"店长愿意按建议下单"这个假设成立，才开始做系统。如果一开始就做系统，六周连需求都定不下来。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-17">
+    <div class="slide-hd"><span class="sno">P17</span><span class="stitle">转型型、通用型、韧性型三种打法</span><span class="smeta">原 PPT 第 17 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用一根从"最大变化"到"最大稳定"的轴，把交付模式分成转型型、通用型、韧性型三种，中间是计划与混沌的平衡。</p>
+      <p>轴的左端是 maximum change（最大变化），对应 transformational patterns（转型型打法）：组织愿意为了新机会重构自己，接受大赌注和高失败率。典型场景是进入新市场、商业模式换代。</p>
+      <p>轴的右端是 maximum stability（最大稳定），对应 resilient patterns（韧性型打法）：优先保证不倒、不出事，变化越少越好。典型场景是银行核心、医疗系统、航空管制。</p>
+      <p>中间是 versatile patterns（通用型），在变化和稳定之间求平衡。页面上那句 "Balance between Change and Stability"，以及底部的 Planning 与 Chaos 两个极端，说的其实是：完全不计划是混乱，完全按计划走又跟不上变化。</p>
+      <p>页面最后问 "Can you give an example of each?"——这是道思考题，答案要按行业举。</p>
+      <p class="plain"><b>说白了</b>一个公司里不可能只有一种打法。要有敢赌的队、稳得住的队，还得有中间那种什么都能干的队，关键是把它们分开放。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这套三分法在实践里有更狠的版本，叫"双模 IT"（Bimodal IT），Gartner 提的，后来被骂得很惨，因为它把"稳定"和"敏捷"分给了两个部门，结果变成敏捷那拨人永远在改，稳定那拨人永远在挡。正确的做法不是按部门分，是按系统分：把系统分成"记录系统"（SoR，必须稳）、"差异化系统"（SoD，必须快）、"创新系统"（SoI，必须敢试），同一个团队可以按系统属性切换打法。举三个例子：转型型——一家传统零售商自建直播电商；韧性型——银行的核心账务系统，十年不换；通用型——企业的 CRM，既要稳又要能跟着销售流程改。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-18">
+    <div class="slide-hd"><span class="sno">P18</span><span class="stitle">精益是一种商业最佳实践</span><span class="smeta">原 PPT 第 18 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>精益的三个动作——让员工参与、持续改进、消除浪费，最终通过理顺流程来提升质量和效率。</p>
+      <p>中间那个循环里三个词：Engage Employees、Improve Continuously、Eliminate Waste。三者的顺序有讲究：先有人愿意提问题，才谈得上改进；改进了，才有能力识别浪费。</p>
+      <p>页面下方那句定义很准确："improve quality and efficiency by streamlining and improving all work processes"——注意是 all，所有流程，不是挑几个重点项目。</p>
+      <p>为什么把精益放在 DevOps 的课里？因为 DevOps 的第三个 Way（持续实验）和精益的 kaizen（改善）是同一个东西。而且 DevOps 里最常被引用的"价值流图"，就是精益的标准工具。</p>
+      <p class="plain"><b>说白了</b>精益不是"省钱裁员"，是"把干活路上那些白等的、白返工的、白搬来搬去的环节找出来删掉"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>精益起源于丰田生产系统（TPS），核心概念有三个必须分清： muda（浪费，不创造价值的活动）、mura（不均，生产波动）、muri（超负荷，人和设备被逼到极限）。大部分公司只盯着 muda 砍浪费，结果把 mura 和 muri 逼上去了——订单一波动，人就崩了。所以丰田的完整顺序其实是先平准化（heijunka，解决 mura），再降负荷（解决 muri），最后才谈消除浪费。另一个常被忽略的点：精益里的"价值"只能由客户定义，不能由工程师定义。你觉得优雅的架构，客户不付钱，那就是浪费。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-19">
+    <div class="slide-hd"><span class="sno">P19</span><span class="stitle">八种浪费</span><span class="smeta">原 PPT 第 19 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>精益里经典的八大浪费清单，把"不创造价值的活动"拆成八种具体形态，方便你对照自己的流程找。</p>
+      <p>Waiting（等待）：人、料、信息、设备闲着。软件团队里最典型的就是等测试环境、等审批、等另一个团队交付。</p>
+      <p>Inventory（库存）：存了超出需要的物料、零件、信息。软件里的库存是"半成品需求"和"做完了但没上线的功能"。</p>
+      <p>Extra Processing（过度加工）：做得比要求多、比要求复杂。软件里就是过度设计、加了没人用的配置项、为了"以后可能要用"提前抽象。</p>
+      <p>Transportation（搬运）：人、物、信息从一个地方挪到另一个地方。软件里是数据在系统之间导来导去、需求在不同工具里重复录入。</p>
+      <p>Underutilized employees（人才浪费）：没用到人的技能、天赋和创造力。让资深工程师天天填表，就是这一条。</p>
+      <p>Movement（动作浪费）：完成任务时多余的动作，比如到处找、走来走去、伸手够太远。软件里是找文档、找日志、在二十个标签页之间切换。</p>
+      <p>Defects or Errors（缺陷）：第一次没做对，需要返工。这条在软件里最贵，因为返工往往连带测试、发布、客服一起返工。</p>
+      <p>Over Producing（过量生产）：做得比需要的多。软件里就是做了一堆没人用的功能，是八大浪费里最隐蔽也最致命的一条，因为其他浪费都是"过程低效"，只有它是"方向错了"。</p>
+      <p class="plain"><b>说白了</b>这八条就是八种"白干"：白等、白存、白做、白搬、白养、白跑、白修、白产。</p>
+      <div class="anno"><b>PPT 没写出来的</b>软件行业有个说法：第八种浪费（过量生产）在软件里比制造业严重一百倍。因为制造业多生产了还能放仓库，软件多做功能不但占仓库（维护成本），还会拖慢后续所有迭代——每多一个功能，就多一条测试路径、多一个兼容性负担。所以精益软件开发里常说要"最大化未完成工作"（maximize work not done），这听起来反直觉，其实是最省钱的一条。另一个补充：还有个"第九种浪费"是非正式的——未利用的人才创造力，有些版本把它单列，有些并进 Underutilized employees。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-20">
+    <div class="slide-hd"><span class="sno">P20</span><span class="stitle">精益是什么</span><span class="smeta">原 PPT 第 20 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>用四条正面定义纠正大家对精益的想象——它是一连串成功、是干活的人自己动手改、是方法体系、是领导者的硬投入。</p>
+      <p>第一条："A series of successes, not a single event"——精益是一连串小成功，不是一次大运动。这直接否定了"搞个精益月"的做法。改一天不叫精益。</p>
+      <p>第二条："A rapid, hands-on improvement by the people that perform the work"——由真正干活的人来快速、动手地改进。注意 the people that perform the work：不是顾问，不是管理层，是干活的那双手。</p>
+      <p>第三条："A method to improve business processes using lean tools and systems"——它是用工具和系统改进业务流程的方法。这条最"技术"，也最容易被当成全部。</p>
+      <p>第四条："Hard work and commitment from leaders"——需要领导者的硬投入。这条最容易被跳过，但恰恰是成败关键，因为改流程一定会碰既得利益。</p>
+      <p class="plain"><b>说白了</b>精益不是搞一场活动，是让一线的人每天改一点点，而且领导得真的扛住压力。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意这四条其实在回应四种常见的"假精益"。假一：搞个百日攻坚，结束就回到原样（对应第一条）。假二：请咨询公司出方案，员工照做（对应第二条）。假三：只买工具不改变管理（对应第三条）。假四：中层喊口号，高层不露面（对应第四条）。你可以拿这四条当尺子去量任何一家号称在做精益的公司，通常四条里至少破三条。另外补一个反常识：精益做得好的公司，往往看起来"没那么忙"——因为等待和返工被砍掉了。看起来很忙的公司，多半是在用忙碌掩盖浪费。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-21">
+    <div class="slide-hd"><span class="sno">P21</span><span class="stitle">精益不是什么</span><span class="smeta">原 PPT 第 21 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>三条否定句，专门拆掉精益的三种误解——不是速效药、不是短期修补、不是心血来潮。</p>
+      <p>"A short-term fix or brief training program"：不是短期修补，也不是上一次培训课。很多公司把精益做成了两天工作坊，大家贴贴便利贴，回去一切照旧。</p>
+      <p>"An approach that will fix everything quickly"：不是能快速解决一切的办法。这句话其实在管理预期——精益见效慢，而且它解决的是系统问题，不是某个点的问题。</p>
+      <p>"Random, careless, or intermittent"：不是随机的、粗心的、断断续续的。这三个词很准：随机是没章法，粗心是不看数据，断断续续是没有制度化。</p>
+      <p>把 P20 和 P21 放一起看，你会发现课件在用"是什么 + 不是什么"的双面定义法。这在讲抽象概念时很有效，因为正面定义容易被曲解，反面排除能收窄边界。</p>
+      <p class="plain"><b>说白了</b>精益不是"上个课、搞个活动、三个月见效"的东西。指望它速效，你一定会失望，然后说它没用。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里可以接一个真实的失败模式：很多公司的精益项目死在第 9 个月。前 3 个月热情高涨，第 4 到 6 个月见效，第 7 个月遇到硬骨头（要动组织、动考核），第 9 个月项目被悄悄停掉。原因不是方法不对，是改进撞上了考核制度——你让一个班组减少在制品，但他的 KPI 是设备利用率，减少在制品等于 KPI 下降，他凭什么配合？所以精益推不动的时候，先去看考核表，十次有八次问题在那儿。这也是为什么 P20 第四条强调领导承诺：只有领导能改考核。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-22">
+    <div class="slide-hd"><span class="sno">P22</span><span class="stitle">精益的收益</span><span class="smeta">原 PPT 第 22 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>六个方面的收益，从流程、质量、生产力、响应力一直到员工士气，最后归结为一句话——赢得全组织的"手、心、脑"。</p>
+      <p>流程层面：streamline processes with improved flow，理顺流程、改善流动。这是最直接的收益，也是最好测的（周期时间、在制品数量）。</p>
+      <p>质量层面：standard work improves quality, reliability and predictability，标准化作业提升质量、可靠性和可预测性。注意可预测性被单列——能预测才能承诺交付日期，这在 B2B 里比快更重要。</p>
+      <p>生产力层面：improved productivity and throughput with shorter cycle times，更短的周期带来更高产出。响应力层面：ability to respond to customer demand，能跟上客户需求变化。竞争层面：competitive advantage。</p>
+      <p>但页面最后那句才是重点："Gain the Hands, Hearts and Mind of everyone in the organization"——手（愿意干）、心（愿意投入）、脑（愿意想）。这三个字是精益和"压榨式管理"的分水岭。</p>
+      <p class="plain"><b>说白了</b>精益的收益不只是省钱变快，最值钱的是让员工从"听命干活"变成"主动想办法"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"手、心、脑"这套说法来自精益圈的"三 H"（Hands, Hearts, Heads），对应的正是 Taylor 式科学管理的反面。泰勒制只要"手"——你按我规定的动作做，别想别的。精益要"脑"——你来发现问题、提改进。这个转变的深层逻辑是：在复杂系统里，最了解问题的人永远在一线，管理层的信息永远是滞后和失真的。所以不把一线的脑子用起来，等于放弃了你最便宜的情报来源。反过来，一家公司如果员工提了改进没人理，三次之后就不会再提了，这个"沉默成本"是看不见但巨大的。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-23">
+    <div class="slide-hd"><span class="sno">P23</span><span class="stitle">价值流：把流程画出来才看得见浪费</span><span class="smeta">原 PPT 第 23 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>按上下文推断，这页可能是价值流图（Value Stream Map）或精益"屋"的示意图，用来把前面的浪费清单落到具体流程上。</p>
+      <p>精益的所有工具里，价值流图是最基础的一张。做法很土：拿一张大纸，把从"客户下单"到"客户拿到东西"的每一步画出来，每一步标两个数字——加工时间和等待时间。</p>
+      <p>画完通常会被吓一跳：真正的加工时间可能只占全程的 5%，剩下 95% 都在等。软件的典型数字更夸张，从需求提出到上线，写代码可能只占 3%。</p>
+      <p>这张图的价值不在图本身，在"一起画"的过程。当开发、测试、运维坐在一张桌子前把各自的等待时间写出来，很多争论会自动消失——因为大家第一次看到全貌。</p>
+      <div class="imgonly">原页为示意图，文字信息有限；按上下文推断这页在讲价值流或精益体系的整体结构。</div>
+      <p class="plain"><b>说白了</b>把整个流程摊在纸上，你才会发现真正花时间的不是干活，是等活。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补一个可以直接用的指标：流程效率（Process Cycle Efficiency）= 增值时间 ÷ 总前置时间。制造业精益做得好的能到 25%，软件行业通常只有 1% 到 5%。这个数字低不可怕，可怕的是没人算过。另一个实践细节：画价值流图一定要从"客户提交需求"那一刻开始画，不能从"我们团队接到需求"开始画，否则会把上游最长的等待段直接切掉，图看起来漂亮但没意义。NovaTech 第一次画的时候，发现需求从业务提出到进入开发队列平均等了 23 天，而开发只用 6 天——所有人当场沉默，然后那个季度的重点就从"提升开发效率"改成了"缩短需求排队"。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-24">
+    <div class="slide-hd"><span class="sno">P24</span><span class="stitle">5S：精益的工作现场</span><span class="smeta">原 PPT 第 24 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>5S 是精益里最"接地气"的一套：整理、整顿、清扫、标准化、素养，五个日文词的首字母都是 S。</p>
+      <p>Sort（整理）：把不需要的东西清掉。软件版：把没人维护的仓库归档、把废弃的流水线删掉、把过期文档下架。</p>
+      <p>Simplify / Set in order（整顿）：把需要的按好取用的方式摆好。软件版：目录结构统一、命名规范、文档有索引，让新人三天能上手。</p>
+      <p>Sweep / Shine（清扫）：一眼就能看出东西干净整齐。软件版：告警面板清空、技术债看板可视、监控没有长期红着的灯。</p>
+      <p>Standardize（标准化）：建立共同的做法。软件版：代码规范、提交规范、发布流程统一。Sustain（素养）：把 5S 变成习惯。这一条最难，也最容易被跳过。</p>
+      <p class="plain"><b>说白了</b>5S 就是"东西该扔的扔、该摆整齐的摆整齐、脏了擦干净、定好规矩、然后一直这么干"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>5S 在软件团队里常被当成"办公室卫生"，这是巨大的浪费。它真正的对应物是"工作环境的认知负荷"：一个新人进到代码仓库，如果有三千个未整理的目录、二十种命名风格、五个版本的部署脚本，他的大脑有一半在"找东西"而不是"解决问题"。这就是 P19 里的 Movement 浪费。有个实践做法很有效：每个季度做一次"仓库整理日"，全队一起删代码——删掉不用的分支、不用的依赖、不用的开关。删代码比写代码更能提升长期产能，但几乎没人给它排期。另一个细节：Sustain 之所以难，是因为前四个 S 有明确的完成标准，第五个没有。所以它必须靠机制，比如把 5S 检查放进每次迭代的回顾会，而不是靠自觉。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-25">
+    <div class="slide-hd"><span class="sno">P25</span><span class="stitle">工业大脑：从未来工厂向外长</span><span class="smeta">原 PPT 第 25 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>这一页把话题从精益拉到数字化——"工业大脑"的根基是未来工厂，只有工厂自己先实现全面数字化和智能化，才有能力向外连接资源、做创新。</p>
+      <p>页面原文："The industrial brain is based on the future factory. Only when a factory is fully digitized and intelligent can it gradually extend outward, connect more resources, and realize more innovation."</p>
+      <p>这句话的顺序非常关键：先内后外。不是先搭一个平台去连接一切，而是先把自己这一个工厂的每个环节都数字化，跑通了，再往外延伸。很多企业的失败恰恰是反着来——平台先建起来，数据接不进来，因为底层设备根本没联网。</p>
+      <p>"gradually" 这个词也别跳过。工业场景的数字化没法一步到位，通常是单点（一台设备）→ 产线 → 车间 → 工厂 → 供应链，一级一级往外。</p>
+      <p class="plain"><b>说白了</b>你连自己车间里那台机器每分钟产出多少都不知道，就别谈什么产业互联网。先把自己搞明白，再谈连接别人。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"工业大脑"这个说法在国内是阿里云推起来的（ET 工业大脑），2017 年前后，典型场景是给水泥、钢铁、化工企业做参数优化。它和 GE 的 Predix、西门子的 MindSphere 是同一个思路：把工业设备的数据集中起来，用算法优化参数。但这条路走得很艰难，原因值得记住：一是设备数据协议碎片化，光是接进来就要几年；二是工业场景容错极低，算法给的参数建议没人敢直接用，只能"建议 + 人工确认"，价值大打折扣；三是老师傅的经验往往比模型准，因为模型看不到他看到的那些细节。这也解释了为什么页面强调"fully digitized"——数字化不彻底，数据就是残缺的，模型再好也没用。NovaTech 的工厂做过一个很典型的尝试：先给二十台关键设备装传感器，只做一件事——预测轴承什么时候会坏。一年后停机时间降了三成，这才有底气谈更大的平台。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-26">
+    <div class="slide-hd"><span class="sno">P26</span><span class="stitle">八种浪费 × 工业大脑的能力</span><span class="smeta">原 PPT 第 26 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把前面的八种浪费和工业大脑的具体能力一一对应，说明 AI 到底在解决哪个浪费。</p>
+      <p>Waiting（等待）→ 需求预测、智能排产。等的原因是计划不准，计划不准就备料不准，备料不准就停线。</p>
+      <p>Transportation（搬运）→ 路径优化。厂内物流车怎么走、仓库到产线怎么送，算法能省下的距离直接变成本。</p>
+      <p>Inventory（库存）→ 库存优化。库存是"押在仓库里的现金"，多一分压资金，少一分断供。</p>
+      <p>Extra processing（过度加工）→ 参数推荐。把工艺参数调到刚好够，不做多余的精加工。</p>
+      <p>Overproduction（过量生产）→ 同样靠需求预测和智能排产，因为过量生产的本质是"没算准要多少"。</p>
+      <p>Defects（缺陷）→ AI 质检、参数调优。Movement（动作浪费）→ 智能调度。</p>
+      <div class="table-wrap"><table>
+        <tr><th>浪费</th><th>工业大脑对应能力</th></tr>
+        <tr><td>Waiting 等待</td><td>需求预测、智能排产</td></tr>
+        <tr><td>Transportation 搬运</td><td>路径优化</td></tr>
+        <tr><td>Inventory 库存</td><td>库存优化</td></tr>
+        <tr><td>Extra processing 过度加工</td><td>参数推荐</td></tr>
+        <tr><td>Overproduction 过量生产</td><td>需求预测、智能排产</td></tr>
+        <tr><td>Defects 缺陷</td><td>AI 质检、调优</td></tr>
+        <tr><td>Movement 动作</td><td>智能调度</td></tr>
+      </table></div>
+      <p class="plain"><b>说白了</b>这张表就是告诉你：别把 AI 当万能药，每一个算法都对着一个具体的浪费。</p>
+      <div class="anno"><b>PPT 没写出来的</b>注意表里有两条浪费指向同一个能力（需求预测 + 智能排产），这不是凑数，而是说明这两条浪费同源——都是"需求不确定"造成的。反过来，Underutilized employees（人才浪费）在这张表里没有对应项，这个空缺很有意思：AI 目前主要替代的是"算不准"和"看不全"这两类问题，还替代不了"没被用起来的人"。这也提醒你，工业大脑的边界在哪里——它能优化可量化的流程，但组织里最难的那部分（谁该干什么、怎么激励）它管不了。考试如果问"AI 能消除所有八种浪费吗"，答案是不能，人才浪费和组织浪费要靠管理改。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-27">
+    <div class="slide-hd"><span class="sno">P27</span><span class="stitle">Session 18 收束：从流程到能力</span><span class="smeta">原 PPT 第 27 页（Session 18）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>原页只有页码"74"，是一张过渡/章节页，作用是给 Session 18 收尾、把读者推向"数字能力"这个更大的话题。</p>
+      <p>Session 18 走了一条很清晰的线：从 DevOps 的文化（CALMS）到三个 Way，从团队内的协作（跨职能、De-bossing）到跨组织的协作（SIAM、服务经纪人），再到精益的浪费与 5S，最后落到工业大脑。</p>
+      <p>这条线的内在逻辑是"效率"两个字的层层放大：让一个团队快（DevOps），让一堆供应商协同（SIAM），让一个工厂不浪费（精益），让整个工厂长脑子（工业大脑）。</p>
+      <p>但它一直没有回答一个更根本的问题：这些东西靠什么支撑？答案在 Session 19——靠资本，而且是新的资本形态。</p>
+      <div class="imgonly">原页为章节过渡页，文字信息有限；按上下文推断这页在结束 DevOps 与精益这条线，转入数字能力与资本的话题。</div>
+      <p class="plain"><b>说白了</b>前半场讲"怎么干得更顺"，后半场要讲"你手里到底有什么本钱"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里值得你自己串一条线索，因为考试很喜欢考"两讲之间的关系"。我的理解是：DevOps 和精益解决的是"转换效率"，也就是把投入变成产出的效率；数字能力解决的是"转换什么"，也就是你有什么原材料可转换。前者是把 1 变成 1.2，后者是把原材料从沙子换成芯片。只优化前者，上限是确定的；换了原材料，才有量级跃迁。这也解释了为什么很多公司 DevOps 做得很好，但业务没起来——它只是把一件不太值钱的事做得更快了。所以第 27 页这个过渡不是客套，是整门课的一个转折点。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-28">
+    <div class="slide-hd"><span class="sno">P28</span><span class="stitle">Digital Capabilities：数字能力</span><span class="smeta">原 PPT 第 1 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>Session 19 的开场标题页，两个字定调——Digital Capabilities，接下来要讲企业到底需要具备什么样的"数字能力"。</p>
+      <p>用"capabilities"而不是"technologies"是有意的。技术是你能买的东西，能力是你能做到的事。买得到 GPU，买不到"用数据做决策"的能力。</p>
+      <p>这门课把它拆成两块：一块是资本（下一张的五种资本），一块是能力（后面的组织与流程）。资本是"你有什么"，能力是"你能拿它干什么"。</p>
+      <p>还有一个隐含的判断：数字能力不是 IT 部门的能力，是整个组织的能力。如果只有 IT 懂数据，业务还靠拍脑袋，那这家公司没有数字能力，只有一套数据系统。</p>
+      <p class="plain"><b>说白了</b>数字能力不是"你们家用什么系统"，是"你们家遇到问题时，第一反应是不是去看数据"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>"capability"这个词在战略管理里是有严格定义的（来自资源基础观，RBV）：能力是"一组惯例和流程的集合，使企业能够系统地完成某类活动"。它的关键含义是"系统性地"——偶然做成一次不算能力。这也解释了一个常见困惑：为什么很多公司做了成功的数字化项目，却没形成数字能力？因为那是项目，不是惯例。项目结束了，人散了，能力也就没了。真正形成能力的标志是：换一批人，这套事还能做成。按这个标准，大部分公司的数字化都还停在"项目"阶段。</div>
+    </div>
+  </div>
+  <div class="slide" id="s12-29">
+    <div class="slide-hd"><span class="sno">P29</span><span class="stitle">五种资本：从实体到 AI</span><span class="smeta">原 PPT 第 2 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>企业手里的资本不止钱和机器，还有人和数据；页面上排出一条线：实体资本、金融资本、人力资本、数据资本、AI 资本，并给出一句判断——"数字化的运输，就是去构建和使用数据资本"。</p>
+      <p>先看这条线怎么理解。Physical Capital（实体资本）是厂房、设备、库存，能摸得着。Financial Capital（金融资本）是现金、授信、融资能力。Human Capital（人力资本）是人的知识、技能、经验。这三种是传统资产负债表能大致看见的。</p>
+      <p>Data Capital（数据资本）是新的：用户行为、设备运行、交易记录、供应链状态。它有一个反常识的特性——用一次不会少，反而可能变多。这跟实体资本完全相反，一台机器用一次就磨损一次。</p>
+      <p>AI Capital（AI 资本）站在最右端：它不是模型本身，是"把数据变成决策"的那套能力——算法、算力、标注体系、以及最重要的，业务场景的适配经验。</p>
+      <p>页面上还出现了 "E Capital" 一项，位置在人力资本之后。这个词在课件里没有展开，含义有歧义，最合理的解读是生态资本（Ecosystem Capital）——数据要流动，光靠一家公司不够，得有伙伴、平台、接口标准。</p>
+      <p class="plain"><b>说白了</b>以前一家公司值多少钱看它有多少厂房和设备，现在还要看它有多少数据、以及会不会用这些数据。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把数据当"资本"讲，在会计上是站不住的，但在管理上很有用。为什么？因为资本有三个特征：能积累、能生息、能折旧。数据正好都有——积累（越存越多）、生息（用一次生一次价值）、折旧（时效性过了就不值钱，比如三年前的购物偏好）。这个类比最有用的一点是提醒你"折旧"：很多公司把数据当资产囤着，其实它在快速贬值，放着不用等于每天在亏。另一个补充：这五种资本之间有转换关系，而且转换方向决定了商业模式。制造业的转换是"金融资本 → 实体资本 → 产品 → 金融资本"；平台公司的转换是"金融资本 → 数据资本 → 匹配效率 → 金融资本"。数据资本的特殊之处是它同时是投入和产出，能自我循环，这就是平台经济的飞轮。</div>
+      <div class="box exam"><div class="box-title">★ 如果考</div><p>"Digital Transportation is to build and utilize data capital" 这句话要能解释：数字化不是把纸质流程搬到线上，而是先把业务活动变成数据（build），再让数据反过来指导业务（utilize）。只做前半句叫信息化，两句都做才叫数字化。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-30">
+    <div class="slide-hd"><span class="sno">P30</span><span class="stitle">Dave Ulrich 与人力资本的重新定义</span><span class="smeta">原 PPT 第 3 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>介绍一位学者——David Olson Ulrich，密歇根大学罗斯商学院教授，也是人力资源领域最有影响力的思想家之一。</p>
+      <p>页面列的抬头很全：大学教授、作者、演讲者、管理教练、管理顾问。这五个身份其实说明了他这类管理学者的工作方式——研究、写作、演讲、咨询四条腿，缺一条影响力都起不来。</p>
+      <p>他在学术上的核心贡献是把人力资源从"行政职能"重新定义为"业务伙伴"。在他之前，HR 的工作是发工资、办入职、处理纠纷；在他之后，HR 被要求回答一个问题：你对业务结果贡献了什么？</p>
+      <p>为什么这门 ISOM 的课要请出 HR 专家？因为数字能力最终要落在人身上。你有数据、有模型、有算力，但如果组织里没人会用、没人愿意用，这些资本一分钱也变不成收益。</p>
+      <p class="plain"><b>说白了</b>他干的事就是让 HR 从"管人事的"变成"跟老板一起定战略的"，而数字化恰恰要求每个职能都往业务上靠。</p>
+      <div class="anno"><b>PPT 没写出来的</b>补充背景：Ulrich 1996 年出版的《Human Resource Champions》是这一套理论的原典，他在这本书里提出了后来被无数公司照搬的"四角色模型"——战略伙伴、变革推动者、行政专家、员工代言人。这本书的影响有多大？可以说今天几乎所有大公司的 HR 组织架构图，都是照这张图改的。但也有批评：把 HR 变成"业务伙伴"之后，HR 越来越像业务部门的下属，员工的诉求反而没人代表。这个批评很值得记住，因为下一张 PPT 就出现了一个微妙的变化——"Employee Champion"这个角色，在很多公司的实践里被悄悄删掉了。Ulrich 自己在后来的版本里也承认，这个角色被弱化是他没想到的后果。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-31">
+    <div class="slide-hd"><span class="sno">P31</span><span class="stitle">HRBP：人力资源业务伙伴的四个角色</span><span class="smeta">原 PPT 第 4 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 Ulrich 的四角色模型画成一张四边形——未来导向下的战略伙伴和变革推动者，日常导向下的行政专家和员工代言人，中间是 D2D，横向是 People 和 Process。</p>
+      <p>Future（未来）那一侧有两个角色：Strategic Partner（战略伙伴）负责把人才规划和业务战略对齐；Change Agent（变革推动者）负责推动组织变化落地。这两个都是"往前看"的。</p>
+      <p>日常那一侧有 Admin Expert（行政专家）负责流程效率，Employee Champion（员工代言人）负责员工诉求。这两个是"守住底线"的。</p>
+      <p>中间那个 D2D 是 day-to-day（日常运作）的缩写，横向的 People 和 Process 标出两个维度：人这条线和流程这条线。HRBP 就是在人和流程的交叉处工作。</p>
+      <p>这张图的精妙之处是它承认了矛盾：你不可能既盯着未来又盯着日常，所以需要四个角色分工，而不是要求一个人全能。</p>
+      <p class="plain"><b>说白了</b>HR 得同时干四件事：帮老板想战略、帮公司推变革、把日常流程做顺、还得替员工说话。一个人干不完，所以要分角色。</p>
+      <div class="anno"><b>PPT 没写出来的</b>HRBP 这个模式在国内落地时，最常见的失败是"只设了岗位，没给权力"。HRBP 的头衔挂上了，但他既不能参与业务决策，又不能调动 HR 共享服务中心的资源，最后变成一个"传话的"。判断真假 HRBP 有个简单标准：他能不能在业务负责人的会上否决一个人事决定？不能，就是假的。另一个观察：Employee Champion 这个角色在实践中最容易消失，因为它的绩效最难量化——你替员工争来了什么，怎么算 KPI？而战略伙伴的绩效好算（人才到位率、关键岗位留存率）。凡是不好算的，最后都会消失，这是组织设计的铁律。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-32">
+    <div class="slide-hd"><span class="sno">P32</span><span class="stitle">DTBP：数字化业务伙伴</span><span class="smeta">原 PPT 第 5 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 HRBP 那张图平移一次——同样的结构，但领域从"人"换成"数据"，角色从人事专家换成系统专家和资产运营，中间是 Data 和 Process。</p>
+      <p>Future 那一侧还是 Strategic Partner 和 Change Agent，说明不管哪个领域，"看战略、推变革"是共通的顶部能力。</p>
+      <p>日常那一侧变成了 System Expert（系统专家）和 Assets Operation（资产运营）。这是关键变化：数字化业务伙伴的"行政专家"，要懂系统怎么搭、数据资产怎么运营——包括数据质量、权限、生命周期。</p>
+      <p>中间 D2D，横向从 People 换成了 Data，纵向还是 Process。DTBP 就是在"数据"和"流程"的交叉处工作：把流程变成数据，再用数据改流程。</p>
+      <p class="plain"><b>说白了</b>DTBP 就是企业里的"懂数据又懂业务"的那个人——业务提需求他能翻译成数据方案，数据团队做出来的东西他能拿去改流程。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这个角色在业界有别的名字：数据产品经理、数据翻译官（data translator）、分析型业务伙伴。McKinsey 有个统计说，很多公司数据项目失败的原因不是技术，是"业务和数据之间没有翻译层"。为什么需要翻译层？因为业务说的是"我要提升复购"，数据团队听到的是"给我一个预测模型"，两者之间隔着五次对话。DTBP 就是把五次对话压成一次的人。这个角色的能力要求很怪：技术不用最深，业务不用最熟，但要两边都听得懂，而且要有权力推动。这种人极缺，因为培养路径不清晰——从业务转过来的不懂技术，从技术转过来的不懂业务。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-33">
+    <div class="slide-hd"><span class="sno">P33</span><span class="stitle">AIBP：AI 业务伙伴</span><span class="smeta">原 PPT 第 6 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>再平移一次，这次领域是"智能"——AIBP 的日常角色变成 Workflow Expert（工作流专家）和 Safety and Governance（安全与治理），而且 Change Agent 前面多了个 Ethical（伦理的）。</p>
+      <p>最关键的变化是那个 Ethical：从"变革推动者"变成"伦理变革推动者"。这不是修辞。AI 落地时，最难的问题往往不是准不准，而是该不该——用不用人脸识别、要不要用算法决定贷款、模型歧视了某类用户算谁的错。</p>
+      <p>Workflow Expert 取代了 System Expert。为什么？因为 AI 的价值不在系统里，在工作流里。一个准确率 95% 的模型，如果嵌在一个没人愿意用的流程里，价值是零。</p>
+      <p>Safety and Governance 取代了 Assets Operation。AI 的"资产"不是数据本身，是模型的风险。模型会漂移、会被攻击、会输出不该输出的东西，所以要有安全边界和治理机制。</p>
+      <p>横向维度也从 Data 变成了 Intelligence。Process 没变——说明不管技术怎么演进，流程始终是落地的那一端。</p>
+      <p class="plain"><b>说白了</b>到了 AI 这一层，光"懂业务懂技术"不够了，你还得回答"这么做合不合适"，以及"出了问题谁负责"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把 HRBP → DTBP → AIBP 三张图叠起来看，你会发现课件的真正用意：它在给你一个"角色演化"的通用模板。顶部两个角色（战略伙伴、变革推动者）永远不变，变的是底部两个——因为底部对应的是"这个领域最稀缺的日常能力"。人力领域缺的是行政效率和员工关系，数据领域缺的是系统能力和资产运营，AI 领域缺的是工作流设计和治理。这个模板你可以拿去推第四个：如果明天出现"量子计算业务伙伴"，底部会是什么？大概率是"场景筛选专家"和"误差与成本治理"。这种迁移思维比记住三个缩写有用得多。</div>
+      <div class="box pitfall"><div class="box-title">✕ 易错</div><p>别把 AIBP 理解成"AI 工程师的业务版"。他不管模型怎么训，他管模型该嵌在哪个环节、边界在哪、出事怎么兜。</p></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-34">
+    <div class="slide-hd"><span class="sno">P34</span><span class="stitle">四象限：What / How / Org / Roadmap</span><span class="smeta">原 PPT 第 7 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张战略地图式的四格：What 是数字能力，How 是数字化转型，Org 是组织设计，再加上一张 Change Roadmap 把三者串起来。</p>
+      <p>左上 What（Digital Capabilities）：我们到底要具备什么能力？这是"目标态"的定义，对应前面五种资本和三张 BP 图。</p>
+      <p>右上 How（Digital Transformation）：怎么从现在的状态走到目标态？这是"路径"，涉及项目组合、投资节奏、技术选型。</p>
+      <p>左下 Org（Organizational Design）：组织该怎么设计才能承载这些能力？这是最容易被忽略的一格，也是失败最多的一格。</p>
+      <p>右下 Change Roadmap：变革路线图，把 What、How、Org 三条线在时间轴上对齐。它的作用不是排期，是让所有人对"第几个月会发生什么"有共同预期。</p>
+      <p class="plain"><b>说白了</b>这四格就是四个问题：要什么能力、怎么走过去、组织怎么改、什么时候做什么。四个都答了才叫战略，答两个叫口号。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这四格其实对应一个经典的战略执行框架，叫"战略地图 + 变革管理"。它的价值在于强制你同时回答"内容"和"过程"——大部分公司的数字化战略只写 What 和 How（要建中台、要上云、要做 AI），不写 Org（谁来负责、汇报给谁、考核怎么改），结果项目做完，组织还是老样子，能力沉淀不下来。有个残酷的经验数字：麦肯锡多年的调研反复得出同一个结论，约七成的转型失败，主因是组织与人的阻力，不是技术。所以这张图里 Org 那一格虽然只占四分之一，实际权重可能是一半。NovaTech 的做法是把 Change Roadmap 做成"季度三问"：这个季度能力长了什么、流程改了什么、组织动了什么。三问里任何一个答不出来，下季度预算就砍。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-35">
+    <div class="slide-hd"><span class="sno">P35</span><span class="stitle">阿里巴巴的五个数字化动作与十一个业务要素</span><span class="smeta">原 PPT 第 8 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一张阿里的框架图：底层是云，往上是数字触点、在线业务流程、数据驱动运营、智能决策，横向覆盖十一个业务要素。</p>
+      <p>五个动作是有层次的，从下往上读。Cloud as foundation（云作为底座）：所有东西先上云，才有统一的算力和数据底座。Digital touchpoints（数字触点）：把和用户的每个接触点数字化，这是数据的入口。</p>
+      <p>Online Business Process（在线业务流程）：流程从线下搬到线上，这是最难的一步，因为它要改人的习惯。Data driven operations（数据驱动运营）：流程跑起来产生数据，用数据反过来调运营。Smart decision making（智能决策）：最上层，让系统自己给建议甚至自己决策。</p>
+      <p>十一个业务要素是横向的：Brand（品牌）、Merchandise（商品）、Channel（渠道）、Manufacturing（制造）、Marketing（营销）、Retailing（零售）、Logistics（物流）、Finance（金融）、Tech（技术）、Org（组织）、Service（服务）。</p>
+      <p>这张图的意思是：五个动作不是做一次，而是要在十一个要素上各做一遍，形成一个 5×11 的矩阵。</p>
+      <p class="plain"><b>说白了</b>阿里这套就是"先把地基（云）打好，再把用户摸得到的地方（触点）数字化，然后把流程搬上线，最后让数据说话、让系统做决定"，而且这套要在十一个业务领域各来一遍。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这套框架有个名字叫"五部曲"，是阿里内部总结的数字化转型方法论，后来通过阿里云对外输出。它的顺序不能乱，因为存在严格的前置依赖：没有云就没有统一数据，没有触点就没有数据来源，没有在线流程数据就是死的，没有数据运营智能决策就是空中楼阁。很多企业失败就是因为跳步——一上来就要做"智能决策"，但流程还在线下，数据靠人填 Excel。另一个值得注意的点：十一个要素里 Tech 和 Org 也在内，说明在阿里的理解里，技术和组织本身就是"业务要素"，不是支持部门。这个观点很关键，它把 IT 从后台提到了台前。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-36">
+    <div class="slide-hd"><span class="sno">P36</span><span class="stitle">把十一个要素摊开：谁先动</span><span class="smeta">原 PPT 第 9 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>同一张框架图再出现一次，但这次只留下"11 Business Elements"——课件显然是要你在这个矩阵上做练习：哪个要素先数字化？</p>
+      <p>重复一张图通常意味着两件事：要么是提醒你重点在这儿，要么是让你从"看框架"切换到"用框架"。这一页是后者。</p>
+      <p>怎么判断谁先动？三个标准。第一是数据可得性：这个要素现在有没有数据，没有的话补数据的成本多高。第二是价值密度：改它能不能直接影响收入或成本。第三是耦合度：它跟其他要素的接口多不多，接口越多越难单点突破。</p>
+      <p>按这三个标准，通常的答案是：先动"触点类"（Channel、Marketing、Retailing），因为数据最容易拿、见效最快；再动"运营类"（Logistics、Manufacturing），因为要改流程；最后动"底座类"（Tech、Org、Finance），因为它们牵一发动全身。</p>
+      <p class="plain"><b>说白了</b>别想一次全动。先挑那个"数据好拿、改完能马上看到钱、又不牵连太多部门"的要素下手。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这里补一个真实的排序陷阱：大部分公司会从"最容易的"开始，结果做完一堆散点，彼此不通，最后发现还得回头做底座。这就是所谓的"烟囱式数字化"。更稳的做法是"两线并行"——一条线做容易见效的场景（为了拿到预算和信任），另一条线同时打底座（为了以后能连起来）。只做前者是短视，只做后者是自杀，因为底座几年不出成果，预算会被砍。这个平衡的另一个说法是"quick win + long bet"，任何转型的预算都该这么切。NovaTech 的切法是七三开：七成投能一年内看到效果的场景，三成投底座，而且底座那条线由 CTO 直接负责，不参与季度考核——不考核才活得下来。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-37">
+    <div class="slide-hd"><span class="sno">P37</span><span class="stitle">案例：一家大型乳业集团的数字化</span><span class="smeta">原 PPT 第 10 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>一个把十一个要素都用上的实战案例——从奶牛个体的微观管理，一直做到物流网络优化和品牌溯源，每一块都标了它落在哪个要素上。</p>
+      <p>第一块是奶牛的精细化管理（Merchandise + Digital touchpoints）：用 IoT 和数据分析追踪每头牛的健康状态和产奶贡献，做到个体的全生命周期管理；再用视觉识别辅助健康管理，帮员工执行标准化操作。</p>
+      <p>第二块是产量预测（Channel + Data driven operations）：准确预测之后，上下游能按市场供需调整产量，实现资金节省和收入稳定。</p>
+      <p>第三块是销售预测与市场洞察：原来只靠历史订单和经验，粒度不够、不准；改成用实际销售数据建模，把"基于历史订单的人工预测"变成"基于实际销售的智能预测"。</p>
+      <p>第四块是生产排产优化（Manufacturing + Data driven operations）：人工排产反应慢，部门之间大量沟通和手工录入成了瓶颈；智能排产能按实际订单迭代调整，排产周期可能减半。</p>
+      <p>第五块是物流网络优化：按市场需求变化优化产线布局、仓库布局、奶源供应商管理，还能给出未来一到五年的资源规划建议。第六块是产品溯源（Brand, Service + Digital touchpoints）：数字牧场升级供给侧，消费者能查到牛奶的产地信息。</p>
+      <p class="plain"><b>说白了</b>这个案例的厉害之处在于：它没用多高深的技术，就是把一头牛、一张订单、一辆车、一瓶奶全都变成了数据，然后每一块数据都找到了一个省钱的用法。</p>
+      <div class="anno"><b>PPT 没写出来的</b>为什么乳业是数字化的好案例？因为这个行业的痛点极其具体：奶牛是活的生产资料，产奶量波动大；原奶保质期短，多一天就报废；供应链从牧场到餐桌链条长，任何一个环节出问题都是食品安全事故。这三个特点决定了它对"预测"和"溯源"的需求是刚性的，不是锦上添花。这也是判断一个行业数字化机会的通用方法：找那些"浪费大、波动大、链条长"的环节。反过来，如果一个行业浪费小、需求稳、链条短，数字化的投入产出比就很低。另一个细节值得注意：这个案例里六块业务分别落在不同要素上，说明数字化不是"上一个系统"，而是"在一堆点上分别改"，改完再连起来。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-38">
+    <div class="slide-hd"><span class="sno">P38</span><span class="stitle">物受想行识：数字存在的五层</span><span class="smeta">原 PPT 第 11 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>借佛教的"色受想行识"五蕴，把数字化拆成物质、感知、构想、行动、意识五层，对应一个 "(Digital) Being" 的模型。</p>
+      <p>Material（物）：数字底座，页面上写 "advanced technology & data form the base"——先进技术和数据构成的地基。</p>
+      <p>Perception（受）：触点的普及度，"a full range of connectivity"，全方位的连接。受是感受，对应你能感知到多少外部信号。</p>
+      <p>Elaboration（想）：客户经营，"insight and scenario of acquiring and serving customers"，获取和服务客户的洞察与场景。想是加工，对应把感知到的信号变成理解。</p>
+      <p>Action（行）：持续改进，"both the organization and operations are continuously optimized"，组织和运营都被持续优化以支撑业务发展。</p>
+      <p>Consciousness（识）：软环境与意识提升，"vision, strategy and culture"——愿景、战略和文化。</p>
+      <p>这五层是层层依赖的：没有物（数据底座），受就是空的；没有受（触点），想就没有原料；没有想，行就是瞎干；没有识，前面四层没有方向。</p>
+      <p class="plain"><b>说白了</b>这套"五蕴"翻译成人话就是：得有地基（数据）、得能感知（触点）、得会琢磨（洞察）、得动手改（行动）、还得有脑子（战略文化）。少一层就残。</p>
+      <div class="anno"><b>PPT 没写出来的</b>用五蕴来讲数字化，是这堂课最有意思的一笔。为什么？因为它把"技术"和"意识"放进了同一个模型，而且把意识放在最上层。这跟大部分数字化框架不一样——大部分框架到"智能决策"就结束了，默认战略和文化是外部给定的。这个模型说的是：技术能力再强，如果组织的愿景、战略、文化没跟上，整个系统是"无明"的，跑得越快偏得越远。这个观点在实践中有个很硬的对应：为什么很多公司数据中台建得挺好，业务还是老样子？因为"识"这一层没变——决策还是老板拍脑袋，数据只是用来事后证明老板是对的。这就是典型的"有物受想行，无识"。另外补一句考据：把五蕴对应到企业能力，是一种类比而非严谨映射，考试时按课件的对应关系答，别自由发挥。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-39">
+    <div class="slide-hd"><span class="sno">P39</span><span class="stitle">单环学习与双环学习</span><span class="smeta">原 PPT 第 12 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把学习分成两种：单环学习是"改做法"，双环学习是"改目标"——而 AI 真正的价值，在于它逼着组织去做双环。</p>
+      <p>页面上画了三个框：Underlying assumption（底层假设）、Behavior &amp; Tech（行为与技术）、Result（结果）。两个问题挂在假设上："Why AI? Additional value?"；两个问题挂在行为上："What to do? How to do?"；一个问题挂在结果上："What we get?"。</p>
+      <p>单环学习走的是"结果不理想 → 改行为"这条路。目标不变，假设不变，只调整做法。比如转化率掉了，就改文案、改投放。这是最省力的学习。</p>
+      <p>双环学习会往回追一层，问"我们这个目标本身对不对"。转化率掉了，也许问题不是文案，而是这个产品根本就不该卖给它现在的人群。这时候改的不是做法，是假设。</p>
+      <p>页面上那句判断很关键：单环的目的只是解决问题和优化，双环的目的不只是这些，还包括重新评估和重设目标。</p>
+      <p class="plain"><b>说白了</b>单环是"这条路走错了，换个走法"；双环是"等等，我们是不是根本不该去那个地方"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这对概念出自 Argyris 和 Schön 1978 年的《Organizational Learning》，是组织学习理论的基石。它最狠的地方在于指出：组织越成功，越容易只做单环。因为单环的反馈是即时的、安全的，双环的反馈会挑战既有的权力和信念，会让人不舒服。所以成熟企业往往在"做得越来越好"的过程中，错过"该不该做这件事"的信号。柯达就是这么死的——它在胶卷上的单环学习做到了极致。这也解释了为什么 AI 项目常常失败在第一年：因为 AI 最容易做的是单环（优化现有的转化率），最难的是双环（重新定义什么叫转化）。而真正的战略价值全在双环。有个很实用的自检问题：你们上次因为数据而放弃一个战略目标，是什么时候？想不起来，说明只做了单环。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-40">
+    <div class="slide-hd"><span class="sno">P40</span><span class="stitle">(AI) Being：从数字存在到智能存在</span><span class="smeta">原 PPT 第 13 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把 P38 那张五蕴图改写一版——同样五层，但内容从"数字化"换成"智能化"，这就是 "(AI) Being"。</p>
+      <p>Material &amp; Data（物与数据）：底座从"先进技术 + 数据"变成"技术 + 数据 + 算力"，数据本身也被升级为"可训练的语料和标注体系"。</p>
+      <p>Perception 那一格被换成了 Intelligence（智能）："company wide intelligence: insight and discovery from data"——全公司范围的智能，从数据中做洞察和发现。这是关键变化：数字化阶段的"想"是分析人做的，AI 阶段的"想"是模型做的。</p>
+      <p>Elaboration 那一格变成了 Customer Care（客户经营）："use case and integration"——用例和集成。注意从 digital 版的"洞察与场景"变成了"用例与集成"，重心从"想清楚"移到了"接进去"。</p>
+      <p>Action（行）：持续改进，但多了一句 "meet safety/governance requirements"——要满足安全和治理要求。这就是 P33 里 AIBP 的 Safety and Governance 在这里的呼应。</p>
+      <p>Consciousness（识）：没变，还是 vision、strategy、culture。五层里唯一原封不动的一层，恰恰说明它是前提。</p>
+      <p class="plain"><b>说白了</b>数字版和企业版 AI 版的区别就一句话：数字化的"想"是人想，AI 版的"想"是机器想，但"要不要这么想"还是人定。</p>
+      <div class="anno"><b>PPT 没写出来的</b>把两张图叠起来看，能看出一个判断：AI 并没有新增层，它改的是每层的"由谁来做"。感知层由传感器做、构想层由模型做、行动层由自动化做，意识层还是人。这个分工其实对应了 AI 落地的一个现实规律：越靠近"识"的部分越难自动化，因为那里涉及价值判断和责任归属。所以你会看到，AI 在客服、质检、排产这些"行"和"想"的层面落地很快，在"要不要进入这个市场"这种"识"的层面几乎没进展。短期内这个边界不会移动，因为技术问题好解，责任问题无解。另外一个观察：数字化到 AI 化的门槛不是算法，是数据治理——模型可以买，标注体系和权限体系买不来。</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s12-41">
+    <div class="slide-hd"><span class="sno">P41</span><span class="stitle">传统、数字、AI 导向：三种存在状态</span><span class="smeta">原 PPT 第 14 页（Session 19）</span></div>
+    <div class="slide-body">
+      <p class="says"><b>这页在说什么：</b>把三张五蕴图并排放——Traditional（传统）、Digital（数字）、AI Oriented（AI 导向），并在旁边标出"个体意识"和"群体意识"两个刻度。</p>
+      <p>三张图结构完全一样，都是 Material → Perception → Elaboration → Action → Consciousness。课件用"同样的骨架、不同的内容"来表达一件事：这不是三种不同的企业，是同一家企业的三个阶段。</p>
+      <p>Traditional：物是设备和人，受靠人和报表，想靠经验，行靠制度，识靠创始人。Digital：物是技术和数据，受靠触点，想靠分析，行靠流程优化，识靠战略。AI Oriented：物是技术和数据加算力，受靠全公司智能，想靠模型，行靠自动化加治理，识靠文化和愿景。</p>
+      <p>右边那两个刻度 Individual Consciousness（个体意识）和 Group Consciousness（群体意识）是这页最容易被忽略的部分。它在提示一个维度：数字化能不能成功，取决于意识停在个体还是扩散到群体。一个老板懂数据不算，要整个组织都按数据说话才算。</p>
+      <p class="plain"><b>说白了</b>三张一模一样的图告诉你：转型不是换一套系统，是把同一套骨架里的每一层都换掉——尤其是最上面那层意识，得从"老板一个人懂"变成"全公司都这么想"。</p>
+      <div class="anno"><b>PPT 没写出来的</b>这页是个很好的收尾，因为它把整门课的两条线合到了一起：一条是能力线（P29 的五种资本、P31-P33 的三种 BP），一条是意识线（个体到群体）。两条线的交点就是"数字能力"的定义——它既是可以被设计的能力，也是必须被共享的意识。补一个实践判断：怎么知道一家公司的意识从个体扩散到群体了？看它的会议。如果会上讨论问题时，有人能说"数据不支持这个判断"并且这句话有分量，那就是群体意识；如果只有老板能说，那就是个体意识。这个标准很土，但比任何成熟度模型都准。另外，从个体到群体这一步，靠的不是培训，是考核和流程——你把"必须拿数据说话"写进决策流程，做三次，习惯就形成了。</div>
+    </div>
+  </div>
+
+  <div class="recap">
+    <h3>这一讲记住这几条</h3>
+    <ol>
+      <li>DevOps 起于 2009 年运维圈的自救，核心是把"开发"和"运维"的责任合成一个，靠跨职能团队和自动化把交接的等待时间压掉。</li>
+      <li>CALMS 五个字母：Culture、Automation、Lean、Measurement、Sharing。文化是地基，另外四个是柱子，缺一根还能站，缺地基全塌。</li>
+      <li>三个 Way：流动（从左到右掐瓶颈）、反馈（缩短回路）、持续实验（fail fast，但前提是能快速回滚）。四个"连续"是让这三件事跑起来的机器。</li>
+      <li>SIAM 解决的是多供应商场景下的"接口处没人负责"；integrator 管治理与协调，broker 管供给与撮合。外包可以外包执行，不能外包架构、安全和治理。</li>
+      <li>Shift Left 的经济学基础是缺陷修复成本随时间上升；代价是压力从测试转移到开发，所以必须配自动化。</li>
+      <li>瀑布 vs 敏捷的差别不在文档多少，在组织怎么切、权力给谁。De-bossing 是把"派活的老板"换成"能拍板的 Product Owner"。</li>
+      <li>精益八浪费里，过量生产在软件业最致命；5S 在软件团队里对应的是"降低认知负荷"，不是打扫卫生。</li>
+      <li>工业大脑的前提是"先内后外"：工厂自己不彻底数字化，平台建了也接不进数据。</li>
+      <li>五种资本：实体、金融、人力、数据、AI。数据资本的特殊性在于用一次不变少、但会折旧，囤着不用等于每天在亏。</li>
+      <li>HRBP → DTBP → AIBP 是同一张模板的三次平移：顶部两个角色（战略伙伴、变革推动者）不变，底部两个角色随领域最稀缺的日常能力而变。</li>
+      <li>阿里五部曲有严格顺序：云底座 → 数字触点 → 在线流程 → 数据驱动运营 → 智能决策，跳步必失败。</li>
+      <li>物受想行识五层，最上层是"识"（愿景战略文化）。技术再强，识没变，整个系统就是"跑得越快偏得越远"。</li>
+      <li>单环学习改做法，双环学习改目标。组织越成功越容易只做单环，因为双环会挑战既有的权力和信念。</li>
+    </ol>
+  </div>
+
+  <div class="quiz" data-quiz="ch12">
+    <div class="quiz-head"><span>本讲自测</span><span class="quiz-score">0 / 0</span></div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q1</span>关于 DevOps 的由来与主张，下列说法最准确的是：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>它是一套由厂商推出的工具链，核心是 Jenkins 加 Docker</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>它源自 IT 社区，用跨职能团队和文化手段弥合开发与运维的冲突，并用自动化替代传统交接</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>它的目标是取消运维团队，让开发直接负责服务器</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>它只适用于互联网公司，传统企业无法采用</button>
+      <div class="explain"><b>B。</b>顺序是先有文化诉求、后有工具。A 把因果颠倒了；C 曲解了"跨职能"——DevOps 是让开发承担运维责任（you build it, you run it），不是取消运维这个专业；D 是常见误解，银行、运营商做 DevOps 的案例很多，只是节奏更保守。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q2</span>CALMS 五个字母中<b>不</b>包含下面哪一项？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>Culture（文化）</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>Measurement（度量）</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>Scaling（规模化）</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>Sharing（共享）</button>
+      <div class="explain"><b>C。</b>CALMS = Culture、Automation、Lean、Measurement、Sharing。Scaling 是另一个话题（比如 SAFe 的规模化敏捷），不在 CALMS 里。Measurement 常被忽略，但它是"证明价值"的那一环，只测不行动等于没测。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q3</span>DevOps 的"第三个 Way"（持续实验与学习）能成立，最关键的前提是：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>团队里有足够多的资深工程师</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>管理层承诺不追究任何事故责任</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>每次实验都必须在发布前获得批准</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>失败的成本足够低，比如能快速回滚或灰度关停</button>
+      <div class="explain"><b>D。</b>"fail fast, without fear"里的 without fear 不是靠口号，是靠机制。能一键回滚、能灰度、能用功能开关关掉，才敢快速失败。B 听起来对，但"不追究任何责任"既不现实也不健康；C 恰好是扼杀实验的做法。</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q4</span>关于 SIAM 里的 service integrator 和 service broker，下面哪个区分是对的？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>integrator 是单一、公正的治理与协调点，对服务结果负总责；broker 是把多家供给打包成一项服务交付的撮合方</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>integrator 负责采购砍价，broker 负责技术架构</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>两者是同一个角色的两种叫法，只是行业习惯不同</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>integrator 只存在于云环境，broker 只存在于传统外包</button>
+      <div class="explain"><b>A。</b>关键词是 impartial（公正），integrator 不能偏向任何一家供应商，否则调度就失真；broker 更接近"总代理"，负责把多家组件组装成满足某个需求的交付物。C 是最常见的混淆，两者职能其实互补：一个管"谁来协调"，一个管"货从哪来"。</div>
+    </div>
+
+    <div class="q" data-a="B">
+      <p class="qtext"><span class="qn">Q5</span>为什么课件说"数据资本"与实体资本有本质不同？</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>因为数据不需要成本就能获得</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>因为数据被使用后不会减少，可能反而增值；但它会随时间折旧，囤着不用就是在贬值</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>因为数据可以直接计入资产负债表，实体资本不能</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>因为数据资本可以完全替代人力资本</button>
+      <div class="explain"><b>B。</b>这是数据资本最反直觉的两面：非竞争性（用一次不少）加时效性（三年前的购物偏好今天没用）。A 错在数据有采集和治理成本；C 反过来——数据在会计上恰恰难以确认为资产；D 是过度推论，AI 替代的是任务不是人。</div>
+    </div>
+
+    <div class="q" data-a="C">
+      <p class="qtext"><span class="qn">Q6</span>"物受想行识"五层模型中，最上层 Consciousness（识）对应的是：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>传感器和数据底座的覆盖度</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>流程自动化和持续改进的程度</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>软环境与意识提升，即愿景、战略和文化</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>客户洞察和场景设计能力</button>
+      <div class="explain"><b>C。</b>A 是 Material/Perception，B 是 Action，D 是 Elaboration。识之所以重要，是因为它决定前四层往哪走——技术能力再强，若战略与文化没跟上，系统就是"跑得越快偏得越远"。（Digital) Being 和 (AI) Being 两版模型里，这一层都是唯一原封不动的。</div>
+    </div>
+
+    <div class="q" data-a="D">
+      <p class="qtext"><span class="qn">Q7</span>单环学习与双环学习的根本区别在于：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>单环靠数据，双环靠经验</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>单环发生在个人层面，双环发生在组织层面</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>单环用于制造业，双环用于服务业</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>单环在既有假设下改行为，双环会回头质疑并重设目标和底层假设</button>
+      <div class="explain"><b>D。</b>单环问"怎么做更好"，双环问"该不该做这个"。组织越成功越容易只做单环，因为双环的反馈会挑战既得利益和既有信念。判断标准很实用：你们上次因为数据而放弃一个战略目标，是什么时候？</div>
+    </div>
+
+    <div class="q" data-a="A">
+      <p class="qtext"><span class="qn">Q8</span>阿里巴巴"五个数字化动作"的正确层次顺序（自下而上）是：</p>
+      <button class="opt" data-opt="A"><span class="k">A</span>云底座 → 数字触点 → 在线业务流程 → 数据驱动运营 → 智能决策</button>
+      <button class="opt" data-opt="B"><span class="k">B</span>智能决策 → 数据驱动运营 → 在线业务流程 → 数字触点 → 云底座</button>
+      <button class="opt" data-opt="C"><span class="k">C</span>数字触点 → 云底座 → 智能决策 → 在线业务流程 → 数据驱动运营</button>
+      <button class="opt" data-opt="D"><span class="k">D</span>在线业务流程 → 云底座 → 数字触点 → 智能决策 → 数据驱动运营</button>
+      <div class="explain"><b>A。</b>顺序不能乱，因为存在严格的前置依赖：没有云就没有统一底座，没有触点就没有数据来源，流程不上线数据就是死的，没有数据运营智能决策就是空中楼阁。B 是倒着念的常见错误，也是很多企业"一上来就做智能决策"失败的原因。</div>
+    </div>
+  </div>
+</section>
