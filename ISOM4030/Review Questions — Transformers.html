@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 13: Transformers — Review Questions</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#fff; --text:#1d2523; --muted:#5d6966; --line:#dfe4e1;
+  --accent:#0f6b66; --accent-soft:#e3f1ef;
+  --ok:#17693a; --ok-bg:#e4f4ea; --bad:#a3262a; --bad-bg:#fbe9ea;
+  --r:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 80px}
+header h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bottom{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.bar .prog{margin-left:auto;color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 13px;min-height:38px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0b5753;color:#fff}
+button:focus-visible,.opt:focus-within{outline:3px solid #7cc4be;outline-offset:2px}
+h2.topic{font-size:1.1rem;margin:34px 0 4px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin-top:14px}
+.stem{display:flex;gap:10px;font-weight:600;margin:0 0 12px}
+.stem .stxt{min-width:0;flex:1}
+.stem ul{margin:8px 0;padding-left:22px;font-weight:400}
+.stem li{margin:4px 0}
+.stem .n{color:var(--accent);min-width:1.8em}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible{outline:3px solid #7cc4be;outline-offset:2px}
+.opt.correct,.opt.correct:hover{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong,.opt.wrong:hover{border-color:var(--bad);background:var(--bad-bg)}
+.otxt{min-width:0;flex:1}
+.code{margin:0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:#f1f4f2;border-radius:6px;padding:8px 10px}
+.opt.correct .code{background:#cfeadb}.opt.wrong .code{background:#f6d6d8}
+.bar .prog{font-weight:600;color:var(--text)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .ltr{font-weight:700;min-width:1.4em;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.revealed .opt{cursor:default}
+.revealed .opt:hover{background:#fff;border-color:var(--line)}
+.revealed .opt.sel{background:#fff}
+.revealed .opt.correct,.revealed .opt.correct:hover{border-color:var(--ok);background:var(--ok-bg)}
+.revealed .opt.wrong,.revealed .opt.wrong:hover{border-color:var(--bad);background:var(--bad-bg)}
+.tag{margin-left:auto;font-size:.8rem;font-weight:700;white-space:nowrap;padding-left:8px}
+.correct .tag{color:var(--ok)} .wrong .tag{color:var(--bad)}
+.gloss{color:var(--muted);font-weight:400;font-style:normal}
+.stem .gloss{font-weight:400}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.why{margin-top:12px;padding:10px 12px;border-left:4px solid var(--ok);background:var(--ok-bg);border-radius:6px;font-size:.95rem}
+.why[hidden]{display:none}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+@media(max-width:520px){.tag{display:none}.q{padding:14px 12px}}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+code{font-family:Consolas,Menlo,monospace;background:#eef1ef;padding:2px 5px;border-radius:4px}pre.code{white-space:pre;overflow-x:auto;background:#f1f4f3;border:1px solid var(--line);padding:14px 16px;border-radius:8px;text-align:left;margin:10px 0;font-weight:400}pre.code code{background:none;padding:0}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Topic 13: Transformers — Review Questions</h1>
+  <p>Click an option to check your answer. Options are shuffled each time.</p>
+</header>
+<div class="bar">
+  <button id="shuffleBtn" class="primary">Shuffle again</button>
+  <button id="revealBtn">Show all answers</button>
+  <span class="prog" id="score" aria-live="polite"></span>
+</div>
+<main id="root"></main>
+</div>
+
+<script>
+const DATA = [
+  {
+    items: [
+      {
+        id: "Q01",
+        html: true,
+        q: "When training a sequence model on a modern GPU cluster to process long customer service transcripts, why does replacing a Recurrent Neural Network (RNN) encoder with a self-attention layer dramatically speed up forward-pass computation?",
+        o: [
+          "Self-attention eliminates matrix multiplication altogether by routing input embeddings directly to the output layer through parameter-free lookup tables.",
+          "RNN hidden states must be computed sequentially across time steps, whereas self-attention can access all input states simultaneously and compute pairwise attention scores in parallel via matrix operations.",
+          "Self-attention compresses the entire input sequence into a single fixed-size summary vector before any hidden representations are calculated.",
+          "RNNs require computing gradients across every possible pair of tokens at each step, whereas self-attention only evaluates adjacent token pairs."
+        ],
+        c: 1
+      },
+      {
+        id: "Q02",
+        html: true,
+        q: "Consider the financial news sentence: <em>&ldquo;The startup that our venture fund evaluated last quarter in Singapore finally announced its IPO.&rdquo;</em> Why is a self-attention mechanism better suited than a standard recurrent architecture to resolve the dependency between <em>&ldquo;startup&rdquo;</em> and <em>&ldquo;announced&rdquo;</em>?",
+        o: [
+          "Self-attention enforces a strict left-to-right linear decay so that distant words automatically receive exponentially smaller weights than adjacent words.",
+          "Self-attention connects any pair of tokens within the sentence directly, avoiding the long linear interaction path and gradient degradation that occur across many recurrent steps.",
+          "Self-attention removes all intermediate words between a subject and its verb during tokenization so that only core nouns and verbs enter the network.",
+          "Self-attention processes sentences strictly from right to left, allowing the verb at the end of a clause to initialize the hidden state of the subject."
+        ],
+        c: 1
+      },
+      {
+        id: "Q03",
+        html: true,
+        q: "In an encoder self-attention layer processing a five-word product review, how is the updated representation for the third word constructed?",
+        o: [
+          "By concatenating the initial word embedding of the third word with the final hidden state of a recurrent pass over the first two words.",
+          "By attending to all words within the same input sentence&mdash;including the third word itself&mdash;and computing a weighted combination of their value vectors in parallel with all other positions.",
+          "By selecting the single surrounding word with the highest cosine similarity and replacing the third word's embedding with that neighbor's vector.",
+          "By averaging the query vector of the third word with the key vectors of the immediately preceding and succeeding words only."
+        ],
+        c: 1
+      },
+      {
+        id: "Q04",
+        html: true,
+        q: "In a self-attention layer, only a single sequence of input vectors $\\mathbf{x}^{\\langle 1 \\rangle}, \\dots, \\mathbf{x}^{\\langle T \\rangle}$ is provided, yet the attention mechanism requires queries, keys, and values. How are these three components obtained for each input token $\\mathbf{x}^{\\langle t \\rangle}$?",
+        o: [
+          "The input sequence is split into three equal-length segments, where the first third serves as queries, the middle third as keys, and the final third as values.",
+          "Each input vector $\\mathbf{x}^{\\langle t \\rangle}$ is projected using three distinct learnable weight matrices $\\mathbf{W}^Q$, $\\mathbf{W}^K$, and $\\mathbf{W}^V$ to produce $\\mathbf{q}^{\\langle t \\rangle}$, $\\mathbf{k}^{\\langle t \\rangle}$, and $\\mathbf{v}^{\\langle t \\rangle}$.",
+          "The query $\\mathbf{q}^{\\langle t \\rangle}$ is the current word embedding, the key $\\mathbf{k}^{\\langle t \\rangle}$ is the previous word embedding $\\mathbf{x}^{\\langle t-1 \\rangle}$, and the value $\\mathbf{v}^{\\langle t \\rangle}$ is the next word embedding $\\mathbf{x}^{\\langle t+1 \\rangle}$.",
+          "A single shared identity matrix copies $\\mathbf{x}^{\\langle t \\rangle}$ into three identical vectors so that queries, keys, and values remain equal throughout training."
+        ],
+        c: 1
+      },
+      {
+        id: "Q05",
+        html: true,
+        q: "Suppose a self-attention layer processes a 6-token sentence. To compute the self-attended output representation $\\mathbf{a}^{\\langle 4 \\rangle}$ for the 4th token, which sequence of operations is performed?",
+        o: [
+          "Compute dot products between $\\mathbf{v}^{\\langle 4 \\rangle}$ and every query $\\mathbf{q}^{\\langle 1 \\rangle}, \\dots, \\mathbf{q}^{\\langle 6 \\rangle}$, apply softmax to obtain weights, and take a weighted sum of the key vectors $\\mathbf{k}^{\\langle 1 \\rangle}, \\dots, \\mathbf{k}^{\\langle 6 \\rangle}$.",
+          "Compute alignment scores between $\\mathbf{q}^{\\langle 4 \\rangle}$ and every key $\\mathbf{k}^{\\langle 1 \\rangle}, \\dots, \\mathbf{k}^{\\langle 6 \\rangle}$, normalize those scores with softmax to get attention weights $\\boldsymbol{\\alpha}^{\\langle 4 \\rangle}$, and compute the weighted sum of all value vectors $\\mathbf{v}^{\\langle 1 \\rangle}, \\dots, \\mathbf{v}^{\\langle 6 \\rangle}$.",
+          "Multiply $\\mathbf{q}^{\\langle 4 \\rangle}$ element-wise with $\\mathbf{k}^{\\langle 4 \\rangle}$, pass the resulting vector through a softmax layer, and multiply the scalar sum by $\\mathbf{v}^{\\langle 4 \\rangle}$.",
+          "Compute the dot product between $\\mathbf{k}^{\\langle 4 \\rangle}$ and $\\mathbf{v}^{\\langle 4 \\rangle}$, divide by the sequence length, and multiply the resulting scalar by the query matrix $\\mathbf{Q}$."
+        ],
+        c: 1
+      },
+      {
+        id: "Q06",
+        html: true,
+        q: "A single self-attention head receives an input sequence of $T = 10$ tokens, where each token embedding has dimension $d_{\\text{model}} = 256$. The projection matrices $\\mathbf{W}^Q, \\mathbf{W}^K, \\mathbf{W}^V$ map each input to query, key, and value vectors of dimension $d = 32$. When computing $\\text{softmax}\\!\\left(\\frac{\\mathbf{Q}\\mathbf{K}^\\top}{\\sqrt{d}}\\right)\\mathbf{V}$ in parallel across all tokens, what are the shapes of the attention weight matrix $\\text{softmax}\\!\\left(\\frac{\\mathbf{Q}\\mathbf{K}^\\top}{\\sqrt{d}}\\right)$ and the resulting head output matrix $\\mathbf{A}$?",
+        o: [
+          "Attention weight matrix: $32 \\times 32$; Output matrix $\\mathbf{A}$: $10 \\times 256$",
+          "Attention weight matrix: $10 \\times 10$; Output matrix $\\mathbf{A}$: $10 \\times 32$",
+          "Attention weight matrix: $10 \\times 32$; Output matrix $\\mathbf{A}$: $32 \\times 32$",
+          "Attention weight matrix: $256 \\times 256$; Output matrix $\\mathbf{A}$: $10 \\times 10$"
+        ],
+        c: 1
+      },
+      {
+        id: "Q07",
+        html: true,
+        q: "In scaled dot-product attention, the alignment score between a query vector $\\mathbf{q}$ and a key vector $\\mathbf{k}$ of dimensionality $d$ is computed as $\\frac{\\mathbf{q} \\cdot \\mathbf{k}}{\\sqrt{d}}$ before applying the softmax operation. How is the scaling factor $\\sqrt{d}$ determined?",
+        o: [
+          "$d$ is the total number of tokens in the input batch divided by the number of encoder blocks.",
+          "$d$ is the dimensionality of the query and key vectors used in the dot product.",
+          "$d$ is the size of the model's token vocabulary across all supported languages.",
+          "$d$ is the number of parallel attention heads configured in the multi-head attention layer."
+        ],
+        c: 1
+      },
+      {
+        id: "Q08",
+        html: true,
+        q: "Why does the Transformer architecture use $h$ independent self-attention heads (each with its own $\\mathbf{W}_i^Q, \\mathbf{W}_i^K, \\mathbf{W}_i^V$) and concatenate their outputs before a final linear projection, rather than relying on a single self-attention head?",
+        o: [
+          "Using multiple heads allows each head to process a non-overlapping slice of the sentence's word positions so that no two heads read the same token.",
+          "Multiple heads enable the model to simultaneously attend to different aspects or relationships within the input (such as distinct visual regions or different syntactic/semantic links) and combine the extracted information.",
+          "Having $h$ heads removes the need for softmax normalization because averaging unnormalized dot products across heads guarantees outputs between 0 and 1.",
+          "Each head is dedicated to a separate layer of the encoder stack so that Head 1 runs only in Block 1 and Head $h$ runs only in Block $h$."
+        ],
+        c: 1
+      },
+      {
+        id: "Q09",
+        html: true,
+        q: "Because self-attention treats its inputs as an unordered set of vectors with no built-in recurrence, how does a Transformer inject sequence order information into the token embeddings $\\mathbf{e}^{\\langle t \\rangle}$ at position $t \\in \\{1, \\dots, T\\}$?",
+        o: [
+          "It appends the scalar integer $t$ as an extra dimension at the end of $\\mathbf{e}^{\\langle t \\rangle}$, increasing the embedding dimension by 1 at every layer.",
+          "It represents each sequence index $t$ as a positional encoding vector $\\mathbf{p}^{\\langle t \\rangle}$ of the same dimensionality as $\\mathbf{e}^{\\langle t \\rangle}$ (either learned or fixed) and uses the element-wise sum $\\mathbf{e}^{\\langle t \\rangle} + \\mathbf{p}^{\\langle t \\rangle}$ as the input.",
+          "It sorts the word embeddings $\\mathbf{e}^{\\langle 1 \\rangle}, \\dots, \\mathbf{e}^{\\langle T \\rangle}$ in ascending order of their L2 norms prior to computing queries and keys.",
+          "It multiplies each word embedding $\\mathbf{e}^{\\langle t \\rangle}$ by a scalar discount factor $\\gamma^t$ so later words have smaller vector magnitudes."
+        ],
+        c: 1
+      },
+      {
+        id: "Q10",
+        html: true,
+        q: "In a Transformer block, a position-wise feed-forward network (a two-layer MLP with a ReLU activation in the first layer) is applied to each output vector after multi-head self-attention. What problem arises if we stack multi-head self-attention layers without these feed-forward networks?",
+        o: [
+          "Without nonlinearities between attention layers, self-attention simply performs repeated linear re-averaging and linear projections of the value vectors, limiting the model's expressive power.",
+          "Without a feed-forward network, the sequence length $T$ shrinks by half after each self-attention layer until only a single token vector remains.",
+          "Self-attention outputs contain negative values that cannot be processed by subsequent query and key projection matrices unless rectified by ReLU first.",
+          "The query and key matrices cannot be transposed in the next block unless an MLP first converts them into symmetric square matrices."
+        ],
+        c: 0
+      },
+      {
+        id: "Q11",
+        html: true,
+        q: "When training an encoder-decoder Transformer on a sequence-to-sequence task, why does the decoder's self-attention layer use causal (masked) self-attention while the encoder's self-attention layer uses unmasked (bidirectional) self-attention?",
+        o: [
+          "The encoder only processes one token at a time during training, whereas the decoder processes the entire target sequence in reverse order.",
+          "The decoder predicts tokens autoregressively, so masking future positions prevents the model from &ldquo;cheating&rdquo; by looking ahead at future target tokens during training.",
+          "Masking in the decoder reduces the dimensionality of the value vectors by half so that cross-attention can concatenate encoder and decoder keys.",
+          "The encoder does not use target labels, so it masks past tokens instead of future tokens to focus solely on the end of the input sentence."
+        ],
+        c: 1
+      },
+      {
+        id: "Q12",
+        html: true,
+        q: "Deep neural networks often struggle to learn the identity mapping $\\mathbf{h}^{[l]} = \\mathbf{h}^{[l-1]}$ across many stacked layers. How do residual connections in a Transformer address this optimization challenge?",
+        o: [
+          "They freeze the weights of every even-numbered layer to the identity matrix during the first half of training.",
+          "They formulate the layer update as $\\mathbf{h}^{[l]} = \\mathbf{h}^{[l-1]} + \\text{layer}(\\mathbf{h}^{[l-1]})$, allowing the network to pass the previous representation directly through and only learn &ldquo;the residual&rdquo; change.",
+          "They replace backpropagation with layer-wise greedy pre-training so gradients never flow across more than one sublayer.",
+          "They constrain the attention weight matrix to be strictly diagonal so each token only attends to itself in deep layers."
+        ],
+        c: 1
+      },
+      {
+        id: "Q15",
+        html: true,
+        q: "In a standard 6-block encoder and 6-block decoder Transformer architecture, how do the Multi-Head Cross-Attention sublayers in the decoder blocks interact with the encoder?",
+        o: [
+          "Each $i$-th decoder block receives queries from the $i$-th encoder block and generates keys and values from the decoder's masked self-attention output.",
+          "Every decoder block's cross-attention layer extracts its queries from the decoder's own representations, while receiving keys and values from the final layer output of the encoder stack.",
+          "Cross-attention is applied only in the 1st decoder block to initialize the target embeddings, while blocks 2 through 6 use only masked self-attention.",
+          "Cross-attention concatenates the input embedding matrix and output embedding matrix along the sequence dimension and performs global self-attention over the combined sequence."
+        ],
+        c: 1
+      },
+      {
+        id: "Q16",
+        html: true,
+        q: "A developer writes the following Keras code to implement the attention layers inside a Transformer decoder block:<pre class=\"code\"><code>mha = layers.MultiHeadAttention(num_heads=4, key_dim=64, use_bias=False)\n\n# Step 1: Decoder self-attention on target representations `target_x`\nout_1 = mha(query=target_x, value=target_x, use_causal_mask=True)\n\n# Step 2: Encoder-decoder cross-attention using `out_1` and `encoder_out`\nout_2 = mha(query=..., value=...)</code></pre>How does <code>tf.keras.layers.MultiHeadAttention</code> handle the <code>key</code> input when <code>key</code> is not explicitly passed, and what arguments should be supplied in <strong>Step 2</strong> for <code>query</code> and <code>value</code>?",
+        o: [
+          "By default, keys and queries are generated from the same input; in Step 2, set <code>query=encoder_out, value=out_1</code>.",
+          "By default, keys and values are generated from the same <code>value</code> input; in Step 2, set <code>query=out_1, value=encoder_out</code>.",
+          "By default, keys are initialized as a random orthogonal matrix; in Step 2, set <code>query=out_1, value=out_1, use_causal_mask=False</code>.",
+          "By default, keys and values are generated from the same <code>value</code> input; in Step 2, set <code>query=encoder_out, value=encoder_out, use_causal_mask=True</code>."
+        ],
+        c: 1
+      },
+      {
+        id: "Q17",
+        html: true,
+        q: "In OpenAI Whisper, raw audio waveforms are broken into 30-second segments and converted into log-mel spectrograms (e.g., with 80 frequency channels) before entering the Transformer encoder. What role do the initial 1D convolutional layers (<code>2x Conv1D + GELU</code>) play in processing these spectrograms?",
+        o: [
+          "They convert the spectrogram directly into discrete text token IDs so the encoder can look them up in a standard word embedding table.",
+          "They apply a set of filters (e.g., of shape $3 \\times 80$) across the spectrogram, where each filter learns a distinct output feature dimension and the total number of filters determines the dimensionality of the audio embeddings $\\mathbf{e}^{\\langle t \\rangle}$ fed into the encoder.",
+          "They act as a causal mask that zeroes out the second half of the 30-second spectrogram so the encoder cannot see future audio frames.",
+          "They replace positional encodings entirely by sorting the 80 frequency channels from highest amplitude to lowest amplitude at each time step."
+        ],
+        c: 1
+      },
+      {
+        id: "Q18",
+        html: true,
+        q: "Unlike a traditional bilingual machine translation model that maintains two separate language-specific vocabularies, how does OpenAI Whisper handle multilingual transcription, to-English speech translation, voice activity detection, and timestamp alignment within a single model?",
+        o: [
+          "It trains a separate decoder head for each language and uses a manual routing switch at inference time to select which vocabulary table to load.",
+          "Its encoder operates directly on speech features, while its decoder uses a single shared multilingual vocabulary intermixed with special tokens (such as <code>&lt;|startoftranscript|&gt;</code>, language tags like <code>&lt;|zh|&gt;</code>, task specifiers <code>&lt;|transcribe|&gt;</code> / <code>&lt;|translate|&gt;</code>, and quantized timestamp tokens).",
+          "It transcribes all non-English speech phonetically using the 26-letter English alphabet first, then runs an external rule-based dictionary to convert the text into the target language.",
+          "It feeds special task and language tokens into the audio spectrogram via convolutional padding, while keeping the decoder vocabulary restricted strictly to English words."
+        ],
+        c: 1
+      },
+      {
+        id: "Q19",
+        html: true,
+        q: "To apply a standard Transformer Encoder to an image classification task, how does a Vision Transformer (ViT) prepare a 2D image and produce the final class prediction?",
+        o: [
+          "It treats each individual pixel as a token, runs causal masked self-attention across all pixels, and passes the last pixel's vector to an MLP head.",
+          "It splits the image into fixed-size patches, linearly projects the flattened patches into patch embeddings, prepends an extra learnable <code>[class]</code> embedding, adds positional encodings, and feeds the resulting sequence through the Transformer Encoder whose first output state enters the MLP classification head.",
+          "It passes the full image through a 50-layer Convolutional Neural Network to obtain a single 1D vector, and then uses a Transformer Decoder to generate the class label character by character.",
+          "It converts each RGB color channel into an audio waveform, computes a 3-token sequence (one per channel), and averages their value vectors without positional encodings."
+        ],
+        c: 1
+      },
+      {
+        id: "Q20",
+        html: true,
+        q: "How does the Audio Spectrogram Transformer (AST) adapt the Vision Transformer (ViT) paradigm to classify 10-second audio clips into audio event classes (such as <em>Music</em>, <em>Speech</em>, or <em>Vehicle</em>)?",
+        o: [
+          "It converts the audio clip into a 2D spectrogram, splits the spectrogram into patches that are flattened and linearly projected, prepends a learnable class token with positional encodings, and processes the sequence through a Transformer Encoder followed by an MLP head.",
+          "It uses a recurrent LSTM encoder to read raw audio samples one millisecond at a time and passes the final hidden state to a Vision Transformer decoder.",
+          "It slices the raw 1D audio waveform into 527 equal segments&mdash;one for each AudioSet class&mdash;and computes the dot product between each segment and a fixed sinusoidal wave.",
+          "It replaces all multi-head self-attention layers with 2D max-pooling layers while retaining only the positional encoding table from ViT."
+        ],
+        c: 0
+      }
+    ]
+  }
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const root = document.getElementById("root");
+let answered = 0, right = 0;
+
+function updateScore(){
+  document.getElementById("score").textContent = answered ? `Score: ${right} / ${answered}` : "";
+}
+
+function typesetMath(){
+  if(window.MathJax && window.MathJax.typesetPromise){
+    window.MathJax.typesetPromise([root]);
+  }
+}
+
+function render(){
+  answered = right = 0; updateScore();
+  root.innerHTML = "";
+  let n = 0;
+  DATA.forEach(t => {
+
+    t.items.forEach(it => {
+      n++;
+      const opts = shuffle(it.o.map((text,k)=>({text, ok:k===it.c, html:!!it.html})));
+      const q = document.createElement("section");
+      q.className = "q";
+      q.innerHTML = `<div class="stem"><span class="n">${n}.</span><span class="stxt">${it.html?it.q:esc(it.q)}</span></div>` +
+        `<div class="opts">` + opts.map((o,k)=>`<div class="opt" role="button" tabindex="0" data-c="${o.ok}"><span class="ltr">${"ABCD"[k]}.</span><span class="otxt">${o.text.includes("\n")?`<pre class="code">${esc(o.text)}</pre>`:(o.html?o.text:esc(o.text))}</span></div>`).join("") + `</div>`;
+      q.querySelectorAll(".opt").forEach(el => {
+        const pick = () => {
+          if(q.dataset.done) return;
+          q.dataset.done = 1; answered++;
+          if(el.dataset.c === "true") right++; else el.classList.add("wrong");
+          q.querySelector('[data-c="true"]').classList.add("correct");
+          updateScore();
+        };
+        el.onclick = pick;
+        el.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } };
+      });
+      root.appendChild(q);
+    });
+  });
+  typesetMath();
+}
+function reveal(){
+  document.querySelectorAll('[data-c="true"]').forEach(e => e.classList.add("correct"));
+}
+document.getElementById("shuffleBtn").onclick = () => { render(); scrollTo(0,0); };
+document.getElementById("revealBtn").onclick = reveal;
+render();
+</script>
+</body>
+</html>

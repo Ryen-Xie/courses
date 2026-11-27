@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 14: Large Language Models I — Review Questions</title>
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#fff; --text:#1d2523; --muted:#5d6966; --line:#dfe4e1;
+  --accent:#0f6b66; --accent-soft:#e3f1ef;
+  --ok:#17693a; --ok-bg:#e4f4ea; --bad:#a3262a; --bad-bg:#fbe9ea;
+  --r:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 80px}
+header h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bottom{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.bar .prog{margin-left:auto;color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 13px;min-height:38px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#0b5753;color:#fff}
+button:focus-visible,.opt:focus-within{outline:3px solid #7cc4be;outline-offset:2px}
+h2.topic{font-size:1.1rem;margin:34px 0 4px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin-top:14px}
+.stem{display:flex;gap:10px;font-weight:600;margin:0 0 12px}
+.stem .stxt{min-width:0;flex:1}
+.stem ul{margin:8px 0;padding-left:22px;font-weight:400}
+.stem li{margin:4px 0}
+.stem .n{color:var(--accent);min-width:1.8em}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible{outline:3px solid #7cc4be;outline-offset:2px}
+.opt.correct,.opt.correct:hover{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong,.opt.wrong:hover{border-color:var(--bad);background:var(--bad-bg)}
+.otxt{min-width:0;flex:1}
+.code{margin:0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:#f1f4f2;border-radius:6px;padding:8px 10px}
+.opt.correct .code{background:#cfeadb}.opt.wrong .code{background:#f6d6d8}
+.bar .prog{font-weight:600;color:var(--text)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .ltr{font-weight:700;min-width:1.4em;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.revealed .opt{cursor:default}
+.revealed .opt:hover{background:#fff;border-color:var(--line)}
+.revealed .opt.sel{background:#fff}
+.revealed .opt.correct,.revealed .opt.correct:hover{border-color:var(--ok);background:var(--ok-bg)}
+.revealed .opt.wrong,.revealed .opt.wrong:hover{border-color:var(--bad);background:var(--bad-bg)}
+.tag{margin-left:auto;font-size:.8rem;font-weight:700;white-space:nowrap;padding-left:8px}
+.correct .tag{color:var(--ok)} .wrong .tag{color:var(--bad)}
+.gloss{color:var(--muted);font-weight:400;font-style:normal}
+.stem .gloss{font-weight:400}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.why{margin-top:12px;padding:10px 12px;border-left:4px solid var(--ok);background:var(--ok-bg);border-radius:6px;font-size:.95rem}
+.why[hidden]{display:none}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+@media(max-width:520px){.tag{display:none}.q{padding:14px 12px}}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+code{font-family:Consolas,Menlo,monospace;background:#eef1ef;padding:2px 5px;border-radius:4px}pre.code{white-space:pre;overflow-x:auto;background:#f1f4f3;border:1px solid var(--line);padding:14px 16px;border-radius:8px;text-align:left}pre.code code{background:none;padding:0}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Topic 14: Large Language Models I — Review Questions</h1>
+  <p>Click an option to check your answer. Options are shuffled each time.</p>
+</header>
+<div class="bar">
+  <button id="shuffleBtn" class="primary">Shuffle again</button>
+  <button id="revealBtn">Show all answers</button>
+  <span class="prog" id="score" aria-live="polite"></span>
+</div>
+<main id="root"></main>
+</div>
+
+<script>
+const DATA = [
+  {
+    "topic": "",
+    "items": [
+      {
+        "q": "A financial technology startup wants to build a custom classifier to detect fraudulent customer emails, but they only have 400 labeled examples. Why does the pretraining and fine-tuning paradigm allow a Transformer model to succeed on this task despite the small labeled dataset?",
+        "o": [
+          "Pretraining on a massive unlabeled text corpus via language modeling initializes the network parameters with general linguistic representations before task-specific adaptation.",
+          "Fine-tuning automatically generates synthetic labeled emails via causal attention until the dataset is large enough to train from scratch.",
+          "The pretraining stage freezes the task-specific classification head first and only trains the underlying token embeddings during the second stage.",
+          "Language modeling forces the network to memorize domain-specific fraud labels directly from Wikipedia before any fine-tuning occurs."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "What primary computational property of the Transformer architecture enabled it to replace recurrent networks as the de-facto standard for large-scale language model pretraining?",
+        "o": [
+          "Its ability to process tokens in parallel across a sequence during training, allowing efficient scaling on large text corpora.",
+          "Its removal of all matrix multiplications in favor of rule-based token lookup tables during the pretraining phase.",
+          "Its strict requirement that sequences be processed one token at a time from right to left to conserve GPU memory.",
+          "Its built-in weight compression that reduces parameter counts as the training dataset grows from megabytes to gigabytes."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "An e-commerce company is selecting a pretrained Transformer backbone for three distinct internal projects: (1) tagging product brand names at the token level in user queries, (2) translating product descriptions from English to Spanish, and (3) open-ended marketing copy generation. Which mapping of Transformer architectures best matches these three projects?",
+        "o": [
+          "Project 1: Decoder-only; Project 2: Encoder-only; Project 3: Encoder-decoder",
+          "Project 1: Encoder-only; Project 2: Encoder-decoder; Project 3: Decoder-only",
+          "Project 1: Encoder-decoder; Project 2: Decoder-only; Project 3: Encoder-only",
+          "Project 1: Encoder-only; Project 2: Decoder-only; Project 3: Encoder-decoder"
+        ],
+        "c": 1,
+        "html": true
+      },
+      {
+        "q": "When pretraining a decoder-only Transformer on the raw text sequence <code>&quot;customer service resolved the issue&quot;</code>, how do the attention mechanism and training objective operate at the position corresponding to the input word <code>&quot;resolved&quot;</code>?",
+        "o": [
+          "Causal attention restricts the model to attending only to <code>&quot;customer&quot;</code>, <code>&quot;service&quot;</code>, and <code>&quot;resolved&quot;</code> to predict the next token <code>&quot;the&quot;</code>, with no cross-attention component.",
+          "Bidirectional self-attention allows the model to attend to both <code>&quot;customer service&quot;</code> and <code>&quot;the issue&quot;</code> simultaneously while predicting a masked token.",
+          "Cross-attention connects the prefix <code>&quot;customer service&quot;</code> from a separate encoder to the decoder token <code>&quot;resolved&quot;</code> to predict the entire remaining sentence at once.",
+          "Causal attention masks out all preceding words so the model only attends to future tokens <code>&quot;the&quot;</code> and <code>&quot;issue&quot;</code> when computing the representation for <code>&quot;resolved&quot;</code>."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "What is the primary architectural and scaling takeaway illustrated by the evolution from GPT to GPT-2 and GPT-3?",
+        "o": [
+          "Each generation introduced a fundamentally different attention formula, transitioning from encoder-only to encoder-decoder and finally to causal attention.",
+          "Retaining the core autoregressive Transformer decoder architecture while dramatically scaling up both parameter count and pretraining dataset size yields increasingly capable models.",
+          "Model performance improved primarily by shrinking the number of Transformer layers while adding task-specific classification heads during pretraining.",
+          "Scaling up decoder models required replacing unlabeled web text with millions of human-annotated sentiment and translation pairs during Step 1 pretraining."
+        ],
+        "c": 1,
+        "html": true
+      },
+      {
+        "q": "A developer is fine-tuning a pretrained decoder-only model for a customer support dialogue task by formatting each training example as <code>[Dialogue history] [SEP] [Agent response]</code>. How should the training loss be computed during this fine-tuning procedure?",
+        "o": [
+          "The language modeling loss should be computed only over the tokens in <code>[Agent response]</code>, ignoring the loss terms from <code>[Dialogue history]</code> and <code>[SEP]</code>.",
+          "The language modeling loss should be computed exclusively over <code>[Dialogue history]</code> so the model learns to reconstruct the user&#39;s question before generating a reply.",
+          "A binary classification loss should be applied only at the <code>[SEP]</code> token position to verify whether the dialogue history matches the response.",
+          "The language modeling loss must be weighted equally across all tokens in <code>[Dialogue history]</code>, <code>[SEP]</code>, and <code>[Agent response]</code> to prevent causal attention from failing."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "Suppose you are adapting a pretrained decoder-only model (following the original GPT fine-tuning approach) to classify whether two legal clauses contradict each other. Given the formatted input <code>[Clause 1] [SEP] [Clause 2] [EXTRACT]</code>, why is the task-specific linear classifier attached to the <code>[EXTRACT]</code> token rather than the first token of the sequence?",
+        "o": [
+          "Because causal attention only flows left-to-right, the final <code>[EXTRACT]</code> token is the only position whose representation can attend to all tokens across both <code>[Clause 1]</code> and <code>[Clause 2]</code>.",
+          "Because decoder-only models do not compute hidden states for any tokens appearing before the <code>[SEP]</code> delimiter during fine-tuning.",
+          "Because the first token in a decoder-only model is reserved for predicting the masked words inside <code>[Clause 1]</code> and <code>[Clause 2]</code>.",
+          "Because attaching a classifier to any earlier token would convert the causal self-attention layers into cross-attention layers."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "Why cannot an encoder-only Transformer with full bidirectional self-attention be pretrained using the standard left-to-right next-token prediction objective used by decoder-only models?",
+        "o": [
+          "With bidirectional context, each token can directly or indirectly attend to future tokens in the sequence, allowing the model to trivially see the target word it is supposed to predict.",
+          "Bidirectional self-attention cannot process sequences longer than two sentences unless a decoder module is attached via cross-attention.",
+          "Encoder-only models lack positional embeddings, making it impossible to define which word comes next in a sentence.",
+          "Standard next-token prediction requires computing loss only on the <code>[CLS]</code> token, which encoder-only architectures do not include."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "During Masked Language Modeling (MLM) pretraining of an encoder-only model, the input sentence <code>&quot;The quarterly revenue exceeded analyst expectations&quot;</code> is corrupted into <code>&quot;The quarterly [MASK] exceeded analyst [MASK]&quot;</code>. How is the MLM loss calculated for this sequence?",
+        "o": [
+          "Cross-entropy loss is computed over all six token positions so the model learns both to copy unmasked words and to predict masked words.",
+          "Loss terms are added only for the two positions that were replaced with <code>[MASK]</code> (<code>&quot;revenue&quot;</code> and <code>&quot;expectations&quot;</code>), ignoring predictions at unmasked positions.",
+          "The model concatenates the two masked words at the end of the sentence and uses a single <code>[CLS]</code> classifier head to predict both words simultaneously.",
+          "Loss is computed only on the words immediately preceding each <code>[MASK]</code> token (<code>&quot;quarterly&quot;</code> and <code>&quot;analyst&quot;</code>), using causal attention."
+        ],
+        "c": 1,
+        "html": true
+      },
+      {
+        "q": "In original BERT pretraining, the model receives the input <code>[CLS] the flight was delayed by three [MASK] [SEP] passengers waited at the [MASK] gate [SEP]</code>, where the second sentence actually followed the first in the source document. How is the total pretraining loss formed for this training example?",
+        "o": [
+          "By summing the binary classification loss at the <code>[CLS]</code> position (predicting label <code>1</code> for a true consecutive pair) and the masked language modeling loss at the <code>[MASK]</code> positions.",
+          "By multiplying the causal language modeling loss across all tokens by <code>0</code>, since true pairs do not require masked token prediction.",
+          "By applying a token-level BIO sequence tagging loss to every word in Sentence A and Sentence B, excluding <code>[CLS]</code> and <code>[SEP]</code>.",
+          "By computing the next-sentence prediction loss at the final <code>[SEP]</code> token and the span corruption loss in a separate decoder network."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "Compare how a pretrained encoder-only model like BERT is fine-tuned for single-sentence sentiment analysis versus two-sentence paraphrase identification. What do both fine-tuning setups share, and how do their input formats differ?",
+        "o": [
+          "Both feed the final hidden representation of the <code>[CLS]</code> token into a new task-specific classification layer, while paraphrase identification packs two sentences into one sequence separated by <code>[SEP]</code>.",
+          "Both append an <code>[EXTRACT]</code> token to the end of the input for classification, while sentiment analysis requires two <code>[CLS]</code> tokens to separate positive and negative classes.",
+          "Both compute a classification decision at every individual word token and average the logits, while paraphrase identification removes all <code>[SEP]</code> tokens.",
+          "Both freeze the entire pretrained encoder and train a decoder via cross-attention, differing only in whether the prefix is <code>&quot;sentiment:&quot;</code> or <code>&quot;paraphrase:&quot;</code>."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "A pretrained encoder is fine-tuned for Named Entity Recognition (NER) using the BIO tagging scheme. Given the tokenized input <code>[CLS] Bank of China opened a branch in Tokyo [SEP]</code>, what sequence of target labels should be assigned to the entity tokens, and how are <code>[CLS]</code> and <code>[SEP]</code> handled in the training loss?",
+        "o": [
+          "<code>&quot;Bank&quot;</code> &rarr; <code>B-ORG</code>, <code>&quot;of&quot;</code> &rarr; <code>I-ORG</code>, <code>&quot;China&quot;</code> &rarr; <code>I-ORG</code>, <code>&quot;Tokyo&quot;</code> &rarr; <code>B-LOC</code>, non-entity words &rarr; <code>O</code>, and the loss terms corresponding to <code>[CLS]</code> and <code>[SEP]</code> are ignored.",
+          "<code>&quot;Bank&quot;</code> &rarr; <code>I-ORG</code>, <code>&quot;of&quot;</code> &rarr; <code>I-ORG</code>, <code>&quot;China&quot;</code> &rarr; <code>B-ORG</code>, <code>&quot;Tokyo&quot;</code> &rarr; <code>I-LOC</code>, non-entity words &rarr; <code>O</code>, and <code>[CLS]</code> is trained to predict the total number of entities.",
+          "All three words in <code>&quot;Bank of China&quot;</code> receive the <code>B-ORG</code> label because they refer to the same organization, while <code>[CLS]</code> and <code>[SEP]</code> are assigned the <code>O</code> label in the loss function.",
+          "Only the <code>[CLS]</code> token receives a multi-class entity label for the entire sentence, while all individual word tokens and <code>[SEP]</code> are ignored in the loss computation."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "When pretraining an encoder-decoder Transformer using prefix language modeling on the sentence <code>&quot;The board approved the merger agreement yesterday&quot;</code>, the sequence is split so <code>&quot;The board approved the&quot;</code> is fed to the encoder. How do the encoder and decoder process their respective parts of the sequence?",
+        "o": [
+          "The encoder processes <code>&quot;The board approved the&quot;</code> with bidirectional context without predicting those tokens, while the decoder is trained via language modeling to predict <code>&quot;merger agreement yesterday &lt;end&gt;&quot;</code>.",
+          "The encoder uses causal attention to predict <code>&quot;The board approved the&quot;</code>, while the decoder uses bidirectional self-attention to classify <code>&quot;merger agreement yesterday&quot;</code>.",
+          "Both the encoder and decoder independently predict every token in the full seven-word sentence, and their output probability distributions are averaged.",
+          "The encoder masks out 15% of <code>&quot;The board approved the&quot;</code> using <code>[MASK]</code>, while the decoder predicts binary <code>1</code>/<code>0</code> next-sentence labels."
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "Suppose the T5 encoder-decoder model is being pretrained with the &quot;span corruption&quot; objective on the original sentence:<br><code>&quot;Our supply chain team negotiated lower shipping rates last quarter.&quot;</code><br>If the contiguous span <code>&quot;supply chain&quot;</code> and the single word <code>&quot;shipping&quot;</code> are selected for corruption, what are the exact encoder input and decoder target sequences?",
+        "o": [
+          "<strong>Encoder Input:</strong> <code>&quot;Our &lt;M1&gt; team negotiated lower &lt;M2&gt; rates last quarter.&quot;</code> | <strong>Decoder Target:</strong> <code>&quot;&lt;M1&gt; supply chain &lt;M2&gt; shipping &lt;M3&gt;&quot;</code>",
+          "<strong>Encoder Input:</strong> <code>&quot;Our [MASK] [MASK] team negotiated lower [MASK] rates last quarter.&quot;</code> | <strong>Decoder Target:</strong> <code>&quot;Our supply chain team negotiated lower shipping rates last quarter.&quot;</code>",
+          "<strong>Encoder Input:</strong> <code>&quot;&lt;M1&gt; supply chain &lt;M2&gt; shipping&quot;</code> | <strong>Decoder Target:</strong> <code>&quot;Our &lt;M1&gt; team negotiated lower &lt;M2&gt; rates last quarter &lt;M3&gt;&quot;</code>",
+          "<strong>Encoder Input:</strong> <code>&quot;Our &lt;M1&gt; &lt;M1&gt; team negotiated lower &lt;M2&gt; rates last quarter.&quot;</code> | <strong>Decoder Target:</strong> <code>&quot;supply chain shipping &lt;end&gt;&quot;</code>"
+        ],
+        "c": 0,
+        "html": true
+      },
+      {
+        "q": "An NLP engineering team wants to use a single pretrained T5 encoder-decoder model to handle three different tasks: English-to-French translation, document summarization, and sentence-pair similarity scoring. How does T5 adapt to all three tasks without architectural modifications?",
+        "o": [
+          "It casts every task into a unified text-to-text framework by prepending a task-specific natural language prefix to the input sequence and training the decoder to generate the target output as text tokens.",
+          "It attaches three separate task-specific linear heads to the encoder&#39;s <code>[CLS]</code> token and switches between cross-entropy, BIO tagging, and regression losses during fine-tuning.",
+          "It replaces the encoder&#39;s bidirectional attention with causal attention for generation tasks while keeping sentinel tokens (<code>&lt;M1&gt;</code>, <code>&lt;M2&gt;</code>) in the output for similarity scoring.",
+          "It appends an <code>[EXTRACT]</code> token to the end of each input sequence and feeds that token&#39;s final decoder hidden state into a task-specific classifier."
+        ],
+        "c": 0,
+        "html": true
+      }
+    ]
+  }
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const root = document.getElementById("root");
+let answered = 0, right = 0;
+
+function updateScore(){
+  document.getElementById("score").textContent = answered ? `Score: ${right} / ${answered}` : "";
+}
+
+function render(){
+  answered = right = 0; updateScore();
+  root.innerHTML = "";
+  let n = 0;
+  DATA.forEach(t => {
+
+    t.items.forEach(it => {
+      n++;
+      const opts = shuffle(it.o.map((text,k)=>({text, ok:k===it.c, html:!!it.html})));
+      const q = document.createElement("section");
+      q.className = "q";
+      q.innerHTML = `<div class="stem"><span class="n">${n}.</span><span class="stxt">${it.html?it.q:esc(it.q)}</span></div>` +
+        `<div class="opts">` + opts.map((o,k)=>`<div class="opt" role="button" tabindex="0" data-c="${o.ok}"><span class="ltr">${"ABCD"[k]}.</span><span class="otxt">${o.text.includes("\n")?`<pre class="code">${esc(o.text)}</pre>`:(o.html?o.text:esc(o.text))}</span></div>`).join("") + `</div>`;
+      q.querySelectorAll(".opt").forEach(el => {
+        const pick = () => {
+          if(q.dataset.done) return;
+          q.dataset.done = 1; answered++;
+          if(el.dataset.c === "true") right++; else el.classList.add("wrong");
+          q.querySelector('[data-c="true"]').classList.add("correct");
+          updateScore();
+        };
+        el.onclick = pick;
+        el.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } };
+      });
+      root.appendChild(q);
+    });
+  });
+}
+function reveal(){
+  document.querySelectorAll('[data-c="true"]').forEach(e => e.classList.add("correct"));
+}
+document.getElementById("shuffleBtn").onclick = () => { render(); scrollTo(0,0); };
+document.getElementById("revealBtn").onclick = reveal;
+render();
+</script>
+</body>
+</html>
