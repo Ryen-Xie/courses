@@ -1,6 +1,8 @@
-# Courses — HKUST 在读课程课件归档
+# Courses — HKUST 课程课件归档
 
-本仓库收录 HKUST Canvas（canvas.ust.hk）当前在读六门课程的教学课件，按课程分目录存放。
+本仓库收录 HKUST（canvas.ust.hk）课程的教学课件，按课号分目录存放：在读六门课程（2026 Fall）与往期十一门课程。
+
+## 在读课程（2026 Fall）
 
 | 课程目录 | 课程名称 | 文件数 | 大小 |
 |---|---|---|---|
@@ -9,8 +11,27 @@
 | [ISOM4030](./ISOM4030) | ISOM4030 (L1) - Deep Learning for Business Applications | 74 | 124.9 MB |
 | [ISOM4040](./ISOM4040) | ISOM4040 (L1) - Digital Strategy and Transformation | 43 | 35.3 MB |
 | [MGMT2130](./MGMT2130) | MGMT2130 (L01-L04) - Business Ethics and Social Responsibility | 40 | 39.3 MB |
-| [SOSC1859](./SOSC1859) | SOSC1859 (L1) - Exploring Society | 40 | 58.1 MB |
-| **合计** | | **308** | **403.1 MB** |
+| [SOSC1859](./SOSC1859) | SOSC1859 (L1) - Exploring Society | 42 | 58.3 MB |
+| **小计** | | **310** | **403.3 MB** |
+
+## 往期课程（2026-12-18 新增）
+
+往期课程课件从本机历年下载的文件中整理，按内容哈希去重后收录：
+
+| 课程目录 | 课程名称 | 文件数 | 大小 |
+|---|---|---|---|
+| [MATH1013](./MATH1013) | MATH1013 - Calculus I（2024-25 Fall） | 12 | 11.4 MB |
+| [MATH1014](./MATH1014) | MATH1014 - Calculus II（Spring 2026） | 39 | 666.4 MB |
+| [ACCT2200](./ACCT2200) | ACCT2200 - Management Accounting | 5 | 8.2 MB |
+| [ECON2103](./ECON2103) | ECON2103 (L3) - Principles of Microeconomics（2024-25 Fall） | 12 | 7.7 MB |
+| [ECON2123](./ECON2123) | ECON2123 (L2,3,7,8) - Macroeconomics（Fall 2025） | 26 | 38.8 MB |
+| [ISOM2700](./ISOM2700) | ISOM2700 - Operations Management | 13 | 91.1 MB |
+| [ISOM3400](./ISOM3400) | ISOM3400 - Business Applications Development in Python（Spring 2026） | 18 | 2.6 MB |
+| [ISOM3710](./ISOM3710) | ISOM3710 - Business Modeling and Optimization（Fall 2025） | 2 | 0.2 MB |
+| [ISOM4000D](./ISOM4000D) | ISOM4000D - Generative AI and Large Language Models（2025-26 Spring） | 20 | 28.7 MB |
+| [MARK2120](./MARK2120) | MARK2120 - Marketing Management（Fall 2025） | 6 | 16.7 MB |
+| [MGMT2110](./MGMT2110) | MGMT2110 - Organizational Behavior | 7 | 11.0 MB |
+| **小计** | | **160** | **882.8 MB** |
 
 ## 课程信息归档（2026-11-27 新增）
 
@@ -45,10 +66,21 @@
 
 ```
 courses/
+├── ACCT2200/
+├── ECON2103/
+├── ECON2123/
+├── ISOM2700/
+├── ISOM3400/
+├── ISOM3710/
 ├── ISOM3210/
 ├── ISOM3310/
+├── ISOM4000D/
 ├── ISOM4030/
 ├── ISOM4040/
+├── MARK2120/
+├── MATH1013/
+├── MATH1014/
+├── MGMT2110/
 ├── MGMT2130/
 ├── SOSC1859/
 ├── docs/            # 复习教材（GitHub Pages 站点）
@@ -56,7 +88,7 @@ courses/
 └── README.md
 ```
 
-每个课程目录内的 `课件清单.md` 列出了模块、课件名与本地文件名的对应关系；`公告与通知.md`、`讨论区.md`、`课程页面存档.md` 保存 Canvas 上的文字信息。
+每个课程目录内的 `课件清单.md` 列出了课件名与本地文件名的对应关系；在读课程的 `公告与通知.md`、`讨论区.md`、`课程页面存档.md` 保存 Canvas 上的文字信息。
 
 ## 内容说明
 
@@ -67,6 +99,11 @@ courses/
 - 2026-11-19 增量归档：对照 2026-11-13 基线，仅补录此后新上传或更新的 13 个课件，已归档的旧文件不重复下载。
 - 2026-11-27 增量归档：对照 2026-11-19 基线补录 16 个新增/更新课件，并首次归档全部课程的公告、通知、讨论区与课程页面文字。
 - `ISOM4030/translator_seq2seq.weights.h5`（约 383 MB）超过 GitHub 单文件 100 MB 限制，未纳入仓库。
+- 2026-12-18 往期课程归档：新增 11 门往期课程共 151 个课件文件，并在 SOSC1859 补录 2 份此前未收录的 Syllabus。整理规则如下：
+  - 只收录课程下发的课件、讲义、实验模板、样卷与题解；个人作业与笔记、他人作业、小组项目代码、AI 生成的翻译与整理稿均不收录。
+  - 出版社教材及其章节（如 MATH 1013 的教材、ECON 2123 的教材第 7 章）不收录。
+  - 含学生个人信息的文件（座位与名单、带姓名或学号的文件）不收录。
+  - 与仓库已有文件内容相同的本地副本按内容哈希去重，不再重复收录。
 
 ## 备注
 
