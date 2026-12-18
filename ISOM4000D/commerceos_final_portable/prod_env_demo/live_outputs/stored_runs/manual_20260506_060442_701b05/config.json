@@ -1,0 +1,18 @@
+{
+  "retailer_id": "demo_manual_retailer",
+  "budget_amount": 12000.0,
+  "cash_reserve_ratio": 0.2,
+  "max_spend_per_sku": 2500.0,
+  "min_roi_threshold": 0.1,
+  "run_frequency": "manual",
+  "planning_period_days": 30,
+  "report_lookback_days": 180,
+  "auto_approval_enabled": false,
+  "auto_approval_limit": 500.0,
+  "allow_partial_purchase": true,
+  "extra_user_inputs": {
+    "seller_segment": "individual",
+    "runMode": "manual",
+    "use_past_reports": true
+  }
+}

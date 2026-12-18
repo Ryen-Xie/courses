@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISOM3210 · 系统分析与设计 · 交互式通关课</title>
+<style>
+/* ============================================================
+   ISOM3210 · Systems Analysis Studio
+   ============================================================ */
+
+:root{
+  --paper:#F5F1E8;
+  --paper-2:#FFFCF4;
+  --paper-3:#EFE9DC;
+  --ink:#191610;
+  --ink-2:#453F33;
+  --ink-3:#6C6455;
+  --rule:#D9D1BF;
+  --rule-2:#C4BAA4;
+  --red:#AE3A21;
+  --red-soft:#F3DED7;
+  --teal:#0E6353;
+  --teal-soft:#D9E8E3;
+  --blue:#2B4C7E;
+  --blue-soft:#DDE4EF;
+  --gold:#A9791A;
+  --gold-soft:#F2E7CC;
+  --green:#2F6B3C;
+  --green-soft:#DDEBDD;
+  --shadow:0 1px 0 rgba(25,22,16,.05), 0 8px 24px -16px rgba(25,22,16,.35);
+  --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --font-body:ui-sans-serif,"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --font-mono:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --maxw:900px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation-duration:.001ms !important;transition-duration:.001ms !important} }
+
+body{
+  margin:0;
+  background:
+    linear-gradient(rgba(196,186,164,.16) 1px, transparent 1px) 0 0/100% 32px,
+    linear-gradient(90deg, rgba(196,186,164,.10) 1px, transparent 1px) 0 0/32px 100%,
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#F0D9A8;color:#191610}
+
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  border-right:1px solid var(--rule);
+  background:rgba(250,247,239,.86);
+  backdrop-filter:blur(8px);
+  padding:22px 18px 40px;
+  z-index:30;
+}
+.brand{display:flex;gap:11px;align-items:flex-start;margin-bottom:22px}
+.brand-mark{
+  width:34px;height:34px;flex:none;border:1.5px solid var(--ink);border-radius:7px;
+  display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.5px;
+  background:var(--paper-2);box-shadow:2px 2px 0 var(--ink);
+}
+.brand-t{font-family:var(--font-display);font-size:16px;line-height:1.2}
+.brand-s{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+.progress-wrap{margin:0 0 20px}
+.progress-top{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:6px}
+.progress-bar{height:4px;background:var(--rule);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--teal);transition:width .5s ease}
+
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-list a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:8px 9px;border-radius:6px;color:var(--ink-2);text-decoration:none;
+  font-size:13.5px;line-height:1.35;border:1px solid transparent;
+}
+.nav-list a:hover{background:var(--paper-3);color:var(--ink)}
+.nav-list a.active{background:var(--paper-2);border-color:var(--rule);box-shadow:var(--shadow)}
+.nav-list .n{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);min-width:20px}
+.nav-list a.active .n{color:var(--red)}
+.nav-list .done .n::after{content:" ✓";color:var(--green)}
+.nav-sub{margin-left:24px;font-size:12px;color:var(--ink-3);line-height:1.4;margin-top:-2px;margin-bottom:4px}
+
+.side-foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);line-height:1.6}
+
+main{min-width:0;padding:0 40px 120px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 40px;position:relative}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;gap:10px;align-items:center}
+.eyebrow::after{content:"";height:1px;background:var(--rule);flex:1}
+h1{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(38px,6vw,68px);
+  line-height:1.02;letter-spacing:-.02em;margin:18px 0 0;
+}
+h1 .en{display:block;font-size:.42em;letter-spacing:.01em;color:var(--ink-2);font-weight:400;margin-top:14px;font-style:italic}
+.hero-lede{font-size:18px;line-height:1.85;color:var(--ink-2);max-width:660px;margin:26px 0 0}
+.hero-lede b{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-family:var(--font-mono);font-size:11px;padding:5px 10px;border:1px solid var(--rule-2);border-radius:99px;background:var(--paper-2);color:var(--ink-2);letter-spacing:.02em}
+.chip.hot{border-color:#E0B49C;background:#FBF0EA;color:#8C2E17}
+
+/* ---------- sections ---------- */
+.chapter{padding:56px 0 20px;border-top:1px solid var(--rule);margin-top:46px;scroll-margin-top:64px}
+.chapter:first-of-type{border-top:none}
+.ch-head{margin-bottom:30px}
+.ch-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+h2{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(27px,3.4vw,38px);
+  line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;
+}
+h2 .en{display:block;font-size:.55em;color:var(--ink-3);font-weight:400;font-style:italic;margin-top:7px;letter-spacing:0}
+.ch-kicker{font-size:16.5px;color:var(--ink-2);margin:16px 0 0;max-width:680px;line-height:1.8}
+h3{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.01em;margin:38px 0 12px;line-height:1.3}
+h4{font-size:14px;font-weight:700;letter-spacing:.02em;margin:26px 0 8px;text-transform:none}
+p{margin:0 0 14px}
+.lede{font-size:17px;color:var(--ink-2)}
+
+.term{font-weight:650;color:var(--ink);white-space:nowrap}
+.term i{font-style:normal;font-weight:400;color:var(--ink-3);font-size:.92em}
+.zh{color:var(--ink-3)}
+
+/* callouts */
+.note{
+  border:1px solid var(--rule-2);border-left:4px solid var(--ink-3);
+  background:var(--paper-2);padding:15px 18px;border-radius:0 8px 8px 0;margin:20px 0;
+  font-size:14.5px;line-height:1.7;
+}
+.note .tag{
+  display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-bottom:7px;
+  background:var(--paper-3);color:var(--ink-2);
+}
+.note.key{border-left-color:var(--teal);background:linear-gradient(0deg,var(--teal-soft),var(--teal-soft)) ,var(--paper-2)}
+.note.key .tag{background:var(--teal);color:#fff}
+.note.warn{border-left-color:var(--red);background:#FCF1ED}
+.note.warn .tag{background:var(--red);color:#fff}
+.note.exam{border-left-color:var(--gold);background:#FBF5E6}
+.note.exam .tag{background:var(--gold);color:#fff}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--ink-3)}
+
+/* figure */
+.fig{margin:26px 0;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 12px;box-shadow:var(--shadow)}
+.fig-cap{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;margin-top:10px;padding-top:9px;border-top:1px dashed var(--rule)}
+.fig-cap b{color:var(--ink-2)}
+svg{display:block;max-width:100%;height:auto}
+.diagram{font-family:var(--font-body)}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);border-radius:8px;background:var(--paper-2)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th{background:var(--paper-3);text-align:left;font-weight:700;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code,th code{font-family:var(--font-mono);font-size:12px;background:var(--paper-3);padding:1px 5px;border-radius:3px}
+
+/* two-col */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.grid2 > .mini{border:1px solid var(--rule);background:var(--paper-2);border-radius:8px;padding:14px 16px}
+.mini h5{margin:0 0 6px;font-size:13px;letter-spacing:.03em}
+.mini p{font-size:13.5px;margin:0;color:var(--ink-2);line-height:1.65}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--font-body);font-size:13.5px;font-weight:600;
+  padding:8px 15px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper-2);
+  cursor:pointer;transition:transform .12s ease, background .15s, color .15s;
+}
+.btn:hover{background:var(--red);border-color:var(--red);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
+.btn.ghost:hover{background:var(--paper-3);color:var(--ink);border-color:var(--ink-3)}
+.btn.sm{font-size:12px;padding:5px 11px}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.btn-row .spacer{flex:1}
+
+/* ---------- widget / lab ---------- */
+.lab{
+  margin:30px 0;border:1px solid var(--ink);border-radius:12px;background:var(--paper-2);
+  box-shadow:6px 6px 0 rgba(25,22,16,.09);overflow:hidden;
+}
+.lab-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--ink);background:var(--paper-3)}
+.lab-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;background:var(--ink);color:var(--paper-2);padding:3px 7px;border-radius:3px}
+.lab-title{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.lab-body{padding:18px}
+.lab-body > :first-child{margin-top:0}
+.lab-body > :last-child{margin-bottom:0}
+
+/* quiz */
+.quiz{border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);padding:18px 20px;margin:24px 0}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.quiz-title{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.quiz-score{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.q{padding:16px 0}
+.q + .q{border-top:1px dashed var(--rule)}
+.q-stem{font-size:14.5px;font-weight:600;line-height:1.65;margin-bottom:10px}
+.q-stem .qn{font-family:var(--font-mono);color:var(--red);font-size:11px;margin-right:7px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--font-body);font-size:13.5px;line-height:1.55;
+  padding:8px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--paper-2);
+  color:var(--ink-2);cursor:pointer;transition:background .12s,border-color .12s;
+}
+.opt:hover{background:var(--paper-3);border-color:var(--rule-2)}
+.opt .k{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);flex:none;width:13px}
+.opt.sel{border-color:var(--ink);background:#FBF6EA}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.fb{font-size:13px;line-height:1.65;margin-top:9px;padding:9px 12px;border-radius:6px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--green-soft);border-left:3px solid var(--green)}
+.fb.bad{background:var(--red-soft);border-left:3px solid var(--red)}
+.fb b{color:var(--ink)}
+
+/* steps list (flow simulator) */
+.flow{list-style:none;padding:0;margin:0;font-size:13px}
+.flow li{
+  padding:6px 10px 6px 56px;position:relative;border-radius:5px;transition:background .25s,box-shadow .25s;
+  line-height:1.5;margin:1px 0;color:var(--ink-2);
+}
+.flow .fnum{
+  position:absolute;left:4px;top:6px;width:40px;text-align:right;
+  font-family:var(--font-mono);font-size:10px;color:var(--ink-3);line-height:1.5;
+}
+.flow li.active{background:#FBEBD3;color:var(--ink);box-shadow:inset 3px 0 0 var(--gold);font-weight:600}
+.flow li.taken{color:var(--ink-3)}
+.flow li.branch{color:var(--red)}
+.flow li.ghost{color:var(--ink-3);font-style:italic}
+.flow.plain li{padding-left:12px}
+.flow.plain li::before{display:none}
+.scroll-hint{display:none}
+
+/* misc */
+.kbd{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--rule-2);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--paper-2)}
+.small{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.mono{font-family:var(--font-mono);font-size:12.5px}
+.center{text-align:center}
+.hr{height:1px;background:var(--rule);margin:30px 0;border:none}
+
+/* glossary */
+.gloss-search{width:100%;padding:11px 14px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper-2);font-family:var(--font-body);font-size:14px;color:var(--ink);margin-bottom:16px}
+.gloss-search:focus{outline:2px solid var(--teal);outline-offset:1px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.gloss-item{padding:11px 0;border-bottom:1px solid var(--rule);}
+.gloss-en{font-weight:700;font-size:14px}
+.gloss-zh{color:var(--red);font-size:12.5px;margin-left:6px;font-weight:500}
+.gloss-def{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0}
+.checklist li{position:relative;padding:7px 0 7px 30px;font-size:14px;line-height:1.6;border-bottom:1px dotted var(--rule)}
+.checklist li::before{content:"";position:absolute;left:4px;top:13px;width:11px;height:11px;border:1.5px solid var(--ink-3);border-radius:2px}
+.checklist li.ok::before{background:var(--teal);border-color:var(--teal)}
+.checklist li.ok::after{content:"";position:absolute;left:7.5px;top:16px;width:4px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg)}
+
+/* ---------- pipeline ---------- */
+.pipe-wrap{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-bottom:16px}
+.pipe-step{
+  flex:1 1 130px;min-width:120px;text-align:left;cursor:pointer;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:8px;padding:10px 11px;
+  font-family:var(--font-body);display:flex;flex-direction:column;gap:2px;
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.pipe-step:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.pipe-step.active{border-color:var(--ink);background:#FBF4E4;box-shadow:3px 3px 0 rgba(25,22,16,.08)}
+.pipe-num{font-family:var(--font-mono);font-size:9.5px;color:var(--red);letter-spacing:.1em}
+.pipe-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+.pipe-en{font-size:10.5px;color:var(--ink-3);font-style:italic;line-height:1.3}
+.pipe-arrow{align-self:center;color:var(--rule-2);font-size:16px;flex:none}
+.pipe-detail{border-top:1px dashed var(--rule);padding-top:14px}
+.pd-q{font-size:15px;font-weight:650;line-height:1.5}
+.pd-lab{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:2px}
+.pd-body{font-size:13.5px;color:var(--ink-2);margin:7px 0 0;line-height:1.7}
+.pd-out{margin-top:9px;font-family:var(--font-mono);font-size:11px;color:var(--teal)}
+.pd-out .pd-lab{color:var(--teal)}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- FR sorter ---------- */
+.frs-item{padding:12px 0;border-bottom:1px dotted var(--rule)}
+.frs-item:last-of-type{border-bottom:none}
+.frs-stmt{font-size:14px;line-height:1.6;margin-bottom:8px}
+.frs-stmt .qn,.actor-s .qn,.q-stem .qn{font-family:var(--font-mono);font-size:10.5px;color:var(--red);margin-right:8px}
+.frs-opts{display:flex;flex-wrap:wrap;gap:5px}
+.frs-btn{
+  font-family:var(--font-body);font-size:11.5px;padding:4px 9px;border-radius:5px;
+  border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.frs-btn:hover{background:var(--paper-3);border-color:var(--ink-3)}
+.frs-btn.ok{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:700}
+.frs-btn.bad{background:var(--red-soft);border-color:var(--red);color:var(--red);font-weight:700}
+.frs-btn:disabled{cursor:default;opacity:.85}
+.frs-why{display:none;font-size:12.5px;line-height:1.6;margin-top:7px;padding:7px 10px;border-radius:5px}
+.frs-why.show{display:block}
+.frs-why.ok{background:var(--green-soft);border-left:3px solid var(--green)}
+.frs-why.bad{background:var(--red-soft);border-left:3px solid var(--red)}
+
+/* ---------- actor quiz ---------- */
+.actor-card{padding:14px 0;border-bottom:1px dotted var(--rule)}
+.actor-card:last-child{border-bottom:none}
+.actor-s{font-size:14px;line-height:1.65;margin-bottom:9px}
+.choice-row{display:flex;flex-wrap:wrap;gap:6px}
+.choice-row .opt{width:auto;flex:1 1 180px}
+
+/* ---------- flow nesting ---------- */
+.flow li.sub1{padding-left:78px}
+.flow li.sub2{padding-left:100px}
+.flow li.sub1 .fnum,.flow li.sub2 .fnum{color:var(--red);opacity:.8}
+.flow li.sub2{font-size:12.5px}
+.flow li.active{background:#FBEBD3}
+.flow li.branch{background:#F7E3DC;color:#8C2E17}
+
+/* ---------- include / extend ---------- */
+.ie-head{display:flex;gap:6px;margin-bottom:12px}
+.ie-tab{
+  font-family:var(--font-body);font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:99px;
+  border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer;
+}
+.ie-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+.ie-stage{border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);padding:6px}
+.ie-stage svg{width:100%}
+.ie-explain{font-size:13px;line-height:1.7;padding:11px 13px;border-radius:6px;margin:12px 0 4px}
+.ie-explain.inc{background:var(--teal-soft);border-left:3px solid var(--teal)}
+.ie-explain.ext{background:var(--red-soft);border-left:3px solid var(--red)}
+.ie-quiz{margin-top:18px;border-top:1px dashed var(--rule);padding-top:12px}
+.ie-qtitle{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:4px;color:var(--ink-2)}
+.ie-row{padding:10px 0;border-bottom:1px dotted var(--rule)}
+.ie-row:last-child{border-bottom:none}
+.ie-stmt{font-size:13px;line-height:1.6;margin-bottom:7px}
+.ie-actions{display:flex;gap:6px}
+
+/* ---------- class builder ---------- */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.lg{font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.lg-C{background:var(--teal-soft);color:var(--teal);border:1px solid #9CC3B9}
+.lg-A{background:var(--gold-soft);color:var(--gold);border:1px solid #DFC98F}
+.lg-S{background:var(--paper-3);color:var(--ink-3);border:1px solid var(--rule-2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 16px}
+.class-chip{
+  font-family:var(--font-body);font-size:12.5px;padding:6px 11px;border-radius:99px;
+  border:1px dashed var(--rule-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer;
+  transition:all .15s;
+}
+.class-chip:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.class-chip.C{background:var(--teal-soft);border:1px solid #9CC3B9;color:var(--teal);font-weight:650}
+.class-chip.A{background:var(--gold-soft);border:1px solid #DFC98F;color:var(--gold);font-weight:650}
+.class-chip.S{background:var(--paper-3);border:1px solid var(--rule-2);color:var(--ink-3);text-decoration:line-through}
+.class-chip.right{box-shadow:0 0 0 2px rgba(47,107,60,.35)}
+.class-chip.wrong{box-shadow:0 0 0 2px rgba(174,58,33,.45);border-color:var(--red)}
+.cb-result{display:none;font-size:13px;line-height:1.65;margin-top:12px;padding:12px 14px;border-radius:7px;background:var(--paper-3)}
+.cb-result.show{display:block}
+.cb-line{padding:5px 0;border-bottom:1px dotted var(--rule)}
+.cb-line:last-child{border-bottom:none}
+
+/* ---------- multiplicity ---------- */
+.multi-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.multi-tab{
+  font-family:var(--font-body);font-size:11.5px;padding:6px 11px;border-radius:6px;
+  border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer;
+}
+.multi-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+.multi-stage{border:1px solid var(--rule);border-radius:8px;background:var(--paper-2);padding:6px}
+.multi-stage svg{width:100%}
+.multi-rule{font-size:13px;line-height:1.7;margin-top:12px;padding:10px 13px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 6px 6px 0}
+.multi-keep{margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.mk-title{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.mk-row{padding:2px 0 2px 2px}
+
+/* reveal animation */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* back to top */
+.to-top{
+  position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-2);
+  font-size:16px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .2s ease;z-index:45;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-2px);background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
+
+/* footer */
+.foot{border-top:1px solid var(--rule);margin-top:70px;padding:34px 0 10px;font-size:12px;color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2)}
+
+/* mobile */
+.mobile-bar{display:none}
+@media(max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  main{padding:0 20px 90px}
+  .mobile-bar{
+    display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:10px;
+    padding:10px 16px;background:rgba(250,247,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+  }
+  .mobile-bar .t{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;flex:1}
+  .mobile-bar .p{font-family:var(--font-mono);font-size:11px;color:var(--teal)}
+  .m-select{
+    font-family:var(--font-body);font-size:11px;color:var(--ink);background:var(--paper-2);
+    border:1px solid var(--rule-2);border-radius:5px;padding:4px 6px;max-width:104px;
+  }
+  .hero{padding:40px 0 24px}
+}
+@media(max-width:700px){
+  .fig{overflow-x:auto}
+  .fig > svg{min-width:600px}
+  .fig::before{content:"← 左右滑动查看完整图 →";display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);margin-bottom:6px;letter-spacing:.04em}
+  .scroll-hint{display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);margin:0 0 6px;letter-spacing:.04em}
+  #seq-canvas{overflow-x:auto}
+  #seq-canvas svg{min-width:700px}
+  .ie-stage{overflow-x:auto}
+  .ie-stage svg{min-width:440px}
+  .multi-stage{overflow-x:auto}
+  .multi-stage svg{min-width:440px}
+}
+@media(max-width:560px){
+  body{font-size:15.5px}
+  .lab-body{padding:14px}
+  .fig{padding:12px 12px 8px}
+  h3{font-size:20px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <span class="t">ISOM3210 · 交互通关课</span>
+  <select class="m-select" id="m-nav" aria-label="跳转章节">
+    <option value="start">目录</option>
+    <option value="ch1">01 需求</option>
+    <option value="ch2">02 用例图</option>
+    <option value="ch3">03 用例描述</option>
+    <option value="ch4">04 类图</option>
+    <option value="ch5">05 顺序图</option>
+    <option value="ch6">06 状态机</option>
+    <option value="ch7">07 实战</option>
+    <option value="ch8">08 速查</option>
+  </select>
+  <span class="p" id="m-progress">0%</span>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">UML</div>
+      <div>
+        <div class="brand-t">系统分析<br>交互通关课</div>
+        <div class="brand-s">ISOM3210 · HKUST</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top"><span>PROGRESS</span><span id="progress-num">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <nav>
+      <ul class="nav-list" id="nav">
+        <li><a href="#start"><span class="n">00</span><span>先看全局 · The Spine</span></a></li>
+        <li><a href="#ch1"><span class="n">01</span><span>需求 · Requirements</span></a></li>
+        <li><a href="#ch2"><span class="n">02</span><span>用例图 · Use Case Diagram</span></a></li>
+        <li><a href="#ch3"><span class="n">03</span><span>用例描述 · Description</span></a></li>
+        <li><a href="#ch4"><span class="n">04</span><span>类图 · Class Diagram</span></a></li>
+        <li><a href="#ch5"><span class="n">05</span><span>顺序图 · Sequence</span></a></li>
+        <li><a href="#ch6"><span class="n">06</span><span>状态机图 · BSM</span></a></li>
+        <li><a href="#ch7"><span class="n">07</span><span>全流程实战 · Walkthrough</span></a></li>
+        <li><a href="#ch8"><span class="n">08</span><span>术语表 · 速查 · 终测</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="side-foot">
+      基于 84 份课件、案例与练习解答整理。<br>
+      进度会自动保存在本机浏览器。
+    </div>
+  </aside>
+
+  <main>
+  <div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="start">
+    <div class="eyebrow">HKUST · ISOM3210 · Fall 2026</div>
+    <h1>系统分析与设计
+      <span class="en">Information Systems Analysis &amp; Design</span>
+    </h1>
+    <p class="hero-lede">
+      这门课不要求你写一行代码。它要求你做一件事：
+      <b>把一段混乱的商业需求（business requirements），翻译成四张彼此一致（consistent）的 UML 图。</b>
+      页面把 84 份课件重组成 6 个知识模块——每一节都先讲“这张图到底回答什么问题”，再让你亲手操作。
+    </p>
+    <div class="hero-meta">
+      <span class="chip">6 个模块</span>
+      <span class="chip">10 个交互实验</span>
+      <span class="chip">40+ 道自测</span>
+      <span class="chip hot">目标：看完 ≈ 上完整门课</span>
+    </div>
+  </header>
+
+  <!-- ================= SPINE ================= -->
+  <section class="chapter" id="spine">
+    <div class="ch-head">
+      <div class="ch-num">00 / The Spine</div>
+      <h2>先看全局：整门课只有一条主线
+        <span class="en">One pipeline, six stations</span>
+      </h2>
+      <p class="ch-kicker">
+        不要按周次记知识点。整门课是一条流水线（pipeline）：
+        从“人话需求”出发，逐层翻译成四张图。每一层只回答一个问题，而且下一层必须和上一层对得上。
+      </p>
+    </div>
+
+    <div class="lab" id="pipeline-lab">
+      <div class="lab-head"><span class="lab-tag">Interactive</span><span class="lab-title">点一点流水线的每一站，看它回答什么问题</span></div>
+      <div class="lab-body">
+        <div id="pipeline"></div>
+      </div>
+    </div>
+
+    <div class="note key">
+      <span class="tag">Big idea</span>
+      <p><b>四张图不是四个作业，而是同一个系统的四个视角。</b>
+      Use Case Diagram 管“范围”，Use Case Description 管“一条路径”，Class Diagram 管“结构与数据”，Sequence Diagram 管“时间顺序”，BSM 管“单个对象的一生”。</p>
+      <p>考试与项目里真正拉开差距的，不是会不会画符号，而是<b>一致性（consistency）</b>：
+      用例图里的 actor 名字、描述里的步骤、类图里的方法名、顺序图里的消息名，必须能互相对上。</p>
+    </div>
+
+    <h3>这门课要你掌握的 6 项能力</h3>
+    <div class="grid2">
+      <div class="mini"><h5>1 · 需求分类</h5><p>把一句需求判断成 Functional 或 Non-functional，并说出 NFR 的四个维度。</p></div>
+      <div class="mini"><h5>2 · 划定系统边界</h5><p>找出 actor（参与者）与 use case（用例），画出用例图。</p></div>
+      <div class="mini"><h5>3 · 写清一条路径</h5><p>用 base / conditional / extend / include 把“正常日”和“下雨天”写完整。</p></div>
+      <div class="mini"><h5>4 · 建结构</h5><p>从描述里的名词与动词，抽出 class、attribute、method 与 relationship。</p></div>
+      <div class="mini"><h5>5 · 排时间线</h5><p>把用例描述翻译成消息（message）的顺序图。</p></div>
+      <div class="mini"><h5>6 · 描述生命周期</h5><p>用一个对象的 status 属性画出状态机图（BSM）。</p></div>
+    </div>
+
+    <div class="note exam">
+      <span class="tag">怎么用</span>
+      <p><b>第一遍：</b>顺着 01→07 读，每个交互都动手点一遍。<b>第二遍：</b>只看每章的“考试怎么做”和错误清单。<b>考前：</b>直接跳到 08 的速查表 + 终测。</p>
+    </div>
+  </section>
+
+  <!-- ================= CH 1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="ch-head">
+      <div class="ch-num">01 / Requirements</div>
+      <h2>需求：先把“要什么”说清楚
+        <span class="en">Functional vs. Non-functional Requirements</span>
+      </h2>
+      <p class="ch-kicker">
+        需求（requirements）不是功能清单。它分成两类：系统<b>做什么</b>（functional），以及系统要<b>做成什么样</b>（non-functional）。
+        这一步判断错，后面四张图全错。
+      </p>
+    </div>
+
+    <h3>1.1 它在开发流程中的位置</h3>
+    <p>
+      <span class="term">SDLC <i>（Systems Development Life Cycle，系统开发生命周期）</i></span>
+      分四段：Planning → Analysis → Design → Implementation。
+      这门课的主战场是 <b>Analysis（分析）</b>：在设计之前，把“系统到底是什么”定义清楚。课件反复强调——分析阶段最关键、也最难。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>阶段</th><th>核心问题</th><th>本课产出</th></tr>
+        <tr><td>Planning 规划</td><td>要不要做？值不值得做？</td><td>System Request、Feasibility Analysis</td></tr>
+        <tr><td><b>Analysis 分析</b></td><td><b>系统是什么？需要什么？</b></td><td><b>需求清单、用例图、用例描述</b></td></tr>
+        <tr><td>Design 设计</td><td>怎么实现？对象怎么协作？</td><td>类图、顺序图、状态机图</td></tr>
+        <tr><td>Implementation 实现</td><td>写出来、测出来</td><td>（本课不涉及编码）</td></tr>
+      </table>
+    </div>
+
+    <h3>1.2 Functional Requirements（功能需求）</h3>
+    <p>
+      功能需求描述系统<b>必须提供的功能</b>，让用户达成业务目标。
+      课件给的句式模板非常固定，考试也照这个写：
+    </p>
+    <div class="note key">
+      <span class="tag">Template</span>
+      <p class="mono" style="font-size:14px">Allow &lt;users&gt; to &lt;goal to achieve&gt;.</p>
+      <p style="margin:8px 0 0">例：<i>Allow students to search for course information.</i>（允许学生搜索课程信息。）</p>
+    </div>
+    <p>怎么从一段描述里找功能需求？课件给了四步：</p>
+    <ol>
+      <li><b>Who are the users?</b>（谁是用户？）</li>
+      <li><b>What are their business goals?</b>（他们想达成什么目标？）</li>
+      <li><b>Phrase it:</b> “Allow &lt;users&gt; to &lt;goals&gt;”。</li>
+      <li><b>每一段都做一遍</b>，不要漏段。</li>
+    </ol>
+    <p>
+      功能需求里通常同时包含 <b>process（过程）</b>与 <b>information（信息）</b>。
+      例如“Allow students to search for course information”背后其实是一串步骤：登录 → 打开搜索页 → 输入条件 → 点 Search。
+      写需求时可以停在目标层，写用例描述时才展开成步骤。
+    </p>
+
+    <h3>1.3 Non-functional Requirements（非功能需求）</h3>
+    <p>
+      非功能需求描述系统的<b>性质、质量与约束（properties / characteristics）</b>，不是“多一个功能”。
+      课件把它分成四个维度，考试会直接考“这句属于哪一类”。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>维度 Dimension</th><th>看什么</th><th>课件例子</th></tr>
+        <tr><td><b>Operational</b> 运行/操作</td><td>物理属性、技术环境、兼容性</td><td>需要条码扫描器；与现有系统兼容</td></tr>
+        <tr><td><b>Performance</b> 性能</td><td>速度、容量、易用性、可靠性</td><td>预定义查询 ≤ 2 秒；10 分钟内完成</td></tr>
+        <tr><td><b>Security</b> 安全</td><td>隐私、机密、授权、病毒防护</td><td>限制访问利润信息；预约数据加密</td></tr>
+        <tr><td><b>Cultural &amp; Political</b> 文化/政治</td><td>语言、国家、法规、医疗标准</td><td>可选择国家；符合当地医疗规范</td></tr>
+      </table>
+    </div>
+    <div class="note warn">
+      <span class="tag">易错</span>
+      <p>“Integrate with the accounting system（与会计系统集成）”是 <b>Functional</b>——它是一个功能；
+      “Restrict access to profitability information（限制利润信息访问）”是 <b>Security</b>；
+      “Two-second maximum response time（最长两秒响应）”是 <b>Performance</b>。
+      判断口诀：<b>能写成 “Allow … to …” 的是功能；写成形容词/指标/约束的是非功能。</b></p>
+    </div>
+
+    <div class="lab" id="fr-sorter-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 01</span><span class="lab-title">需求分类器：给每句话选一个类别</span></div>
+      <div class="lab-body">
+        <p class="small" style="margin-top:0">点击最符合的类别。答对会亮绿，答错会告诉你为什么。</p>
+        <div id="fr-sorter"></div>
+      </div>
+    </div>
+
+    <h3>1.4 另一种写法：User Stories（用户故事）</h3>
+    <p>
+      <span class="term">User story <i>（用户故事）</i></span>是 Agile（敏捷开发）里的需求技术。
+      它不写“系统要怎样”，而写“谁、想做什么、为了什么”：
+    </p>
+    <div class="note">
+      <span class="tag">Story card</span>
+      <p class="mono">As a &lt;role&gt;, I want to &lt;function&gt; so that &lt;objective&gt;.</p>
+      <p style="margin:8px 0 0"><i>As a professor, I want to share course information with students so that I can support their learning.</i></p>
+    </div>
+    <p>
+      同一个模板也能写非功能需求：
+      <i>“As a professor, I want to share course information with <b>registered</b> students so that I can establish effective <b>access and security controls</b>.”</i>
+      所有故事卡汇总起来就是 <b>task list / product backlog（任务清单／产品待办）</b>。
+    </p>
+
+    <h3>1.5 System Request 与 Feasibility Analysis（可行性分析）</h3>
+    <p>
+      规划阶段先写 <span class="term">System Request <i>（系统请求）</i></span>，它包含五个元素：
+      <b>Project sponsor</b>（项目发起人）、<b>Business need</b>（业务需求/动因）、
+      <b>Business requirements</b>（业务能力要求）、<b>Business value</b>（业务价值）、
+      <b>Special issues</b>（特殊事项）。
+    </p>
+    <p>接着判断项目该不该做。三个维度，三个问句：</p>
+    <div class="grid2">
+      <div class="mini"><h5>Technical · 能不能做？</h5><p>四类风险：对业务领域的熟悉度、对技术的熟悉度、项目规模、与现有系统的兼容性。越不熟、越大、越难整合，风险越高。</p></div>
+      <div class="mini"><h5>Economic · 值不值得做？</h5><p>成本效益分析（cost-benefit analysis）：开发成本 + 运营成本 vs 有形/无形收益。看 ROI、Break-even、NPV。</p></div>
+      <div class="mini"><h5>Organizational · 他们会不会用？</h5><p>系统能否被内外部利益相关者（stakeholders）接受。方法是 stakeholder analysis（利益相关者分析）。</p></div>
+      <div class="mini"><h5>本课重点</h5><p>项目提案只要求写 <b>Organizational Feasibility</b>。概念题则可能问三类分别是什么。</p></div>
+    </div>
+    <p>经济可行性常用三个指标：</p>
+    <ul>
+      <li><b>ROI（Return on Investment，投资回报率）</b> =（总收益 − 总成本）÷ 总成本。越高越好。</li>
+      <li><b>Break-even point / payback method（盈亏平衡点／回收期）</b>：几年能回本。越久风险越大。</li>
+      <li><b>NPV（Net Present Value，净现值）</b>：把未来现金流折现到今天。<b>NPV &gt; 0 才可行。</b></li>
+    </ul>
+
+    <div class="quiz" data-quiz="ch1"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>看到一句需求，先问：它是“一个功能”还是“一个质量/约束”？</li>
+        <li>NFR 再细分四类：Operational / Performance / Security / Cultural &amp; Political。</li>
+        <li>功能需求用 “Allow &lt;user&gt; to &lt;goal&gt;” 改写，一句话一个目标。</li>
+        <li>可行性三问：Can we build it? Should we build it? Will they come?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="ch-head">
+      <div class="ch-num">02 / Use Case Diagram</div>
+      <h2>用例图：谁，想从系统得到什么
+        <span class="en">Actors, Use Cases &amp; the System Boundary</span>
+      </h2>
+      <p class="ch-kicker">
+        用例图是一张“范围地图”。它只回答三件事：系统边界在哪、外面有谁（actor）、里面有哪些目标（use case）。
+        它<b>不</b>回答步骤、顺序、数据。
+      </p>
+    </div>
+
+    <h3>2.1 四张图的分工，先分清</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>图</th><th>回答的问题</th><th>范围</th></tr>
+        <tr><td><b>Use Case Diagram</b> 用例图</td><td>谁使用系统？系统提供哪些目标？</td><td>整个系统</td></tr>
+        <tr><td><b>Use Case Description</b> 用例描述</td><td>一个用例具体怎么走？</td><td>一个用例的一个场景</td></tr>
+        <tr><td><b>Class Diagram</b> 类图</td><td>系统里有哪些对象、数据、关系？</td><td>整个系统</td></tr>
+        <tr><td><b>Sequence Diagram</b> 顺序图</td><td>方法按什么顺序被谁触发？</td><td>一个用例的一个场景</td></tr>
+        <tr><td><b>BSM</b> 状态机图</td><td>一个对象一生有哪些状态？</td><td>一个对象（class）</td></tr>
+      </table>
+    </div>
+
+    <h3>2.2 Actor（参与者）：是“角色”，不是“人”</h3>
+    <p>
+      <span class="term">Actor <i>（参与者／角色）</i></span>是<b>在系统边界之外</b>、与系统交互的角色或身份。
+      它可以是人，也可以是非人的外部系统（external system）。判断 actor 看四组词：
+    </p>
+    <ul>
+      <li><b>Role or identity</b>（角色/身份）：同一个人可以扮演多个 actor；一个 actor 也可以由多个人扮演。</li>
+      <li><b>Human or non-human</b>（人或非人）：如 Property Management Fee System、SMS system、credit card clearing house。</li>
+      <li><b>Direct or indirect interaction</b>（直接/间接交互）。</li>
+      <li><b>Primary or secondary</b>（主要/次要）：
+        <b>Primary</b> 主动发起、并从中获得价值；
+        <b>Secondary</b> 被动支持系统（如外部验证系统、管理员在旁辅助）。</li>
+    </ul>
+    <div class="note exam">
+      <span class="tag">经典题</span>
+      <p>客户打电话给股票经纪人，经纪人用交易系统下单。谁是 primary？<br>
+      <b>经纪人是 primary</b>（直接操作系统、完成交易），<b>客户是 secondary</b>（间接获得价值）。答案：Agent is primary and client is secondary。</p>
+      <p>信用卡清算中心（credit card clearing house）为网购系统验证卡号——它是 <b>secondary actor</b>。</p>
+    </div>
+
+    <div class="lab" id="actor-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 02</span><span class="lab-title">角色判定：这两个 actor 分别是什么类型？</span></div>
+      <div class="lab-body"><div id="actor-quiz"></div></div>
+    </div>
+
+    <h3>2.3 Use Case（用例）：一个可交付的目标</h3>
+    <p>
+      <span class="term">Use case <i>（用例）</i></span>是系统为某个 actor 提供的一个<b>完整目标（goal）</b>，
+      命名通常是“动词 + 名词”，如 <i>Withdraw Funds</i>、<i>Reserve facilities</i>。
+    </p>
+    <p>
+      抽象层级可以不同：目标可以拆成更细的用例。例如“Generate reports”可以拆成
+      “Generate list of reservations”“Generate top-10 popular facilities”“Generate utilization rate”。
+      项目里通常保持 8–10 个 base use case 的粒度，太粗会写不完整，太细会爆炸。
+    </p>
+    <p>
+      <span class="term">System boundary <i>（系统边界）</i></span>就是那个矩形：
+      <b>用例在框内，actor 在框外</b>。软件、硬件、网络都属于系统内部；与系统交互的人才在外部。
+    </p>
+
+    <h3>2.4 三个符号，一张图</h3>
+    <div class="fig">
+      <svg viewBox="0 0 860 420" role="img" aria-label="CHMS 用例图">
+        <defs>
+          <marker id="arrowS" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#453F33"/>
+          </marker>
+        </defs>
+        <!-- boundary -->
+        <rect x="258" y="18" width="344" height="368" rx="4" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>
+        <text x="430" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#191610">Royal Residence Club House Management System</text>
+
+        <!-- use cases -->
+        <g fill="#F5F1E8" stroke="#2B4C7E" stroke-width="1.4">
+          <ellipse cx="430" cy="82" rx="92" ry="21"/>
+          <ellipse cx="430" cy="136" rx="92" ry="21"/>
+          <ellipse cx="430" cy="190" rx="92" ry="21"/>
+          <ellipse cx="430" cy="244" rx="92" ry="21"/>
+          <ellipse cx="430" cy="298" rx="92" ry="21"/>
+          <ellipse cx="430" cy="352" rx="92" ry="21"/>
+        </g>
+        <g font-size="12" fill="#191610" text-anchor="middle">
+          <text x="430" y="86">UC-001 Register as member</text>
+          <text x="430" y="140">UC-002 Reserve facilities</text>
+          <text x="430" y="194">UC-003 View reservations</text>
+          <text x="430" y="248">UC-004 Check in</text>
+          <text x="430" y="302">UC-005 Check out</text>
+          <text x="430" y="356">UC-006 Generate reports</text>
+        </g>
+
+        <!-- actors -->
+        <g stroke="#191610" stroke-width="1.6" fill="none">
+          <!-- Resident -->
+          <circle cx="120" cy="52" r="8"/><line x1="120" y1="60" x2="120" y2="86"/><line x1="104" y1="70" x2="136" y2="70"/><line x1="120" y1="86" x2="108" y2="102"/><line x1="120" y1="86" x2="132" y2="102"/>
+          <!-- Member -->
+          <circle cx="120" cy="186" r="8"/><line x1="120" y1="194" x2="120" y2="220"/><line x1="104" y1="204" x2="136" y2="204"/><line x1="120" y1="220" x2="108" y2="236"/><line x1="120" y1="220" x2="132" y2="236"/>
+          <!-- Administrator -->
+          <circle cx="742" cy="216" r="8"/><line x1="742" y1="224" x2="742" y2="250"/><line x1="726" y1="234" x2="758" y2="234"/><line x1="742" y1="250" x2="730" y2="266"/><line x1="742" y1="250" x2="754" y2="266"/>
+          <!-- Manager -->
+          <circle cx="742" cy="316" r="8"/><line x1="742" y1="324" x2="742" y2="350"/><line x1="726" y1="334" x2="758" y2="334"/><line x1="742" y1="350" x2="730" y2="366"/><line x1="742" y1="350" x2="754" y2="366"/>
+          <!-- External system -->
+          <rect x="76" y="336" width="88" height="56" rx="3"/>
+        </g>
+        <g font-size="11" fill="#191610" text-anchor="middle">
+          <text x="120" y="118">Resident</text>
+          <text x="120" y="253">Member</text>
+          <text x="742" y="283">Administrator</text>
+          <text x="742" y="383">Manager</text>
+          <text x="120" y="360">Property</text>
+          <text x="120" y="374">Management</text>
+          <text x="120" y="388">Fee System</text>
+        </g>
+        <text x="120" y="330" font-size="10" fill="#0E6353" text-anchor="middle" font-style="italic">«external system»</text>
+
+        <!-- associations -->
+        <g stroke="#453F33" stroke-width="1.1">
+          <line x1="138" y1="82" x2="338" y2="82"/>
+          <line x1="138" y1="200" x2="338" y2="136"/>
+          <line x1="138" y1="204" x2="338" y2="190"/>
+          <line x1="138" y1="210" x2="338" y2="244"/>
+          <line x1="138" y1="216" x2="338" y2="298"/>
+          <line x1="724" y1="238" x2="522" y2="244"/>
+          <line x1="724" y1="244" x2="522" y2="298"/>
+          <line x1="724" y1="334" x2="522" y2="352"/>
+          <line x1="164" y1="356" x2="338" y2="142"/>
+        </g>
+      </svg>
+      <div class="fig-cap"><b>图 2-1</b>　CHMS 用例图（Partial）。矩形是系统边界；椭圆是 use case；小人/方框是 actor；连线只表示“参与”，不表示次数。</div>
+    </div>
+
+    <div class="note key">
+      <span class="tag">三个符号</span>
+      <p><b>Actor：</b>小人（人）或方框加 «actor»/«external system»（非人系统），永远在边界外。<br>
+      <b>Use case：</b>椭圆，里面是动词短语。<br>
+      <b>Association：</b>实线，表示 actor 参与该用例。<b>线不代表交互次数</b>——这是选择题常设的坑。</p>
+    </div>
+
+    <h3>2.5 画图的顺序（也是答题顺序）</h3>
+    <ol>
+      <li><b>读需求，找 actor。</b>注意外部系统：短信系统、支付清算、物业费系统都可能是 actor。</li>
+      <li><b>找每个 primary actor 的目标。</b>一句“Allow X to Y”通常对应一个 use case。</li>
+      <li><b>决定粒度。</b>目标层还是子功能层？同一张图保持同一层级。</li>
+      <li><b>画边界、放用例、连 actor、写系统名。</b></li>
+      <li><b>检查：</b>有没有 actor 被画进框内？有没有 use case 没有 actor？有没有把“登录”当成每个用例？</li>
+    </ol>
+
+    <div class="quiz" data-quiz="ch2"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>actor 在边界外；边界内只有 use case。</li>
+        <li>association 线 ≠ 交互次数。</li>
+        <li>primary = 主动发起并获益；secondary = 支持系统。</li>
+        <li>外部系统可以是 actor，通常标 «external system»。</li>
+        <li>用例名用动词短语；不要用“Login”当所有用例的公共前置——那是 IUC 该做的事。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="ch-head">
+      <div class="ch-num">03 / Use Case Description</div>
+      <h2>用例描述：把一条路径写到没有歧义
+        <span class="en">Base, Conditional Flows, «extend» &amp; «include»</span>
+      </h2>
+      <p class="ch-kicker">
+        用例图只告诉你“有什么”，描述表（description form）才告诉你“怎么发生”。
+        这是整门课最容易被扣分、也最容易拿分的地方：格式固定、规则明确、陷阱也很固定。
+      </p>
+    </div>
+
+    <h3>3.1 Use Case Model 的两半</h3>
+    <p>
+      <span class="term">Use case model <i>（用例模型）</i></span> =
+      <b>diagrams（图）</b> + <b>description forms（描述表）</b>。
+      描述分三层，层层加细节：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>层级</th><th>写什么</th><th>什么时候用</th></tr>
+        <tr><td><b>Base use case</b> 基本用例</td><td>正常情况下的完整主流程（sunny-day scenario）</td><td>每个用例都必须有</td></tr>
+        <tr><td><b>Elaborated use case</b> 细化用例</td><td>在 base 上加入 conditional / alternative flows（下雨天）</td><td>有异常、有分支时</td></tr>
+        <tr><td><b>Extending / Included</b> 扩展/包含用例</td><td>把可选增强、或共享行为拆成独立用例</td><td>有复用或可选功能时</td></tr>
+      </table>
+    </div>
+
+    <h3>3.2 Base Use Case：只写“正常的完整主流程”</h3>
+    <p>
+      <span class="term">Base use case <i>（基本用例）</i></span>提供一个<b>完整的正常主交互</b>描述。
+      关键词是 <b>complete（完整，不能漏关键步骤）</b>与 <b>normal / primary（正常、主要）</b>。
+    </p>
+    <div class="grid2">
+      <div class="mini"><h5>Sunny-day scenario 晴天场景</h5><p>一切顺利：信用卡信息正确、密码正确、余额充足。</p></div>
+      <div class="mini"><h5>Rainy-day scenario 雨天场景</h5><p>出现异常：密码错误、余额不足、卡无效。放到 conditional flows 处理。</p></div>
+      <div class="mini"><h5>Primary interaction 主要交互</h5><p>用户为了达成目标必须做的事，如“提供信用卡信息”。</p></div>
+      <div class="mini"><h5>Non-primary 非主要</h5><p>顺手但非必需，如“保存信用卡供下次使用”。<b>不写进 base。</b></p></div>
+    </div>
+
+    <h4>描述表的 10 个字段</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>字段</th><th>写什么</th><th>易错点</th></tr>
+        <tr><td>Use Case ID</td><td>UC-100</td><td>编号要全项目唯一</td></tr>
+        <tr><td>Use Case</td><td>动词短语</td><td>与用例图完全一致</td></tr>
+        <tr><td>Actors</td><td>Customer [P]</td><td>标出 P（primary）/ S（secondary）</td></tr>
+        <tr><td>Description</td><td>两三句概述</td><td>不是步骤</td></tr>
+        <tr><td>Pre-conditions</td><td>开始前系统必须处于什么状态</td><td>写“系统状态”，不是用户动作</td></tr>
+        <tr><td>Flow of Events</td><td>编号步骤，S-V-O 句式</td><td>主语只能是 actor 或 system</td></tr>
+        <tr><td>Post-conditions</td><td>结束后系统处于什么状态</td><td>与 pre-condition 对应</td></tr>
+        <tr><td>Alternative Flows</td><td>列出可能的异常</td><td>这里只<b>列</b>，细节写进流程</td></tr>
+        <tr><td>Priority</td><td>High / Medium / Low</td><td>—</td></tr>
+        <tr><td>Non-Functional Requirements</td><td>该用例特有的 NFR</td><td>如“10 秒内吐钞”</td></tr>
+        <tr><td>Assumptions</td><td>对外部环境的假设</td><td>如“客户看得懂英文”</td></tr>
+      </table>
+    </div>
+
+    <div class="note key">
+      <span class="tag">句式规则</span>
+      <p>每一步必须是 <b>Subject + Verb + Object</b>：<br>
+      <span class="mono">Customer（主语） inserts（动词） card（宾语）</span><br>
+      <span class="mono">System（主语） prompts（动词） customer（宾语）</span><br>
+      主语只能是 <b>actor</b> 或 <b>system</b>，不要写“按钮被点击”这种被动句，也不要写实现细节。</p>
+    </div>
+
+    <h3>3.3 Conditional / Alternative Flows：把“下雨天”接回主流程</h3>
+    <p>
+      做法不是另写一张表，而是在主流程的<b>那个步骤下面</b>开子编号（5.1、5.2…），
+      处理完再用 <b>“Go back to step 2”</b> 或 <b>“Exit use case”</b> 明确跳转。
+      主流程的其余部分仍然保持“晴天路径”。
+    </p>
+
+    <div class="lab" id="atm-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 03</span><span class="lab-title">ATM 流程模拟器：亲手走一遍分支</span></div>
+      <div class="lab-body">
+        <p class="small" style="margin-top:0">点击下面的情境，看流程指针怎么跳。注意：<b>5.1 必须写在 5.2 前面</b>，否则三次错误的分支永远到不了。</p>
+        <ul class="flow" id="atm-flow"></ul>
+        <div class="btn-row" id="atm-controls"></div>
+        <div id="atm-msg" class="fb" aria-live="polite"></div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn ghost sm" id="atm-badorder">切换成“错误示范”</button>
+          <span class="small" id="atm-order-note"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note warn">
+      <span class="tag">经典陷阱</span>
+      <p>如果把 <b>5.2 “Go back to step 2”</b> 写在 <b>5.1 “If password is incorrect for 3 times”</b> 前面，
+      那么每次密码错误都会立刻回到第 2 步，<b>永远数不到第 3 次</b>——“锁卡”分支永远不可达（unreachable）。
+      这是课件专门用一整页展示的“poor design”。答题时分支顺序就是分。</p>
+    </div>
+
+    <h3>3.4 Extending Use Case（EUC，扩展用例）</h3>
+    <p>
+      <span class="term">Extending use case <i>（扩展用例）</i></span>是在 base 之上<b>可选地</b>增加的一段行为：
+      它 <b>optional（可选）</b>、<b>non-primary（非主要）</b>、是 <b>extension / enhancement（增强）</b>，
+      但必须与 base <b>relevant（相关）</b>。
+    </p>
+    <p>例：数字音乐系统里，“Search Tunes”是 base；“Preview the music for 30 seconds”是 EUC——
+      用户可以不预览；预览是为了吸引橱窗顾客、提升销量（商业动机）。</p>
+
+    <h4>怎么接进 base：两步</h4>
+    <ol>
+      <li>在 base 的流程里加一个触发步骤：
+        <span class="mono">14. If customer wants to print bank statement, extend to EUC-100</span></li>
+      <li>另填一张 EUC 描述表。它比 base 多一个字段：
+        <b>“Use Cases being Extended”（被扩展的用例）</b>，可以列多个 base。</li>
+    </ol>
+    <div class="note">
+      <span class="tag">注意</span>
+      <p>EUC <b>可以引入新的 actor</b>（例如打印账单需要“打印机”或新的操作员）。
+      这一点与 IUC 不同。EUC 的 priority 通常是 Low/Medium，因为它不是主目标。</p>
+    </div>
+
+    <h3>3.5 Included Use Case（IUC，包含用例）</h3>
+    <p>
+      <span class="term">Included use case <i>（包含用例）</i></span>是把<b>多个 base 之间完全相同的行为</b>抽出来复用。
+      它是 <b>mandatory（必须执行）</b>、<b>primary（主要）</b>的，否则 base 就不完整。
+    </p>
+    <p>典型例子：所有 ATM 操作都要先“Verify Login”。于是把它抽成 IUC-100，每个 base 的第 1 步写：
+      <span class="mono">1. Include IUC-100 Verify Login</span>。
+      IUC 描述表多一个字段：<b>“Including Use Cases”（包含它的用例）</b>；它<b>没有 Actors 字段</b>。</p>
+
+    <div class="lab" id="incext-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 04</span><span class="lab-title">«include» vs «extend»：箭头方向与判断</span></div>
+      <div class="lab-body"><div id="inc-ext"></div></div>
+    </div>
+
+    <h4>一张表分清</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>«include» 包含</th><th>«extend» 扩展</th></tr>
+        <tr><td>是否必须执行</td><td><b>必须</b>（mandatory）</td><td><b>可选</b>（optional）</td></tr>
+        <tr><td>行为性质</td><td>多个 base 的<b>共同</b>行为</td><td>base 的<b>增强/附加</b>行为</td></tr>
+        <tr><td>被复用的是</td><td>被包含的那个（IUC 被多个 base 调用）</td><td>扩展的那个（EUC 增强多个 base）</td></tr>
+        <tr><td>箭头方向</td><td><b>base → included</b></td><td><b>extending → base</b></td></tr>
+        <tr><td>典型数量</td><td>一个 base 可以有多个 IUC</td><td>一个 EUC 通常只扩展一个 base</td></tr>
+        <tr><td>描述表特有字段</td><td>Including Use Cases</td><td>Use Cases being Extended</td></tr>
+        <tr><td>能否有新 actor</td><td>通常不</td><td><b>可以</b></td></tr>
+      </table>
+    </div>
+
+    <div class="note key">
+      <span class="tag">一句话判断</span>
+      <p>问自己：<b>“不做这一步，这个用例还完整吗？”</b><br>
+      不完整 → <b>include</b>；完整，只是“顺便更好” → <b>extend</b>。<br>
+      另一个视角：<b>include 是“抽出来复用”，extend 是“挂上去增强”。</b></p>
+    </div>
+
+    <h3>3.6 拿到题怎么下笔</h3>
+    <ol>
+      <li>先写 base：从“用户发起”写到“目标达成”，只写正常路径，一步一个 S-V-O。</li>
+      <li>把异常列进 Alternative Flows，再逐个接到对应主步骤下（5.1/5.2…）。</li>
+      <li>检查：每个分支都有出口（回到某步或 exit）；步骤重新编号后引用还对。</li>
+      <li>找重复行为 → 抽 IUC；找可选增强 → 抽 EUC；更新用例图的虚线箭头。</li>
+      <li>检查一致性：用例名、actor 名、步骤编号、NFR 都要能对上。</li>
+    </ol>
+
+    <div class="quiz" data-quiz="ch3"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>Base 只写正常主流程；异常放下雨分支，不混进主步骤。</li>
+        <li>分支编号顺序 = 逻辑顺序；先判断“第 3 次”，再“回到第 2 步”。</li>
+        <li>每个分支必须有明确出口：Go back to step N 或 Exit use case。</li>
+        <li>include 箭头 base→IUC，extend 箭头 EUC→base。</li>
+        <li>EUC 可加新 actor；IUC 表格没有 Actors 字段。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="ch-head">
+      <div class="ch-num">04 / Class Diagram</div>
+      <h2>类图：系统里到底有哪些“东西”
+        <span class="en">Classes, Attributes, Methods &amp; Relationships</span>
+      </h2>
+      <p class="ch-kicker">
+        用例图回答“做什么”，类图回答“用什么对象、存什么数据来支撑它”。
+        它是四张图里最像“数据库设计”的一张，但多了行为（method）与业务规则（business rules）。
+      </p>
+    </div>
+
+    <h3>4.1 为什么用 OO（Object-Oriented，面向对象）</h3>
+    <p>课件给了四个好处，考试可能让你选：</p>
+    <ul>
+      <li><b>Modularity（模块化）</b>：数据与界面分开，改一处不炸全身。</li>
+      <li><b>Reusability（可复用）</b>：界面对象、通用类可以反复用。</li>
+      <li><b>Fast development（开发快）</b>：核心功能与界面并行做。</li>
+      <li><b>Reliability（可靠性）</b>：模块边界清晰，错误不易扩散。</li>
+    </ul>
+
+    <h3>4.2 Class 与 Object：模板与实例</h3>
+    <p>
+      <span class="term">Class <i>（类）</i></span>是模板；
+      <span class="term">Object <i>（对象）</i></span>是按模板创建出来的<b>实例（instance）</b>。
+      一个 Customer 类可以产生 C0001、C0002… 无数对象。
+    </p>
+    <div class="fig">
+      <svg viewBox="0 0 820 250" role="img" aria-label="类与对象">
+        <!-- class box -->
+        <rect x="95" y="30" width="245" height="186" fill="#FFFCF4" stroke="#191610" stroke-width="1.6"/>
+        <line x1="95" y1="70" x2="340" y2="70" stroke="#191610"/>
+        <line x1="95" y1="164" x2="340" y2="164" stroke="#191610"/>
+        <text x="217" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#191610">Customer</text>
+        <g font-size="11" fill="#453F33" font-family="Consolas,monospace">
+          <text x="107" y="88">CUS_ID</text><text x="107" y="104">CUS_LName</text><text x="107" y="120">CUS_Email</text><text x="107" y="136">CUS_PWD</text><text x="107" y="152">CUS_Phone</text>
+          <text x="107" y="182">Insert_Customer()</text><text x="107" y="198">Edit_Customer()</text><text x="107" y="214">Login()  Logout()</text>
+        </g>
+        <text x="88" y="96" text-anchor="end" font-size="9" fill="#AE3A21">attributes</text>
+        <text x="88" y="190" text-anchor="end" font-size="9" fill="#0E6353">methods</text>
+
+        <text x="368" y="116" text-anchor="middle" font-size="22" fill="#7A7263">→</text>
+        <text x="368" y="140" text-anchor="middle" font-size="9" fill="#7A7263">instantiate 实例化</text>
+
+        <!-- object table -->
+        <g font-size="11" font-family="Consolas,monospace" fill="#191610">
+          <rect x="400" y="30" width="400" height="186" fill="#F5F1E8" stroke="#C4BAA4"/>
+          <line x1="400" y1="60" x2="800" y2="60" stroke="#C4BAA4"/>
+          <text x="410" y="49" font-size="9.5" fill="#453F33" font-family="Segoe UI,sans-serif">C0001 · Gong · Viola · ylx@ust.hk · ****** · 23897634</text>
+          <text x="410" y="80">C0002  Li       Yoki   ang@ust.hk   ******  23584433</text>
+          <text x="410" y="100">C0003  Liu      Andrew dss@ust.hk   ******  23881234</text>
+          <text x="410" y="120">C0004  Chan     Amy    amy@ust.hk   ******  91234567</text>
+          <text x="410" y="140">…</text>
+          <text x="410" y="170" font-size="10" fill="#7A7263" font-family="Segoe UI,sans-serif">每一行 = 一个 object（对象）</text>
+        </g>
+      </svg>
+      <div class="fig-cap"><b>图 4-1</b>　类是模板，对象是实例。属性（attribute）是信息，方法（method）是行为——两者都写在同一个方框里。</div>
+    </div>
+
+    <h4>Attribute（属性）：只存“与业务有关”的信息</h4>
+    <p>
+      属性是系统关心的<b>信息/特征（information / characteristics）</b>。
+      判断标准不是“现实中有没有”，而是 <b>business relevance（业务相关性）</b>：
+      化妆品公司的 Customer 需要 CUS_SkinProperty；Best Buy 的 Customer 不需要。
+    </p>
+    <p>
+      属性也承载 <b>state（状态）</b>。例如 Flight Reservation 的 <span class="mono">RES_Status</span> 可取
+      “Booked / Paid / Checked in / Cancelled”——这组值后来会变成 BSM 的状态。
+    </p>
+
+    <h4>Method（方法）：只有四类，够用</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>通用方法</th><th>常见命名</th><th>作用</th></tr>
+        <tr><td>Add an object</td><td>Insert, Create, Add</td><td>新增一条记录</td></tr>
+        <tr><td>Delete an object</td><td>Delete, Remove</td><td>删除记录</td></tr>
+        <tr><td>Update attribute(s)</td><td>Change, Update, Modify, Edit</td><td>修改字段</td></tr>
+        <tr><td>Read information</td><td>Display, Read, Retrieve</td><td>读取字段</td></tr>
+      </table>
+    </div>
+    <div class="note warn">
+      <span class="tag">两个硬规则</span>
+      <p><b>1. 方法名是动词或动词短语</b>，不是名词。<br>
+      <b>2. 一个方法只能处理“自己这个类”的信息</b>。要读别的类，就在那个类上也定义一个方法，让它被调用。</p>
+      <p>推论：<b>“Notify（通知）”不是方法</b>——它不涉及数据库读写，而且可以由 Insert_Apartment() 顺带完成。
+      同理，“Display on screen”“Validate form”通常属于界面类，而界面类要 <b>skip</b>。</p>
+    </div>
+
+    <h3>4.3 Relationship（关系）：动词决定“要存什么”</h3>
+    <p>
+      两个类之间的连线叫 <b>association（关联）</b>。线两端的数字叫
+      <span class="term">multiplicity <i>（多重性）</i></span>，格式是 <b>min..max</b>：
+      <span class="mono">1</span>、<span class="mono">0..1</span>、<span class="mono">0..*</span>、<span class="mono">1..*</span>、<span class="mono">2..4</span>。
+    </p>
+    <p>
+      关键理解：<b>关系上的动词，决定了系统要额外存哪条信息。</b>
+      写 “purchases”（购买），系统就要存“哪个 customer 买了哪个 product、什么时候、多少钱”；
+      写 “searches”（搜索），系统就要存搜索记录。不写这个动词，就不存。
+    </p>
+    <p>
+      而 <b>multiplicity 是业务规则（business rules）</b>，不是技术细节：
+      “一个部门必须有且只有一个 head” → Department 端 1..1；
+      “一个人最多带 3 个部门” → 另一端 1..3。
+    </p>
+
+    <div class="lab" id="multi-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 05</span><span class="lab-title">多重性实验室：选规则，看系统保留什么记录</span></div>
+      <div class="lab-body"><div id="multiplicity"></div></div>
+    </div>
+
+    <h3>4.4 从用例描述“推导”类图：六条规则</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>规则</th><th>含义</th></tr>
+        <tr><td>1</td><td>读遍所有描述</td><td>problem description + 所有 use case descriptions，不能只看一段</td></tr>
+        <tr><td>2</td><td>理解业务需求</td><td>先懂系统要干什么，再画</td></tr>
+        <tr><td>3</td><td>忠于描述，不自行改设计</td><td>“Follow the description, don't change the design on your own.”</td></tr>
+        <tr><td>4</td><td><b>跳过界面类</b></td><td>按钮、文本框、屏幕、表单都不画</td></tr>
+        <tr><td>5</td><td>名词 → 类或属性；动词 → 方法或关系</td><td>nouns are potential candidates for classes and attributes</td></tr>
+        <tr><td>6</td><td>只关注四类通用方法</td><td>Insert / Delete / Update / Retrieve</td></tr>
+      </table>
+    </div>
+    <p class="small">补充：<b>一张类图代表整个系统</b>，不是一张用例一张类图。</p>
+
+    <h3>4.5 实例拆解：UC-200 Add Apartment</h3>
+    <p>课件用“校园租房系统”的 Add Apartment 一步步长类图。我们只抓四个最常考的判断：</p>
+    <div class="grid2">
+      <div class="mini"><h5>① “Service staff enters…” → 类还是方法？</h5><p>Service Staff 是<b>类</b>；“enters”只是动作，落到 <b>Insert_Owner() / Insert_Apartment()</b>，不是新类。</p></div>
+      <div class="mini"><h5>② “screen / form / button” → 画吗？</h5><p><b>不画。</b>界面类（interface class）全部 skip。</p></div>
+      <div class="mini"><h5>③ “System notifies…” → 要 Notify() 吗？</h5><p><b>不要。</b>Notify 不读写数据库；<b>Insert_Apartment() 可以顺便完成通知</b>。</p></div>
+      <div class="mini"><h5>④ 电话能当 Owner 的 ID 吗？</h5><p><b>不能。</b>电话号码会变、可能重复。要另给 OWN_ID。并且电话只存在 OWNER 类，不能重复存进 APARTMENT。</p></div>
+    </div>
+
+    <div class="lab" id="class-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 06</span><span class="lab-title">类抽取练习：点击每个名词，判断它是 Class / Attribute / Skip</span></div>
+      <div class="lab-body"><div id="class-builder"></div></div>
+    </div>
+
+    <h3>4.6 完整结构长什么样</h3>
+    <div class="fig">
+      <svg viewBox="0 0 880 470" role="img" aria-label="Campus Housing 类图">
+        <!-- MEMBER? use OWNER etc -->
+        <g font-family="Consolas,monospace" font-size="10.5">
+          <!-- OWNER -->
+          <rect x="30" y="46" width="205" height="150" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>
+          <line x1="30" y1="76" x2="235" y2="76" stroke="#191610"/><line x1="30" y1="168" x2="235" y2="168" stroke="#191610"/>
+          <text x="132" y="65" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Segoe UI">OWNER</text>
+          <text x="40" y="92">OWN_ID</text><text x="40" y="107">OWN_Phone</text><text x="40" y="122">OWN_LName</text><text x="40" y="137">OWN_FName</text><text x="40" y="152">OWN_Email</text>
+          <text x="40" y="184">Read_Contact()</text><text x="40" y="199">Insert_Owner()</text><text x="40" y="214">Retrieve_Phone()</text>
+
+          <!-- APARTMENT -->
+          <rect x="470" y="46" width="215" height="176" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>
+          <line x1="470" y1="76" x2="685" y2="76" stroke="#191610"/><line x1="470" y1="176" x2="685" y2="176" stroke="#191610"/>
+          <text x="577" y="65" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Segoe UI">APARTMENT</text>
+          <text x="480" y="92">APT_ID</text><text x="480" y="107">APT_OWN_ID</text><text x="480" y="122">APT_Loc</text><text x="480" y="137">APT_Bedroom</text><text x="480" y="152">APT_Rent</text><text x="480" y="167">APT_PostingDate</text>
+          <text x="480" y="192">Insert_Apartment()</text><text x="480" y="207">Send_SMS()</text><text x="480" y="222">Match_Search_Criteria()</text>
+
+          <!-- STUDENT -->
+          <rect x="30" y="290" width="205" height="150" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>
+          <line x1="30" y1="320" x2="235" y2="320" stroke="#191610"/><line x1="30" y1="400" x2="235" y2="400" stroke="#191610"/>
+          <text x="132" y="309" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Segoe UI">STUDENT</text>
+          <text x="40" y="336">STU_ID</text><text x="40" y="351">STU_LName</text><text x="40" y="366">STU_Uid</text><text x="40" y="381">STU_Pwd</text>
+          <text x="40" y="416">Login()</text><text x="40" y="431">Logout()</text>
+
+          <!-- SHORTLISTING -->
+          <rect x="470" y="300" width="215" height="132" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>
+          <line x1="470" y1="330" x2="685" y2="330" stroke="#191610"/><line x1="470" y1="398" x2="685" y2="398" stroke="#191610"/>
+          <text x="577" y="319" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Segoe UI">SHORTLISTING_RECORD</text>
+          <text x="480" y="346">SR_ID</text><text x="480" y="361">SR_STU_ID</text><text x="480" y="376">SR_APT_ID</text><text x="480" y="391">SR_Status</text>
+          <text x="480" y="414">Add_Record()</text><text x="480" y="429">Delete_Record()</text>
+
+          <!-- STAFF small -->
+          <rect x="262" y="200" width="180" height="86" fill="#F5F1E8" stroke="#C4BAA4" stroke-width="1.4"/>
+          <line x1="262" y1="226" x2="442" y2="226" stroke="#C4BAA4"/>
+          <text x="352" y="218" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Segoe UI">SERVICE_STAFF</text>
+          <text x="270" y="242">SRV_ID, SRV_Username</text><text x="270" y="257">Login(), Logout()</text><text x="270" y="272">Insert_Apartment()</text>
+        </g>
+
+        <!-- associations -->
+        <g stroke="#453F33" stroke-width="1.2" fill="none">
+          <line x1="235" y1="120" x2="470" y2="120"/>
+          <line x1="235" y1="360" x2="470" y2="360"/>
+          <line x1="235" y1="340" x2="470" y2="380"/>
+        </g>
+        <g font-size="11" fill="#2B4C7E" text-anchor="middle">
+          <text x="352" y="110">owns / is owned by</text>
+          <text x="352" y="348">creates / created by</text>
+          <text x="352" y="402">includes / is included in</text>
+        </g>
+        <g font-size="11.5" fill="#AE3A21" font-family="Consolas,monospace">
+          <text x="245" y="114">1</text><text x="452" y="114">1..*</text>
+          <text x="245" y="354">1</text><text x="452" y="354">0..10</text>
+          <text x="245" y="336">0..*</text><text x="452" y="392">1</text>
+        </g>
+      </svg>
+      <div class="fig-cap"><b>图 4-2</b>　Campus Housing 类图。读多重性时永远从“一个对象”出发，读另一端。</div>
+    </div>
+
+    <div class="note key">
+      <span class="tag">怎么读多重性</span>
+      <p>站在 <b>OWNER</b> 的一个对象上问：它能对应几个 APARTMENT？看 APARTMENT 那一端的数字 → <b>1..*</b>（至少一间）。<br>
+      站在 <b>APARTMENT</b> 的一个对象上问：它能对应几个 OWNER？看 OWNER 那端 → <b>1</b>（只有一个业主）。<br>
+      而 STUDENT–APARTMENT 不是直接关联，中间通过 <b>SHORTLISTING_RECORD</b> 连接——这正是“多对多关系需要一个记录类”的典型做法。</p>
+    </div>
+
+    <div class="quiz" data-quiz="ch4"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>先圈名词：能独立存在、有多条记录 → 类；只是某类的描述 → 属性。</li>
+        <li>划掉界面词：screen、form、button、page。</li>
+        <li>动词落到四类方法；没有数据库交互的 “notify/display” 不要单独立方法。</li>
+        <li>每两个类之间问：动词是什么？要额外存什么？两端各是几？</li>
+        <li>检查冗余：同一信息不要存在两个类里。</li>
+        <li>一张图覆盖整个系统；命名与用例描述保持一致。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 5 ================= -->
+  <section class="chapter" id="ch5">
+    <div class="ch-head">
+      <div class="ch-num">05 / Sequence Diagram</div>
+      <h2>顺序图：把方法排成一条时间线
+        <span class="en">Who triggers which method, and in what order</span>
+      </h2>
+      <p class="ch-kicker">
+        类图是“名词表”，顺序图是“动词的时间线”。
+        一个用例 + 一个场景 = 一张顺序图。它回答的是类图永远答不了的问题：<b>先后顺序</b>。
+      </p>
+    </div>
+
+    <h3>5.1 为什么需要它</h3>
+    <p>
+      类图告诉你 Staff 有 <span class="mono">login()</span>、Reservation 有 <span class="mono">updateStatus()</span>，
+      但不会告诉你 <b>谁先调用谁</b>、<b>由谁触发</b>、<b>什么时候触发</b>。
+      顺序图（<span class="term">Sequence Diagram</span>）就是把这些方法按时间从上到下排出来。
+    </p>
+    <div class="note key">
+      <span class="tag">范围</span>
+      <p>一张顺序图 <b>只画一个 use case 的一个 scenario</b>，不是整个系统。
+      通常先画 sunny-day；只有“值得注意的” rainy-day 才另画一张（actor 与系统交互越多，越值得画）。
+      所以同一个用例可以有多张顺序图。</p>
+    </div>
+
+    <h3>5.2 符号：四个东西</h3>
+    <div class="fig">
+      <svg viewBox="0 0 820 240" role="img" aria-label="顺序图符号">
+        <!-- actor -->
+        <g stroke="#191610" stroke-width="1.6" fill="none">
+          <circle cx="60" cy="40" r="9"/><line x1="60" y1="49" x2="60" y2="78"/><line x1="43" y1="60" x2="77" y2="60"/><line x1="60" y1="78" x2="47" y2="95"/><line x1="60" y1="78" x2="73" y2="95"/>
+        </g>
+        <text x="60" y="114" text-anchor="middle" font-size="11">Actor</text>
+        <text x="60" y="128" text-anchor="middle" font-size="9" fill="#7A7263">参与者</text>
+        <line x1="60" y1="136" x2="60" y2="220" stroke="#7A7263" stroke-dasharray="4 4"/>
+
+        <!-- class -->
+        <rect x="150" y="28" width="130" height="30" fill="#F5F1E8" stroke="#191610" stroke-width="1.4"/>
+        <text x="215" y="47" text-anchor="middle" font-size="12" font-weight="700">Staff</text>
+        <text x="215" y="75" text-anchor="middle" font-size="11">Class 类</text>
+        <line x1="215" y1="84" x2="215" y2="220" stroke="#7A7263" stroke-dasharray="4 4"/>
+
+        <rect x="360" y="28" width="150" height="30" fill="#F5F1E8" stroke="#191610" stroke-width="1.4"/>
+        <text x="435" y="47" text-anchor="middle" font-size="12" font-weight="700">Reservation</text>
+        <line x1="435" y1="58" x2="435" y2="220" stroke="#7A7263" stroke-dasharray="4 4"/>
+
+        <!-- messages -->
+        <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#191610"/></marker></defs>
+        <line x1="60" y1="150" x2="205" y2="150" stroke="#191610" stroke-width="1.3" marker-end="url(#ar5)"/>
+        <text x="132" y="143" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace">login()</text>
+        <text x="132" y="166" text-anchor="middle" font-size="9" fill="#0E6353">method message 方法消息</text>
+
+        <line x1="215" y1="192" x2="425" y2="192" stroke="#191610" stroke-width="1.3" marker-end="url(#ar5)"/>
+        <text x="320" y="185" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace">updateStatus()</text>
+        <text x="320" y="208" text-anchor="middle" font-size="9" fill="#0E6353">class → class</text>
+
+        <!-- key -->
+        <g font-size="10" fill="#453F33">
+          <text x="560" y="80">实线箭头 = message（消息）</text>
+          <text x="560" y="100">虚线 = lifeline（生命线）</text>
+          <text x="560" y="120">从上到下 = 时间顺序</text>
+          <text x="560" y="146" fill="#AE3A21">带括号 = 调方法</text>
+          <text x="560" y="164" fill="#AE3A21">不带括号 = simple message</text>
+          <text x="560" y="182" fill="#7A7263">（actor↔actor 或 class→actor）</text>
+        </g>
+      </svg>
+      <div class="fig-cap"><b>图 5-1</b>　顺序图四要素：actor、class、lifeline、message。消息名通常就是方法名。</div>
+    </div>
+
+    <h4>两类消息</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Simple message 简单消息</th><th>Method message 方法消息</th></tr>
+        <tr><td>样子</td><td>无括号，如 <span class="mono">resident card</span></td><td>有括号，如 <span class="mono">scan()</span></td></tr>
+        <tr><td>发生在</td><td>actor ↔ actor；class → actor</td><td>actor → class；class → class（含 self-trigger）</td></tr>
+        <tr><td>含义</td><td>传递信息/请求，不调用方法</td><td>触发目标类的一个方法</td></tr>
+      </table>
+    </div>
+
+    <h3>5.3 从用例描述到顺序图：UC-004 Check in</h3>
+    <p>
+      规则只有一条：<b>顺着 flow of events 往下读，遇到“谁触发哪个类的方法”，就画一条箭头。</b>
+      下面这个播放器就是课件的标准答案（sunny-day）。点“下一步”逐步生成。
+    </p>
+
+    <div class="lab" id="seq-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 07</span><span class="lab-title">顺序图播放器：9 条消息，覆盖 13 个流程步骤</span></div>
+      <div class="lab-body">
+        <p class="scroll-hint">← 左右滑动查看完整顺序图 →</p>
+        <div id="seq-canvas"></div>
+        <div class="btn-row" id="seq-controls"></div>
+        <div id="seq-log" class="small" style="min-height:22px;margin-top:6px"></div>
+        <ul id="seq-flow" class="flow" style="margin-top:12px"></ul>
+      </div>
+    </div>
+
+    <div class="note warn">
+      <span class="tag">四个高频错误</span>
+      <p><b>1. 不要画输入参数。</b>用户名密码作为 <span class="mono">login(uid,pwd)</span> 的参数带过去，不另画一条 “Username and password” 箭头。<br>
+      <b>2. 不要画返回给触发者的消息。</b>系统通知管理员登录成功，是返回给触发者，省略。<br>
+      <b>3. trigger 不要写错。</b><span class="mono">login()</span> 的触发者是 Administrator，不是 Staff。<br>
+      <b>4. 同名不等于同物。</b>“Member”作为 actor 和作为 class（数据表）是两条不同的生命线，要分开画。</p>
+    </div>
+
+    <h3>5.4 一致性检查（分数都在这）</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>顺序图里的元素</th><th>必须和谁一致</th></tr>
+        <tr><td>Actor 名字</td><td>Use case diagram</td></tr>
+        <tr><td>Class 名字</td><td>Class diagram</td></tr>
+        <tr><td>Message 名字（带括号的）</td><td>Class diagram 里的 method</td></tr>
+        <tr><td>步骤顺序</td><td>Use case description 的 flow of events</td></tr>
+        <tr><td>出现的分支</td><td>描述里的 conditional flow</td></tr>
+      </table>
+    </div>
+
+    <div class="quiz" data-quiz="ch5"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>先写标题：哪个 UC、哪个 scenario。</li>
+        <li>列出参与对象：actor（来自用例图）+ class（来自类图）。</li>
+        <li>按 flow 顺序画箭头；actor→class 用方法名。</li>
+        <li>方法名必须已在类图里定义；没有就回去补类图。</li>
+        <li>不画参数、不画返回给触发者的消息、不画 actor 之间的方法调用。</li>
+        <li>自上而下就是时间顺序，不要回头画。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 6 ================= -->
+  <section class="chapter" id="ch6">
+    <div class="ch-head">
+      <div class="ch-num">06 / Behavioral State Machine</div>
+      <h2>状态机图：一个对象的一生
+        <span class="en">Start, States, Transitions &amp; Events</span>
+      </h2>
+      <p class="ch-kicker">
+        BSM 只回答一个问题：<b>这个对象从创建到结束，会经历哪些状态？什么事件让它改变？</b>
+        它不画系统，也不画对象之间的交互。
+      </p>
+    </div>
+
+    <h3>6.1 建模对象，不是建模系统</h3>
+    <p>
+      课件用航空会员举例：一个 Member 对象有
+      <b>Regular → Silver → Gold → Platinum → Diamond</b> 五个状态，
+      触发条件分别是“飞行里程达到 25,000 / 50,000 / 75,000 / 125,000 英里”，
+      注销账户（deactivates account）则进入终止状态。
+    </p>
+    <div class="fig">
+      <svg viewBox="0 0 860 210" role="img" aria-label="会员 BSM">
+        <defs><marker id="ar6" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#453F33"/></marker></defs>
+        <circle cx="40" cy="100" r="10" fill="#191610"/>
+        <line x1="50" y1="100" x2="92" y2="100" stroke="#453F33" marker-end="url(#ar6)"/>
+        <text x="70" y="90" text-anchor="middle" font-size="9" fill="#7A7263">Register</text>
+
+        <g font-family="Segoe UI" font-size="12">
+          <rect x="95" y="78" width="95" height="44" rx="6" fill="#FFFCF4" stroke="#191610"/><text x="142" y="105" text-anchor="middle">Regular</text>
+          <rect x="235" y="78" width="95" height="44" rx="6" fill="#FFFCF4" stroke="#191610"/><text x="282" y="105" text-anchor="middle">Silver</text>
+          <rect x="375" y="78" width="95" height="44" rx="6" fill="#FFFCF4" stroke="#191610"/><text x="422" y="105" text-anchor="middle">Gold</text>
+          <rect x="515" y="78" width="95" height="44" rx="6" fill="#FFFCF4" stroke="#191610"/><text x="562" y="105" text-anchor="middle">Platinum</text>
+          <rect x="655" y="78" width="95" height="44" rx="6" fill="#FFFCF4" stroke="#191610"/><text x="702" y="105" text-anchor="middle">Diamond</text>
+        </g>
+        <g stroke="#453F33" stroke-width="1.2" marker-end="url(#ar6)">
+          <line x1="190" y1="100" x2="231" y2="100"/>
+          <line x1="330" y1="100" x2="371" y2="100"/>
+          <line x1="470" y1="100" x2="511" y2="100"/>
+          <line x1="610" y1="100" x2="651" y2="100"/>
+          <line x1="142" y1="78" x2="142" y2="36"/>
+          <line x1="702" y1="78" x2="702" y2="36"/>
+        </g>
+        <g font-size="9" fill="#2B4C7E" text-anchor="middle">
+          <text x="210" y="90">≤ 25,000</text>
+          <text x="350" y="90">≤ 50,000</text>
+          <text x="490" y="90">≤ 75,000</text>
+          <text x="630" y="90">≤ 125,000</text>
+        </g>
+        <g>
+          <circle cx="142" cy="24" r="9" fill="none" stroke="#191610" stroke-width="1.5"/><circle cx="142" cy="24" r="4" fill="#191610"/>
+          <circle cx="702" cy="24" r="9" fill="none" stroke="#191610" stroke-width="1.5"/><circle cx="702" cy="24" r="4" fill="#191610"/>
+          <text x="142" y="12" text-anchor="middle" font-size="9" fill="#7A7263">Deactivated</text>
+          <text x="702" y="12" text-anchor="middle" font-size="9" fill="#7A7263">Cancelled</text>
+        </g>
+        <text x="40" y="132" text-anchor="middle" font-size="8.5" fill="#7A7263">start 起点</text>
+        <text x="800" y="30" font-size="9" fill="#7A7263">end 终点（可多个）</text>
+        <text x="300" y="172" font-size="10" fill="#7A7263">箭头上的文字 = event / trigger（事件）；方框 = state（状态）</text>
+      </svg>
+      <div class="fig-cap"><b>图 6-1</b>　会员生命周期。起点只能有一个；终点可以有多个。</div>
+    </div>
+
+    <h3>6.2 五个概念，一次说清</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>概念</th><th>英文</th><th>怎么找</th></tr>
+        <tr><td>起点</td><td>Start state</td><td>对象<b>刚被创建</b>时的状态。只能有一个（实心圆）。</td></tr>
+        <tr><td>终点</td><td>End state</td><td>对象生命结束。可以有多个（牛眼）。</td></tr>
+        <tr><td>中间状态</td><td>Intermediary state</td><td>通常就是对象的 <b>status 属性</b>的取值。</td></tr>
+        <tr><td>转移</td><td>Transition</td><td>连接两个状态的箭头。</td></tr>
+        <tr><td>事件 / 守卫</td><td>Event / Guard condition</td><td>箭头上写的“发生了什么”；方括号里是条件 <span class="mono">[HealthCondition = OK]</span>。</td></tr>
+      </table>
+    </div>
+
+    <div class="note key">
+      <span class="tag">四条建模指南</span>
+      <ol style="margin:6px 0 0">
+        <li>先确定给<b>哪个 class / object</b> 画 BSM。</li>
+        <li>读描述，找 <b>start state</b> 与 <b>end state</b>。</li>
+        <li>找 <b>intermediary state</b>——通常是 status 属性的值。</li>
+        <li>用“导致状态改变的动作/动词”作为 <b>transition 上的 event</b>。</li>
+      </ol>
+    </div>
+
+    <h3>6.3 两种“状态”的区别</h3>
+    <p>
+      注意：<b>不是每个属性变化都值得画成状态。</b>
+      Apartment 的 <span class="mono">APT_Status</span>（Open / Rented）是状态；
+      而 <span class="mono">APT_Rent</span> 从 18000 变成 19000 只是数值变化，不构成新的 state。
+      判断标准：<b>这个值会不会改变对象“能做什么”</b>。
+    </p>
+
+    <h3>6.4 值得画 vs 不值得画（DAH 案例）</h3>
+    <div class="grid2">
+      <div class="mini"><h5>ORDER 对象：值得画 ✓</h5><p>Paid → In preparation → Ready for pick-up → Completed，另有 Cancelled。状态多、事件清晰，能直接指导方法逻辑。</p></div>
+      <div class="mini"><h5>MEMBER 对象：不值得 ✗</h5><p>Pending → Verified，只有一次转变，画出来信息量极低。BSM 要用在“生命周期丰富”的对象上。</p></div>
+    </div>
+
+    <div class="lab" id="bsm-lab">
+      <div class="lab-head"><span class="lab-tag">Lab 08</span><span class="lab-title">状态机游乐场：点事件，看 Reservation 怎么走</span></div>
+      <div class="lab-body">
+        <div id="bsm-canvas"></div>
+        <div class="btn-row" id="bsm-controls"></div>
+        <div id="bsm-log" class="small" style="margin-top:6px"></div>
+      </div>
+    </div>
+
+    <div class="note warn">
+      <span class="tag">两个常见失分点</span>
+      <p><b>1. 状态寿命太短。</b>如果“起点 → Pending verification”几乎瞬间完成，就不要硬拆成两个状态，合并即可（课件明确说 “the time gap is too short… we should combine these two states”）。<br>
+      <b>2. 画成系统流程。</b>BSM 的主语是<b>一个对象</b>；不要把人、系统、界面混进去。</p>
+    </div>
+
+    <div class="quiz" data-quiz="ch6"></div>
+
+    <div class="note exam">
+      <span class="tag">考试怎么做</span>
+      <ul class="checklist">
+        <li>标题写清：哪个 class 的 BSM。</li>
+        <li>只画一个实心起点；终点可以多个。</li>
+        <li>中间状态名直接用 status 取值（Booked / Arrived / Completed…）。</li>
+        <li>每条箭头必须有 event；有条件就写 [guard]。</li>
+        <li>检查每个中间状态是否可达、是否有出口。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CH 7 ================= -->
+  <section class="chapter" id="ch7">
+    <div class="ch-head">
+      <div class="ch-num">07 / Walkthrough</div>
+      <h2>全流程实战：一段需求，四张图
+        <span class="en">From paragraphs to a consistent model</span>
+      </h2>
+      <p class="ch-kicker">
+        现在把六个模块串起来。下面用最短的路径演示：同一段 CHMS 需求，如何一步步变成四张彼此对得上的图。
+      </p>
+    </div>
+
+    <h3>7.1 起点：一段人话</h3>
+    <div class="note" style="background:var(--paper-3)">
+      <p style="font-family:var(--font-display);font-size:15.5px;line-height:1.8;margin:0">
+        “To use the reserved facility, a member arrives at the club house with his or her resident card.
+        An administrator first logs into the system… then scans the member’s resident card… information of the member
+        is retrieved from the Member datastore, and the reservation information are also retrieved…
+        The administrator confirms with the member the reservation details… and changes the status of the reservation to ‘Arrived’.”
+      </p>
+    </div>
+
+    <h3>7.2 四步翻译</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>步骤</th><th>动作</th><th>产出</th></tr>
+        <tr><td>① 需求</td><td>“Allow <b>administrator</b> to <b>check in a member</b>” → 功能需求；另加“5 秒内取回信息” → NFR-performance</td><td>需求清单</td></tr>
+        <tr><td>② 用例</td><td>actor：Member（P）、Administrator（S）；use case：UC-004 Check in；外部系统不需要出现</td><td>用例图 + 描述表</td></tr>
+        <tr><td>③ 类</td><td>名词：Member、Reservation、Staff → 类；resident card、HKID、status → 属性；scan / retrieve / update → 方法</td><td>类图</td></tr>
+        <tr><td>④ 顺序</td><td>login → request card → scan/retrieve → viewReservationDetail → updateStatus → logoff</td><td>顺序图</td></tr>
+        <tr><td>⑤ 状态</td><td>Reservation 的状态：Confirmed → Arrived → Completed，另有 Cancelled</td><td>BSM</td></tr>
+      </table>
+    </div>
+
+    <h3>7.3 一致性矩阵：一个元素，四处出现</h3>
+    <p>这是复习时最有效的一张表。任何一处改名，整行都要改。</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>元素</th><th>用例图</th><th>用例描述</th><th>类图</th><th>顺序图 / BSM</th></tr>
+        <tr><td><b>Member</b></td><td>Actor（primary）</td><td>步骤主语 “Member presents…”</td><td>MEMBER 类（M_ID, Name, HKID…）</td><td>顺序图里另有一条 Member <b>class</b> 生命线</td></tr>
+        <tr><td><b>Administrator</b></td><td>Actor（secondary）</td><td>步骤主语 “Administrator scans…”</td><td>STAFF 类</td><td>顺序图的 trigger</td></tr>
+        <tr><td><b>Check in</b></td><td>UC-004 椭圆</td><td>Flow of events 1–13</td><td>updateArrStatus()/updateStatus()</td><td>顺序图标题；BSM 的 Arrived 转移</td></tr>
+        <tr><td><b>Reservation status</b></td><td>—</td><td>“mark the status as ‘Arrived’”</td><td>RES_Status 属性</td><td>BSM 的中间状态</td></tr>
+      </table>
+    </div>
+
+    <h3>7.4 每张图的“答题骨架”</h3>
+    <div class="grid2">
+      <div class="mini"><h5>Use Case Diagram</h5><p>边界 → actors（标 P/S）→ use cases → 连线 → 检查层级一致。</p></div>
+      <div class="mini"><h5>Use Case Description</h5><p>ID/name/actors → pre → 编号步骤（S-V-O）→ post → 分支（5.1/5.2）→ NFR/assumptions。</p></div>
+      <div class="mini"><h5>Class Diagram</h5><p>名词圈类 → 属性 → 四类方法 → 动词关系 → 两端多重性 → 去冗余。</p></div>
+      <div class="mini"><h5>Sequence Diagram</h5><p>标题（UC+scenario）→ 生命线 → 按 flow 画消息 → 方法名对类图 → 检查顺序。</p></div>
+      <div class="mini"><h5>BSM</h5><p>对象 → 起点 → status 取值作状态 → 动词作事件 → 终点 → 检查可达性。</p></div>
+      <div class="mini"><h5>通用</h5><p>所有图用同一套名字；所有方法先出现在类图；所有 actor 先出现在用例图。</p></div>
+    </div>
+
+    <h3>7.5 这门课怎么算分（知道分数在哪）</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>考核</th><th>占比</th><th>考什么</th></tr>
+        <tr><td>Midterm 期中</td><td>20%</td><td>需求、用例图、用例描述（前半学期）</td></tr>
+        <tr><td>Final 期末</td><td>25%</td><td>类图、顺序图、BSM，以及跨图一致性</td></tr>
+        <tr><td>In-class 课堂</td><td>10%</td><td>课堂练习与参与</td></tr>
+        <tr><td>Online learning 线上</td><td>10%</td><td>视频与在线练习</td></tr>
+        <tr><td>System proposal 提案</td><td>15%</td><td>背景、actor、用例图、细化用例描述</td></tr>
+        <tr><td>Team project report 报告</td><td>20%</td><td>完整系统规格：8–10 个 base UC、类图、2 张顺序图、1 张 BSM、NFR</td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="tag">项目 = 四张图的综合演练</span>
+      <p>报告模板要求：<b>8–10 个 base use case</b>（无上限的 EUC/IUC）、<b>1 张 class diagram</b>、<b>2 张 sequence diagrams</b>、<b>1 张 wireframe</b>（对应其中一张顺序图）、<b>1 张 BSM</b>、以及 <b>non-functional requirements</b>。
+      评分不只看“画得对不对”，还看 <b>accuracy and consistency according to the UML standard</b>——也就是本页反复强调的一致性。</p>
+    </div>
+
+    <h3>7.6 复习节奏建议</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>时间</th><th>做什么</th></tr>
+        <tr><td>第 1 天（3h）</td><td>01–03：需求 + 用例图 + 描述。亲手写一遍 ATM 或 CHMS 的 base/rainy。</td></tr>
+        <tr><td>第 2 天（3h）</td><td>04：类图。拿 Campus Housing 描述，从零画一张，再对照课件。</td></tr>
+        <tr><td>第 3 天（3h）</td><td>05–06：顺序图 + BSM。各画 2 张，重点练一致性。</td></tr>
+        <tr><td>考前 1h</td><td>08 的速查表 + 终测；只看错误清单。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= CH 8 ================= -->
+  <section class="chapter" id="ch8">
+    <div class="ch-head">
+      <div class="ch-num">08 / Reference</div>
+      <h2>术语表、速查表与终测
+        <span class="en">Glossary, cheat sheet &amp; final check</span>
+      </h2>
+      <p class="ch-kicker">
+        考前只看这一页。术语按英文排序，可搜索；最后 20 题覆盖全课高频考点。
+      </p>
+    </div>
+
+    <h3>8.1 术语表 Glossary</h3>
+    <input class="gloss-search" id="gloss-search" type="search" placeholder="搜索术语，例如 include / 多重性 / actor…" aria-label="搜索术语">
+    <div class="gloss" id="glossary"></div>
+
+    <h3>8.2 一页速查 Cheat Sheet</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>如果题目说…</th><th>你要写…</th><th>关键约束</th></tr>
+        <tr><td>“画用例图”</td><td>actor + use case + boundary + association</td><td>actor 在框外；线≠次数</td></tr>
+        <tr><td>“写 base use case”</td><td>10 个字段 + S-V-O 步骤</td><td>只写正常主流程；不能漏步</td></tr>
+        <tr><td>“处理异常”</td><td>在主步骤下开 5.1/5.2，给出口</td><td>分支顺序决定可达性</td></tr>
+        <tr><td>“可选增强”</td><td>EUC + «extend»（EUC→base）</td><td>可加新 actor；字段 “Use Cases being Extended”</td></tr>
+        <tr><td>“多处复用”</td><td>IUC + «include»（base→IUC）</td><td>必须执行；字段 “Including Use Cases”</td></tr>
+        <tr><td>“画类图”</td><td>class 三格 + association + multiplicity</td><td>跳过界面类；方法只处理本类</td></tr>
+        <tr><td>“画顺序图”</td><td>lifeline + message（按 flow）</td><td>方法名对类图；不画参数/返回</td></tr>
+        <tr><td>“画 BSM”</td><td>start + states + transitions + end</td><td>一个对象；起点唯一；状态=status 值</td></tr>
+      </table>
+    </div>
+
+    <h3>8.3 终极自测</h3>
+    <div class="quiz" data-quiz="final"></div>
+
+    <div class="foot">
+      <p><b>关于这份材料。</b>内容依据课程 84 份 PDF/HTML 课件、CHMS 与 DAH 案例、Lab 与 Online Exercise 解答整理并重组；结构按“学完需要掌握什么”重排，不按周次。</p>
+      <p><b>参考与延伸：</b>
+        HKUST ISOM3210 课程大纲；
+        Dennis, Wixom &amp; Tegarden, <i>Systems Analysis and Design with UML</i>；
+        Armor &amp; Miller, <i>Advanced Use Case Modeling</i>；
+        UML 2.5 规范中关于 include/extend 与 multiplicity 的定义。
+      </p>
+      <p style="margin-top:14px;color:var(--ink-3)">ISOM3210 · Interactive Study Notes · 进度保存在本地 localStorage。</p>
+    </div>
+  </section>
+
+  </div>
+  </main>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+<script>
+/* ============================================================
+   ISOM3210 · Interactive study notes
+   Vanilla JS, no dependencies.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function svg(tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { /* private mode */ }
+  }
+
+  /* ==========================================================
+     1. Navigation, reading progress, reveal
+     ========================================================== */
+  var SECTIONS = ['start', 'spine', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'];
+  var visited = {};
+  try { visited = JSON.parse(store('isom3210.visited') || '{}') || {}; } catch (e) { visited = {}; }
+
+  function updateProgress() {
+    var n = SECTIONS.filter(function (id) { return visited[id]; }).length;
+    var pct = Math.round((n / SECTIONS.length) * 100);
+    var fill = $('#progress-fill'), num = $('#progress-num'), m = $('#m-progress');
+    if (fill) fill.style.width = pct + '%';
+    if (num) num.textContent = pct + '%';
+    if (m) m.textContent = pct + '%';
+    $$('#nav a').forEach(function (a) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      a.classList.toggle('done', !!visited[id]);
+    });
+  }
+
+  function markVisited(id) {
+    if (visited[id]) return;
+    visited[id] = true;
+    store('isom3210.visited', JSON.stringify(visited));
+    updateProgress();
+  }
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          markVisited(e.target.id);
+          e.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    SECTIONS.forEach(function (id) {
+      if (id === 'start') return;
+      var node = document.getElementById(id);
+      if (node) { node.classList.add('rv'); io.observe(node); }
+    });
+    // hero is always visible immediately
+    markVisited('start');
+    // safety net: never leave content invisible (deep links, restored scroll, no-IO)
+    setTimeout(function () {
+      SECTIONS.forEach(function (id) {
+        var n = document.getElementById(id);
+        if (n) n.classList.add('in');
+      });
+    }, 2600);
+  } else {
+    SECTIONS.forEach(function (id) { var n = document.getElementById(id); if (n) n.classList.add('in'); markVisited(id); });
+  }
+
+  // back to top
+  var toTop = $('#to-top');
+  if (toTop) {
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('show', window.scrollY > 1400);
+    }, { passive: true });
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  // mobile chapter jump
+  var mNav = $('#m-nav');
+  if (mNav) {
+    mNav.addEventListener('change', function () {
+      var t = document.getElementById(mNav.value);
+      if (t) t.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  // active nav
+  var navLinks = $$('#nav a');
+  function setActive(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    SECTIONS.forEach(function (id) { var n = document.getElementById(id); if (n) io2.observe(n); });
+  }
+
+  /* ==========================================================
+     2. Pipeline explorer
+     ========================================================== */
+  var PIPE = [
+    {
+      n: '01', name: '商业需求', en: 'Business need',
+      q: '谁想解决什么问题？值不值得做？',
+      out: 'Functional / Non-functional requirements',
+      body: '先写 System Request、做可行性分析，再把描述拆成“允许谁做什么”的功能需求，加上性能、安全等非功能约束。'
+    },
+    {
+      n: '02', name: '用例图', en: 'Use case diagram',
+      q: '谁（actor）想做什么（use case）？',
+      out: 'Actors · Use cases · System boundary',
+      body: '把系统当成一个黑盒：外面有谁、里面有哪些目标。actor 永远在边界外，连线只表示参与。'
+    },
+    {
+      n: '03', name: '用例描述', en: 'Use case description',
+      q: '一条路径具体怎么一步步走？',
+      out: 'Base flow · Conditional flows · EUC / IUC',
+      body: '用固定的描述表把正常路径写完整，再把异常接成 5.1/5.2 分支；重复行为抽成 include，可选增强抽成 extend。'
+    },
+    {
+      n: '04', name: '类图', en: 'Class diagram',
+      q: '系统里有哪些对象、数据、关系？',
+      out: 'Classes · Attributes · Methods · Multiplicity',
+      body: '从描述里的名词找类与属性，从动词找方法与关系，用多重性表达业务规则。'
+    },
+    {
+      n: '05', name: '顺序图', en: 'Sequence diagram',
+      q: '方法按什么顺序、被谁触发？',
+      out: 'Lifelines · Messages · Order',
+      body: '把某一个用例的某一个场景，翻译成自上而下的消息序列；消息名必须是类图里已有的方法。'
+    },
+    {
+      n: '06', name: '状态机图', en: 'Behavioral state machine',
+      q: '一个对象一生会经历哪些状态？',
+      out: 'States · Transitions · Events · Guards',
+      body: '只盯一个对象：起点、status 属性形成的中间状态、导致改变的事件、终点。'
+    }
+  ];
+
+  (function buildPipeline() {
+    var mount = $('#pipeline');
+    if (!mount) return;
+    var wrap = el('div', 'pipe-wrap');
+    PIPE.forEach(function (p, i) {
+      var b = el('button', 'pipe-step');
+      b.type = 'button';
+      b.innerHTML = '<span class="pipe-num">' + p.n + '</span><span class="pipe-name">' + p.name +
+        '</span><span class="pipe-en">' + p.en + '</span>';
+      b.addEventListener('click', function () { show(i); });
+      wrap.appendChild(b);
+      if (i < PIPE.length - 1) {
+        var a = el('span', 'pipe-arrow', '→');
+        wrap.appendChild(a);
+      }
+    });
+    var detail = el('div', 'pipe-detail');
+    mount.appendChild(wrap);
+    mount.appendChild(detail);
+
+    function show(i) {
+      $$('.pipe-step', mount).forEach(function (x, k) { x.classList.toggle('active', k === i); });
+      var p = PIPE[i];
+      detail.innerHTML = '<div class="pd-q"><span class="pd-lab">It answers</span>' + p.q + '</div>' +
+        '<p class="pd-body">' + p.body + '</p>' +
+        '<div class="pd-out"><span class="pd-lab">Output</span>' + p.out + '</div>';
+      detail.classList.remove('pop');
+      void detail.offsetWidth;
+      detail.classList.add('pop');
+    }
+    show(1);
+  })();
+
+  /* ==========================================================
+     3. FR / NFR sorter
+     ========================================================== */
+  var FR_ITEMS = [
+    { t: 'Allow students to enroll in courses.', a: 'F', why: '能写成 “Allow &lt;users&gt; to &lt;goal&gt;”，是标准功能需求。' },
+    { t: 'Provide monthly rankings of salesperson performance.', a: 'F', why: '这是一个系统功能（生成报表），不是质量属性。' },
+    { t: 'Restrict access to profitability information.', a: 'S', why: '访问控制与授权属于 Security（安全）。' },
+    { t: 'Reservation data must be encrypted.', a: 'S', why: '加密是安全类非功能需求。' },
+    { t: 'Two-second maximum response time for predefined queries.', a: 'P', why: '响应时间是 Performance（性能）的指标。' },
+    { t: 'The system must run on the existing barcode scanners.', a: 'O', why: '对硬件/技术环境的依赖属于 Operational（运行）可行性。' },
+    { t: 'The interface must support English and Chinese.', a: 'C', why: '语言与国家适配属于 Cultural & Political（文化/政治）。' },
+    { t: 'Allow members to cancel a reservation.', a: 'F', why: '一个明确的用户功能。' }
+  ];
+  var FR_CATS = [
+    { k: 'F', label: 'Functional 功能' },
+    { k: 'O', label: 'Operational 运行' },
+    { k: 'P', label: 'Performance 性能' },
+    { k: 'S', label: 'Security 安全' },
+    { k: 'C', label: 'Cultural 文化' }
+  ];
+
+  (function buildFrSorter() {
+    var mount = $('#fr-sorter');
+    if (!mount) return;
+    var score = 0;
+    FR_ITEMS.forEach(function (item, idx) {
+      var row = el('div', 'frs-item');
+      var stmt = el('div', 'frs-stmt', '<span class="qn">' + (idx + 1) + '</span>' + item.t);
+      var opts = el('div', 'frs-opts');
+      var why = el('div', 'frs-why');
+      var done = false;
+      FR_CATS.forEach(function (c) {
+        var b = el('button', 'frs-btn', c.label);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (done) return;
+          done = true;
+          var ok = c.k === item.a;
+          if (ok) score++;
+          b.classList.add(ok ? 'ok' : 'bad');
+          opts.querySelectorAll('button').forEach(function (x) {
+            if (x !== b && x.textContent.indexOf(FR_CATS.filter(function (z) { return z.k === item.a; })[0].label) === 0) x.classList.add('ok');
+            x.disabled = true;
+          });
+          why.innerHTML = (ok ? '<b>正确。</b> ' : '<b>再想想：</b> ') + item.why;
+          why.className = 'frs-why show ' + (ok ? 'ok' : 'bad');
+        });
+        opts.appendChild(b);
+      });
+      row.appendChild(stmt); row.appendChild(opts); row.appendChild(why);
+      mount.appendChild(row);
+    });
+    var sum = el('p', 'small');
+    sum.style.margin = '14px 0 0';
+    sum.textContent = '先自己判断，再点；每题只会判定一次。';
+    mount.appendChild(sum);
+  })();
+
+  /* ==========================================================
+     4. Actor role quiz
+     ========================================================== */
+  var ACTOR_Q = [
+    {
+      s: '客户打电话给股票经纪人，经纪人用交易系统替他买股票。',
+      opts: ['客户 primary，经纪人 secondary', '经纪人 primary，客户 secondary', '两者都 primary', '两者都 secondary'],
+      a: 1,
+      why: '经纪人直接操作系统并完成交易，是 primary；客户只间接获得价值，是 secondary。'
+    },
+    {
+      s: '网购系统在付款时调用信用卡清算中心（credit card clearing house）验证卡号。',
+      opts: ['Primary', 'Secondary', '既是 primary 又是 secondary', '不是 actor'],
+      a: 1,
+      why: '清算中心是被系统调用的外部系统，支持主流程，属于 secondary actor。'
+    },
+    {
+      s: 'CHMS 中，管理员（Administrator）在会员到场时操作“Check in”。',
+      opts: ['Primary', 'Secondary', '外部系统', '不是 actor'],
+      a: 1,
+      why: '在 UC-004 中，真正获得服务的是会员（primary）；管理员是协助完成的服务者，标为 secondary。'
+    }
+  ];
+
+  (function buildActorQuiz() {
+    var mount = $('#actor-quiz');
+    if (!mount) return;
+    ACTOR_Q.forEach(function (q, i) {
+      var card = el('div', 'actor-card');
+      card.appendChild(el('div', 'actor-s', '<span class="qn">' + (i + 1) + '</span>' + q.s));
+      var row = el('div', 'choice-row');
+      var fb = el('div', 'fb');
+      q.opts.forEach(function (o, k) {
+        var b = el('button', 'opt', '<span class="k">' + String.fromCharCode(65 + k) + '</span><span>' + o + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          row.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; });
+          var ok = k === q.a;
+          b.classList.add(ok ? 'ok' : 'bad');
+          row.querySelectorAll('.opt')[q.a].classList.add('ok');
+          fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
+          fb.innerHTML = (ok ? '<b>对。</b> ' : '<b>不对。</b> ') + q.why;
+        });
+        row.appendChild(b);
+      });
+      card.appendChild(row); card.appendChild(fb);
+      mount.appendChild(card);
+    });
+  })();
+
+  /* ==========================================================
+     5. ATM flow simulator
+     ========================================================== */
+  var ATM_MAIN = [
+    { id: 's1', num: '1', t: 'Customer inserts card' },
+    { id: 's2', num: '2', t: 'System prompts customer for password' },
+    { id: 's3', num: '3', t: 'Customer enters password' },
+    { id: 's4', num: '4', t: 'System verifies the customer' },
+    { id: 's5', num: '5', t: 'If password is incorrect' },
+    { id: 's51', num: '5.1', t: 'If password is incorrect for 3 times', sub: 1 },
+    { id: 's511', num: '5.1.1', t: 'System retains card and notifies user', sub: 2 },
+    { id: 's512', num: '5.1.2', t: 'Go to step 14  (Exit use case)', sub: 2 },
+    { id: 's52', num: '5.2', t: 'Go back to step 2', sub: 1 },
+    { id: 's6', num: '6', t: 'System presents user with a choice menu' },
+    { id: 's7', num: '7', t: 'Customer selects Withdraw Funds option' },
+    { id: 's8', num: '8', t: 'System asks customer to select an account' },
+    { id: 's9', num: '9', t: 'Customer selects an account' },
+    { id: 's10', num: '10', t: 'System asks customer for the amount to withdraw' },
+    { id: 's11', num: '11', t: 'Customer enters the amount' },
+    { id: 's12', num: '12', t: 'System checks validity of account and availability of funds' },
+    { id: 's121', num: '12.1', t: 'If funds are insufficient: notify customer and exit', sub: 1 },
+    { id: 's13', num: '13', t: 'System dispenses cash and debits the customer’s account' },
+    { id: 's14', num: '14', t: 'System logs customer out' }
+  ];
+
+  (function buildAtm() {
+    var mount = $('#atm-flow'), controls = $('#atm-controls'), msg = $('#atm-msg');
+    var badBtn = $('#atm-badorder'), orderNote = $('#atm-order-note');
+    if (!mount || !controls) return;
+    var wrongCount = 0, busy = false, badOrder = false;
+
+    function parts() {
+      var list = ATM_MAIN.slice();
+      if (badOrder) {
+        var i51 = list.findIndex(function (x) { return x.id === 's51'; });
+        var i52 = list.findIndex(function (x) { return x.id === 's52'; });
+        var block = list.slice(i51, i52 + 1);
+        block.reverse();
+        list.splice(i51, block.length, ...block);
+      }
+      return list;
+    }
+
+    function render() {
+      mount.innerHTML = '';
+      parts().forEach(function (s) {
+        var li = el('li', s.sub ? 'sub' + s.sub : '',
+          '<span class="fnum">' + s.num + '</span>' + s.t);
+        li.dataset.id = s.id;
+        mount.appendChild(li);
+      });
+    }
+
+    function clear() { $$('li', mount).forEach(function (li) { li.classList.remove('active', 'taken', 'branch'); }); }
+
+    function showMsg(text, kind) {
+      msg.className = 'fb show ' + (kind || 'ok');
+      msg.innerHTML = text;
+    }
+
+    function play(ids, text, kind, after) {
+      if (busy) return;
+      busy = true;
+      clear();
+      var i = 0;
+      function next() {
+        if (i >= ids.length) {
+          busy = false;
+          if (text) showMsg(text, kind);
+          if (after) after();
+          return;
+        }
+        var li = mount.querySelector('[data-id="' + ids[i] + '"]');
+        if (li) { li.classList.add(ids[i] === 's52' || ids[i] === 's51' ? 'branch' : 'active'); }
+        i++;
+        setTimeout(next, 280);
+      }
+      next();
+    }
+
+    function btn(label, fn, ghost) {
+      var b = el('button', 'btn ' + (ghost ? 'ghost' : 'sm'), label);
+      b.type = 'button';
+      b.addEventListener('click', fn);
+      return b;
+    }
+
+    function reset() {
+      if (busy) return;
+      wrongCount = 0; clear(); msg.className = 'fb';
+      showMsg('从第 1 步开始。选择下面的情境来驱动流程。', 'ok');
+    }
+
+    function correctPwd() {
+      play(['s1', 's2', 's3', 's4', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14'],
+        '<b>Sunny-day 路径：</b>一路走完 1 → 14，没有任何分支。这就是 base use case 描述的正常主流程。', 'ok');
+    }
+
+    function wrongPwd() {
+      if (badOrder) {
+        play(['s1', 's2', 's3', 's4', 's5', 's52', 's2'],
+          '<b>错误示范：</b>5.2 “Go back to step 2” 排在 5.1 前面，所以每次输错都立刻回到第 2 步，<b>“连续 3 次”这个分支永远不可达</b>。', 'bad');
+        return;
+      }
+      wrongCount++;
+      if (wrongCount >= 3) {
+        play(['s51', 's511', 's512'],
+          '<b>第 3 次错误：</b>进入 5.1 → 5.1.1 吞卡 → 5.1.2 直接 exit。注意：3 次判断必须在“回第 2 步”之前。', 'ok');
+        wrongCount = 3;
+      } else {
+        play(['s51', 's52', 's2'],
+          '<b>第 ' + wrongCount + ' 次错误：</b>先经过 5.1 的判断（还没到 3 次），走 5.2 回到第 2 步，重新输入。再点一次“输错密码”试试。', 'ok');
+      }
+    }
+
+    function insufficient() {
+      play(['s12', 's121'],
+        '<b>Rainy-day 路径：</b>异常发生在第 12 步之后，所以在 12 下面开子步骤处理，处理完 exit 或返回。不要把它混进主流程。', 'ok');
+    }
+
+    controls.appendChild(btn('✔ 输入正确密码', correctPwd));
+    controls.appendChild(btn('✘ 输错密码', wrongPwd, true));
+    controls.appendChild(btn('✘ 第 3 次错误', function () { wrongCount = 2; wrongPwd(); }, true));
+    controls.appendChild(btn('余额不足', insufficient, true));
+    controls.appendChild(btn('重置', reset, true));
+
+    if (badBtn) badBtn.addEventListener('click', function () {
+      badOrder = !badOrder;
+      wrongCount = 0;
+      render(); clear();
+      badBtn.textContent = badOrder ? '切回“正确版本”' : '切换成“错误示范”';
+      orderNote.textContent = badOrder ? '当前：5.2 在 5.1 之前 → 3 次错误分支不可达。' : '当前：5.1 在 5.2 之前（正确）。';
+      orderNote.style.color = badOrder ? 'var(--red)' : 'var(--teal)';
+    });
+
+    render();
+    showMsg('从第 1 步开始。选择下面的情境来驱动流程。', 'ok');
+  })();
+
+  /* ==========================================================
+     6. include / extend
+     ========================================================== */
+  (function buildIncExt() {
+    var mount = $('#inc-ext');
+    if (!mount) return;
+
+    var head = el('div', 'ie-head');
+    var bInc = el('button', 'ie-tab active', '«include» 包含');
+    var bExt = el('button', 'ie-tab', '«extend» 扩展');
+    head.appendChild(bInc); head.appendChild(bExt);
+
+    var stage = el('div', 'ie-stage');
+    var explain = el('div', 'ie-explain');
+
+    var quiz = el('div', 'ie-quiz');
+    var qTitle = el('div', 'ie-qtitle', '判断：下面每个用例应该用哪一种？');
+    var qList = el('div', 'ie-list');
+
+    mount.appendChild(head); mount.appendChild(stage); mount.appendChild(explain); mount.appendChild(quiz);
+    quiz.appendChild(qTitle); quiz.appendChild(qList);
+
+    function diagram(kind) {
+      var isInc = kind === 'inc';
+      var arrows = isInc
+        ? '<line x1="225" y1="70" x2="285" y2="70" stroke="#0E6353" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ieArrow)"/>' +
+          '<line x1="225" y1="120" x2="285" y2="90" stroke="#0E6353" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ieArrow)"/>' +
+          '<line x1="225" y1="170" x2="285" y2="108" stroke="#0E6353" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ieArrow)"/>'
+        : '<line x1="285" y1="120" x2="225" y2="70" stroke="#AE3A21" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ieArrow2)"/>';
+      var bases = isInc
+        ? '<text x="125" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#191610">Base A</text>' +
+          '<text x="125" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#191610">Base B</text>' +
+          '<text x="125" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#191610">Base C</text>'
+        : '<text x="125" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#191610">Base</text>';
+      var incCount = isInc ? 3 : 1;
+      var boxes = '';
+      for (var i = 0; i < incCount; i++) {
+        boxes += '<rect x="45" y="' + (52 + i * 50) + '" width="160" height="34" rx="5" fill="#FFFCF4" stroke="#191610"/>';
+      }
+      var right = isInc
+        ? '<rect x="295" y="56" width="170" height="46" rx="6" fill="#D9E8E3" stroke="#0E6353" stroke-width="1.6"/>' +
+          '<text x="380" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0E6353">IUC · Verify Login</text>' +
+          '<text x="380" y="120" text-anchor="middle" font-size="10" fill="#453F33">base → included</text>'
+        : '<rect x="295" y="56" width="170" height="46" rx="6" fill="#F3DED7" stroke="#AE3A21" stroke-width="1.6"/>' +
+          '<text x="380" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#AE3A21">EUC · Print Statement</text>' +
+          '<text x="380" y="120" text-anchor="middle" font-size="10" fill="#453F33">extending → base</text>';
+      var label = isInc
+        ? '<text x="255" y="52" text-anchor="middle" font-size="10.5" fill="#0E6353" font-style="italic">«include»</text>'
+        : '<text x="255" y="52" text-anchor="middle" font-size="10.5" fill="#AE3A21" font-style="italic">«extend»</text>';
+
+      stage.innerHTML =
+        '<svg viewBox="0 0 500 210" role="img" aria-label="include 与 extend 的箭头方向">' +
+        '<defs>' +
+        '<marker id="ieArrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0E6353"/></marker>' +
+        '<marker id="ieArrow2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#AE3A21"/></marker>' +
+        '</defs>' + boxes + arrows + label + bases + right + '</svg>';
+
+      explain.innerHTML = isInc
+        ? '<b>«include»：</b>多个 base 共用的<b>必经</b>行为，抽成 IUC 复用。第 1 步写 “Include IUC-100 Verify Login”。IUC 的表里要有 <i>Including Use Cases</i>。'
+        : '<b>«extend»：</b>base 已经完整，EUC 只是<b>可选</b>增强。base 流程里加一句“If …, extend to EUC-100”。EUC 的表里要有 <i>Use Cases being Extended</i>，而且可以引入新 actor。';
+      explain.className = 'ie-explain ' + (isInc ? 'inc' : 'ext');
+      bInc.classList.toggle('active', isInc);
+      bExt.classList.toggle('active', !isInc);
+    }
+
+    bInc.addEventListener('click', function () { diagram('inc'); });
+    bExt.addEventListener('click', function () { diagram('ext'); });
+    diagram('inc');
+
+    var ITEMS = [
+      { t: 'Print Bank Statement：客户做完取款后，可选择打印（$1）。', a: 'ext', why: '不打印也完成取款 → 可选增强 → extend。' },
+      { t: 'Verify Login：取款、转账、存款前都必须先登录。', a: 'inc', why: '每个 base 都必须执行 → 共同行为 → include。' },
+      { t: 'Shortlist Apartment：学生搜索完后，可加入收藏夹。', a: 'ext', why: '不收藏也能完成搜索 → extend。' },
+      { t: 'Login and authenticate staff：Check in、Check out、Generate reports 都要用。', a: 'inc', why: '三个 base 共用且必需 → include。' },
+      { t: 'Make a special request：预约时可额外提出空调/计分板要求。', a: 'ext', why: '特殊要求是可选 → extend。' }
+    ];
+    ITEMS.forEach(function (it) {
+      var row = el('div', 'ie-row');
+      row.appendChild(el('div', 'ie-stmt', it.t));
+      var r = el('div', 'ie-actions');
+      var bi = el('button', 'frs-btn', '«include»');
+      var be = el('button', 'frs-btn', '«extend»');
+      var fb = el('div', 'frs-why');
+      [{ b: bi, k: 'inc' }, { b: be, k: 'ext' }].forEach(function (o) {
+        o.b.type = 'button';
+        o.b.addEventListener('click', function () {
+          r.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          var ok = o.k === it.a;
+          o.b.classList.add(ok ? 'ok' : 'bad');
+          (it.a === 'inc' ? bi : be).classList.add('ok');
+          fb.className = 'frs-why show ' + (ok ? 'ok' : 'bad');
+          fb.innerHTML = (ok ? '<b>对。</b> ' : '<b>不对。</b> ') + it.why;
+        });
+        r.appendChild(o.b);
+      });
+      row.appendChild(r); row.appendChild(fb);
+      qList.appendChild(row);
+    });
+  })();
+
+  /* ==========================================================
+     7. Class builder
+     ========================================================== */
+  (function buildClassBuilder() {
+    var mount = $('#class-builder');
+    if (!mount) return;
+
+    var ITEMS = [
+      { t: 'Service staff', a: 'C', why: '有独立身份、多条记录、负责操作 → 类（SERVICE_STAFF）。' },
+      { t: 'Owner', a: 'C', why: '业主信息要长期保存 → 类（OWNER）。' },
+      { t: 'Apartment', a: 'C', why: '出租单元是独立对象 → 类（APARTMENT）。' },
+      { t: 'Owner’s telephone number', a: 'A', why: '描述业主的一个字段 → OWNER 的属性，且不要重复存到 APARTMENT。' },
+      { t: 'Owner’s first name', a: 'A', why: '字段 → OWNER.OWN_FName。' },
+      { t: 'Location', a: 'A', why: '房源字段 → APARTMENT.APT_Loc。' },
+      { t: 'Number of bedrooms', a: 'A', why: '房源字段 → APARTMENT.APT_Bedroom。' },
+      { t: 'Monthly rent', a: 'A', why: '房源字段 → APARTMENT.APT_Rent。' },
+      { t: 'Posting date', a: 'A', why: '房源字段 → APARTMENT.APT_PostingDate。' },
+      { t: '“Add Record” button', a: 'S', why: '界面元素（interface）→ 跳过。' },
+      { t: '“Add Apartment Request Form”', a: 'S', why: '纸质/界面表单 → 跳过。' },
+      { t: 'SMS notification', a: 'S', why: '通知渠道，不是本系统的数据类；作为动作由方法完成。' }
+    ];
+    var LABEL = { C: 'Class 类', A: 'Attribute 属性', S: 'Skip 跳过' };
+    var state = ITEMS.map(function () { return null; });
+
+    var intro = el('p', 'small', '规则：能独立存在、有多条记录 → Class；只是某类的字段 → Attribute；界面/通知渠道 → Skip。点击标签循环切换。');
+    intro.style.marginTop = '0';
+    mount.appendChild(intro);
+
+    var legend = el('div', 'legend');
+    ['C', 'A', 'S'].forEach(function (k) {
+      legend.appendChild(el('span', 'lg lg-' + k, LABEL[k]));
+    });
+    mount.appendChild(legend);
+
+    var chips = el('div', 'chips');
+    ITEMS.forEach(function (it, i) {
+      var c = el('button', 'class-chip', it.t);
+      c.type = 'button';
+      c.addEventListener('click', function () {
+        var order = [null, 'C', 'A', 'S'];
+        var cur = order.indexOf(state[i]);
+        state[i] = order[(cur + 1) % order.length];
+        paint(c, state[i]);
+      });
+      chips.appendChild(c);
+      it.node = c;
+    });
+    mount.appendChild(chips);
+
+    var row = el('div', 'btn-row');
+    var check = el('button', 'btn', '检查答案');
+    var reveal = el('button', 'btn ghost', '显示标准答案');
+    row.appendChild(check); row.appendChild(reveal);
+    mount.appendChild(row);
+    var result = el('div', 'cb-result');
+    mount.appendChild(result);
+
+    function paint(node, s) {
+      node.className = 'class-chip' + (s ? ' ' + s : '');
+      node.textContent = node.textContent.replace(/^\[(C|A|S)\] /, '');
+      if (s) node.textContent = '[' + s + '] ' + node.textContent;
+    }
+
+    function score() {
+      var n = 0;
+      ITEMS.forEach(function (it, i) { if (state[i] === it.a) n++; });
+      return n;
+    }
+
+    check.addEventListener('click', function () {
+      var n = score();
+      ITEMS.forEach(function (it, i) {
+        var ok = state[i] === it.a;
+        it.node.classList.toggle('right', ok);
+        it.node.classList.toggle('wrong', !ok && state[i] !== null);
+      });
+      result.className = 'cb-result show';
+      result.innerHTML = '<b>' + n + ' / ' + ITEMS.length + '</b> 正确。' +
+        (n === ITEMS.length ? ' 完全正确——你已经会从描述里抽类了。' : ' 红色是错的，点“显示标准答案”对照原因。');
+    });
+
+    reveal.addEventListener('click', function () {
+      ITEMS.forEach(function (it, i) {
+        state[i] = it.a;
+        paint(it.node, it.a);
+        it.node.classList.add('right');
+        it.node.classList.remove('wrong');
+      });
+      result.className = 'cb-result show';
+      result.innerHTML = ITEMS.map(function (it) {
+        return '<div class="cb-line"><span class="lg lg-' + it.a + '">' + LABEL[it.a] + '</span> <b>' + it.t + '</b> — ' + it.why + '</div>';
+      }).join('');
+    });
+  })();
+
+  /* ==========================================================
+     8. Multiplicity lab
+     ========================================================== */
+  (function buildMulti() {
+    var mount = $('#multiplicity');
+    if (!mount) return;
+    var SCEN = [
+      {
+        k: 'A', title: 'Customer — Product',
+        verb: 'purchases',
+        left: 'CUSTOMER', right: 'PRODUCT',
+        lm: '0..*', rm: '0..*',
+        rule: '只要客户注册了就能存在于系统，哪怕一件没买；商品也可以暂时没人买。',
+        keep: ['客户 A（买过 2 件）', '客户 B（0 件，仍保留）', '商品 X（0 人购买，仍上架）']
+      },
+      {
+        k: 'B', title: 'Owner — Apartment',
+        verb: 'owns',
+        left: 'OWNER', right: 'APARTMENT',
+        lm: '1', rm: '1..*',
+        rule: '一套公寓必须有且只有一个登记业主；一个业主至少有一套出租房。',
+        keep: ['业主 O1 + 公寓 A1、A2', '业主 O2 + 公寓 A3', '不允许：没有业主的公寓']
+      },
+      {
+        k: 'C', title: 'Student — Apartment（通过 Shortlisting Record）',
+        verb: 'shortlists',
+        left: 'STUDENT', right: 'APARTMENT',
+        lm: '0..*', rm: '0..10',
+        rule: '一个学生最多收藏 10 套；一套房可被任意多个学生收藏。删除房源后，学生可以变成 0 条收藏。',
+        keep: ['学生 S1 → 10 条收藏（上限）', '学生 S2 → 0 条（可存在）', '公寓被删 → 记录标为 expired']
+      }
+    ];
+
+    var tabs = el('div', 'multi-tabs');
+    var stage = el('div', 'multi-stage');
+    var rule = el('div', 'multi-rule');
+    var keep = el('div', 'multi-keep');
+
+    SCEN.forEach(function (s, i) {
+      var b = el('button', 'multi-tab', s.k + ' · ' + s.title);
+      b.type = 'button';
+      b.addEventListener('click', function () { show(i); });
+      tabs.appendChild(b);
+    });
+    mount.appendChild(tabs); mount.appendChild(stage); mount.appendChild(rule); mount.appendChild(keep);
+
+    function show(i) {
+      var s = SCEN[i];
+      $$('.multi-tab', tabs).forEach(function (b, k) { b.classList.toggle('active', k === i); });
+      stage.innerHTML =
+        '<svg viewBox="0 0 520 170" role="img" aria-label="多重性示意">' +
+        '<rect x="30" y="46" width="150" height="66" rx="5" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>' +
+        '<text x="105" y="76" text-anchor="middle" font-size="12" font-weight="700">' + s.left + '</text>' +
+        '<text x="105" y="96" text-anchor="middle" font-size="10" fill="#7A7263">class</text>' +
+        '<rect x="340" y="46" width="150" height="66" rx="5" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>' +
+        '<text x="415" y="76" text-anchor="middle" font-size="12" font-weight="700">' + s.right + '</text>' +
+        '<text x="415" y="96" text-anchor="middle" font-size="10" fill="#7A7263">class</text>' +
+        '<line x1="180" y1="79" x2="340" y2="79" stroke="#453F33" stroke-width="1.3"/>' +
+        '<text x="260" y="70" text-anchor="middle" font-size="11" fill="#2B4C7E" font-family="Consolas,monospace">' + s.verb + '</text>' +
+        '<text x="188" y="126" text-anchor="middle" font-size="15" fill="#AE3A21" font-family="Consolas,monospace">' + s.lm + '</text>' +
+        '<text x="332" y="126" text-anchor="middle" font-size="15" fill="#AE3A21" font-family="Consolas,monospace">' + s.rm + '</text>' +
+        '<text x="260" y="152" text-anchor="middle" font-size="9.5" fill="#7A7263">读法：从对面那一端，读这个对象能有几个</text>' +
+        '</svg>';
+      rule.innerHTML = '<b>业务规则：</b>' + s.rule;
+      keep.innerHTML = '<div class="mk-title">系统因此需要保留</div>' +
+        s.keep.map(function (x) { return '<div class="mk-row">· ' + x + '</div>'; }).join('');
+      stage.classList.remove('pop'); void stage.offsetWidth; stage.classList.add('pop');
+    }
+    show(0);
+  })();
+
+  /* ==========================================================
+     9. Sequence diagram player
+     ========================================================== */
+  var SEQ_LIFES = [
+    { name: 'Administrator', kind: 'actor', x: 100 },
+    { name: 'Member', kind: 'actor', x: 250 },
+    { name: 'Staff', kind: 'class', x: 400 },
+    { name: 'Member', kind: 'class', x: 560 },
+    { name: 'Reservation', kind: 'class', x: 730 }
+  ];
+  var SEQ_MSGS = [
+    { from: 0, to: 2, label: 'login()', type: 'method', flow: [1], note: 'Administrator 触发 Staff 的 login()（对应 Include IUC-002）。' },
+    { from: 0, to: 1, label: 'request for resident card', type: 'simple', flow: [3], note: 'actor ↔ actor：简单消息，不调用方法。' },
+    { from: 1, to: 0, label: 'resident card', type: 'simple', flow: [4], note: '会员把实体卡交给管理员，没有方法调用。' },
+    { from: 0, to: 3, label: 'scan/retrieve()', type: 'method', flow: [5, 6, 7], note: '扫描卡，触发 Member 类上的读取方法。注意这是 Member【类】，不是上面的 Member【actor】。' },
+    { from: 0, to: 4, label: 'viewReservationDetail()', type: 'method', flow: [9], note: '从 Reservation 取预约详情，供管理员与会员核对。' },
+    { from: 0, to: 1, label: 'confirmation of reservation', type: 'simple', flow: [9], note: '管理员向会员口头确认预约内容。' },
+    { from: 1, to: 0, label: 'acknowledgement', type: 'simple', flow: [10], note: '会员确认信息无误。' },
+    { from: 0, to: 4, label: 'updateStatus()', type: 'method', flow: [11, 12], note: '把预约状态更新为 “Arrived”。' },
+    { from: 0, to: 2, label: 'logoff()', type: 'method', flow: [13], note: '管理员登出，用例结束。' }
+  ];
+  var FLOW13 = [
+    'Include IUC-002 login and authenticate staff',
+    'Administrator selects “Check in for reservations”',
+    'Administrator asks member for resident card',
+    'Member presents resident card',
+    'Administrator scans resident card',
+    'If info cannot be retrieved: ask for HKID',
+    'Retrieve member info + reservation records',
+    'If reservation not found: notify and exit',
+    'Administrator confirms reservation details',
+    'Member acknowledges the information',
+    'Administrator allows member to use the facility',
+    'Administrator updates status to “Arrived”',
+    'Administrator logs off the system'
+  ];
+
+  (function buildSeq() {
+    var canvas = $('#seq-canvas'), controls = $('#seq-controls'), log = $('#seq-log'), flowBox = $('#seq-flow');
+    if (!canvas) return;
+    var H = 120 + SEQ_MSGS.length * 46;
+    var cur = 0;
+
+    function drawBase() {
+      canvas.innerHTML = '';
+      var s = svg('svg', { viewBox: '0 0 860 ' + H, role: 'img', 'aria-label': 'UC-004 sequence diagram' });
+      s.style.width = '100%';
+      var defs = svg('defs', {});
+      var mk = svg('marker', { id: 'seqArrow', markerWidth: '9', markerHeight: '9', refX: '8', refY: '3', orient: 'auto' });
+      mk.appendChild(svg('path', { d: 'M0,0 L0,6 L8,3 z', fill: '#191610' }));
+      defs.appendChild(mk);
+      s.appendChild(defs);
+
+      SEQ_LIFES.forEach(function (l) {
+        var x = l.x;
+        if (l.kind === 'actor') {
+          var g = svg('g', { stroke: '#191610', 'stroke-width': '1.5', fill: 'none' });
+          g.appendChild(svg('circle', { cx: x, cy: 44, r: 8 }));
+          g.appendChild(svg('line', { x1: x, y1: 52, x2: x, y2: 72 }));
+          g.appendChild(svg('line', { x1: x - 13, y1: 59, x2: x + 13, y2: 59 }));
+          g.appendChild(svg('line', { x1: x, y1: 72, x2: x - 10, y2: 86 }));
+          g.appendChild(svg('line', { x1: x, y1: 72, x2: x + 10, y2: 86 }));
+          s.appendChild(g);
+        } else {
+          s.appendChild(svg('rect', { x: x - 62, y: 32, width: 124, height: 30, fill: '#F5F1E8', stroke: '#191610', 'stroke-width': '1.3' }));
+          var t = svg('text', { x: x, y: 52, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#191610' });
+          t.textContent = l.name;
+          s.appendChild(t);
+        }
+        var nameY = l.kind === 'actor' ? 104 : 82;
+        var nt = svg('text', { x: x, y: nameY, 'text-anchor': 'middle', 'font-size': '10', fill: '#453F33' });
+        nt.textContent = l.name + (l.kind === 'actor' ? '  (actor)' : '  (class)');
+        if (l.suffix) nt.textContent += l.suffix;
+        s.appendChild(nt);
+        s.appendChild(svg('line', { x1: x, y1: 112, x2: x, y2: H - 10, stroke: '#A79E8B', 'stroke-width': '1', 'stroke-dasharray': '4 5' }));
+      });
+      canvas.appendChild(s);
+    }
+
+    function drawMsg(i, animate) {
+      var s = canvas.querySelector('svg');
+      if (!s) return;
+      var m = SEQ_MSGS[i];
+      var y = 140 + i * 46;
+      var x1 = SEQ_LIFES[m.from].x, x2 = SEQ_LIFES[m.to].x;
+      var dir = x2 > x1 ? 1 : -1;
+      var start = x1 + dir * 4, end = x2 - dir * 6;
+      var line = svg('line', {
+        x1: start, y1: y, x2: end, y2: y,
+        stroke: '#191610', 'stroke-width': '1.35', 'marker-end': 'url(#seqArrow)'
+      });
+      s.appendChild(line);
+      var len = Math.abs(end - start);
+      if (animate) {
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len;
+        requestAnimationFrame(function () {
+          line.style.transition = 'stroke-dashoffset .45s ease-out';
+          line.style.strokeDashoffset = 0;
+        });
+      }
+      var label = svg('text', {
+        x: (x1 + x2) / 2, y: y - 7, 'text-anchor': 'middle', 'font-size': '10.5',
+        'font-family': 'Consolas,monospace', fill: '#191610'
+      });
+      label.textContent = m.label;
+      s.appendChild(label);
+      if (m.type === 'simple') {
+        var tag = svg('text', {
+          x: (x1 + x2) / 2, y: y + 13, 'text-anchor': 'middle', 'font-size': '8.5', fill: '#0E6353'
+        });
+        tag.textContent = 'simple message';
+        s.appendChild(tag);
+      }
+    }
+
+    function renderFlow(active) {
+      flowBox.classList.add('plain');
+      flowBox.innerHTML = '';
+      FLOW13.forEach(function (t, i) {
+        var li = el('li', active.indexOf(i + 1) >= 0 ? 'active' : '', t);
+        flowBox.appendChild(li);
+      });
+    }
+
+    function next() {
+      if (cur >= SEQ_MSGS.length) return;
+      drawMsg(cur, true);
+      var m = SEQ_MSGS[cur];
+      log.innerHTML = '<b>消息 ' + (cur + 1) + '/' + SEQ_MSGS.length + '：</b>' + m.note +
+        ' <span style="color:var(--ink-3)">（对应流程步骤 ' + m.flow.join(', ') + '）</span>';
+      renderFlow(m.flow);
+      cur++;
+      updateBtns();
+    }
+    function all() {
+      while (cur < SEQ_MSGS.length) { drawMsg(cur, false); cur++; }
+      renderFlow([]);
+      log.innerHTML = '<b>完整顺序图。</b>自上而下就是时间顺序；方法消息的名字必须在类图里存在。';
+      updateBtns();
+    }
+    function reset() {
+      cur = 0; drawBase(); renderFlow([]); log.textContent = '尚未开始。';
+      updateBtns();
+    }
+    function updateBtns() {
+      var b = controls.querySelector('[data-act="next"]');
+      var a = controls.querySelector('[data-act="all"]');
+      if (b) b.disabled = cur >= SEQ_MSGS.length;
+      if (a) a.disabled = cur >= SEQ_MSGS.length;
+    }
+
+    var bn = el('button', 'btn', '下一步 →'); bn.dataset.act = 'next';
+    var ba = el('button', 'btn ghost', '显示全部'); ba.dataset.act = 'all';
+    var br = el('button', 'btn ghost', '重置'); br.dataset.act = 'reset';
+    bn.addEventListener('click', next); ba.addEventListener('click', all); br.addEventListener('click', reset);
+    controls.appendChild(bn); controls.appendChild(ba); controls.appendChild(br);
+
+    drawBase(); renderFlow([]); log.textContent = '尚未开始。';
+    setTimeout(function () { if (cur === 0) { /* no auto-play */ } }, 10);
+  })();
+
+  /* ==========================================================
+     10. BSM playground
+     ========================================================== */
+  (function buildBsm() {
+    var canvas = $('#bsm-canvas'), controls = $('#bsm-controls'), log = $('#bsm-log');
+    if (!canvas) return;
+    var state = 'Confirmed';
+    var OUT = {
+      Confirmed: [
+        { label: '会员到场，管理员确认', to: 'Arrived' },
+        { label: '会员未出现', to: 'Cancelled' },
+        { label: '物业费验证失败', to: 'Cancelled' }
+      ],
+      Arrived: [{ label: '使用完毕，管理员更新', to: 'Completed' }],
+      Completed: [],
+      Cancelled: []
+    };
+
+    function draw() {
+      canvas.innerHTML =
+        '<svg viewBox="0 0 860 260" role="img" aria-label="Reservation 状态机">' +
+        '<defs><marker id="bsmArrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#453F33"/></marker></defs>' +
+        '<circle cx="42" cy="120" r="10" fill="#191610"/>' +
+        '<text x="42" y="146" text-anchor="middle" font-size="8.5" fill="#7A7263">start</text>' +
+        '<line x1="52" y1="118" x2="130" y2="78" stroke="#453F33" stroke-width="1.3" marker-end="url(#bsmArrow)"/>' +
+        '<text x="88" y="92" text-anchor="middle" font-size="8.5" fill="#2B4C7E">insert + verify</text>' +
+        node('Confirmed', 135, 46, 150, 52) +
+        node('Arrived', 375, 46, 135, 52) +
+        node('Completed', 610, 46, 150, 52) +
+        node('Cancelled', 375, 160, 135, 52) +
+        edge(285, 72, 375, 72, '会员到场') +
+        edge(510, 72, 610, 72, '使用完毕') +
+        edge(285, 82, 375, 160, '未出现 / 验证失败') +
+        '<line x1="760" y1="72" x2="784" y2="72" stroke="#453F33" stroke-width="1.2" marker-end="url(#bsmArrow)"/>' +
+        endNode(795, 72) +
+        '<line x1="442" y1="212" x2="442" y2="228" stroke="#453F33" stroke-width="1.2" marker-end="url(#bsmArrow)"/>' +
+        endNode(442, 239) +
+        '</svg>';
+
+      canvas.querySelectorAll('[data-state]').forEach(function (n) {
+        var on = n.getAttribute('data-state') === state;
+        n.setAttribute('fill', on ? '#D9E8E3' : '#FFFCF4');
+        n.setAttribute('stroke', on ? '#0E6353' : '#191610');
+        n.setAttribute('stroke-width', on ? '2.4' : '1.5');
+      });
+    }
+    function node(name, x, y, w, h) {
+      return '<g data-state="' + name + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+        '" rx="7" fill="#FFFCF4" stroke="#191610" stroke-width="1.5"/>' +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#191610">' + name + '</text></g>';
+    }
+    function edge(x1, y1, x2, y2, label) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#453F33" stroke-width="1.2" marker-end="url(#bsmArrow)"/>' +
+        '<text x="' + mx + '" y="' + (my - 6) + '" text-anchor="middle" font-size="9" fill="#2B4C7E">' + label + '</text>';
+    }
+    function endNode(x, y) {
+      return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="none" stroke="#191610" stroke-width="1.4"/><circle cx="' + x + '" cy="' + y + '" r="4" fill="#191610"/>';
+    }
+
+    function renderControls() {
+      controls.innerHTML = '';
+      var acts = OUT[state];
+      if (!acts.length) {
+        controls.appendChild(el('span', 'small', '对象已到达终态（' + state + '）。点击“重置”重新开始。'));
+      }
+      acts.forEach(function (a) {
+        var b = el('button', 'btn sm', a.label + ' → ' + a.to);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          log.innerHTML = '<b>' + state + ' → ' + a.to + '</b>　事件：' + a.label + '（transition 上的 event）。';
+          state = a.to;
+          draw(); renderControls();
+        });
+        controls.appendChild(b);
+      });
+      var r = el('button', 'btn ghost sm', '重置');
+      r.type = 'button';
+      r.addEventListener('click', function () {
+        state = 'Confirmed';
+        log.innerHTML = '已重置到 Confirmed。';
+        draw(); renderControls();
+      });
+      controls.appendChild(r);
+    }
+
+    draw(); renderControls();
+    log.textContent = '初始状态 Confirmed：预约已插入并通过物业费验证。点上面的事件按钮。';
+  })();
+
+  /* ==========================================================
+     11. Glossary
+     ========================================================== */
+  var GLOSS = [
+    ['Actor', '参与者 / 角色', '在系统边界之外，与系统交互的人或外部系统。'],
+    ['Association', '关联', '用例图/类图中连接两个元素的实线；表示参与或结构关系。'],
+    ['Attribute', '属性', '类中保存的信息或特征，只保留与业务有关的部分。'],
+    ['Base use case', '基本用例', '正常主交互的完整描述（sunny-day scenario）。'],
+    ['Behavioral State Machine (BSM)', '行为状态机图', '描述单个对象生命周期中状态与转移的 UML 图。'],
+    ['Break-even point', '盈亏平衡点', '收回初始投资所需的年数；越短风险越低。'],
+    ['Business rule', '业务规则', '由多重性、守卫条件等表达的约束，如“一个部门只有一个负责人”。'],
+    ['Class', '类', '创建对象的模板，包含属性与方法。'],
+    ['Class diagram', '类图', '展示类、属性、方法及类之间关系的静态结构图。'],
+    ['Conditional flow', '条件流 / 分支流', '在 flow of events 中用 5.1、5.2 等子编号处理异常路径。'],
+    ['Consistency', '一致性', '不同图之间名称、方法、步骤必须互相对应。'],
+    ['Elaborated use case', '细化用例', '在基本用例上加入条件/替代流的完整描述。'],
+    ['End state', '终止状态', '对象生命结束的状态；一个 BSM 可以有多个。'],
+    ['Event / Trigger', '事件 / 触发器', '导致状态转移发生的事情，写在转移箭头上。'],
+    ['Extending use case (EUC)', '扩展用例', '可选地增强基本用例的行为，用 «extend» 连接。'],
+    ['Feasibility analysis', '可行性分析', '技术、经济、组织三方面判断项目是否值得做。'],
+    ['Functional requirement', '功能需求', '系统必须提供的功能，通常写成 “Allow &lt;users&gt; to &lt;goal&gt;”。'],
+    ['Guard condition', '守卫条件', '转移上的方括号条件，如 [HealthCondition = OK]。'],
+    ['Included use case (IUC)', '包含用例', '多个基本用例共用的必经行为，用 «include» 连接。'],
+    ['Instance', '实例', '由类创建出来的具体对象。'],
+    ['Intermediary state', '中间状态', '起点与终点之间的状态，通常来自对象的 status 属性。'],
+    ['Lifeline', '生命线', '顺序图中从对象向下的虚线，表示时间延续。'],
+    ['Message', '消息', '顺序图中两个生命线之间的箭头，表示调用或信息传递。'],
+    ['Method', '方法', '类能执行的行为；常见四类为增、删、改、读。'],
+    ['Multiplicity', '多重性', '关联端点上的数量约束，如 1、0..*、1..*。'],
+    ['Non-functional requirement', '非功能需求', '系统的质量与约束：运行、性能、安全、文化政治。'],
+    ['NPV', '净现值', '未来现金流折现后的净值；大于 0 表示经济可行。'],
+    ['Object', '对象', '类的一个实例，拥有具体属性值。'],
+    ['Post-condition', '后置条件', '用例结束后系统应处于的状态。'],
+    ['Pre-condition', '前置条件', '用例开始前系统必须处于的状态。'],
+    ['Primary actor', '主要参与者', '主动发起用例并从中获得价值的 actor。'],
+    ['Rainy-day scenario', '雨天场景', '出现异常或替代路径的场景。'],
+    ['ROI', '投资回报率', '（总收益 − 总成本）÷ 总成本。'],
+    ['Secondary actor', '次要参与者', '支持系统完成用例的 actor，如外部验证系统。'],
+    ['Sequence diagram', '顺序图', '按时间顺序展示对象之间消息交互的 UML 图。'],
+    ['Simple message', '简单消息', '不带括号的消息，表示信息传递而非方法调用。'],
+    ['Start state', '起始状态', '对象刚被创建时的状态；一个 BSM 只有一个。'],
+    ['Sunny-day scenario', '晴天场景', '一切顺利的正常路径。'],
+    ['System boundary', '系统边界', '用例图中的矩形，内为系统，外为 actor。'],
+    ['Transition', '转移', '状态机中连接两个状态的箭头。'],
+    ['UML', '统一建模语言', 'OMG 标准化的面向对象建模语言。'],
+    ['Use case', '用例', '系统为 actor 提供的一个完整目标，命名用动词短语。'],
+    ['Use case diagram', '用例图', '展示 actor、use case 与系统边界的图。'],
+    ['User story', '用户故事', 'Agile 需求写法：As a &lt;role&gt;, I want &lt;function&gt; so that &lt;objective&gt;。']
+  ];
+
+  (function buildGloss() {
+    var mount = $('#glossary'), input = $('#gloss-search');
+    if (!mount) return;
+    function render(q) {
+      q = (q || '').trim().toLowerCase();
+      mount.innerHTML = '';
+      var count = 0;
+      GLOSS.forEach(function (g) {
+        var hay = (g[0] + ' ' + g[1] + ' ' + g[2]).toLowerCase();
+        if (q && hay.indexOf(q) < 0) return;
+        count++;
+        var d = el('div', 'gloss-item');
+        d.innerHTML = '<div><span class="gloss-en">' + g[0] + '</span><span class="gloss-zh">' + g[1] +
+          '</span></div><div class="gloss-def">' + g[2] + '</div>';
+        mount.appendChild(d);
+      });
+      if (!count) mount.innerHTML = '<p class="small">没有匹配的术语。</p>';
+    }
+    render('');
+    if (input) input.addEventListener('input', function () { render(input.value); });
+  })();
+
+  /* ==========================================================
+     12. Quiz engine
+     ========================================================== */
+  var QUIZ = {
+    ch1: [
+      { q: '“Integrate with the accounting system（与会计系统集成）”属于哪一类需求？', o: ['Functional 功能需求', 'Performance 性能', 'Security 安全', 'Operational 运行'], a: 0, w: '集成是一个系统功能，可以直接改写成 “Allow the system to integrate with…”。' },
+      { q: '“Restrict access to profitability information（限制利润信息的访问）”属于？', o: ['Functional', 'Security NFR', 'Performance NFR', 'Cultural NFR'], a: 1, w: '访问控制与授权属于 Security。' },
+      { q: '“Two-second maximum response time for predefined queries” 属于？', o: ['Functional', 'Operational', 'Performance', 'Cultural & Political'], a: 2, w: '响应时间是可度量的性能指标。' },
+      { q: '可行性分析（feasibility analysis）的三个维度是？', o: ['Technical / Economic / Organizational', 'Planning / Analysis / Design', 'Functional / Non-functional / Technical', 'Operational / Performance / Security'], a: 0, w: '三问：能不能做、值不值得做、他们会不会用。' },
+      { q: 'NPV（净现值）的判断规则是？', o: ['NPV 越小越好', 'NPV = 0 才可行', 'NPV > 0 即经济可行', 'NPV 与可行性无关'], a: 2, w: '只要净现值大于 0，项目在经济上就可行。' },
+      { q: 'User story 的标准模板是？', o: ['Allow &lt;users&gt; to &lt;goal&gt;', 'As a &lt;role&gt;, I want &lt;function&gt; so that &lt;objective&gt;', 'If &lt;condition&gt; then &lt;action&gt;', 'The system shall &lt;requirement&gt;'], a: 1, w: '这是 Agile 的故事卡模板；也可以用来写 NFR。' }
+    ],
+    ch2: [
+      { q: '用例图中的系统边界（system boundary）用什么表示？', o: ['椭圆', '矩形', '小人', '虚线箭头'], a: 1, w: '矩形。椭圆是 use case，小人是 actor。' },
+      { q: '关于 actor，下列哪一句正确？', o: ['actor 画在边界内部', 'actor 可以是外部系统', 'actor 必须是人', '一个 actor 只能参与一个用例'], a: 1, w: 'actor 是角色，可以是人或非人外部系统，并在边界外。' },
+      { q: 'actor 与 use case 之间的连线表示什么？', o: ['交互次数', '数据流向', '该 actor 参与这个用例', '调用顺序'], a: 2, w: 'association 只表示参与关系，不表示次数。' },
+      { q: '信用卡清算中心（credit card clearing house）在网购系统中是？', o: ['Primary actor', 'Secondary actor', 'Use case', 'System boundary'], a: 1, w: '它被系统调用以验证卡片，支持主流程，是 secondary。' },
+      { q: '客户打电话请经纪人用交易系统买股票。actor 类型是？', o: ['客户 primary，经纪人 secondary', '经纪人 primary，客户 secondary', '两者都 primary', '两者都 secondary'], a: 1, w: '经纪人直接操作系统、完成目标；客户只是间接获得价值。' },
+      { q: '下列哪一项最不可能是 actor？', o: ['Manager', 'SMS system', 'Property Management Fee System', 'Member 数据表里的某条记录'], a: 3, w: '数据表里的记录是系统内部数据，不是与系统交互的角色。' }
+    ],
+    ch3: [
+      { q: 'Base use case 应该包含什么？', o: ['所有异常分支', '正常情况下的完整主流程', '界面设计', '数据库表结构'], a: 1, w: 'base 只写正常主交互，异常放到 conditional flows。' },
+      { q: '在 base flow 中，步骤的主语应该是？', o: ['actor 或 system', '按钮或界面', '数据库字段', '任何人'], a: 0, w: '每一步是 Subject–Verb–Object，主语只能是 actor 或 system。' },
+      { q: '“Customer enters wrong password” 属于？', o: ['Sunny-day scenario', 'Rainy-day scenario', 'Non-functional requirement', 'Assumption'], a: 1, w: '这是异常路径，应写进条件/替代流。' },
+      { q: '为什么 5.2 “Go back to step 2” 不能写在 5.1 之前？', o: ['编号不美观', '会导致“连续 3 次错误”的分支永远不可达', '会违反 S-V-O 句式', '会让 post-condition 失效'], a: 1, w: '每次错误都直接回到第 2 步，永远数不到第 3 次。' },
+      { q: '«include» 的箭头方向是？', o: ['included → base', 'base → included', '双向', '没有箭头'], a: 1, w: 'base 依赖 included，所以箭头从 base 指向被包含的 IUC。' },
+      { q: '«extend» 的描述表比 base 多出的字段是？', o: ['Including Use Cases', 'Use Cases being Extended', 'Non-Functional Requirements', 'Priority'], a: 1, w: 'EUC 要写它扩展了哪些 base；IUC 才写 Including Use Cases。' },
+      { q: '哪一句最可能需要 «extend»？', o: ['所有 ATM 操作前都要验证登录', '搜索完可以顺便预览 30 秒音乐', '每个预约都必须发送物业费验证', '每个用例都要记录操作员'], a: 1, w: '预览是可选的增强，不做也完成搜索。' },
+      { q: 'EUC 与 IUC 的一个关键区别是？', o: ['EUC 可以引入新的 actor', 'IUC 是可选的', 'EUC 必须被执行', 'IUC 只能有一个 base'], a: 0, w: 'EUC 可能引入新的 actor；IUC 通常不。' }
+    ],
+    ch4: [
+      { q: 'Class 与 Object 的关系是？', o: ['class 是实例，object 是模板', 'object 是 class 的一个实例', '两者完全相同', 'object 只能有一个属性'], a: 1, w: '类是模板，对象是按模板创建出来的实例。' },
+      { q: '判断一个信息要不要作为 attribute，主要看？', o: ['现实中是否存在', '业务相关性（business relevance）', '是否容易存储', '是否是数字'], a: 1, w: '只保留系统业务需要的信息，例如化妆品公司才需要肤色属性。' },
+      { q: '下列哪个不是四类通用方法之一？', o: ['Insert', 'Delete', 'Update', 'Notify'], a: 3, w: '通用方法是增、删、改、读；Notify 不涉及数据处理。' },
+      { q: '一个类的方法可以处理哪些数据？', o: ['任意类的数据', '只能处理本类的属性', '只能处理界面数据', '只能处理常量'], a: 1, w: '方法只处理自己类的信息；要读别的类就在那个类上定义方法。' },
+      { q: 'OWNER 端为 1、APARTMENT 端为 0..*，含义是？', o: ['一个业主可以有 0 到多个公寓', '一套公寓有 0 个业主', '业主必须至少有一套公寓', '公寓可以没有租金'], a: 0, w: '站在 owner 读 apartment 那端：0..* 表示可以没有，也可以很多。' },
+      { q: '为什么不能把业主电话同时存进 APARTMENT？', o: ['字段太长', '会产生冗余，电话变更时要改多行', '电话不是数字', 'UML 不允许'], a: 1, w: '同一信息只应存一处，否则更新异常。' },
+      { q: '从用例描述开发类图时，哪一项应该跳过？', o: ['Entity class', 'Interface class（按钮、表单、屏幕）', 'Association', 'Attribute'], a: 1, w: '界面类不属于系统的数据模型，直接 skip。' },
+      { q: '关联上的动词（如 purchases）决定什么？', o: ['方法的返回值', '系统需要额外存储哪些信息', '类的颜色', '用例的优先级'], a: 1, w: '动词决定关系要记录的信息，例如谁买了什么、何时。' },
+      { q: '可以用 owner 的电话号码作为 OWN_ID 吗？', o: ['可以，电话唯一', '不可以，电话可能变更或重复', '可以，只要有索引', '只在 MySQL 中可以'], a: 1, w: '主标识必须稳定且唯一；电话不满足。' }
+    ],
+    ch5: [
+      { q: '一张顺序图通常描述？', o: ['整个系统', '一个用例的一个场景', '一个类的所有方法', '数据库结构'], a: 1, w: '顺序图范围是一个 use case 的一个 scenario。' },
+      { q: '顺序图顶部的矩形代表？', o: ['actor', 'class', 'message', 'state'], a: 1, w: '矩形是 class；小人是 actor。' },
+      { q: '带括号的消息（如 updateStatus()）表示？', o: ['简单消息', '调用目标类的一个方法', '返回消息', '状态转移'], a: 1, w: '带括号 = method message，消息名就是方法名。' },
+      { q: '为什么顺序图里出现两个 “Member”？', o: ['画错了', '一个是 actor，一个是 class，两者不同', '表示两个会员', '表示继承'], a: 1, w: 'Member 作为 actor 与作为数据类是两个不同的生命线。' },
+      { q: '关于输入参数，正确做法是？', o: ['单独画一条 “username and password” 箭头', '作为 login(uid, pwd) 的参数，不另画', '画成返回箭头', '写在标题里'], a: 1, w: '参数随方法消息传递，不单独占一条消息。' },
+      { q: '系统通知管理员“登录成功”，在顺序图中应？', o: ['画一条返回箭头给管理员', '省略，因为返回给触发者', '画成 actor→actor', '画成 self-message'], a: 1, w: '返回给触发者的消息通常省略。' },
+      { q: '顺序图自上而下的顺序表示？', o: ['类的重要性', '时间顺序', '调用层级', '数据量'], a: 1, w: '纵向位置就是时间，越往下越晚。' }
+    ],
+    ch6: [
+      { q: 'BSM 建模的对象是？', o: ['整个系统', '一个对象的状态生命周期', '对象之间的交互顺序', '数据库表'], a: 1, w: 'BSM 关注单个对象的 states 与 transitions。' },
+      { q: '一个 BSM 中 start state 的数量是？', o: ['只能 1 个', '至少 2 个', '可以有任意多个', '没有限制'], a: 0, w: '起点唯一；终点可以有多个。' },
+      { q: '连接两个状态的线叫？', o: ['association', 'transition', 'message', 'lifeline'], a: 1, w: '状态之间的箭头是 transition（转移）。' },
+      { q: 'start state 对应对象的哪个时刻？', o: ['第一次被用户操作', '第一次被创建', '第一次被删除', '第一次被查询'], a: 1, w: 'start state 是对象刚被创建时的状态。' },
+      { q: '中间状态通常来自哪里？', o: ['类的 method 名称', '对象的 status 属性取值', 'actor 的名字', '数据库表名'], a: 1, w: 'status 属性的取值天然对应状态，如 Booked / Arrived。' },
+      { q: '下列哪个对象最值得画 BSM？', o: ['只有 Pending → Verified 两个状态的 Member', '有 Paid → In preparation → Ready → Completed 的 Order', '一个从不改变的工具类', '一个只有常量的配置类'], a: 1, w: '状态多、事件清晰的对象才有建模价值。' },
+      { q: '如果“起点 → Pending verification”几乎瞬间完成，应该？', o: ['保留两个状态', '合并这两个状态', '加更多守卫条件', '改成终点'], a: 1, w: '寿命太短的状态不应硬拆，合并更清晰。' }
+    ],
+    final: [
+      { q: '用例描述中，“System notifies administrator of successful login” 这一步在顺序图里通常？', o: ['画成一条返回箭头', '省略，因为它是返回给触发者的', '画成 actor→actor 的简单消息', '画成 self-message'], a: 1, w: '返回给触发者的消息省略；这也是课件概念题的考点。' },
+      { q: '一个 base use case 有多个 base 共用“验证登录”，应抽成？', o: ['EUC + «extend»', 'IUC + «include»', '一个新的 actor', '一个新的 BSM'], a: 1, w: '共同且必需 → include。' },
+      { q: '类图中 SHORTLISTING_RECORD 的作用最像？', o: ['界面类', '连接 Student 与 Apartment 的记录类', '父类', '外部 actor'], a: 1, w: '多对多关系通过一个记录类承载，并带 SR_Status 等属性。' },
+      { q: '某系统要求“管理员闲置 1 分钟后自动登出”，这是？', o: ['Functional', 'Security NFR', 'Performance NFR', 'Cultural NFR'], a: 1, w: '会话超时属于安全控制。' },
+      { q: '若在类图中给 APARTMENT 加了 APT_OWN_Phone，最直接的问题是？', o: ['属性太多', '数据冗余与更新异常', '方法无法调用', '多重性消失'], a: 1, w: '同一个电话存在多行，变更时要改多处。' },
+      { q: '顺序图中 login() 的 trigger 是？', o: ['Staff 类', 'Administrator actor', 'Member 类', 'Reservation 类'], a: 1, w: '触发者是发出消息的 actor，不是被调用的类。' },
+      { q: 'BSM 的 transition 上必须写什么？', o: ['类名', '事件/触发器', '属性类型', '多重性'], a: 1, w: '每条转移都由 event 触发，必要时加 [guard]。' },
+      { q: '用例图中，外部短信系统应画成？', o: ['边界内的 use case', '边界外的 actor', '一条 association', '一个 attribute'], a: 1, w: '它是与系统交互的外部系统，属于 actor。' },
+      { q: '“Follow the description, don’t change the design on your own” 是针对？', o: ['画 BSM', '从描述开发类图', '写用户故事', '做可行性分析'], a: 1, w: '类图必须忠于问题描述与用例描述，不能自行改设计。' },
+      { q: '一个用例的 rainy-day 顺序图，应该画哪些？', o: ['所有可能的异常', '值得注意的异常（交互较多者）', '一张都不画', '只画系统内部'], a: 1, w: '课件：only draw noteworthy rainy-day scenarios。' },
+      { q: '下列哪一项不是 NFR 的四个维度？', o: ['Operational', 'Performance', 'Organizational', 'Cultural & Political'], a: 2, w: 'Organizational 是可行性维度；NFR 的维度是 Operational/Performance/Security/Cultural。' },
+      { q: 'UML 中 «include» 与 «extend» 的虚线箭头都由谁指向谁？', o: ['都是 base → 另一个', 'include: base→included；extend: extending→base', 'include: included→base；extend: base→extending', '两者都双向'], a: 1, w: '依赖方向决定箭头方向：谁依赖谁，箭头指向被依赖者。' },
+      { q: '在 CHMS 的 UC-004 中，Member 与 Administrator 的 actor 类型是？', o: ['Member [P], Administrator [S]', 'Member [S], Administrator [P]', '两者都 P', '两者都 S'], a: 0, w: '会员是服务对象（primary），管理员是协助者（secondary）。' },
+      { q: '类图中 1..3 这种多重性表达的是？', o: ['方法参数个数', '业务规则', '界面数量', '消息条数'], a: 1, w: '多重性就是业务规则的形式化表达。' },
+      { q: '如果改了类图里的方法名，最应该同步更新？', o: ['顺序图里的消息名', '用例图的椭圆', '可行性分析', '用户故事'], a: 0, w: '顺序图的方法消息必须与类图一致。' },
+      { q: 'BSM 与顺序图的分工是？', o: ['两者都画交互顺序', 'BSM 画单个对象状态，顺序图画多对象交互', 'BSM 画类结构', '顺序图画数据库'], a: 1, w: '一个关注“一个对象的一生”，一个关注“多个对象的消息顺序”。' }
+    ]
+  };
+
+  function renderQuiz(container, key) {
+    var data = QUIZ[key];
+    if (!data) return;
+    container.innerHTML = '';
+    var head = el('div', 'quiz-head');
+    head.appendChild(el('div', 'quiz-title', 'Self-check · 自测'));
+    var scoreEl = el('div', 'quiz-score', '0 / ' + data.length);
+    head.appendChild(scoreEl);
+    container.appendChild(head);
+
+    var correct = 0, answered = 0;
+
+    data.forEach(function (item, qi) {
+      var q = el('div', 'q');
+      var stem = el('div', 'q-stem', '<span class="qn">Q' + (qi + 1) + '</span>' + item.q);
+      var opts = el('div', 'opts');
+      var fb = el('div', 'fb');
+      var done = false;
+
+      item.o.forEach(function (text, oi) {
+        var b = el('button', 'opt', '<span class="k">' + String.fromCharCode(65 + oi) + '</span><span>' + text + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (done) return;
+          done = true;
+          var ok = oi === item.a;
+          if (ok) correct++;
+          answered++;
+          opts.querySelectorAll('.opt').forEach(function (x, k) {
+            x.disabled = true;
+            if (k === item.a) x.classList.add('ok');
+            else if (k === oi) x.classList.add('bad');
+          });
+          fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
+          fb.innerHTML = (ok ? '<b>正确。</b>' : '<b>正确答案：' + String.fromCharCode(65 + item.a) + '。</b>') + ' ' + item.w;
+          scoreEl.textContent = correct + ' / ' + data.length;
+        });
+        opts.appendChild(b);
+      });
+
+      q.appendChild(stem); q.appendChild(opts); q.appendChild(fb);
+      container.appendChild(q);
+    });
+  }
+
+  $$('.quiz').forEach(function (c) { renderQuiz(c, c.getAttribute('data-quiz')); });
+
+})();
+
+</script>
+</body>
+</html>

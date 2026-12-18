@@ -1,0 +1,196 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+ Topic 5 ML Fundamentals III: Model Generalization
+Simulating Training Data                                        Generate asample of training datafrom a
+                                                                known underlying functiony, = f(x)
+y                                                               (shown by the dashed curve).
+
+                                     Observed data:y = f(x) +   · Sample a set ofx values
+
+                                                                · Compute the correspondinyg values
+                                                                   using the function.
+
+                                                                · Add random noise to reflect rea- wl orld
+                                                                   variation.
+
+                                                                x
+Model Complexity & Capacity         True function
+                                    Learned model
+
+y = b + w1 x  y = b + w1 x + w2 x2  y = b + w1 x + w2 x2 + w3 x3
+
+A model withhigher level of complexityis more capableof capturing
+                          nuanced relationships.
+  The Problem of Overfitting
+
+1st sample
+
+2nd sample
+
+            High- capacity models may o" verfit" the data, learning complex relationships that are not really present.
+
+                                       How can we find the right level of complexity?
+Overfitting: The downside of using powerful models
+
+· The training data contains information about thpeatterns in the mapping from input to
+  output (e.g.f,(x)).
+
+    · This part persists in future examples.
+
+· But any finitetraining set also contains sample- specific variation (e.g.,).
+
+· It is difficult to distinguishgenuine patternsfrom accidental, sample- specific variation.
+
+    · A highly flexible model can fit sampl-especific variationreally well. (This hurts
+       generalization!)
+Model Training & Evaluation
+
+· Remember:Fitting the training data is only an intermediate goal.
+
+· Our real quest is to discovergeneral patterns based on which we can make accurate
+  predictions on new exampleswhen theycome from the same underlying populatio.n
+
+· Question:How can we evaluate a model's generalization performance?
+Model Training & Evaluation
+
+· The true measure of generalization qualitycan be calculated only when we can apply
+  the model to aninfinite streamof new examples.
+
+· In practice, we onlyevaluate the modelon a finite holdout setof examples by
+  calculating Jtest.
+    · Note:Jtest is an estimate of generalization quality.
+
+    · A 70/30 or 80/20train/testsplit is a common choice for shallow models.
+How do we calculateJtest?
+
+y                                                        · Recall:
+
+                                                               J w, b = 1  y m i - f x i ; w, b 2
+                                                                            2m i=1
+                                                   
+                                                         · At this point, w and b are no longer unknown
+                                                           quantities. They are learned parameters.
+                                         
+                                                         · Plug the (x, y) pairs of all the holdout
+                                                           examples into the cost function.
+                              
+                                                     x
+
+                                     
+
+   True function       Training data
+   Learned model       Holdout data
+Fitting Graph & Model Selection
+
+J                               Overfitting  · Low- complexity models underfit the data,
+                                                 typically producing large training and test errors.
+     Underfitting
+
+                                             · The training error will monotonically decrease as
+                                                 model complexity increases.
+
+                                Testdata
+
+                                             · The test error tends to decrease only up to the
+                                                 point where overfitting of the training data begins.
+
+                                Training data                      Problem:Jtestis likely to be anoptimistic estimate
+                                                                   of the generalization quality.
+                                                             ·
+                   Ideal Range
+                                                 Model Complexity
+Training/Validation/Test Split
+
+J                                               Training           Validation      Test
+
+     Underfitting               Overfitting
+
+                                Validationdata  · Use Jvalidationto perform model selection
+                                                · Use Jtestto estimate generalization quality of the
+
+                                                  final model
+
+                                                     · Now,Jtestis a fair estimate
+
+                                Training data   · Rules of thumb:
+
+                                                · Traditionally, a 60/20/20 split
+
+                   Ideal Range               Model Complexity · For big data, 98/1/1 , 99.5/0.25/0.25 or so
+How to Choose the "Right" Level of Complexity?
+
+                                                                                                                  Ideal Range
+Overfitting in Classification                               No. of
+                                                               misclassifications
+ f x ; w, b =  g x ; w, b
+                                                                                   Model Complexity
+
+x2                            x2                            x2
+
+               x1                            x1                                                  x1
+          Underfit                     "Just right"                                           Overfit
+
+g x ; w, b = b + w1x1 + w2x2  g x ; w, b = b + w1x1 + w2x2                         g x ; w, b = b + w1x1 + w2x2
+                              + w3x12 + w4x22 + w5x1x2                             + w3x12 + w4x22 + w5x1x2
+                                                                                   + w6x13 + w7x12x2 + 
+                                                                                   +
+Addressing Overfitting
+
+· Approach 1--Get more data!
+
+    · Almost always the best bet if data is cheap and you have enough compute power
+      to train on more data.
+Addressing Overfitting:
+Collect More Training Examples
+Addressing Overfitting
+
+· Approach 2--Control a model's capacity
+
+    · Manual selection
+    · Regularization (a.k.a. weight decay)
+    · Early stopping (later)
+    · Noise (later)
+Regularization to Reduce Overfitting
+
+f x ; w, b = b + w1 x + w2 x2 + w3 x3  f x ; w, b = b + w1 x + w2 x2 + w3 x3
+                                                    + w4 x4 + w5 x5 +  + w10 x10
+
+What if we restrictw4 = w5 =  = w10 = 0?
+What if we could shrink their magnitudes?
+Avoiding Overfitting from Training
+
+· Regularization: Optimize some combination of fit and simplicity
+
+· Regularizing a model by penalizing complexity
+
+                          min[Loss x; w, b +  penalty w ]
+                          w, b
+
+    · The estimatedw are shrunken towards0 compared with the one learned without the
+       penalty term.
+
+    ·  is a newhyperparameter to tun.e
+Different Choices of Regularization Parameter
+
+A 10th order polynomial:  f x ; w, b = b + w1 x + w2 x2 + w3 x3
+                                       + w4 x4 + w5 x5 +  + w10 x10
+
+Underfit                  "Just right"                               Overfit
+Different Choices ofpenalty w
+
+· "L2- regularization" (the sum of the squares of the weights)
+Jregularized = min Loss x; w, b +   wn n 2
+w, b                           2m j=1
+
+· "L1- regularization" (the sum of the absolute values of the weights)
+
+· Automatically performfeature selection(w will have a lot of 0's)
+Jregularized = min Loss x; w, b +   wn n
+w, b                           m j=1
+ Comparison among Regularized Models
+
+ = 0.001
+                   A common scale used for a search for is a logarithmic scale, e.g., [0.001, 0.01, 0.1, 1, 10, 100]
+

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CommerceOS Inventory Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">C</div><div><h1>CommerceOS Inventory Agent</h1><p>Platform-provided inventory decision tool for retailers</p></div></div>
+  <nav class="nav">
+    <button class="nav-btn active" data-view="home">Home</button>
+    <button class="nav-btn" data-view="config">Config</button>
+    <button class="nav-btn" data-view="workflow">Workflow</button>
+    <button class="nav-btn" data-view="results">Results</button>
+    <button class="nav-btn" data-view="approval">Approval</button>
+    <button class="nav-btn" data-view="reports">Reports</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <div>
+      <span class="pill">Production demo</span>
+      <h2>Retailer inventory dashboard</h2>
+      <p class="lead">Monitor inventory screening, pending approvals, previous execution results, and run the agentic workflow from stored debug outputs or the live FastAPI backend.</p>
+      <div class="mode-panel">
+        <h3>Execution mode</h3>
+        <label><input type="radio" name="execMode" value="debug" checked> Stored debug outputs</label>
+        <label><input type="radio" name="execMode" value="live"> Live backend API</label>
+        <label class="check"><input type="checkbox" id="useLlm"> Use GPT-4o / LangChain review layer</label>
+        <button id="checkBackend" class="secondary">Check backend</button>
+        <pre id="backendStatus">Debug mode works without backend.</pre>
+      </div>
+      <div class="debug-box">
+        <h3>Debug shortcuts</h3>
+        <p>Jump directly to stored notebook outputs for presentation rehearsal.</p>
+        <button class="primary" id="debugManual">Manual retailer demo</button>
+        <button class="secondary" id="debugScheduled">Scheduled automatic demo</button>
+        <button class="secondary" id="debugPlatform">Platform service demo</button>
+      </div>
+    </div>
+    <div class="status-card" id="stateSummary"></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="panel span-2"><h3>Current inventory situation</h3><div id="dashboardKpis" class="kpis"></div></div>
+    <div class="panel"><h3>Candidate breakdown</h3><div id="inventoryBars"></div></div>
+    <div class="panel span-2"><h3>Accelerated walk-forward sales preview</h3><div id="timeSeriesPanel"></div></div>
+    <div class="panel"><h3>Pending approvals</h3><div id="pendingPanel"></div></div>
+    <div class="panel span-3"><h3>Previous execution results saved locally</h3><div id="historyPanel"></div></div>
+  </div>
+
+  <div class="cards">
+    <article class="card usecase" data-case="manual"><h3>Use Case 1</h3><h2>Manual individual retailer</h2><p>Retailer configures budget and manually reviews all purchase decisions.</p><button>Select</button></article>
+    <article class="card usecase" data-case="scheduled"><h3>Use Case 2</h3><h2>Scheduled automatic loop</h2><p>Clock-triggered runs retrieve past reports, perform accelerated cycles, and auto-execute low-risk purchases.</p><button>Select</button></article>
+    <article class="card usecase" data-case="platform"><h3>Use Case 3</h3><h2>E-commerce platform service</h2><p>Platform offers the system to multiple sellers with shared Olist benchmark intelligence.</p><button>Select</button></article>
+  </div>
+</section>
+
+<section id="config" class="view">
+  <div class="section-head"><div><span class="pill" id="configUsecasePill">Manual retailer</span><h2>Retailer configuration</h2><p>These settings are sent to the workflow backend in live mode and stored with each local run record.</p></div><button class="primary" id="runWorkflow">Run workflow</button></div>
+  <div class="config-grid">
+    <div><label>Retailer ID<input id="retailerId"></label></div>
+    <div><label>Run mode<select id="runMode"><option>manual</option><option>scheduled</option><option>platform</option></select></label></div>
+    <div><label>Frequency<select id="runFrequency"><option>manual</option><option>daily</option><option>weekly</option><option>monthly</option></select></label></div>
+    <div><label>Planning days<input id="planningDays" type="number"></label></div>
+    <div><label>Report lookback days<input id="lookbackDays" type="number"></label></div>
+    <div><label>Report window count<input id="reportWindowCount" type="number" value="5"></label></div>
+    <div><label>Budget amount<input id="budgetAmount" type="number"></label></div>
+    <div><label>Cash reserve ratio<input id="cashReserve" type="number" step="0.01"></label></div>
+    <div><label>Max spend / SKU<input id="maxSpendSku" type="number"></label></div>
+    <div><label>Min ROI<input id="minRoi" type="number" step="0.01"></label></div>
+    <div><label>Risk tolerance<select id="riskTolerance"><option>low</option><option>medium</option><option>high</option></select></label></div>
+    <div><label>Auto approval<select id="autoApproval"><option value="false">false</option><option value="true">true</option></select></label></div>
+    <div><label>Auto approval limit<input id="autoApprovalLimit" type="number"></label></div>
+    <div><label>Scheduled cycles<input id="cycles" type="number" value="3"></label></div>
+    <div><label>Platform sellers<input id="nRetailers" type="number" value="3"></label></div>
+  </div>
+
+  <div class="panel advanced-config">
+    <h3>Advanced custom setup JSON</h3>
+    <p class="muted">Optional. This supports nested retailer, budget, schedule, approval, threshold, report retrieval, and evaluation settings. Values here are merged with the fields above.</p>
+    <div class="advanced-actions">
+      <button class="secondary" id="fillAdvancedPreset">Fill preset for selected use case</button>
+      <button class="secondary" id="validateConfig">Validate config</button>
+    </div>
+    <textarea id="advancedConfigJson" spellcheck="false"></textarea>
+    <pre id="configValidation">Config validation will appear here.</pre>
+  </div>
+  <div class="note">Live API mode uses <code>/api/run</code>. Azure credentials remain server-side. Stored debug mode uses <code>demo_data.js</code>.</div>
+</section>
+
+<section id="workflow" class="view">
+  <div class="section-head"><div><h2>Workflow execution</h2><p>Step-by-step view of routing, agent analysis, budget allocation, reporting, and function calls.</p></div><button id="replayWorkflow" class="secondary">Replay steps</button></div>
+  <div id="flowSteps" class="flow"></div>
+  <div class="panel"><h3>Function call sequence</h3><div id="functionTrace"></div></div>
+  <div class="two-col"><div class="panel"><h3>Raw run trace</h3><pre id="workflowTrace"></pre></div><div class="panel"><h3>LLM audit</h3><pre id="llmAudit"></pre></div></div>
+</section>
+
+<section id="results" class="view">
+  <div class="section-head"><div><h2>Agent outputs and ROI</h2><p>Inspect each agent’s output contract. Scheduled/platform debug modes support cycle/seller selection.</p></div><select id="resultsCycleSelect"></select></div>
+  <div class="tabs"><button class="tab" data-tab="agent1">Agent 1</button><button class="tab" data-tab="agent2">Agent 2</button><button class="tab" data-tab="agent3">Agent 3</button><button class="tab active" data-tab="agent4">Agent 4</button><button class="tab" data-tab="roi">ROI / Evaluation</button></div>
+  <div class="panel" id="resultContent"></div>
+</section>
+
+<section id="approval" class="view">
+  <div class="section-head"><div><h2>Human-in-the-loop approval</h2><p>Approve or reject risky, over-budget, or manually gated decisions. Cost, allocated budget, and remaining budget are shown for each case.</p></div><button class="secondary" id="autoApproveEligible">Approve auto-eligible</button></div>
+  <div id="approvalList" class="approval-list"></div>
+</section>
+
+<section id="reports" class="view">
+  <div class="section-head"><div><h2>Reports and archive</h2><p>Access saved PDF reports, choose report-memory window settings, and save the current debug/live output into the local database.</p></div><div class="report-actions"><button class="secondary" id="refreshReports">Refresh report list</button><button class="primary" id="saveCurrentRun">Save current run + export PDF</button></div></div>
+  <div class="panel"><label class="select-label">Saved PDF report<select id="reportPdfSelect"></select></label><p id="selectedReportLabel" class="muted"></p><p id="saveRunStatus" class="muted"></p><iframe id="pdfViewer" title="PDF report viewer"></iframe></div>
+  <div class="two-col"><div class="panel"><h3>Executive summary text</h3><pre id="executiveReport"></pre></div><div class="panel"><h3>Detailed report text</h3><pre id="detailedReport"></pre></div></div>
+</section>
+</main>
+<footer><span>CommerceOS Inventory Agent</span><span>Stored outputs + live Azure OpenAI backend toggle + local report archive</span></footer>
+<script src="demo_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

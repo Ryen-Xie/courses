@@ -1,0 +1,2 @@
+budget_amount,cash_reserve_ratio,available_budget,max_spend_per_sku,min_roi_threshold,risk_tolerance,auto_approval_enabled,auto_approval_limit,max_auto_delay_probability,max_auto_external_risk,allow_partial_purchase,suggested_budget_amount,requires_HITL_validation,rationale
+9000.0,0.25,6750.0,2200.0,0.1,medium,True,700.0,0.35,Medium,True,9900.0,True,['recent ROI is strong; system suggests a 10% larger purchase budget']

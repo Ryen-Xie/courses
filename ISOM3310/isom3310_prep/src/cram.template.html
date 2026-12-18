@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISOM3310 一天抢分 · 目标 B</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="cram.css">
+</head>
+<body>
+<header class="cram-head">
+  <div class="cram-head-top">
+    <div class="cram-mark">抢</div>
+    <div>
+      <div class="cram-title">ISOM3310 一天抢分</div>
+      <div class="cram-sub">Target B · formulas + concepts + execution</div>
+    </div>
+    <div class="head-progress">
+      <div class="bar"><i id="head-bar"></i></div>
+      <span class="num" id="head-num">0 / 29</span>
+      <a class="head-link" href="papers.html">完整题库</a>
+      <a class="head-link" href="index.html">主站</a>
+    </div>
+  </div>
+  <nav class="cram-tabs">
+    <button class="cram-tab active" data-tab="plan">作战卡</button>
+    <button class="cram-tab" data-tab="formulas">9 个公式</button>
+    <button class="cram-tab" data-tab="concepts">20 个概念</button>
+    <button class="cram-tab" data-tab="sprint">30 分钟抢分卷</button>
+    <button class="cram-tab" data-tab="check">考前清单</button>
+  </nav>
+</header>
+
+<main>
+  <section class="tab-panel active" id="panel-plan">
+    <div class="plan-hero">
+      <div class="tag">Last 24 hours · score-first</div>
+      <h1>一天抢分：只背 9 个公式 + 20 个概念</h1>
+      <p>目标不是满分，是 <strong>B</strong>。填空 20 分拿 17–18，选择 20 分拿 13–14，总分 <strong>30–32 / 40</strong>。其他一律不背。</p>
+      <div class="score-line">
+        <div class="score-box"><b>17–18</b><span>填空 / 20 · 9 个模板</span></div>
+        <div class="score-box"><b>13–14</b><span>选择 / 20 · 高频概念</span></div>
+        <div class="score-box"><b>30–32</b><span>总分 / 40 · B 线</span></div>
+      </div>
+    </div>
+
+    <div class="plan-grid">
+      <div class="rule-card">
+        <h3>今天只做三件事</h3>
+        <ol>
+          <li><strong>9 个公式</strong>：每个先背形状，再做 2 组随机数字。</li>
+          <li><strong>20 个概念</strong>：翻一遍，能说出“考场怎么识别”就算过。</li>
+          <li><strong>1 套 20 题抢分卷</strong>：30 分钟，目标 15/20；只看错题。</li>
+        </ol>
+      </div>
+      <div class="rule-card">
+        <h3>考场时间</h3>
+        <ol>
+          <li><strong>选择 20 分钟</strong>：平均 45–60 秒；90 秒没结论就排除两个选一个。</li>
+          <li><strong>填空 30 分钟</strong>：每题 2–3 分钟；超过 3 分钟先跳过。</li>
+          <li><strong>检查 10 分钟</strong>：只看分母、百分号、正负号、绝对值、单位。</li>
+        </ol>
+      </div>
+      <div class="rule-card">
+        <h3>拿到卷子先做</h3>
+        <ol>
+          <li>草稿纸先写下 9 个公式的形状（2 分钟）。</li>
+          <li>扫一遍填空，圈出“合并 / 弹跳 / 相对提升 / Metcalfe / 联立 / 收费 / 相似度”。</li>
+          <li>先做最有把握的 5 道填空，再回头做选择。</li>
+        </ol>
+      </div>
+      <div class="rule-card">
+        <h3>三条铁律</h3>
+        <ol>
+          <li>填空先写公式，再代数；<strong>分母先圈出来</strong>。</li>
+          <li>选择题<strong>不留空</strong>；不会就排除绝对化、反因果、偷换主体的选项。</li>
+          <li>不推导、不追求满分、不跟一道题死磕。</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="section-title">看到题 → 做什么</h2>
+    <table class="decision">
+      <thead><tr><th>题型</th><th>题干信号</th><th>动作</th></tr></thead>
+      <tbody>
+        <tr><td>定义/区别</td><td>most appropriate / best distinguishes</td><td>排除绝对化、反因果、偷换主体；选最贴合定义的</td></tr>
+        <tr><td>合并率</td><td>combined / overall</td><td>先加分子，再加分母；绝不平均两个百分比</td></tr>
+        <tr><td>平均/弹跳</td><td>per visit / bounce rate</td><td>分母都是 visits</td></tr>
+        <tr><td>相对提升</td><td>relative / improvement / lift</td><td>除以 control rate</td></tr>
+        <tr><td>增量</td><td>additional purchases</td><td>率差 × 未来流量</td></tr>
+        <tr><td>Metcalfe</td><td>network value</td><td>V(new) − V(old)；不是 V(k)</td></tr>
+        <tr><td>联立</td><td>participation / equilibrium</td><td>两条方程整条代入，解 QE 再解 QF</td></tr>
+        <tr><td>收费</td><td>fee / profit</td><td>收入 − 服务成本 c − 固定成本 F</td></tr>
+        <tr><td>相似度</td><td>similarity / prediction</td><td>点积 ÷ 长度；CF 分母取 |sim|</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">舍弃清单</h2>
+    <div class="drop-list">
+      <b>不背：</b>福利/反垄断细节、强化学习、GA4 每个报表、平台治理的展开论述、公式推导、课件里的例子细节。这些最多 1–2 分，不值得用今天的时间换。<br>
+      <b>只留：</b>9 个公式 + 20 个高频概念 + 一套抢分卷。
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-formulas">
+    <h2 class="section-title">9 个公式：背形状，练数字</h2>
+    <p class="section-sub">每个公式先看“分母/陷阱”，点“换一组数字”做一题；做对 2 组就算过。全部是 Practice Final Exam 的填空模板。</p>
+    <div class="formula-list" id="formula-list"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-concepts">
+    <h2 class="section-title">20 个概念：只记考场识别</h2>
+    <p class="section-sub">点卡片翻面。能说出“看到什么选什么”就算过，不需要背完整定义。</p>
+    <div class="flash-head">
+      <span class="flash-progress" id="flash-progress">已记住 0 / 20</span>
+      <button class="btn ghost sm" id="flash-reset">重置</button>
+    </div>
+    <div class="flash-grid" id="flash-grid"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-sprint">
+    <div id="sprint-root"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-check">
+    <h2 class="section-title">考前清单</h2>
+    <p class="section-sub">勾完就睡。不要临考前再翻新内容。</p>
+    <div class="check-grid">
+      <div class="check-card">
+        <h3>今晚</h3>
+        <div class="check-list" id="check-night"></div>
+      </div>
+      <div class="check-card">
+        <h3>进考场前</h3>
+        <div class="check-list" id="check-exam"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="cram.js"></script>
+</body>
+</html>

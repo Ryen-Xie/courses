@@ -1,0 +1,277 @@
+/* ISOM3310 讲稿 · reading layout */
+:root {
+  --paper: #f5f1e8;
+  --sheet: #fffdf8;
+  --ink: #1a1712;
+  --ink-2: #3d372e;
+  --muted: #6d6456;
+  --faint: #948a7a;
+  --line: #ddd5c5;
+  --line-2: #c8bda9;
+  --wa: #1d4ed8;
+  --pe: #b45309;
+  --rec: #047857;
+  --accent: #c2410c;
+  --soft: #fbf6ec;
+  --soft-2: #f3ecdd;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.86;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--wa); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: #f6d8b8; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 860px);
+  gap: 44px;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 36px 28px 90px;
+  align-items: start;
+}
+
+/* ---------- TOC ---------- */
+.toc {
+  position: sticky; top: 28px;
+  max-height: calc(100vh - 56px);
+  overflow: auto;
+  border-left: 2px solid var(--line-2);
+  padding-left: 18px;
+}
+.toc-title {
+  font-family: var(--sans); font-size: 11px; font-weight: 800;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--faint);
+  margin: 0 0 10px;
+}
+.toc a {
+  display: block; text-decoration: none; color: var(--ink-2);
+  font-family: var(--sans); font-size: 13px; line-height: 1.4;
+  padding: 5px 0; border-left: 2px solid transparent; margin-left: -20px; padding-left: 18px;
+}
+.toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+.toc a.sub { font-size: 12px; color: var(--muted); padding-left: 30px; }
+.toc a.part { font-weight: 800; margin-top: 12px; color: var(--ink); }
+.toc .num { font-family: var(--mono); font-size: 10px; color: var(--faint); margin-right: 5px; }
+
+/* ---------- paper ---------- */
+.paper {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 4px rgba(26, 23, 18, .04), 0 14px 40px rgba(26, 23, 18, .05);
+  padding: 56px 64px 70px;
+  min-width: 0;
+}
+
+/* ---------- cover ---------- */
+.cover { border-bottom: 3px double var(--ink); padding-bottom: 28px; margin-bottom: 34px; }
+.cover .eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 10px;
+}
+.cover h1 {
+  font-family: var(--serif); font-size: 46px; line-height: 1.08;
+  margin: 0 0 12px; letter-spacing: -.02em;
+}
+.cover .sub {
+  font-family: var(--sans); font-size: 16px; color: var(--muted);
+  letter-spacing: .02em; margin-bottom: 18px;
+}
+.cover .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.cover .chip {
+  font-family: var(--sans); font-size: 12px; font-weight: 700;
+  border: 1px solid var(--line-2); background: var(--soft);
+  padding: 4px 9px; border-radius: 4px; color: var(--ink-2);
+}
+.cover .chip b { color: var(--accent); }
+
+/* ---------- headings ---------- */
+h2.part {
+  font-family: var(--serif); font-size: 34px; line-height: 1.15;
+  margin: 54px 0 18px; padding-top: 22px;
+  border-top: 3px solid var(--ink);
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+}
+h2.part .part-no {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+  color: var(--accent); font-weight: 800;
+}
+h2.part .en {
+  font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 600;
+  letter-spacing: .04em;
+}
+h3 {
+  font-family: var(--serif); font-size: 26px; line-height: 1.25;
+  margin: 38px 0 10px; padding-left: 12px; border-left: 4px solid var(--accent);
+}
+h4 {
+  font-family: var(--sans); font-size: 18px; font-weight: 800;
+  margin: 24px 0 8px; color: var(--ink);
+}
+h5 {
+  font-family: var(--sans); font-size: 15px; font-weight: 800;
+  letter-spacing: .02em; margin: 18px 0 6px; color: var(--ink-2);
+}
+p { margin: 0 0 12px; }
+.lead { font-size: 19.5px; color: var(--ink-2); line-height: 1.85; margin-bottom: 18px; }
+.small { font-size: 15px; color: var(--muted); line-height: 1.65; }
+.mono { font-family: var(--mono); }
+.en-term { font-family: var(--mono); font-size: .86em; color: var(--muted); letter-spacing: .01em; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ---------- boxes ---------- */
+.box {
+  border: 1px solid var(--line); border-left: 5px solid var(--accent);
+  background: var(--soft); padding: 13px 17px; margin: 18px 0;
+  border-radius: 0 6px 6px 0; font-size: 16.5px; line-height: 1.75;
+}
+.box .label {
+  display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 4px;
+}
+.box p:last-child { margin-bottom: 0; }
+.box.tip { border-left-color: var(--rec); background: #f0f8f3; }
+.box.tip .label { color: var(--rec); }
+.box.trap { border-left-color: var(--bad); background: #fdf0f0; }
+.box.trap .label { color: var(--bad); }
+.box.why { border-left-color: var(--wa); background: #f1f5ff; }
+.box.why .label { color: var(--wa); }
+.box.formula { border-left-color: var(--pe); background: #fdf7ea; }
+.box.formula .label { color: var(--pe); }
+.box.formula .katex-display { margin: .35em 0; }
+
+/* ---------- formula display ---------- */
+.formula-block {
+  background: var(--soft); border: 1px solid var(--line);
+  border-radius: 6px; padding: 14px 18px; margin: 14px 0;
+  overflow-x: auto;
+}
+.formula-block .katex-display { margin: .2em 0; }
+.katex { font-size: 1.04em; }
+.formula-block .katex { font-size: 1.1em; }
+
+/* ---------- tables ---------- */
+table {
+  width: 100%; border-collapse: collapse; margin: 14px 0 18px;
+  font-family: var(--sans); font-size: 14.5px; line-height: 1.55;
+}
+th {
+  text-align: left; background: var(--soft-2); color: var(--ink);
+  font-weight: 800; border-bottom: 2px solid var(--line-2); padding: 8px 10px;
+}
+td { border-bottom: 1px solid #e9e2d4; padding: 8px 10px; vertical-align: top; }
+tr:hover td { background: #fcf8f0; }
+td.num, th.num { font-family: var(--mono); white-space: nowrap; }
+.formula-table th:nth-child(1), .formula-table td:nth-child(1) { width: 20%; }
+.formula-table th:nth-child(2), .formula-table td:nth-child(2) { width: 52%; }
+.formula-table th:nth-child(3), .formula-table td:nth-child(3) { width: 28%; }
+.formula-table .katex { font-size: 1.08em; }
+
+/* ---------- lists ---------- */
+ul, ol { margin: 8px 0 14px; padding-left: 24px; }
+li { margin: 5px 0; }
+ul.tight li, ol.tight li { margin: 3px 0; }
+
+/* ---------- details / self-check ---------- */
+details {
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 14px; margin: 12px 0; background: #fdfaf3;
+}
+details summary {
+  cursor: pointer; font-family: var(--sans); font-weight: 800;
+  font-size: 15px; color: var(--ink-2);
+}
+details p { margin: 8px 0 0; font-size: 16px; }
+details[open] summary { color: var(--accent); }
+
+/* ---------- misc ---------- */
+.kicker {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 4px;
+}
+.part-intro {
+  font-family: var(--sans); font-size: 15px; color: var(--muted);
+  line-height: 1.7; border-left: 3px solid var(--line-2);
+  padding-left: 12px; margin: 0 0 18px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mini-card {
+  border: 1px solid var(--line); background: var(--soft); border-radius: 6px;
+  padding: 12px 14px; font-size: 15.5px; line-height: 1.65;
+}
+.mini-card b { display: block; font-family: var(--sans); font-size: 14px; margin-bottom: 3px; }
+.glossary-list { list-style: none; padding-left: 0; margin: 4px 0 0; }
+.glossary-list li { margin: 0; padding: 7px 0; border-bottom: 1px solid #eee8da; }
+.glossary-list li b { display: block; font-family: var(--sans); font-size: 15px; color: var(--ink); line-height: 1.4; }
+.glossary-list li .en-term { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+
+.print-toc { display: none; }
+
+.footer-note {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line-2);
+  font-family: var(--sans); font-size: 12.5px; color: var(--muted);
+}
+.anchor { scroll-margin-top: 24px; }
+.page-break { break-before: page; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; padding: 18px 12px 60px; }
+  .toc { display: none; }
+  .paper { padding: 30px 22px 44px; }
+  body { font-size: 17.5px; }
+  .cover h1 { font-size: 36px; }
+  h2.part { font-size: 29px; }
+  h3 { font-size: 23px; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #fff; font-size: 10.8pt; line-height: 1.7; }
+  .layout { display: block; padding: 0; max-width: none; }
+  .toc { display: none; }
+  .paper { border: 0; box-shadow: none; padding: 0; }
+  .cover { break-after: auto; }
+  h2.part { break-before: auto; break-after: avoid; }
+  h3, h4, h5 { break-after: avoid; }
+  .box, details, .formula-block { break-inside: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .three-col { display: block; }
+  .three-col .mini-card { border: 0; padding: 0; margin: 0 0 7mm; break-inside: auto; }
+  .glossary-list { column-count: 2; column-gap: 9mm; }
+  .glossary-list li { break-inside: avoid; }
+  #appC { break-before: page; }
+  .print-toc { display: block; margin-top: 10mm; break-after: page; }
+  .print-toc h2 {
+    font-family: var(--serif); font-size: 22pt; margin: 0 0 5mm;
+    padding-bottom: 3mm; border-bottom: 2px solid #111;
+  }
+  .print-toc-cols { columns: 2; column-gap: 12mm; }
+  .print-toc a {
+    display: block; color: #111; text-decoration: none;
+    font-family: var(--sans); font-size: 10.5pt; line-height: 1.75;
+  }
+  .print-toc a.part { font-weight: 800; margin-top: 3mm; }
+  .print-toc a.sub { padding-left: 5mm; font-size: 9.5pt; color: #333; }
+  a { color: var(--ink); text-decoration: none; }
+  @page { margin: 15mm 14mm; }
+}

@@ -1,0 +1,262 @@
+{
+  "runs": [
+    {
+      "run_id": "custom_20260506_060444_5cfd8b",
+      "name": "Custom input demo case",
+      "use_case": "custom",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:45",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/custom_20260506_060444_5cfd8b",
+      "pdfs": {
+        "executive": "custom_20260506_060444_5cfd8b_executive.pdf",
+        "detailed": "custom_20260506_060444_5cfd8b_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 14,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 14,
+        "num_agent3_rows": 10,
+        "total_profit": 7528.009141154931,
+        "budget_used": 4499.951800943923,
+        "budget_remaining": 50.048199056076555,
+        "seller_roi": 1.6729088386181898,
+        "num_hitl": 8
+      },
+      "config": {
+        "retailer_id": "custom_demo_retailer",
+        "budget_amount": 6500.0,
+        "cash_reserve_ratio": 0.3,
+        "max_spend_per_sku": 1200.0,
+        "min_roi_threshold": 0.15,
+        "max_delay_probability": 0.45,
+        "run_frequency": "manual",
+        "planning_period_days": 21,
+        "report_lookback_days": 60,
+        "auto_approval_enabled": true,
+        "auto_approval_limit": 400.0,
+        "allow_partial_purchase": true,
+        "max_auto_delay_probability": 0.25,
+        "health_ratio_threshold": 0.25,
+        "quality_defect_warning_threshold": 3.5,
+        "quality_defect_block_threshold": 5.0,
+        "extra_user_inputs": {
+          "seller_segment": "cosmetics",
+          "runMode": "custom",
+          "use_past_reports": true
+        }
+      }
+    },
+    {
+      "run_id": "platform_20260506_060443_c2fa2a",
+      "name": "Use Case 3 - Platform seller 2",
+      "use_case": "platform",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:44",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/platform_20260506_060443_c2fa2a",
+      "pdfs": {
+        "executive": "platform_20260506_060443_c2fa2a_executive.pdf",
+        "detailed": "platform_20260506_060443_c2fa2a_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 15,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 15,
+        "num_agent3_rows": 11,
+        "total_profit": 10836.882811591779,
+        "budget_used": 10601.782653029499,
+        "budget_remaining": 4698.217346970501,
+        "seller_roi": 1.0221755308759417,
+        "num_hitl": 5
+      },
+      "config": {
+        "budget_amount": 18000.0,
+        "cash_reserve_ratio": 0.15,
+        "max_spend_per_sku": 3500.0,
+        "min_roi_threshold": 0.08,
+        "run_frequency": "daily",
+        "planning_period_days": 30,
+        "report_lookback_days": 120,
+        "auto_approval_enabled": true,
+        "auto_approval_limit": 900.0,
+        "allow_partial_purchase": true,
+        "extra_user_inputs": {
+          "n_retailers": 2,
+          "use_olist_benchmarks": true,
+          "sku_mapping_mode": "category_proxy",
+          "runMode": "platform",
+          "use_past_reports": true
+        }
+      }
+    },
+    {
+      "run_id": "platform_20260506_060443_395a26",
+      "name": "Use Case 3 - Platform seller 1",
+      "use_case": "platform",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:43",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/platform_20260506_060443_395a26",
+      "pdfs": {
+        "executive": "platform_20260506_060443_395a26_executive.pdf",
+        "detailed": "platform_20260506_060443_395a26_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 13,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 13,
+        "num_agent3_rows": 9,
+        "total_profit": 9416.847562918125,
+        "budget_used": 10233.633723520232,
+        "budget_remaining": 5066.366276479768,
+        "seller_roi": 0.9201861056718431,
+        "num_hitl": 4
+      },
+      "config": {
+        "budget_amount": 18000.0,
+        "cash_reserve_ratio": 0.15,
+        "max_spend_per_sku": 3500.0,
+        "min_roi_threshold": 0.08,
+        "run_frequency": "daily",
+        "planning_period_days": 30,
+        "report_lookback_days": 120,
+        "auto_approval_enabled": true,
+        "auto_approval_limit": 900.0,
+        "allow_partial_purchase": true,
+        "extra_user_inputs": {
+          "n_retailers": 2,
+          "use_olist_benchmarks": true,
+          "sku_mapping_mode": "category_proxy",
+          "runMode": "platform",
+          "use_past_reports": true
+        }
+      }
+    },
+    {
+      "run_id": "scheduled_20260506_060443_faf6c5",
+      "name": "Use Case 2 - Scheduled retailer cycle 2",
+      "use_case": "scheduled",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:43",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/scheduled_20260506_060443_faf6c5",
+      "pdfs": {
+        "executive": "scheduled_20260506_060443_faf6c5_executive.pdf",
+        "detailed": "scheduled_20260506_060443_faf6c5_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 16,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 16,
+        "num_agent3_rows": 12,
+        "total_profit": 6044.189040797488,
+        "budget_used": 6748.557112720081,
+        "budget_remaining": 1.4428872799189776,
+        "seller_roi": 0.8956268636157856,
+        "num_hitl": 4
+      },
+      "config": {
+        "retailer_id": "demo_scheduled_retailer",
+        "budget_amount": 9000.0,
+        "cash_reserve_ratio": 0.25,
+        "max_spend_per_sku": 2200.0,
+        "min_roi_threshold": 0.1,
+        "run_frequency": "weekly",
+        "planning_period_days": 30,
+        "report_lookback_days": 90,
+        "auto_approval_enabled": true,
+        "auto_approval_limit": 700.0,
+        "allow_partial_purchase": true,
+        "max_auto_delay_probability": 0.35,
+        "extra_user_inputs": {
+          "seller_segment": "individual",
+          "runMode": "scheduled",
+          "cycles": 2,
+          "use_past_reports": true
+        }
+      }
+    },
+    {
+      "run_id": "scheduled_20260506_060443_e677b1",
+      "name": "Use Case 2 - Scheduled retailer cycle 1",
+      "use_case": "scheduled",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:43",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/scheduled_20260506_060443_e677b1",
+      "pdfs": {
+        "executive": "scheduled_20260506_060443_e677b1_executive.pdf",
+        "detailed": "scheduled_20260506_060443_e677b1_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 13,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 13,
+        "num_agent3_rows": 9,
+        "total_profit": 7794.393242106559,
+        "budget_used": 6737.191355572689,
+        "budget_remaining": 12.808644427311265,
+        "seller_roi": 1.1569202699963987,
+        "num_hitl": 7
+      },
+      "config": {
+        "retailer_id": "demo_scheduled_retailer",
+        "budget_amount": 9000.0,
+        "cash_reserve_ratio": 0.25,
+        "max_spend_per_sku": 2200.0,
+        "min_roi_threshold": 0.1,
+        "run_frequency": "weekly",
+        "planning_period_days": 30,
+        "report_lookback_days": 90,
+        "auto_approval_enabled": true,
+        "auto_approval_limit": 700.0,
+        "allow_partial_purchase": true,
+        "max_auto_delay_probability": 0.35,
+        "extra_user_inputs": {
+          "seller_segment": "individual",
+          "runMode": "scheduled",
+          "cycles": 2,
+          "use_past_reports": true
+        }
+      }
+    },
+    {
+      "run_id": "manual_20260506_060442_701b05",
+      "name": "Use Case 1 - Manual individual retailer",
+      "use_case": "manual",
+      "source": "expected_precomputed",
+      "created_at": "2026-05-06T06:04:42",
+      "run_dir": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/stored_runs/manual_20260506_060442_701b05",
+      "pdfs": {
+        "executive": "manual_20260506_060442_701b05_executive.pdf",
+        "detailed": "manual_20260506_060442_701b05_detailed.pdf"
+      },
+      "summary": {
+        "decision_rows": 16,
+        "num_agent1_candidates": 100,
+        "num_agent2_rows": 16,
+        "num_agent3_rows": 12,
+        "total_profit": 10599.805059057335,
+        "budget_used": 9595.754485577474,
+        "budget_remaining": 4.245514422525957,
+        "seller_roi": 1.1046348752449804,
+        "num_hitl": 9
+      },
+      "config": {
+        "retailer_id": "demo_manual_retailer",
+        "budget_amount": 12000.0,
+        "cash_reserve_ratio": 0.2,
+        "max_spend_per_sku": 2500.0,
+        "min_roi_threshold": 0.1,
+        "run_frequency": "manual",
+        "planning_period_days": 30,
+        "report_lookback_days": 180,
+        "auto_approval_enabled": false,
+        "auto_approval_limit": 500.0,
+        "allow_partial_purchase": true,
+        "extra_user_inputs": {
+          "seller_segment": "individual",
+          "runMode": "manual",
+          "use_past_reports": true
+        }
+      }
+    }
+  ],
+  "approvals": []
+}

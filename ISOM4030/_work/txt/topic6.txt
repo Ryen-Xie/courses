@@ -1,0 +1,760 @@
+               ISOM 4030
+
+Deep Learning for Business Applications
+
+               Topic 6 Feedforward Networks I:
+
+    Architecture, Forward propagation & Backpropagation
+
+                                                                                                                                                                                                                                                        1
+A Revisit onHousing Price Prediction
+
+Size (x1)  # Bedrooms(x2)  Zip Code(x3)         Wealth(x4)      Price (y)
+
+  2104               5                                             400
+   1416              3                                             232
+   1534              3                                             315
+   852               2                                             178
+                                 ...                 ...
+    ...            ...                                              ...
+
+                                                Size (x1) w1               A network representation
+
+                   A function representation    # Bedrooms(x2)  w2
+
+f(x; w, b) = b + w1 x1 + w2 x2 + w3 x3 + w4 x4                                Price y
+
+                                                                     w3    b
+
+                                                Zip Code(x3)
+
+                                                                      w4
+
+                                                         Wealth(x4)
+A Revisit onHousing Price Prediction
+
+         Size (x1)  Family Size h1    Price y             A Feedforward Network
+# Bedrooms(x2)      Walkabilityh2
+                                               Size
+    Zip Code(x3)
+
+Wealth(x4)          School Qualityh3           # Bedrooms
+                                                   Zip Code
+                                                                                 Price y
+
+Learned features or representations            Wealth
+- More abstract
+- More invariant to nuisances                      Input layer
+- Easier for predicting label
+
+                                                                Hidden layer Output layer
+Perceptron                                   Sigmoid function
+
+                                                                               1
+                                                                   z = -z
+
+                                                                           1+e
+
+                           Price y       x1                                 z
+                                                        w1
+                                                               Activation function
+
+                                         x2 w2                     ( wi xi + b)
+
+                                                           
+
+                                                      w3
+                                         x3
+
+Input layer  Hidden layer  Output layer      w4                b
+
+                                         x4
+
+                                             A single neuron Logistic regression
+ Forward Propagation                                                w11    
+                                                                      w12
+                                     x1                                                       w11
+
+                                     x2                                    w13 b1                                         
+
+Input layer Hidden layer Output layer                                    w21                                b1
+                                                                                                       w12
+                                     x3                                                                     Output layer
+                                                                    w22
+                                                       Input layer
+                                                                               
+
+                                                                     w23
+
+                                                                                 b2
+
+                                                                                        Hidden layer
+Forward Propagation: Computing Laye- 1r
+Features
+
+x1  w11                                     1st hidden unit
+                                            z1[1] = w11[1] x1 + w12[1] x2 + w13[1] x3 + b1[1] = w1[1] · x + b1[1]
+                                            a1[1] = (z1[1] )
+
+    w12                                w11
+
+                           w13 b1                      
+
+x2
+
+         w21                           w12
+    w22                                            b1
+
+                           
+
+x3 w23
+
+                                   b2
+Forward Propagation: Computing Laye- 1r
+Features
+
+x1  w11
+
+                  
+
+    w12                            w11
+
+                           w13 b1                    
+
+x2
+
+         w21                       w12
+    w22                                        b1
+
+         w23                       2nd hidden unit
+
+x3                                 z2[1] = w21[1] x1 + w22[1] x2 + w23[1] x3 + b2[1] = w2[1] · x + b2[1]
+
+              b2                   a2[1] = (z2[1] )
+Forward Propagation:               Computing Laye- 1r
+Features
+                                                     1st hidden unit
+x1  w11                                              z1[1] = w11[1] x1 + w12[1] x2 + w13[1] x3  + b1[1] = w1[1] · x  + b1[1]
+                                                     2nd hidden unit                            + b2[1] = w2[1] · x  + b2[1]
+                                     w11 z2[1] = w21[1] x1 + w22[1] x2 + w23[1] x3
+
+    w12
+
+                           w13 b1                  
+
+x2
+
+         w21                       w12               W [1]                                                           b [1]
+
+    w22                                 b1  z1[1]                                               x1                   b [1]
+
+                                                   w [1] w [1] w [1]                                                 1
+                                                   = 11 12 13 +
+         w23 z2[1] w21[1] w22[1] w23[1] x2 b2[1]
+x3
+                                                                                                x3
+
+              b2                            z[1] = W [1] x + b [1]
+Forward Propagation: Computing Model Output
+
+x1  w11                                                     Output
+
+                                   a1  [1]                  z1[2] = w11[2] a1 [1] + w12[2] a2 [1] + b1[2] = w [2] · x + b1[2]
+
+                                                            a1[2] = (z1[2] )
+
+    w12                                     w11
+
+                           w13 b1                                             
+
+x2
+
+         w21                                w12
+    w22                                                 b1
+
+                            a2 [1]
+
+x3 w23
+
+                                   b2
+When we have many hidden layers
+
+Forward Propagation
+
+Parameters: W [1] , b [1]  W [2] , b [2]                 W [L-1] , b [L-1]  W [L] , b [L]
+
+                                             ...                                              z [L] = W [L] a [L-1] + b [L]
+
+                                                                                               = a [L] = (z [L] )
+
+Input layer Hidden layer 1 Hidden layer 2                 Hidden layer L- 1 Output layer
+
+z [1] = W [1] x + b [1] z [2] = W [2] a [1] + b [2] ...  z [L-1] = W [L-1] a [L-2] + b [L-1]
+                                                         a [L-1] = (z [L-1] )
+a [1] = (z [1] )           a [2] = (z [2] )
+
+Collectively,  = a [L] =  W [L] (W [L-1] ( ... (W [2] (W [1] x + b [1] ) + b [2] ) + ... ) + b [L-1] ) + b [L]
+Concept Check
+
+               Question:How many weights and bias terms
+               does this 3- layer feedforward model have?
+Concept Check
+
+3 × 4 +4                 Number of weights associated witlhayer l :
+               4 × 3 +3  number of neurons inlayer l-1 × number of neurons inlayer
+
+                                                            l
+
+                         Number of bias terms forlayer l :
+                                         number of neurons in layelr
+
+3 × 1 +1
+Examples of Activation Functions
+
+                  In recent years, the sigmoid and the tanh activation functions have been increasingly
+                replaced with theReLU and its variants, because the latter makes neural networks train
+
+                                                 much faster in practice (e.g., 6x)
+Why do we need no-nlinear activation functions?
+
+· Thepurposeof activationfunctionsis to introducenon- linearities intothe network.
+
+                                                             Whatif wewantedtobuilda neuralnetworkto
+                                                             distinguishgreenvs. red points?
+Why do we need no-nlinear activation functions?
+
+  No activationproduces lineardecision  Non-linearitiesallowus toapproximate
+boundariesregardless ofthenetworksize         arbitrarilycomplexfunctions
+Why do we need no-nlinear activation functions?
+
+Age x2  Malignant  Without nonlinear activation in the hidden layers,
+        Benign     even a deep stack of layers is equivalent tao single
+                   layer.
+
+                     f x1 , x2 ; w1 , w2 , b = 1 1 + e- w1 x1 + w2 x2 + b
+
+         w1 x1 + w2 x2 + b = 0  Demo:http://playground.tensorflow.org/
+        Tumor Sizex1
+Why do we need no-nlinear activation functions?
+(Optional)
+
+z [1] = W [1] x + b [1]      z [2] = W [2] a [1] + b [2]
+a [1] = z [1]                a [2] = z [2]
+
+z [3] = W [3] a [2] + b [3]
+a [3] = z [3]
+
+a [3] = W [3] W [2] W [1] x + b [1] + b [2] + b [3]
+
+· Let W = W [3] W [2] W [1] and b = W [3] W [2] b [1] + W [3] b [2] + b [3], we have
+                                                    a [3] = W x + b
+
+· Without nonlinear activation in hidden layers, even a deep stack of layers is equivalenatstiongle
+  layer.
+Universal Approximator                                                               Activations  Contributions
+                                                                                                    to output
+                                                                   Pre- activations
+
+      w11[1]  a1
+
+x1 w21[1]            w1[2]
+
+     w31[1]   a2 w2[2] y
+
+              a3 w3[2]
+
+With enough hidden units, even a
+shallow network candescribe any
+function (a.k.a. input/output mapping)
+to arbitrary precision.
+Width vs. Depth                         · Depth: More layers compose simple
+                                          features into increasingly higher- level
+· Width: More neurons per layer           representations.
+  increase the capacity to approximate
+  complex functions
+
+Fewer hidden units  More hidden units   Edges/Textures  Parts  Wholes
+A Binary Classification Example
+
+     y: 1 (cat) vs. 0 (not cat)                Turn the values in the RGB matrices into a feature vector that
+                                               meets the input specification of a fee-dforward network
+
+                                                   255
+                                                   231
+
+                                                   231
+
+                                                   
+
+           255 100 99 ... 22
+
+                                                   255
+
+           255 134 134 ... 22
+           123 94                     ... 82
+                                                   134
+           255 231 231           ... ... 22 4                                         ...
+                 123 94                        77  134                 ...
+                                                        ...
+           123 94 92 ... 2
+              13  
+     Blue
+                                 ...
+           120  92  95   255
+           67 83                      ... 142
+
+     Green  67  83   ...  94 100
+
+           67 83 77 ... 202                        99
+
+Red                                   64  64  3    
+Cost Function & Optimization Algorithm
+
+· Binary cross- entropy loss:
+
+1                              m
+
+J W = m - 1-y                       i  log 1 -  i                                                             - y i log  i
+
+                               i=1
+
+· To train the model: Optimize parameters to minimize the loss
+
+                                                                                                          JW                            W
+                                                                                                              W: Neural network parameters
+· How to find values of parameterGs:radient descen!t
+
+     · Wt  Wt-1 -  J W
+
+     · However,W consists of a vast number of parameters
+        spread across many layers.
+What is the Gradient for a Deep Learning Model?
+
+J W, b =    J       J       J
+          w11[1]  w11[2]  w1[3]
+
+            J       J       J
+          w12[1]  w12[2]  w2[3]
+
+            J       J      J But these partial derivativescannot be
+          w13[1]  w13[2]  w3[3] calculated all at once, again due to the
+
+            J       J                        hierarchical nature of deep learning models.
+          w21[1]  w14[2]
+                          We need abackward pass to calculate them.
+            J       
+          w22[1]
+                    J
+            J     w41[2]
+          w23[1]
+                    J
+                  w42[2]
+
+            J       J
+          w41[1]  w43[2]
+
+            J
+          w42[1]
+
+            J
+          w43[1]
+Backpropagation: Intuition
+
+· Suppose we tweakw12[1] slightly, it will impact not onlya1[1], but alsoall the neurons in the
+
+subsequent layers, thereby affecting the output and the cJo.st
+
+        J
+J a1[1] J
+w12[1]         a[2] J
+
+w12[1]                                     a[3] m
+
+                                           J = 1  -y i log a[3] - 1 - y i log 1 - a[3]
+                                           m i=1
+
+· w12[1] t  w12[1] t-1 -  J w12[1].
+
+· Recall: J w12[1] measures how fast the loss changesw.r.t.changes in w12[1].
+· To know [1] J , we need to know [1] J , and in turn to know [2] J and [3] J .
+        w  12                        a  1  a                    a
+Backpropagation
+
+· We call J a[l] the error gradientat layer l and denote it byda[l].
+
+da [1]  da [2]                                                        da [3]
+
+Backpropagation
+
+· Backpropagation: Go throughbaackward passto calculateda [l] layer by layer throughout the
+  network.
+Backprop is way more involved than forward
+prop! (Optional)
+
+· Error gradients can be calculated backward layer by layer using a general
+  formula:
+
+                            [l-1] [l] a1[l] a2[l] l
+                         da = da  [l] , [l] , ... W
+
+                                            z1 z2
+
+whereda [l] = da1[l], da2[l], ... and
+
+a1[l] a2[l]  a1[l]                     a2[l]
+da [l]  [l] , [l] , ... = da1[l] [l] , da2[l] [l] , ...
+z1 z2        z1                        z2
+
+· Fortunately, modern deep learning frameworks can calculate gradients
+  automatically for us,once we specify the calculations for the forward pa.ss
+Updating Parameters
+
+· Step 1: Take a batch of training data and perforfmorward propagationto compute the loss.
+· Step 2:Backpropagateerror gradientsto get the gradient of the loss with respect to each weight.
+· Step 3: Use the gradienstto update the weights of the network.
+
+a [1]   a [2]                                   a [L-1]   a [L]
+
+                                           ...
+
+da [1]  da [2]                                  da [L-1]  da [L]
+
+Input layer Hidden layer 1 Hidden layer 2       Hidden layer L- 1 Output layer
+Hyperparameters
+
+Parameters: W [1] , b [1]  W [2] , b [2]        W [L-1] , b [L-1]  W [L] , b [L]
+
+                                           ...
+
+Input layer Hidden layer 1 Hidden layer 2       Hidden layer L- 1 Output layer
+
+· Both the number of layers and their widths ahreyperparameters.
+
+· Typically, we choose the layer widths to bdeivisible by larger powers o2f .
+
+     · This is computationally efficient due to the way memory is allocated and addressed in hardware.
+Tensorflow& Keras                               Your code
+
+       import tensorflow as tf       Keras API  TF- only
+       from tensorflow import keras             features
+
+                                     tensorflow.keras
+TensorflowImplementation for Binary
+Classification
+
+12288 units 256 units 64 units 1 units       from tensorflow.keras import Sequential, Input
+                                             from tensorflow.keras import layers, losses, optimizers
+
+                                             model = Sequential()
+
+                                             # specify the model architecture
+
+                                             model.add(Input(shape=(64, 64, 3)))
+
+                                             model.add(layers.Flatten())
+
+                                             model.add(layers.Dense(256, activation='relu'))
+
+                              ...            model.add(layers.Dense(64, activation='relu'))
+               ...
+...                                          model.add(layers.Dense(1, activation='sigmoid'))
+
+                                             # choose a loss function to use
+                                             loss = losses.BinaryCrossentropy()
+                                             # choose an optimization algorithm to use; later
+                                             optimizer = optimizers.*(...)
+
+The shape ofx_train : (mtrain, 64, 64, 3)    model.compile(...)
+The shape ofx_new : (mnew, 64, 64, 3)        model.fit(x_train, y_train)
+                                             model.predict(x_new)
+Recap: Mult-iclass Classification
+with Shallow Models
+
+Pedestrianclass 1  Car class 2                                       Motorcycleclass 3    Truck class 4
+ Feature
+ x                                                     Prediction(i) vectory(i) One- hot
+
+        Model                                          0.1        0                       z1 = w11 x1 +w12 x2 +  +w1n xn + b1
+                                                                                          z2 = w21 x1 +w22 x2 +  + w2nxn + b2
+                                              softmax  0.2        0                       z3 = w31x1 +w32 x2 +  +w3n xn + b3
+                                                                                          z4 = w41x1 +w42 x2 +  +w4n xn + b4
+...                                                    0.6        1
+
+                                                       0.1        0
+
+                                                       Predicted  True
+
+                                                       Probabilities Probabilities
+Recap: Mult-iclass Classification
+with Shallow Models
+
+Pedestrianclass 1  Car class 2                                    Motorcycleclass 3             Truck class 4
+      Feature x
+                                                    Prediction(i) vectory(i) One- hot
+
+                                                    0.1        0                       w11 w12   w1n  x1       b1
+                                                                                       w21 w22   w2n
+                                           softmax  0.2        0                       w31 w32   w3n  x2 + b2
+                                                                                       w41 w42   w4n
+...                                                 0.6        1                                               b3
+
+                                                    0.1        0                                      xn       b4
+
+                                                    Predicted  True
+
+                                                    Probabilities Probabilities
+Mult-i class Classification in Deep Learning
+
+One level only; shallow  Hierarchical; deep
+
+            C units                                  C units
+
+                                                                                                                            softmax
+
+                                                                                                    ...
+                                                                                     ...
+
+                                                                     ...
+                                                     ...
+
+                            softmax
+
+               ...
+...
+
+                                              No activation
+Recap: Mult-iclass Cross - entropy Loss
+
+· The mult-i class cross - entropy loss:
+                                        J = 1 m C -yk(i) log k(i)
+                                             m i=1 k=1
+
+· Recall: Cross entropy compares two probability distributions:
+
+                         Predicted  True
+
+                         probabilities(i) probabilitiesy(i)  The inner summation is a sum ove(rC - 1)
+
+                         0.1              0                  zero values, sinceyk = 1 only at a single
+
+                         0.2              0                  index                = - log 0.6
+                                                                    4
+ith example: motorcycle  0.6              1
+                                                                 -yk(i) log k(i)
+                                                                    k=1
+
+                         0.1              0
+Keras Implementation for Mul-tcilass
+Classification
+
+                                                                          from tensorflow.keras import Sequential, Input
+                                                                          from tensorflow.keras import layers, losses, optimizers
+
+12288units 256 units 64 units 4 units                                model = Sequential()
+
+                                                            softmax  # specify the model architecture
+                                                                     model.add(Input(shape=(64, 64, 3)))
+                              ...                                    model.add(layers.Flatten())
+               ...                                                   model.add(layers.Dense(256, activation='relu'))
+...                                                                  model.add(layers.Dense(64, activation='relu'))
+                                                                     model.add(layers.Dense(4, activation='softmax'))
+
+No activation                                                        # choose a loss function to use
+                                                                     loss = losses.SparseCategoricalCrossentropy()
+                                                                     # choose an optimization algorithm to use; later
+                                                                     optimizer = optimizers.*(...)
+
+                                                                     model.compile(...)
+                                                                     model.fit(x_train, y_train)
+                                                                     model.predict(x_new)
+Loss Function Implementations inKeras
+
+· Mean square error:  tf.keras.losses
+
+      MeanSquaredError(..., name='mean_squared_error')            Specify the loss function using the named argument
+                                                                  loss of model.compile(...)
+· Binary cross- entropy:
+                                                                  · The named argument can eithebr e the name of a
+      BinaryCrossentropy(from_logits=False, ...,                     loss function; or
+                                     name='binary_crossentropy')
+                                                                  · a tf.keras.losses.Loss instance.
+· Mult-i class cross - entropy:
+
+CategoricalCrossentropy(from_logits=False, ...,                           Require labels to be encoded
+                                        name='categorical_crossentropy')  in one- hot format
+
+SparseCategoricalCrossentropy(from_logits=False, ...,                     Expect class indices to start from0
+
+                      name='sparse_categorical_crossentropy')
+Geoffrey Hinton- "Godfather of Deep Learning"
+
+· 2018 Turing Award recipient & 2024 Nobel Prize
+  in Physics laureate
+
+· Key contributions featured in this course:
+
+     · Backpropagation 1( 986)
+     · ReLU(2010)
+     · Alexnet(2012)
+     · Dropout (2014)
+     · And many more ...
+
+                                                  An interview with Geoffrey Hinton by Andrew Ng:
+                                                  https://www.youtube.com/watch?-ve=yhCTvrEtE
+Appendix for Back Propagation
+            (Optional)
+Graphical Representation for
+the Chain Rule of Calculus
+
+                     z(w, b) = w x + b
+                           = z
+
+          J  = -y log  - 1 - y log 1 - 
+
+w w z = x and bz = 1 dzd = (1 - )             dJd = - y + 1-y 1-
+
+z = wx+b  = z                      J  = -y log  - 1 - y log 1 - 
+
+w b J = dz w dz dJ z dJ = d dz d dJ d dJ
+
+J = dJ z  A naïve version of backpropagation
+b dz b
+Backpropagation through a Single Perceptron
+
+        J                                  · Recall:                      ak[l] = h( zk[l] )
+       aj[l-1]
+                                                           zk[l] = wk1[l] a1[l-1] + wk2[l] a2[l-1]
+a1[l-1]                                                   + wk3[l] a3[l-1] + wk4[l] a4[l-1] + bk[l]
+
+a2[l-1]          wk1          J       J    · If [l] J is known, we can calculate [l] J as:
+a3[l-1]         wk2         zk[l]   ak[l]             ak                wkj
+                wk3
+                             zk[l]  ak[l]
+
+                                                          J    J zk[l]  J ak[l] [l-1]
+                                                          w [l] = z [l] w [l] = a [l] z [l] aj
+                                                           kj  k  kj    k    k
+
+a4[l-1]         wk4   bk
+
+                                           · Additionally,we propagate the gradient signal to the previous
+                                              layer:
+
+                                                          J    J zk[l]  J ak[l]
+                                                            [l-1] = z [l] a [l-1] = a [l] z [l] wkj
+Merely an application of the chain rule of calculus!      aj   k  j     k       k
+Calculatingwkj[L] J and bkj[L] J
+
+                                       da [3]        · wj[3] J = a[3] z[3] wj[3] J a[3] z[3] = a[3] z[3] J a[3] aj[2]
+                                                     · b[3] J = a[3] z[3] b[3] J a[3] z[3] = a[3] z[3] J a[3]
+
+Recall: a[3]                                         · The same as the ones for logistic regression
+
+        m                              log 1 - a[3]  · We calla[L] J the error gradientat layer L and
+J = 1  -y i log a[3] - 1 - y i                         denote it byda[L].
+
+     m i=1
+                       a[3] = h(z[3])
+
+z[3] = w1[3] a1[2] +  + w3[3] a3[2] + b[3]
+Calculatingwkj[L-1] J and bk[L-1] J
+
+Backpropagation                                          [2] J [2] a3[2] [1]
+                                                 · If da is known, [2] = da3 [2] a2
+da [2]  da [3]                                   w32               z3
+
+                                                 · The other derivatives in this layer are calculated
+
+                                                 in the same way.
+
+                         a[2]                    · Note thatda3[2] = da[3] z[3] a3[2] a[3] z[3] = da[3] z[3] a[3] w3[3]
+                                                      · All the elements inda [2] can be calculatedfrom
+Recall:                                                  da [3].
+                 ak[2] = h(zk[2])
+                                                 · Error gradients arebackpropagatedlayer by layer
+ zk[2] = wk1[2] a1[1] +  + wk4[2] a4[1] + bk[2]
+                                                   through the network to calculate the gradie.nt
+Calculatingwkj[L-2] J and bk[L-2] J
+
+        Backpropagation                       · If da [1] is known, w12[2] J = da1[1] z1[1] a1[1] x2
+                                                   · The other derivatives in this layer are calculated in
+da [1]  da [2]  da [3]                                the same way.
+
+                                              · Note thatda1[1]
+
+           a[1]                               = da1[2] a1[2] z1 z [2] a [1] + da2[2] [2] a2[2] z2 z [2] a [1] + da3[2] [2] a3[2] z3[2] z [2] a [1]112131
+
+Recall:                                       1= da1[2] a1 z [2] w11[2] + da2[2] [2] a2 z [2] w21[2] + da3[2] [2] a3 z [2] w31[2] [2]23
+                 ak[1] = h(zk[1])
+
+    zk[1] = wk1[1] x1 +  + wk3[1] x3 + bk[1]
+
+                                              · All the elements inda [1] can be calculated from da [2].
+Backprop in Matrix Notation
+
+          da1[1] = da1[2] a1[2] z [2] w11[2] + da2[2] a2[2] z [2] w21[2] + da3[2] a3[2] z [2] w31[2]123
+
+da2[1] = da1[2] a1[2] z [2] w12[2] + da2[2] a2[2] z [2] w22[2] + da3[2] a3[2] z [2] w32[2]123
+
+da3[1] = da1[2] a1[2] z [2] w13[2] + da2[2] a2[2] z [2] w23[2] + da3[2] a3[2] z [2] w33[2]123
+
+da4[1] = da1[2] a1[2] z [2] w14[2] + da2[2] a2[2] z [2] w24[2] + da3[2] a3[2] z [2] w34[2]123
+
+                 da[1] = da1[1], da2[1], da3[1], da4[1]
+
+= da1[2]  a1[2]  , da2[2]  a2[2]  , da3[2]  a3[2]  w11[2]         w12[2]     w13[2]                   w14[2]
+                                                   w21[2]         w22[2]     w23[2]                   w24[2]
+          z1[2]            z2[2]            z3[2]  w31[2]         w32[2]     w33[2]                   w34[2]
+
+                                         [l-1] [l] a1[l] a2[l] l
+· Generally, in matrix notationd:a = da  [l] , [l] , ... W
+
+                                                         z1 z2
+Recall: What isdzda whena =  z = 1 + e- 1 z ?
+
+d z d 1
+  dz = dz 1 + e-z
+
+d = dz 1 1 + e-z - ddz 1 + e-z = - ddz e-z
+1 + e-z 2          1 + e-z 2
+
+e-z        1       e-z
+= 1 + e-z 2 = 1 + e-z 1 + e-z
+
+= z 1- z =a 1-a
+WhyReLU makes neural networks train much
+faster?
+
+                 wkj[l] t  wkj[l] t-1 -   J        J       = dak[l]  ak[l]  aj[l-1]
+
+                                              [l]
+                                          wkj      wkj[l]            zk[l]
+
+                 Sigmoid                                                    ReLU
+
+ z = 1 + e- 1 z    0.25                               h z = max(0, z)
+                                                           [l-1] [l] a1[l] a2[l] l
+                 d z =  z 1 -  z
+                   dz                                  da = da  [l] , [l] , ... W
+                                                                           z1 z2
+            d z dz =  z 1 -  z
+attains a maximum at0.25 when z = 0.5.
+Vanishing Gradients onSigmoids
+
+· So, every time the errrogradient flows through a sigmoid function, its magnitude always
+  diminishesby at least one quarte.r
+
+· da [l] decreases exponentially across layers.
+
+           [l-1] [l] a1[l] a2[l] l
+     · da = da  [l] , [l] , ... W
+
+                           z1 z2
+
+    · Note: Most of the elements in the middle vector are tiny numbers wahe=n  z .
+
+· This would make upstream layers of a network train much slower thdaonwnstream one.s
+
+     · W[l] t  W[l] t-1 -  J W[l]
+     · The error gradient used to calculateJ W[l] is da [l] .
+

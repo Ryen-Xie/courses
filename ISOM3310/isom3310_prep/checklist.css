@@ -1,0 +1,102 @@
+/* ISOM3310 考前抢分清单 · 概念背诵版 */
+:root {
+  --paper: #f2eee5;
+  --sheet: #fffdf8;
+  --ink: #17140f;
+  --ink-2: #3d372e;
+  --muted: #6d6456;
+  --faint: #958b7b;
+  --line: #d8d0bf;
+  --line-2: #c3b9a4;
+  --accent: #c2410c;
+  --wa: #1d4ed8;
+  --pe: #b45309;
+  --rec: #047857;
+  --bad: #b91c1c;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+.sheet { max-width: 1040px; margin: 24px auto; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(23,20,15,.08); padding: 28px 32px 34px; }
+
+.head { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.head .eyebrow { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.head h1 { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin: 3px 0 3px; }
+.head .sub { color: var(--muted); font-size: 12.5px; }
+.head .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.head .chip { border: 1px solid var(--line-2); background: #fbf7ee; border-radius: 4px; padding: 2px 7px; font-size: 10px; font-weight: 700; color: var(--ink-2); }
+.head .chip b { color: var(--accent); }
+
+h2 { font-family: var(--serif); font-size: 18px; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); display: flex; align-items: baseline; gap: 7px; }
+h2 .en { font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h2 .pts { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--accent); letter-spacing: .05em; }
+h3 { font-family: var(--serif); font-size: 14px; margin: 10px 0 4px; color: var(--ink); }
+.lead { font-size: 11.5px; color: var(--muted); margin: 0 0 6px; }
+.note { font-size: 10px; color: var(--ink-2); margin: 4px 0 7px; line-height: 1.55; }
+.note b { color: var(--accent); }
+
+/* exam map */
+.map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 7px 0 3px; }
+.map div { border: 1px solid var(--line); background: #fbf7ee; border-radius: 4px; padding: 4px 6px; font-size: 9.5px; color: var(--ink-2); }
+.map b { display: block; font-family: var(--mono); font-size: 8.5px; color: var(--accent); }
+
+/* formula table */
+.formula-table { width: 100%; border-collapse: collapse; font-size: 9.6px; line-height: 1.4; }
+.formula-table th { text-align: left; background: #f3ecdd; border-bottom: 2px solid var(--line-2); padding: 4px 5px; font-size: 8.8px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.formula-table td { border-bottom: 1px solid #e9e2d4; padding: 4px 5px; vertical-align: top; }
+.formula-table td:first-child { width: 15%; font-weight: 700; }
+.formula-table td:nth-child(2) { width: 51%; }
+.formula-table td:nth-child(3) { width: 34%; color: var(--ink-2); }
+.formula-table .katex { font-size: 9.8px; }
+.formula-table .trap { color: var(--bad); font-weight: 600; }
+.formula-table .op { color: var(--muted); display: block; margin-top: 1px; font-size: 9px; }
+
+/* comparison tables */
+.compare { width: 100%; border-collapse: collapse; font-size: 9.6px; line-height: 1.45; margin: 5px 0 9px; }
+.compare th { text-align: left; background: #f3ecdd; border: 1px solid var(--line); padding: 4px 5px; font-size: 9px; vertical-align: bottom; }
+.compare td { border: 1px solid var(--line); padding: 4px 5px; vertical-align: top; color: var(--ink-2); }
+.compare td:first-child, .compare th:first-child { width: 15%; font-weight: 700; color: var(--ink); background: #fdfaf3; }
+.compare .yes { color: var(--rec); font-weight: 700; }
+.compare .no { color: var(--bad); font-weight: 700; }
+.compare .k { font-family: var(--mono); font-size: 9px; color: var(--accent); }
+
+/* concept list */
+.concept-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.concept-group { break-inside: avoid; }
+.concept-group h4 { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 6px 0 3px; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
+.concept-item { font-size: 9.6px; line-height: 1.45; margin: 3px 0; padding-left: 8px; border-left: 2px solid var(--line-2); }
+.concept-item b { color: var(--ink); }
+.concept-item .x { color: var(--bad); }
+.concept-item.wa { border-left-color: var(--wa); }
+.concept-item.pe { border-left-color: var(--pe); }
+.concept-item.rec { border-left-color: var(--rec); }
+
+/* traps / exec */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trap-list { margin: 0; padding-left: 15px; font-size: 9.8px; line-height: 1.5; }
+.trap-list li { margin: 2px 0; }
+.trap-list b { color: var(--bad); }
+.exec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.exec { border: 1px solid var(--line); background: #fbf7ee; border-radius: 4px; padding: 6px 8px; }
+.exec b { display: block; font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.exec p { margin: 0; font-size: 9.4px; line-height: 1.45; color: var(--ink-2); }
+.final { border: 2px solid var(--ink); background: #fff7e8; padding: 7px 10px; border-radius: 4px; margin-top: 8px; font-size: 9.8px; line-height: 1.5; }
+.final b { color: var(--accent); }
+.foot { margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--line-2); font-size: 8.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  .sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .head h1 { font-size: 21pt; }
+  h2, h3 { break-after: avoid; }
+  .compare, .formula-table tr, .concept-group, .exec, .final { break-inside: avoid; }
+  .foot { display: none !important; }
+  @page { size: A4 portrait; margin: 8mm 7mm; }
+}
+@media (max-width: 700px) {
+  .sheet { padding: 16px 12px; margin: 8px; }
+  .map { grid-template-columns: repeat(2, 1fr); }
+  .concept-cols, .two-col, .exec-grid { grid-template-columns: 1fr; }
+}

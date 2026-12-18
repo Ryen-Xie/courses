@@ -1,0 +1,23 @@
+{
+  "retailer_id": "custom_demo_retailer",
+  "budget_amount": 6500.0,
+  "cash_reserve_ratio": 0.3,
+  "max_spend_per_sku": 1200.0,
+  "min_roi_threshold": 0.15,
+  "max_delay_probability": 0.45,
+  "run_frequency": "manual",
+  "planning_period_days": 21,
+  "report_lookback_days": 60,
+  "auto_approval_enabled": true,
+  "auto_approval_limit": 400.0,
+  "allow_partial_purchase": true,
+  "max_auto_delay_probability": 0.25,
+  "health_ratio_threshold": 0.25,
+  "quality_defect_warning_threshold": 3.5,
+  "quality_defect_block_threshold": 5.0,
+  "extra_user_inputs": {
+    "seller_segment": "cosmetics",
+    "runMode": "custom",
+    "use_past_reports": true
+  }
+}

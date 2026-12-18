@@ -1,0 +1,7 @@
+{
+  "use_llm_requested": false,
+  "langchain_available": false,
+  "azure_configured": false,
+  "timestamp": "2026-05-06T04:19:42.759058",
+  "notes": "Deterministic calculations remain authoritative; LLM output is review/explanation layer."
+}

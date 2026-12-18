@@ -1,0 +1,2 @@
+budget_amount,cash_reserve_ratio,available_budget,max_spend_per_sku,min_roi_threshold,risk_tolerance,auto_approval_enabled,auto_approval_limit,max_auto_delay_probability,max_auto_external_risk,allow_partial_purchase,suggested_budget_amount,suggested_max_delay_probability,requires_HITL_validation,rationale
+12000.0,0.2,9600.0,2500.0,0.1,medium,False,500.0,0.35,Medium,True,13200.000000000002,0.5,True,"['recent ROI is strong; system suggests a 10% larger purchase budget', 'historical reports mention frequent risk issues; system suggests a stricter delay threshold']"

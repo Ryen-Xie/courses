@@ -1,0 +1,258 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+                Topic 1 Course Introduction
+How Much AI Advanced in Just One Year
+
+                                                                                                     · FrontierLLMs
+                                                                                                     · Reasoning
+                                                                                                     · Agents
+                                                                                                     · Multimodal
+                                                                                                     ·...
+Latest Landscape of Large Language Models
+
+                    ChatGPT moment
+What's inside modern LLMs?
+
+Transformer                                   · Modern LLMs aremassive statistical artifacts
+Architecture                                     with specialized mathematical operations
+                                                 arranged in very particular ways.
+
+                                              · Training the modeel ncodes real- world knowledge
+                                                 in billions of parametersinterspersed throughout
+                                                 the network.
+
+Source: https://arxiv.org/pdf/1706.03762.pdf  Iteratively adjusting parameters is akin to a
+                                              DJ twiddling knobs on a DJ mixer
+
+                                                                                              Transformer network 3D visualizer:
+                                                                                              https://bbycroft.net/llm
+An Example of a Web Datsaet
+
+15- trillion tokens, 44TB disk space
+
+URL Filtering                            Text         Language Filtering Gopher Filtering
+                                      Extraction
+
+PII Removal                           Custom Filters  C4 Filters           MinHashDedup
+
+Source: https://huggingface.co/spaces/HuggingFaceFW/blogpo- fsitneweb- v1
+Language models compress the Internet
+
+  Chunk of theInternet,      Several months of training on     lossy, probabilistic
+~ dozens terabytesof text  (hundreds of) thousands of GPUs;  "zip file of the Internet"
+
+                                Cost millions of dollars       E.g., Llama 3.1 405B:
+                                                                 2 terabytes in size
+"Internet Document Simulator"
+
+                    "Vague recollectionof Internet document"s
+
+                                                          Prompt
+
+                                                                                                   Response
+                                                                                                   or completion
+LLM Training Pipeline
+
+Randomly Initialized                    · Trained on a massive corpus of Internet documents
+Transformer network                     · Learns general language patterns (e.g., grammar, semantics,
+
+                           Pretraining     knowledge)
+                                        · Supervised learning; Usually a single large- scale of training
+     Base Model
+                                        · Fine- tuned oncurated conversation data with huma-nwritten prompts
+                    Supervised Fine-       and responses
+                                tuning
+                                        · Learn to follow instructions and produce contextually appropriate
+    LLM Assistant                          answers
+
+            Reinforcement Learning      · Supervised Learning;Often a one- time effort
+                          Fine- tuning
+                                        · Optimized using reward signals (e.g., derived from human feedback)
+Human- aligned LLM                      · Align outputs withnuanced human preferences, style, and ethical
+       Assistant
+                                           considerations
+                                        · Reinforcement Learning; Can be iteratively refined with ongoing
+
+                                           feedback
+Doing Next- word Prediction At the Core
+
+· Use supervised learningto repeatedly predict the next word (knownlasnguage modeling)
+              As the proctor started the clock, the students opened their exams.
+
+                                 Input (A)                   Output B( )
+As the proctor started the clock, the                        students
+As the proctor started the clock, the students                opened
+As the proctor started the clock, the students opened
+As the proctor started the clock, the students opened their     their
+                                                               exams
+AI Model Performance In the Past 5 Years
+
+                (%)
+    Source: Plot created byJason Wei
+ AI Investing
+
+     The Contestants
+            · Claude 4.5 Sonnet,
+            · DeepSeek V3.1 Chat,
+            · Gemini 2.5 Pro,
+            · GPT 5,
+            · Grok 4,
+            · Qwen 3 Max
+
+Each model is given $10,000
+of real money, in real markets,
+with identical prompts and input
+data.
+
+Source: https://nof1.ai/
+
+See more AI trading competitions:
+https://rockalpha.rockflow.ai/
+The Rise of Agentic AI
+Empowering LLMs with the Agent Framework
+
+An agent can use tools,          Use tools                          Web search
+pursue goals, and                                                 Code executor
+complete mult-istep
+tasks on behalf of a user.
+
+                                                                  Other AI models
+
+                            LLM  Return                  Toolset
+
+                            Reasoning & Planningresults
+
+                                                                  ...
+
+                                                                  LLM- based Agent System
+Knowledge Cutoff
+
+· An LLM'sknowledge cutoffrefers to the most recent point in time when the model's training data was
+  last updated; It serves as a proxy for the model's knowledge about the world.
+LLMs Can Hallucinate
+
+· Data sources llama 3 was trained on only contain
+  knowledge until the end of 2023.
+
+                                                    It may generate factually
+                                                    incorrect content, a
+                                                    phenomenon called
+                                                    hallucination.
+Tool Use -- Web Search
+
+  User prompt, e.g.,           Final answer
+
+"Who is the current U.S.
+       president?"
+
+Search query              LLM
+
+ Internet Search results  User prompt+ Search results
+search tool
+                                  ...
+Tool Use -- Code Executor                                                                                        Final answer
+
+                                                                                User prompt, e.g.,
+
+                                                                                      "Count how many dots this
+                                                                                              string has: ..."
+
+                                       LLM
+
+                   Program
+
+Code Executorresult
+LLMs Act Like Autonomous Agents
+
+"Who is the current  1. Thought: Do I need to use a tool?          Web search
+  U.S. president?"   2. Action: Tool name I want to use          Code executor
+                     3. Action Input: The input of the tool.
+                     4. Observation: The results from the tool.
+
+                                        Use tools
+
+                                                                 Other AI models
+
+"Donald Trump"       LLM  Return                  Toolset
+
+                     Reasoning & Planningresults                 ...
+
+                                                                 LLM- based Agent System
+
+· Offload specialized tasks (e.g., Web queries, Pytho-nbased calculations, etc.) todedicated tools.
+· LLMs focus on higher- level planning and synthesis.
+LLMs can break down complex tasks to
+subgoals and solve them step by step
+
+  User prompt          Thought:I need to find the current market capitalization of Apple, Nvidia, and Microsoft to
+                       understand how much it would cost to buy all of them.
+"If I have 7 trillion  Action:use search tool with the query "current market capitalization of Apple, Nvidia, and
+dollars today, can I   Microsoft"
+buy Apple, Nvidia,
+ and Microsoft? If     Observation:"Nvidia's market cap stood at $1.832 trillion, while Alphabet's was at $1.814 trillion,
+                       bringing Nvidia behind just Microsoft (MSFT) at $3.015 trillion and Apple (AAPL) at $2.836 trillion."
+  not, how much
+ more money do I       Thought:Now that I have the market cap for all companies, let's add them together and see if $7
+                       trillion is enough.
+       need?"          Action:use code tool to add up 1.832 trillion, 3.015 trillion, and 2.836 trillion
+
+                       Observation:7683000000000
+
+                       Thought:The amount of money needed in addition to the $7 trillion is $683 billion.
+
+                       Action:finish and output "You need an additional $683 billion to be able to buy Apple, Nvidia, and
+                       Microsoft."
+LLM agents transformed various applications
+
+                                                                                                      ·  Finance
+                                                                                                      ·  Education
+                                                                                                      ·  Law
+                                                                                                      ·  Healthcare
+                                                                                                      ·  Cybersecurity
+                                                                                                      ·  ...
+                                                                Computer use
+            Code generation
+                                                Anthropic Claude, Google Jarvis, OpenAI Operator
+Cursor, GitHub Copilot, Devin, Google Jules...
+
+    Personal assistant                                        Robotics
+
+Google Astra, OpenAI GP-T4o,...                 Figure AI, Tesla Optimus, NVIDIA GR00T...
+TradingAgents:An Example of A Mult-iagent
+Trading Framework
+
+· Inspired by rea-l world trading
+   firms.
+
+· LLM- powered agents in
+   specialized roles for financial
+   information preprocessing
+
+· Improves trading performance
+   via dynamic collaboration.
+
+Demo:https://www.youtube.com/watch?v=90gr5lwjIho
+Why Take This Course?
+
+· Gain an in- depth understanding ofwhere AI excels and where it falls short
+
+    · Boost your productivit--y Master deep learning and AI tools to becom10ex
+       professionals
+
+    · Drive business innovation-- Leverage AI to deliver nex-tgeneration products and help
+       shape the future of business
+Details, Details...
+
+· Textbook: No required one
+
+· Components of the final grade:
+    · Lab submissions: 10%
+    · 3 assignments: 15% each
+    · A paper- based open- note exam: 45%
+Prerequisites
+Disclaimer!
+
+· We have referred to the following resources in this course:
+

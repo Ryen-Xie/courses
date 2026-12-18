@@ -1,0 +1,198 @@
+{
+  "run_id": "prod_scheduled_cycle_2",
+  "agent": "Agent3_ExternalFeasibilityAudit",
+  "external_audits": [
+    {
+      "SKU": "SKU9",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7143344206650697,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.28566557933493036,
+      "Recommended_Delay_Days": 8,
+      "External_Reason": "Risk=0.29: lead=0.62, carrier=0.10, mode=0.20, olist_delay=0.04, event=0.25. Retrieved context: heavy rain and flooding may slow Rail deliveries around Chennai on Route B | clear weather and normal road conditions reported around Chennai on Route B",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU18",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.6915927370971631,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.30840726290283693,
+      "Recommended_Delay_Days": 6,
+      "External_Reason": "Risk=0.31: lead=0.40, carrier=0.60, mode=0.45, olist_delay=0.04, event=0.14. Retrieved context: clear weather and normal road conditions reported around Kolkata on Route B | clear weather and normal road conditions reported around Kolkata on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU32",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7203321984384125,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.27966780156158755,
+      "Recommended_Delay_Days": 5,
+      "External_Reason": "Risk=0.28: lead=0.38, carrier=0.60, mode=0.35, olist_delay=0.04, event=0.07. Retrieved context: clear weather and normal road conditions reported around Kolkata on Route B | clear weather and normal road conditions reported around Kolkata on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU34",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7016109516250235,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.2983890483749765,
+      "Recommended_Delay_Days": 10,
+      "External_Reason": "Risk=0.30: lead=0.73, carrier=0.10, mode=0.35, olist_delay=0.04, event=0.10. Retrieved context: clear weather and normal road conditions reported around Chennai on Route B | clear weather and normal road conditions reported around Chennai on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU47",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7075784125017429,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.2924215874982571,
+      "Recommended_Delay_Days": 7,
+      "External_Reason": "Risk=0.29: lead=0.53, carrier=0.30, mode=0.20, olist_delay=0.04, event=0.24. Retrieved context: logistics providers report stable operations for Rail shipments through Route A | clear weather and normal road conditions reported around Kolkata on Route B",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU51",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.8619988651050791,
+      "Risk_Level": "Low",
+      "Delay_Probability": 0.1380011348949209,
+      "Recommended_Delay_Days": 1,
+      "External_Reason": "Risk=0.14: lead=0.11, carrier=0.10, mode=0.35, olist_delay=0.04, event=0.07. Retrieved context: clear weather and normal road conditions reported around Bangalore on Route B | clear weather and normal road conditions reported around Bangalore on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU62",
+      "Mapped_Platform_Category": "perfumery",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7305185029249663,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.26948149707503366,
+      "Recommended_Delay_Days": 2,
+      "External_Reason": "Risk=0.27: lead=0.20, carrier=0.60, mode=0.45, olist_delay=0.04, event=0.22. Retrieved context: clear weather and normal road conditions reported around Mumbai on Route C | clear weather and normal road conditions reported around Mumbai on Route B",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU75",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.6588660346064479,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.3411339653935522,
+      "Recommended_Delay_Days": 10,
+      "External_Reason": "Risk=0.34: lead=0.67, carrier=0.60, mode=0.10, olist_delay=0.04, event=0.14. Retrieved context: clear weather and normal road conditions reported around Chennai on Route B | clear weather and normal road conditions reported around Chennai on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU77",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.6819988651050791,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.3180011348949209,
+      "Recommended_Delay_Days": 10,
+      "External_Reason": "Risk=0.32: lead=0.71, carrier=0.30, mode=0.35, olist_delay=0.04, event=0.07. Retrieved context: clear weather and normal road conditions reported around Kolkata on Route B | clear weather and normal road conditions reported around Kolkata on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU84",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7005327012731144,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.29946729872688554,
+      "Recommended_Delay_Days": 11,
+      "External_Reason": "Risk=0.30: lead=0.80, carrier=0.10, mode=0.10, olist_delay=0.04, event=0.14. Retrieved context: clear weather and normal road conditions reported around Chennai on Route B | clear weather and normal road conditions reported around Chennai on Route C",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU89",
+      "Mapped_Platform_Category": "perfumery",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7970895657517866,
+      "Risk_Level": "Low",
+      "Delay_Probability": 0.20291043424821345,
+      "Recommended_Delay_Days": 2,
+      "External_Reason": "Risk=0.20: lead=0.20, carrier=0.30, mode=0.20, olist_delay=0.04, event=0.24. Retrieved context: logistics providers report stable operations for Rail shipments through Route A | clear weather and normal road conditions reported around Kolkata on Route B",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    },
+    {
+      "SKU": "SKU95",
+      "Mapped_Platform_Category": "health_beauty",
+      "Mapping_Confidence": 0.8,
+      "Feasibility_Score": 0.7270021640655709,
+      "Risk_Level": "Medium",
+      "Delay_Probability": 0.27299783593442906,
+      "Recommended_Delay_Days": 6,
+      "External_Reason": "Risk=0.27: lead=0.51, carrier=0.30, mode=0.10, olist_delay=0.04, event=0.22. Retrieved context: clear weather and normal road conditions reported around Mumbai on Route C | clear weather and normal road conditions reported around Mumbai on Route B",
+      "Evidence_Sources": [
+        "Olist benchmark",
+        "synthetic external event corpus",
+        "report retrieval"
+      ],
+      "HITL_External": false
+    }
+  ]
+}

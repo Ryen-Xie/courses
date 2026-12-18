@@ -1,0 +1,565 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+              Topic 9 Convolutional Networks II:
+       Advanced CNN Architectures & Applications
+ImageNet LargeScale Visual Recognition Challenge (ILSVRC)
+
+30  28.2
+
+                         25.8                                                    152layers 152layers 152layers
+
+25
+
+20
+
+                                          16.4
+
+15
+
+                                                11.7
+                                                            19layers 22layers
+
+10                                                      7.3
+
+                                                              6.7
+
+5               Shallow        8 layers 8 layers                                                                                5.1
+                                                                                 3.6 3 2.3
+
+0                        2011  2012             2013    2014  2015               2016       2017        2018    Human
+          2010
+
+    Linet al.   Sanchez& Krizhevskyet al.       Zeiler  Simonyan& Szegedyet al.  Heet al .  Shaoet al.  Huet al. Russakovskeyt al.
+                Perronnin (AlexNet)             &       Zisserman (GoogLeNe)t    (ResNet)               (SENet)
+                                                Fergus
+                                                           (VGG)
+Case Study:AlexNet
+
+                                                Conv11 × 11, Stride 4  Overlapping   Conv5 × 5, Pad                  Overlapping
+                                                                       MaxPool3 × 3  2                               MaxPool3 × 3
+Details:                  3 96 filters Stride 2 256 filters 256                                                      Stride 2
+                                                96                                                                    256
+· First use of ReLU                                                        96
+· Dropout0.5                                                                                                  13
+                          227                   55                     27                27                       13
+· SGD with batch size128                   227          55                   27                27
+· Learning rate 0.01,
+                            Conv3 × 3, Pad 1       Conv3 × 3, Pad 1    Conv3 × 3, Pad 1     Overlapping
+   reduced by10 whenval     384 filters            384 filters         256 filters          MaxPool3 × 3
+   accuracy plateaus
+· L2 weight decay0.0005               384                   384             256             Stride 2
+
+                          13                    13                                             256        FC  FC  FC
+                              13                    13
+                                                                       13                6
+
+                                                                           13               6                                      1000
+                                                                                                              4096 4096
+Case Study:VGGNet                                                 Softmax       Softmax
+                                                                  FC 1000       FC 1000
+· First architecture that uses principled design:                 FC 4096       FC 4096
+                                                                  FC 4096       FC 4096
+     · All conv are3 × 3 stride- 1 pad- 1
+     · All max pool are2 × 2 stride- 2                              Pool          Pool
+     · Use a block of conv layers before a pool layer           3x3 conv,512  3x3conv,512
+     · After pool, double the number of channels                3x3conv,512   3x3 conv,512
+                                                                3x3conv,512   3x3 conv,512
+· VGG- 16 and VG-G19 only differs in the number of conv layers                3x3 conv,512
+  used for the later2 conv blocks                                   Pool
+                                                                3x3 conv,512      Pool
+                                                                3x3conv,512   3x3 conv,512
+                                                                3x3conv,512   3x3conv,512
+                                                                              3x3conv,512
+                                                                    Pool      3x3conv,512
+                                                                3x3 conv,512
+                                                                3x3 conv,512      Pool
+                                                                              3x3conv,512
+                                                                    Pool      3x3conv,512
+                                                                3x3conv,512
+                                                                3x3 conv,512      Pool
+                                                                              3x3conv,512
+                                                                    Pool      3x3 conv,512
+                                                                3x3conv,512
+                                                                3x3conv,512       Pool
+                                                                              3x3conv,512
+                                                                    Input     3x3conv,512
+
+                                                                 VGG16            Input
+
+                                                                               VGG19
+Case Study:VGGNet                                                    Softmax       Softmax
+                                                                     FC 1000       FC 1000
+· Question: Whatis the effective receptivefield ofthree              FC 4096       FC 4096
+  3 × 3 conv (stride1)layers?                                        FC 4096       FC 4096
+
+  A stack of three3 × 3 conv (stride 1) layers has same effective      Pool          Pool
+  receptive field as one7 × 7 conv layer.                          3x3 conv,512  3x3conv,512
+  But deeper, more nonlinearities                                  3x3conv,512   3x3 conv,512
+  And fewer parameters3: × 32 vs. 72 per channel                   3x3conv,512   3x3 conv,512
+                                                                                 3x3 conv,512
+                                                                       Pool
+                                                                   3x3 conv,512      Pool
+                                                                   3x3conv,512   3x3 conv,512
+                                                                   3x3conv,512   3x3conv,512
+                                                                                 3x3conv,512
+                                                                       Pool      3x3conv,512
+                                                                   3x3 conv,512
+                                                                   3x3 conv,512      Pool
+                                                                                 3x3conv,512
+                                                                       Pool      3x3conv,512
+                                                                   3x3conv,512
+                                                                   3x3 conv,512      Pool
+                                                                                 3x3conv,512
+                                                                       Pool      3x3 conv,512
+                                                                   3x3conv,512
+                                                                   3x3conv,512       Pool
+                                                                                 3x3conv,512
+                                                                       Input     3x3conv,512
+
+                                                                    VGG16            Input
+
+                                                                                  VGG19
+ImageNet LargeScale Visual Recognition Challenge (ILSVRC)
+
+30  28.2                                                                           "Revolution of depth"
+
+                         25.8                                                    152layers 152layers 152layers
+
+25
+
+20
+
+                                          16.4
+
+15
+
+                                                11.7
+                                                            19layers 22layers
+
+10                                                      7.3
+
+                                                                   6.7
+
+5               Shallow        8 layers 8 layers                                                                                5.1
+                                                                                 3.6 3 2.3
+
+0                        2011  2012             2013    2014       2015          2016      2017       2018      Human
+          2010
+
+    Lin et      Sanchez& Krizhevskyet al        Zeiler  Simonyan&  Szegedyet al  Heet al   Shaoet al  Huet al   Russakovskey t
+    al          Perronnin (AlexNet)             &       Zisserman  (GoogLeNe) t  (ResNet)             (SENet)   al
+                                                Fergus
+                                                           (VGG)
+He Kaiming
+
+ · Currently an associate professor at MIT
+ · Previously worked at Microsoft and Facebook
+ · A CUHK alumnus
+ · 2023 Future Science Prize Laureate
+Case Study:ResNet
+
+· What happens whewn e continue stackingdeeperlayers on a "plain"convolutionanl euralnetwork?
+         The deeper model performs worse, but it's not caused by overfitting.
+
+Validationerror56- layer                                                            56- layer
+                                                         Trainingerror20- layer
+
+                                                                                    20- layer
+
+Iterations                                                              Iterations
+
+· Hypothesis: the problem is an optimization problem, deeper models are harder to optimize
+Residual (Skip) Connections
+
+· Problem: How can we make deep models easier to train so thaadtding extra layers is
+  granted not to hurt performance?
+
+· Solution: Using residual (skip) connections.                               x[l]
+                                                                               layer
+     · Instead ofx[l] = layer(x[l-1]), we letx[l] = x[l-1] + layer(x[l-1]).
+     · layer(x[l-1]) learns "the residual",x[l] - x[l-1] .
+
+Learning the residual is often easier than learning
+        the full transformation from scratch x[l-1]
+ResNet: A Stack of Residual Blocks                                                Softmax
+                                                                                  FC 1000
+· Every residual block has two3 × 3 conv layers     x[l+1]
+                                                                                    Pool
+· Periodically, double # of filters andownsample           relu
+  spatially using stride 2 (/2 in each dimension).    conv                     3x3 conv,512
+  Reduce the activation volume by half.                                        3x3 conv,512
+                                                    x[l] relu
+                                                      conv                     3x3 conv,512
+                                                                               3x3 conv,512
+                                                          x[l-1]
+                                                    Residual Block             3x3 conv,512
+                                                                              3x3 conv,512, /2
+Source: https://arxiv.org/pdf/1512.03385         Total depths of 18, 34, 50,
+                                                   101, or 152 layers for            ...
+                                                          ImageNet
+                                                                               3x3 conv,128
+                                                                               3x3 conv,128
+
+                                                                               3x3 conv,128
+                                                                               3x3 conv,128
+
+                                                                               3x3 conv,128
+                                                                              3x3 conv,128, /2
+
+                                                                                3x3 conv,64
+                                                                                3x3 conv,64
+
+                                                                                3x3 conv,64
+                                                                                3x3 conv,64
+
+                                                                                3x3 conv,64
+                                                                                3x3 conv,64
+
+                                                                                    Pool
+                                                                              7x7 conv,64, /2
+
+                                                                                    Input
+Residual Connections
+
+· Residual (skip) connections are thought to smooth the loss landscape and make training
+  easier!
+
+without residual connections                  with residual connections
+
+Source: https://arxiv.org/pdf/1712.09913.pdf  More visualizations:https://www.telesens.co/los-slandscape- viz/viewer.html
+Keras Implementation for Skip Connections
+
+tf.keras.layers.Add  Residual connections require branching and merging of 2 paths.
+                          Sequential API doesn't support this; Use functional API
+     x[l+1]
+                          ...
+         relu             x2 = keras.layers.Conv2D(6, 3, padding='same')(x1)
+    conv                  x2 = keras.layers.ReLU()(x2)
+  x[l] relu               x3 = keras.layers.Conv2D(6, 3, padding='same')(x2)
+    conv                  x3 = keras.layers.ReLU()(x3)
+                          added = keras.layers.Add()([x1, x3]) # or simply x1 + x3
+     x[l-1]               ...
+                          # out = keras.layers.Dense(4)(added)
+Data Augmentation
+
+· Create virtual training samples
+
+    · Rotation
+    · Random cropping
+    · Color shifting
+    · Geometric distortion
+
+                                                             Original Image
+
+                                                                             Augmented Images
+TransferLearning withCNNs
+
+1.Pre- Trained onImageNet     2. Small Dataset(C classes)  Replace this,     3. BiggerDataset       Train these layers
+                                                           reinitialize the
+                    FC- 1000                  FC- 1000     weights,                     FC- 1000     With bigger
+                   FC- 4096                   FC- 4096     and train                   FC- 4096      dataset,train
+                   FC- 4096                   FC- 4096                                 FC- 4096      more layers
+
+                   MaxPool                    MaxPool                                  MaxPool    Freeze these
+                   Conv- 512                 Conv- 512                                 Conv- 512
+                   Conv- 512                 Conv- 512                                 Conv- 512  Lower learningrate
+                                                                                                  when fine- tuning; 1/10 of
+MaxPool                       MaxPool    Freeze these                                  MaxPool    original LR is a good
+Conv- 512                     Conv- 512                                                Conv- 512  starting point
+Conv- 512                     Conv- 512                                                Conv- 512
+
+MaxPool                       MaxPool                                                  MaxPool
+Conv- 256                     Conv- 256                                                Conv- 256
+Conv- 256                     Conv- 256                                                Conv- 256
+
+MaxPool                       MaxPool                                                  MaxPool
+Conv- 128                     Conv- 128                                                Conv- 128
+Conv- 128                     Conv- 128                                                Conv- 128
+
+MaxPool                       MaxPool                                                  MaxPool
+Conv- 64                      Conv- 64                                                 Conv- 64
+Conv- 64                      Conv- 64                                                 Conv- 64
+
+Image                         Image                                                     Image
+BeyondClassification
+
+Semantic Segmentation  ObjectDetection  Image Captioning
+
+Grass, Cat, Tree, Sky  DOG, DOG, CAT    The cat is in the
+                                        grass.
+Driving Scene
+Segmentation
+Semantic Segmentation
+
+               Label each pixel with a semantic category!
+Loss function: Average mult-iclass cross - entropy loss across pixels
+
+                                                                Same width  Sky Tree
+                                                                                       Cat
+                                                           Same
+                                                           height           Grass
+
+                                             Pixel- level  . . . . . .
+                                             prediction
+                                                                No. of units in the no-nspatial
+                                                               dimension equals no. of classes
+
+Source: https://arxiv.org/pdf/1411.4038.pdf
+Semantic Segmentation
+
+FullyConvolutionaNl etwork       Sky Tree
+                          . . .             Cat
+
+                                 Grass
+
+                        However, doing all the convolutions at the full spatial resolution
+                                          is very computationally expensive!
+
+Source: https://arxiv.org/pdf/1411.4038.pdf
+Semantic Segmentation
+
+                              Networkdesignedwithall convolutionalal yers,
+                              withdownsamplinagnd upsamplingoperations
+
+                                                                                               Sky Tree
+                                                                                                           Cat
+
+                                                                                               Grass
+
+Source: https://arxiv.org/pdf/1411.4038.pdf
+Learnable Upsamplingwith
+Transposed Convolution
+
+   nin = 2, nout = 4, stride = 2, p = 1
+
+                            121          1x2 2x2 1x2
+                            201          2x2 0x2 1x2
+                            02 1         0x2 2x2 1x2
+
+21
+32
+
+tf.train.MomentumOptimizer
+Transposed Convolution
+
+    121                      1x1 2x1 1x1
+    201                 0 22x1 0x1 14x1
+    02 1                4 02x1 2x1 1x1
+
+21
+32
+Transposed Convolution
+
+    121                        040 1
+    201                 1x3 24x3 12x3 2 1
+    02 1                2x3 0x3 1x3
+                        0x3 2x3 1x3
+21
+32
+Transposed Convolution
+
+    121                 040 1
+    201                 10 15x2 22x2 11x2
+    02 1                0 23x2 0x2 1x2
+                        6 03x2 2x2 1x2
+21
+32
+Transposed Convolution
+
+    121                          040 1
+    201                          10 7 6 3
+    02 1                         0702
+                                 6342
+21
+32
+
+tf.keras.layers.Conv2DTranspose
+U- Net Architecture                               Upsamplingphase (decoding)
+                                                  · Create high resolution mapping
+                    Downsamplingphase (encoding)
+                    · Increases field of view     Combine high- level context with
+                    · Lose spatial information       low- level detailed features
+
+Source: https://arxiv.org/pdf/1505.04597          3×3 ConvolutionR( eLU)
+                                                  2×2 max pooling
+                                                  2×2 Transposed Convolution
+                                                  1×1 Convolution (Sigmoid)
+                                                  Skip Connection and Concatenation
+  Medical Image Segmentation
+
+Ground
+truth
+
+Prediction
+
+      Source: https://arxiv.org/pdf/2310.07781
+Object Detection                              · Input: Singlecolor image
+
+Source: https://arxiv.org/pdf/1504.08083.pdf  · Output: A set of detected objects
+
+                                              · Challenges:
+
+                                                  · Need to output variable numbers of
+                                                     objects per image;
+
+                                                  · Need to predict "what" (category label)
+                                                     as well as "where" (bounding box)
+Object Detection: A Multitask Problem
+(Classification + Localization)
+
+                      Fully connected: Class scores:               Cross- entropy
+                      Output unit1:000 Cat: 0.9,                        Loss
+
+                                               Dog: 0.05,                  A weighted sum
+
+                                               Car: 0.01, ...          + = loss
+                                     "what"
+
+        x, y          "where"
+h
+                      Fully connected:  Box coordinates            L2 loss
+            w          Output unit4:    (x, y, h, w)
+
+ Defined in terms of
+      4 numbers
+
+                      Treat localization as a regression problem!
+You Look Only Once (YOLO)
+
+                                               · Data: Imagesannotated with bounding box,eesach
+                                                  indicating one object to detect and its class.
+
+                                Car · Divide each image into anS × S grid (e.g.,7 × 7),
+                                                  with each grid cellresponsible for detecting the
+                                                  object assigned to it
+
+                          Bike · Every object is assigned to the grid celtlhat
+                                                  contains the center of its bounding b.ox
+
+Dog
+Encoding Labels  · For each grid cell,we want to predict the probability that
+                   the cell is associated with an object (actually a bounding
+                   box)
+
+                 · For each grid cell with an associated object, further
+                   predict (bx, by, bh, bw) of the bounding box, and the
+                   probability of the object belonging to each of the classes.
+
+                 1       1   0
+
+                 bx      bx  ?
+
+                 by      by  ?                                    ...
+
+                 y(5, 2) = bh y(4, 3) = bh y(1, 1) = ?       ...
+                 bw      bw  ?                          7 × 7 × 8
+
+                 Dog 1   0   ?                          ...
+
+                 Bike 0  1   ?
+
+                 Car 0   0   ?
+Model Architecture & Loss Function
+
+Output                                   · Use a CNN architecture to generate the output
+volume                                     volume
+
+                                   ...   · Use sum of squared errorsfor bounding box
+                                           predictions, andbinary cross- entropyfor both
+A CNN architecture that maps each input    objectnessand class probabilities.
+   image to a7 × 7 × 8 output volume
+                                              · But whybinary cross- entropy?
+                                                   · Classes are oftennot mutually exclusive.
+
+                                         · When computing the loss, ignore the entries marked
+                                           with question mark placeholders.
+Prediction
+
+       Objectness    The trained model will outpuotne bounding box per grid ce,ll
+          score             so we end up with an excess of bounding boxes.
+
+              p obj
+               b x
+               b y
+
+y(i, j) = bh
+
+               b w
+
+       p dog
+
+Class  p bike
+
+confidence pcar
+
+                     Question:How can we remove superfluous and unnecessary bounding boxes?
+                        Objectness
+
+Non- max Suppression b score pobj                                                                                          · For each box, compute a final score for
+                                                                                                                        x    each class: multiply the probability that
+                                                                                                                             there is an objectpobjby the probability
+                                    b y                                                                                      that the object belongs to a certain class.
+                                                                                                                             E.g.,
+                        y(5, 2) = bh
+                                                                                                                                 · score(5, 2), dog= pobj × pdog
+                                       b w                                                                                       · score(5, 2), bike = pobj × pbike
+
+                                    p dog                                                                                        · score(5, 2), car = pobj × pcar
+
+                        Class       p bike
+
+                        confidence pcar
+
+Dog:0.75                · Assign the class and score to a box based on which class
+              Dog:0.58    has the highest score
+
+                              · E.g., if the dog class score is maximal, assign botshcoredog
+                                 and "dog" to the bo(x5, 2), i.e.,score(5, 2)= score(5, 2), dog
+
+Dog:0.92                · Next, discard boxes with low class scores (based on some
+                          pre- defined cutoff, e.g.0, .5)
+Non- max Suppression
+
+                                                    · Select only one box when several boxes overlap and
+                                                      detect the same object.
+
+                                                                · Repeat:
+
+                                                                                · Select the box that has the highest score
+                                                                                · Compute the overlap of this box with all other boxes, and
+
+                                                                                   remove boxes that overlap significantlyi(ou
+                                                                                    iou_threshold)
+
+Dog:0.75                · Intersection over unionIo( U):
+              Dog:0.58
+                                       IoU= Area of overlap Area of union
+   Dog:0.92
+Moving Object Detection
+Problem Solving: How to tackle this problem?
+
+                                 Face / Hand / Pose Landmarking
+Training
+
+                                       Use a CNN architecture to predict the x, y
+                                              coordinates of all landmarks
+
+                                                                                            A vector of the
+                                                                                            coordinates of all
+                                                                                            landmarks
+
+Annotate each face image with a fixed  Trained with the L2 loss function
+ number of facial landmarks,e.g. 68,
+Inference
+Image Captioning                                                 Image Captioning: CNN+ RNN
+
+    a cat riding on                                           a  cat     riding ... <End>
+     a skateboard
+                                                                              ...
+CNNpretrained
+on ImageNet                                                   <START> a  cat  ... skateboard
+
+Source: https://cs.stanford.edu/people/karpathy/cvpr2015.pdf
+

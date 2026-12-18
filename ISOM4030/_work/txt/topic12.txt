@@ -1,0 +1,313 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+ Topic 12 Machine Translation, Seq2seq Models,
+                  & Attention Mechanism
+Motivation from Machine Translation
+
+· Machine Translation (MT) is the task of translating a sentence from one languages(othuerce
+  language) to a sentence in another language (thtearget language).
+
+Jane visite l'Afrique en septembre  Jane is visiting Africa in September
+
+          Source sentencex                     Target sentencey
+
+· The first neural network architecture designed for machine translation is callesdeaquence-
+  to- sequencemodel (a.k.a. seq2seq).
+
+     · It consists of two separate RNN,seach handling a different sequence.
+    Neural Machine Translation:
+    Sequence- to- sequence Model
+
+    Provide initial hidden
+
+    state for Decoder
+
+                                            Jane  is      visiting Africa  in September <end>
+
+h0
+
+     Jane visite l'Afrique en septembre     <start> Jane  is visiting Africa in September
+
+    Encoder RNNproduces an encoding of the  Decoder RNNis a Language Model that generates target
+    source sentence.                        sentence, conditioned on encoding
+
+                                            The model decodes until it produces a<nend> token
+    Training a Neural Machine Translation Model
+
+                       1  J 7 t = J1 + J2  + J3 + J4 + J5                + J6 + J7
+                       7 t=1                                             September <end>
+                              Jane  is visiting Africa in
+
+    "Teacher forcing"         1     2                3  4  5             6  7
+
+h0
+
+    Jane visite l'Afrique en septembre <start> Jane  is visiting Africa  in September
+                    Encoder RNN                         Decoder RNN
+Tokenization                                                   
+                                                               
+                                     Is it yours?              
+                                     He called me a cab.
+                                     Take a book and read it!                              Build another vocabulary for
+                                                                                           the target language
+ Build a vocabulary for the
+ source language
+
+Is it yours ?                      <s>       <e>
+He called me a cab .               <s>            <e>
+Take a book and read it !          <s>      <e>
+
+Tokenizers could be different for                        Add 2 special tokens to each target sequence
+different languages!
+                                   Tokenizers used for LLMs could be far more complicated than this!
+                                   Demo:https://tiktokenizer.vercel.app/?model=gpt2
+Input & Label Sequences
+
+           Encoder RNN           Decoder RNN
+
+Label seq                              <e> '' '' '' '' ''
+
+Input seq Is it yours ? '' '' '' <s>       '' '' '' '' ''
+
+Label seq                 cab .                     <e>
+Input seq He called me a         '' <s>           
+
+Label seq                             <e> '' '' '' '' '' ''
+
+Input seq Take a book and read it ! <s>      '' '' '' '' '' ''
+Sequence- to- sequence is versatile!
+
+· The general notion here is anencoder- decodermodel.
+
+     · One neural network takes input and produces a neural representation
+     · Another network produces output based on that neural representation
+     · If the input and output are sequences, we call it a sequen- ctoe- sequence model
+
+· Many NLP tasks can be cast into this framework:
+
+     · Summarization (long text short text)
+     · Dialogue (previous utterances next utterance)
+     · Parsing (input text output parse as sequence)
+     · Code generation (natural language Python code)
+NMT Success
+
+· Neural Machine Translation went from a fringe research attempt in 2014 to the
+  leading standard method in 2016
+
+     · 2014: First seq2seq paper published
+     · 2016: Google Translate switches froSmtatistical Machine Translationto Neural Machine
+
+        Translation, and by 2018 everyone has it (Bing, Baidu, Facebook, Tencent, etc.).
+
+· NMT research continues to thrive
+
+     · Researchers have found many, many improvements to the vanilla seq2seq NMT system.
+    Encoding Bottleneck                                                   From final encoder state predict:
+                                                                          · Initial decoder states0
+                                                 Encoding of the          · Context vectorc
+                                                 source sentence
+                                                                       Jane
+h0  s0
+
+                                                                    c
+
+    Jane visite l'Afrique en septembre
+
+                                                                       <start>
+    Encoding Bottleneck                                                From final encoder state predict:
+                                                                       · Initial decoder states0
+                                                 Encoding of the       · Context vectorc (oftenc = hT )
+                                                 source sentence
+
+h0  s0                                                                 Jane  is visiting Africa in September <end>
+
+                                                                    c  <start> Jane is visiting Africa in September
+
+    Jane visite l'Afrique en septembre
+
+             Needs to capture all
+             information about the source
+
+           Information bottleneck!
+    Encoding Bottleneck                                                Problem:
+                                                                       · Input sequence bottlenecked through a fix-esdized vector.
+                                                 Encoding of the
+                                                 source sentence
+
+h0  s0                                                                 Jane  is visiting Africa in September <end>
+
+                                                                    c
+
+    Jane visite l'Afrique en septembre
+
+                                                                       <start> Jane is visiting Africa in September
+Attention
+
+· Core idea: At each decoder step, use direct (weighted) connections to the encoder to focus on a
+  particular part of the source sequence.
+
+Demo:https://google.github.io/seq2seq/
+Sequence- to- sequencewith                                                                         s1        H           1
+RNNs &Attention
+                                                                                          softmax    1          =
+
+3. Take aweighted sum              4. Concatenateattention                               Jane             +          c1
+of the encoder hidden              outputwith decoder hidden                                              +  =
+states                             state to compute                                      1                +
+                                                                                                          +
+                       2. Take softmax to produce
+                       attention distribution
+
+                                                           1. Calculateattention scores
+                                                           as e.g., dot product
+
+h0
+
+Jane visite l'Afrique en septembre                                                       <start>
+Sequence- to- sequencewith                                                             s2                    H 2
+RNNs &Attention                                                                                                        =
+                                                                         softmax
+                  Context Vectorc                                                                                       c2
+                                                                                                  is  2         =
+                                                 Attention Distribution
+                                                                                           2              +
+                                                                                                          +
+                                                                         Attention Score                  +
+                                                                                                          +
+
+h0                                                                       <start> Jane
+         Jane visite l'Afrique en septembre
+                                                      S                Apply softmax to each row     Cv
+
+Sequence- to- sequencewith                               H                H
+
+RNNs &Attention                              softmax                   =                          =
+
+Context Vectorc                                                                                      <end>
+
+                                                         Step 1           Step 2                     7
+
+                 Attention Distribution
+
+                                                      Attention Score
+
+h0                                                       <start> Jane     is visiting Africa in September
+         Jane visite l'Afrique en septembre
+Sequence- to- sequencewith                                                            v
+RNNs &Attention
+                                             Jane           is visiting Africa in September <end>
+
+Note: Decoder states and outputs are                        H H C
+computed step by step in a strictly                                                =
+sequential fashion.
+
+                                  An attention layer S
+
+                                                   softmax
+
+h0                                           <start> Jane   is visiting Africa in September
+         Jane visite l'Afrique en septembre
+Attention in Equations (Optional)
+
+· We have encoder hidden statehs1,  , hTsource  d, and a decoder hidden statest   d at
+  decoder stept.
+
+· Theattention scorefor decoder stept is calculated as et = st  h1, ... , st  hTsource  Tsource.
+  It is further softmaxed to gethe attention distributiont  Tsource.
+
+·  Take  a  weighted  sum  of  encoder  hidden  states  to  obtain  tchoentext  vectorct  =  Tsource  tt  ht  
+                                                                                               t=1
+   d.
+
+· Finally concatenate the context vectocrt with the decoder hidden statset: at; st  2d.
+Attention in Action                          Visualize attention
+                                             scores at,i
+· Input: "The agreement on the European
+  Economic Area was signed in August         Diagonal attention
+  1992."                                     means words
+                                             correspond inorder
+· Output:"L'accord sur la zone économique
+  européenne a été signé en août 1992."      Attention
+                                             figures out
+                                             different
+                                             wordorders
+
+                                             Diagonal attention
+                                             means words
+                                             correspond inorder
+
+Source: https://arxiv.org/pdf/1409.0473.pdf
+Attention as a Search                              Query
+Problem
+                                                          Key 1
+Step 1. Compute attention scores to identify              Key 2
+what to attend to.                                        Key 3
+                                                          Key 4
+How similar or relevant each key is to the query?
+     Query vector Key vectors
+
+Attention  Take dot product
+ scores      Apply softmax
+
+Attention
+ weights
+Attention as a Search                                                 Query
+Problem Value 1
+                                                                             Key 1
+  Step 2. Extract values based on attention.                                 Key 2
+                                                                             Key 3
+                                                             Value 2         Key 4
+How canwe get a selective summary of these values?
+
+                     Value vectors
+
+                                       Value 3
+
+Attention
+ weights
+
++          + +  =                      Value 4
+
+        In seq2seq with attention,
+values and keys happen tobe the same.
+A General Recipe for Attention
+
+· We have some keysk1,  , kT  dk and somevalues v1,  , vT  dv, and a queryqt  dq.
+
+· Attentionalways involves:                                     Name                Alignment Score function
+                                                    Basic dot- product attention          ett = qt  kt
+      · Computing theattention scores               Scaled dot- product attention
+                                                                                       ett = qt kt dv
+             · There are multiple ways to do this.     Multiplicative attention         ett = qt  W kt
+                                                          Additive attention       ett = utanh W qt; kt
+
+· Taking softmax to turn scores to get anattention distribution
+· Using the attention distribution to take a weighted sum of values to obtaintthheecontext vector
+
+Attention is a general DL technique, and can be used in many architectures (not just
+                        seq2seq) and for many tasks (not just MT)
+Google'sRNN- based NMT Model                                                                 Decoder RNN      x
+                                                                                             LSTM 8
+                                                                            Attention Layer               concatenate
+
+LSTM 8
+
+                                              encoder state decoder state
+
+Encoder RNN                                   score function used:
+                                               Additive /Concat
+
+                                                                                             LSTM 4
+
+                                              trainable weights
+
+LSTM 4                                        trainable weights                              LSTM 3
+                                                                                             LSTM 2
+LSTM 3                                        score                                          LSTM 1
+LSTM 2
+LSTM 1                                               context vector
+
+Source: https://arxiv.org/pdf/1609.08144.pdf
+

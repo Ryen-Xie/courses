@@ -1,0 +1,81 @@
+doc_id,date,source_type,location,route,transport_mode,risk_score,text,data_origin
+EXT000,2026-03-15,weather,Bangalore,Route C,Road,0.8100360956645166,heavy rain and flooding may slow Road deliveries around Bangalore on Route C,synthetic_external_event_corpus
+EXT001,2026-04-25,weather,Bangalore,Route C,Air,0.0,clear weather and normal road conditions reported around Bangalore on Route C,synthetic_external_event_corpus
+EXT002,2026-02-01,news,Kolkata,Route C,Road,0.5986559073996569,port and warehouse congestion creates shipment delays for Road logistics near Kolkata,synthetic_external_event_corpus
+EXT003,2026-03-23,news,Mumbai,Route B,Road,0.21222335483431587,logistics providers report stable operations for Road shipments through Route B,synthetic_external_event_corpus
+EXT004,2026-01-28,policy,Kolkata,Route B,Rail,0.5874007473801637,temporary customs inspection rules may add lead time for goods shipped through Kolkata,synthetic_external_event_corpus
+EXT005,2026-03-01,policy,Delhi,Route A,Air,0.023289391933680098,no new regulatory disruption detected for Air shipments in Delhi,synthetic_external_event_corpus
+EXT006,2026-02-20,market,Mumbai,Route C,Rail,0.18521101091637918,seasonal festival demand is rising for beauty and cosmetics products in Mumbai,synthetic_external_event_corpus
+EXT007,2026-01-10,market,Kolkata,Route B,Air,0.2876376414344958,consumer demand for beauty categories is weak this period in Kolkata,synthetic_external_event_corpus
+EXT008,2026-04-13,weather,Kolkata,Route C,Sea,0.792584734844268,heavy rain and flooding may slow Sea deliveries around Kolkata on Route C,synthetic_external_event_corpus
+EXT009,2026-04-18,weather,Delhi,Route A,Road,0.13446568024063063,clear weather and normal road conditions reported around Delhi on Route A,synthetic_external_event_corpus
+EXT010,2026-01-10,news,Mumbai,Route C,Rail,0.559020581674277,port and warehouse congestion creates shipment delays for Rail logistics near Mumbai,synthetic_external_event_corpus
+EXT011,2026-03-11,news,Mumbai,Route B,Air,0.24031778341767132,logistics providers report stable operations for Air shipments through Route B,synthetic_external_event_corpus
+EXT012,2026-03-10,policy,Delhi,Route A,Road,0.48404150274470087,temporary customs inspection rules may add lead time for goods shipped through Delhi,synthetic_external_event_corpus
+EXT013,2026-03-15,policy,Delhi,Route C,Sea,0.1434523414644156,no new regulatory disruption detected for Sea shipments in Delhi,synthetic_external_event_corpus
+EXT014,2026-01-30,market,Kolkata,Route C,Rail,0.20933486473125826,seasonal festival demand is rising for beauty and cosmetics products in Kolkata,synthetic_external_event_corpus
+EXT015,2026-02-14,market,Mumbai,Route A,Air,0.31788764390197455,consumer demand for beauty categories is weak this period in Mumbai,synthetic_external_event_corpus
+EXT016,2026-05-06,weather,Mumbai,Route A,Sea,0.7731295518951987,heavy rain and flooding may slow Sea deliveries around Mumbai on Route A,synthetic_external_event_corpus
+EXT017,2026-02-11,weather,Kolkata,Route B,Rail,0.0744263026914159,clear weather and normal road conditions reported around Kolkata on Route B,synthetic_external_event_corpus
+EXT018,2026-02-27,news,Delhi,Route B,Road,0.5779886199018652,port and warehouse congestion creates shipment delays for Road logistics near Delhi,synthetic_external_event_corpus
+EXT019,2026-02-15,news,Chennai,Route A,Rail,0.22746226836731848,logistics providers report stable operations for Rail shipments through Route A,synthetic_external_event_corpus
+EXT020,2026-02-04,policy,Mumbai,Route B,Air,0.5630202452084004,temporary customs inspection rules may add lead time for goods shipped through Mumbai,synthetic_external_event_corpus
+EXT021,2026-02-28,policy,Delhi,Route B,Air,0.16346777881599403,no new regulatory disruption detected for Air shipments in Delhi,synthetic_external_event_corpus
+EXT022,2026-03-15,market,Kolkata,Route A,Rail,0.2686380705005723,seasonal festival demand is rising for beauty and cosmetics products in Kolkata,synthetic_external_event_corpus
+EXT023,2026-01-24,market,Chennai,Route B,Sea,0.20933702287972153,consumer demand for beauty categories is weak this period in Chennai,synthetic_external_event_corpus
+EXT024,2026-04-03,weather,Mumbai,Route A,Sea,0.7613940588856453,heavy rain and flooding may slow Sea deliveries around Mumbai on Route A,synthetic_external_event_corpus
+EXT025,2026-03-01,weather,Delhi,Route B,Air,0.11268317528613714,clear weather and normal road conditions reported around Delhi on Route B,synthetic_external_event_corpus
+EXT026,2026-03-19,news,Mumbai,Route B,Rail,0.636542019004593,port and warehouse congestion creates shipment delays for Rail logistics near Mumbai,synthetic_external_event_corpus
+EXT027,2026-05-04,news,Chennai,Route A,Rail,0.11946096848013367,logistics providers report stable operations for Rail shipments through Route A,synthetic_external_event_corpus
+EXT028,2026-03-12,policy,Kolkata,Route C,Road,0.5124478127837822,temporary customs inspection rules may add lead time for goods shipped through Kolkata,synthetic_external_event_corpus
+EXT029,2026-04-18,policy,Mumbai,Route B,Sea,0.13572249408239553,no new regulatory disruption detected for Sea shipments in Mumbai,synthetic_external_event_corpus
+EXT030,2026-03-22,market,Delhi,Route B,Air,0.1661361350364677,seasonal festival demand is rising for beauty and cosmetics products in Delhi,synthetic_external_event_corpus
+EXT031,2026-03-24,market,Kolkata,Route B,Road,0.18423100220615302,consumer demand for beauty categories is weak this period in Kolkata,synthetic_external_event_corpus
+EXT032,2026-01-11,weather,Chennai,Route A,Rail,0.781981938137875,heavy rain and flooding may slow Rail deliveries around Chennai on Route A,synthetic_external_event_corpus
+EXT033,2026-04-05,weather,Delhi,Route C,Rail,0.20393826382288524,clear weather and normal road conditions reported around Delhi on Route C,synthetic_external_event_corpus
+EXT034,2026-02-09,news,Chennai,Route C,Rail,0.5253105855992098,port and warehouse congestion creates shipment delays for Rail logistics near Chennai,synthetic_external_event_corpus
+EXT035,2026-04-25,news,Kolkata,Route A,Air,0.122877353927955,logistics providers report stable operations for Air shipments through Route A,synthetic_external_event_corpus
+EXT036,2026-04-12,policy,Bangalore,Route B,Road,0.5847538914836686,temporary customs inspection rules may add lead time for goods shipped through Bangalore,synthetic_external_event_corpus
+EXT037,2026-04-15,policy,Mumbai,Route B,Road,0.0,no new regulatory disruption detected for Road shipments in Mumbai,synthetic_external_event_corpus
+EXT038,2026-02-09,market,Bangalore,Route C,Rail,0.21861409690837633,seasonal festival demand is rising for beauty and cosmetics products in Bangalore,synthetic_external_event_corpus
+EXT039,2026-02-25,market,Chennai,Route B,Air,0.28085154980215804,consumer demand for beauty categories is weak this period in Chennai,synthetic_external_event_corpus
+EXT040,2026-03-18,weather,Kolkata,Route A,Sea,0.7675997347177412,heavy rain and flooding may slow Sea deliveries around Kolkata on Route A,synthetic_external_event_corpus
+EXT041,2026-03-28,weather,Bangalore,Route B,Air,0.12854968473196077,clear weather and normal road conditions reported around Bangalore on Route B,synthetic_external_event_corpus
+EXT042,2026-02-25,news,Kolkata,Route A,Air,0.5488198773800201,port and warehouse congestion creates shipment delays for Air logistics near Kolkata,synthetic_external_event_corpus
+EXT043,2026-02-26,news,Chennai,Route C,Sea,0.03986510819549528,logistics providers report stable operations for Sea shipments through Route C,synthetic_external_event_corpus
+EXT044,2026-05-04,policy,Kolkata,Route B,Rail,0.4323354964397874,temporary customs inspection rules may add lead time for goods shipped through Kolkata,synthetic_external_event_corpus
+EXT045,2026-02-02,policy,Delhi,Route B,Rail,0.1670501254315505,no new regulatory disruption detected for Rail shipments in Delhi,synthetic_external_event_corpus
+EXT046,2026-03-09,market,Chennai,Route B,Road,0.23315275466207971,seasonal festival demand is rising for beauty and cosmetics products in Chennai,synthetic_external_event_corpus
+EXT047,2026-03-11,market,Bangalore,Route B,Road,0.32141691698750685,consumer demand for beauty categories is weak this period in Bangalore,synthetic_external_event_corpus
+EXT048,2026-03-05,weather,Mumbai,Route A,Road,0.7010322560752154,heavy rain and flooding may slow Road deliveries around Mumbai on Route A,synthetic_external_event_corpus
+EXT049,2026-01-27,weather,Chennai,Route A,Rail,0.11256388539562757,clear weather and normal road conditions reported around Chennai on Route A,synthetic_external_event_corpus
+EXT050,2026-03-01,news,Delhi,Route A,Rail,0.4660253644236514,port and warehouse congestion creates shipment delays for Rail logistics near Delhi,synthetic_external_event_corpus
+EXT051,2026-04-03,news,Kolkata,Route C,Air,0.17245494135611406,logistics providers report stable operations for Air shipments through Route C,synthetic_external_event_corpus
+EXT052,2026-02-03,policy,Kolkata,Route C,Sea,0.6286191608818447,temporary customs inspection rules may add lead time for goods shipped through Kolkata,synthetic_external_event_corpus
+EXT053,2026-04-09,policy,Kolkata,Route C,Sea,0.022790659021410253,no new regulatory disruption detected for Sea shipments in Kolkata,synthetic_external_event_corpus
+EXT054,2026-03-23,market,Bangalore,Route B,Road,0.13428906566204912,seasonal festival demand is rising for beauty and cosmetics products in Bangalore,synthetic_external_event_corpus
+EXT055,2026-03-29,market,Delhi,Route C,Sea,0.3745258410299395,consumer demand for beauty categories is weak this period in Delhi,synthetic_external_event_corpus
+EXT056,2026-03-06,weather,Kolkata,Route A,Road,0.7467389979091653,heavy rain and flooding may slow Road deliveries around Kolkata on Route A,synthetic_external_event_corpus
+EXT057,2026-04-17,weather,Mumbai,Route C,Air,0.0636013215727376,clear weather and normal road conditions reported around Mumbai on Route C,synthetic_external_event_corpus
+EXT058,2026-01-07,news,Chennai,Route B,Sea,0.6138070334177695,port and warehouse congestion creates shipment delays for Sea logistics near Chennai,synthetic_external_event_corpus
+EXT059,2026-01-20,news,Bangalore,Route C,Sea,0.1405089339112094,logistics providers report stable operations for Sea shipments through Route C,synthetic_external_event_corpus
+EXT060,2026-03-30,policy,Bangalore,Route B,Rail,0.5675506001091085,temporary customs inspection rules may add lead time for goods shipped through Bangalore,synthetic_external_event_corpus
+EXT061,2026-03-23,policy,Chennai,Route B,Rail,0.13430051507692908,no new regulatory disruption detected for Rail shipments in Chennai,synthetic_external_event_corpus
+EXT062,2026-04-05,market,Kolkata,Route C,Rail,0.10204247746235999,seasonal festival demand is rising for beauty and cosmetics products in Kolkata,synthetic_external_event_corpus
+EXT063,2026-04-22,market,Mumbai,Route A,Air,0.43789325766266374,consumer demand for beauty categories is weak this period in Mumbai,synthetic_external_event_corpus
+EXT064,2026-04-15,weather,Mumbai,Route A,Road,0.8669155433793762,heavy rain and flooding may slow Road deliveries around Mumbai on Route A,synthetic_external_event_corpus
+EXT065,2026-04-13,weather,Kolkata,Route C,Air,0.0284218384835339,clear weather and normal road conditions reported around Kolkata on Route C,synthetic_external_event_corpus
+EXT066,2026-01-10,news,Mumbai,Route C,Rail,0.5995902506623942,port and warehouse congestion creates shipment delays for Rail logistics near Mumbai,synthetic_external_event_corpus
+EXT067,2026-05-05,news,Delhi,Route A,Sea,0.2625985489050974,logistics providers report stable operations for Sea shipments through Route A,synthetic_external_event_corpus
+EXT068,2026-02-14,policy,Chennai,Route A,Air,0.38598623191751824,temporary customs inspection rules may add lead time for goods shipped through Chennai,synthetic_external_event_corpus
+EXT069,2026-02-12,policy,Chennai,Route B,Sea,0.002494955166109758,no new regulatory disruption detected for Sea shipments in Chennai,synthetic_external_event_corpus
+EXT070,2026-01-30,market,Delhi,Route A,Sea,0.27327220338848107,seasonal festival demand is rising for beauty and cosmetics products in Delhi,synthetic_external_event_corpus
+EXT071,2026-04-21,market,Bangalore,Route C,Sea,0.2612664453333137,consumer demand for beauty categories is weak this period in Bangalore,synthetic_external_event_corpus
+EXT072,2026-03-09,weather,Mumbai,Route A,Air,0.7930492349603141,heavy rain and flooding may slow Air deliveries around Mumbai on Route A,synthetic_external_event_corpus
+EXT073,2026-04-02,weather,Chennai,Route C,Road,0.04432459106634376,clear weather and normal road conditions reported around Chennai on Route C,synthetic_external_event_corpus
+EXT074,2026-03-01,news,Delhi,Route A,Road,0.6141258686762968,port and warehouse congestion creates shipment delays for Road logistics near Delhi,synthetic_external_event_corpus
+EXT075,2026-04-20,news,Mumbai,Route A,Road,0.1682582664111124,logistics providers report stable operations for Road shipments through Route A,synthetic_external_event_corpus
+EXT076,2026-02-24,policy,Bangalore,Route C,Air,0.4817405319552944,temporary customs inspection rules may add lead time for goods shipped through Bangalore,synthetic_external_event_corpus
+EXT077,2026-03-11,policy,Kolkata,Route C,Rail,0.05274343888292109,no new regulatory disruption detected for Rail shipments in Kolkata,synthetic_external_event_corpus
+EXT078,2026-04-23,market,Mumbai,Route A,Road,0.14167329298051135,seasonal festival demand is rising for beauty and cosmetics products in Mumbai,synthetic_external_event_corpus
+EXT079,2026-04-09,market,Chennai,Route C,Rail,0.2869867263564074,consumer demand for beauty categories is weak this period in Chennai,synthetic_external_event_corpus

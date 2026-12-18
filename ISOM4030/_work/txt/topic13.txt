@@ -1,0 +1,619 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+                       Topic 13 Transformers
+Issues with Recurrence
+
+· Lack of parallelizability
+
+    · RNNs areinherently sequentia;lFuture hidden states can't be computed in full before
+       past hidden states have been computed.
+
+                                                                                                      Encoder states
+
+                                                                  =
+
+<start> Jane  is  visiting African  in September
+
+                                                  Decoder states
+Issues with Recurrence
+
+· Lack of parallelizability
+
+    · But modern GPUs can perform many independent (ma-tbraixsed) computations at once!
+
+Decoder states  Encoder states
+
+                                =
+
+ If the decoder hidden states can be accessed all at once,
+the attention scores can be computeidn parallel in one go.
+Issues with Recurrence
+
+· Linear interaction distance
+
+    · Hard to learn long- distance dependencies (because gradient problems!)
+    · Linear order of words is "baked in"; But linear order isn't the right way to think about
+
+       sentences...
+
+               "I grew up in France but now live in Hong Kong. I speak fluent French"
+If not recurrence, then what?
+
+· Attention mechanism gives us access to any state
+
+    · Maybe we can just use attention and don't need recurrence.
+
+· How aboutself- attention?
+
+    · Self- attention is encode-rencoder or decode-rdecoder attention, where each word
+       attends to each other word within the encoder input or decoder input (waitshiinngle
+       sentence).
+
+· Goal: Identify and attend to most important features within each part
+Self- attention
+
+                     Learn the "meaning" osftudents
+                        the students opened their exams
+
+· Extract the representation for each word bayttending toall the surrounding wordsdifferently
+Self- attention
+
+                 Learn the "meaning" oofpened
+
+the students opened their exams.
+
+· All representations are computedin parallel rather than in a sequential fashion
+   The Rise of
+Transformers
+
+                                                                    · Attention to input meaning
+                                                                    · Parallel process
+                                                                    · Scale efficiently
+
+                                                                                                                                 Source: https://arxiv.org/pdf/1706.03762.pdf
+Recall: Attention as a                               Query
+
+Search Problem                              Value 1         Key 1
+                                                            Key 2
+Step 1. Compute attention scores to identify                Key 3
+                                                            Key 4
+what to attend to.                          Value 2
+
+Query vector Key vectors
+
+                                            Value 3
+
+Step 2. Extract values based on attention.
+
+Value vectors
+
+                                            Value 4
+But How?
+
+· Recall: The attention mechanism can be framed assearch problem.
+
+                        the students opened their exams
+
+· But how can we getqueries, keys, andvalues for search, given that we only have a single
+  set of inputs?
+Extracting Queries, Keys, & Values for Search
+
+· For each input vectorxt, create a query vector        Jane  visite l'Afrique en septembre
+   qt, a key vector kt, and a value vector vt by
+   multiplying by weight matricesWQ , WK, WV      e1                             Learnable model        v1
+                                                                                    parameters       k1
+                                                                                                  q1
+
+              qt = xt WQ                                   e2                          WV               v2
+              kt = xt WK                                                            WK               k2
+              vt = xt WV                                                         WQ               q2
+
+           Q  K           V                                e5                                             
+
+Number of                                         e.g.,512 in transformer paper                         v5
+inputs                                                                                               k5
+                                                                                                  q5
+
+  Typically set to the same dimensionality,
+e.g.,dq = dk = dv = 64 in transformer paper
+Computing Attention Scores
+
+· For an arbitrary input vector                                                                     K                 3
+  xt, calculate the alignment                                   softmax q3
+  score of its query to thekey                                                                                  =
+  of each input vector
+                                                                                                       q3  k4
+                                                                                                                  v4            softmax
+
+                                                                q3  k1       q3  k2  q3  k3                   k4      q3  k5
+                                                                                                           q4
+· Softmax the alignment scores                                        v2           v3                                       v5
+  to get the attention weights                                     k2           k3                                       k5
+                                                                q2           q3                                       q5
+                                                            v1
+                                                         k1
+                                                     q1
+
+                                 x1                             x2                   l'Afrique         en                     septembre
+
+                                      Jane                           visite
+Extracting                  ×                 + ×           + ×       + ×                    + ×            a3
+Representations                                                                                      =
+
+· Compute a weighted sum of thevalues of all
+  input vectors, using the attention weights
+
+                            v1                          v2                     v3  v4                v5
+
+   V                                                                                                     softmax
+
+3        a3                                   q3  k1        q3  k2  q3  k3 q3  k4            q3  k5
+
+      =
+
+                       v1                           v2            v3                     v4             v5
+                    k1                           k2            k3                     k4             k5
+                 q1                           q2            q3                     q4             q5
+
+                 x1                           x2                    l'Afrique      en                septembre
+
+                      Jane                         visite
+Parallel Computing a1                                        a2                a3                a4                 a5
+
+· Extract queries, keys, and                  v1                 v2                v3                v4 v5
+   values for all input vectorsin
+   parallel
+
+· Compute pairwise alignment           q1             q2                q3             q4            q5
+   scores between all queries and       k1             k2               k3
+   all keys in parallel                                                                    k4                 k5
+                                          v1             v2                v3                v4                 v5
+· Self- attend to extract              k1             k2                k3
+   representationsin parallel       q1             q2                q3                   k4                 k5
+                                                                                       q4                 q5
+                                 Q  K
+                                                =                                         V          A
+                softmax
+                                                                                                 =
+Scaled Self- attention                                                                 A self- attention head can plug
+                                                                                            into a larger network.
+· So, before applyingsoftmax, we divide each dot product
+                                       q  k                                                      Scaled Dot Product
+                                                                                                Dot Product Attention
+  of a query and a key by d, i.e., .
+                                         d                                                             Attention
+
+                                                                          d               Queries Keys Values
+                             WQ , WK, WV
+                                                                                                        Word
+                                                       softmax Q                                    Vectors E
+   E
+                                                                                       K V A
+                                                                                    d
+                                                                                                                       =
+Mult-i head Self- attention
+
+· High- level idea: Each head attends to a different part of the input and combine the results.
+
+                                      Linear
+
+                                      Concat                                  e.g.,h = 8 in
+
+Head 1                        Head i                    Head h                transformer paper
+
+    Scaled Dot- Product  ...  Scaled Dot- Product  ...  Scaled Dot- Product
+          Attention
+                                      Attention                 Attention
+
+Queries Keys  Values ... Queries Keys Values ... Queries Keys                 Values
+
+                                                Word
+                                              Vectors
+
+Define multiple attention "heads" througWhiQ, WiK, andWiV for i = 1, ... , h
+The Effect of A Single Sel-fattention Head
+
+                                                                                                  Attention Output
+
+                                                        Attention Weighting
+Applying Multiple Sel-fattention Heads
+
+Output of head 1  Output of head 2                                   Output of head 3
+
+                  Learn to attend to different things in this image
+Examples of attention distributions
+from two self- attention heads
+
+  Source: https://jalammar.github.io/illustrate-dtransformer/
+Transformer: Incomplete                                                                  Decoder
+
+· An encoder- decoder architecturewithmulti- head self- attention.             Mult-i Head
+                                                                            Cross- Attention
+     · Encoder- decoder attention(a.k.a. cross- attention) works like the
+        attention mechanism used in a seq2seq model.                                        Queries
+
+· Missing pieces:                Encoder  Keys, Values                     Masked Mult-iHead
+                                                                              Self- Attention
+     · Position representations  Mult-i Head Self-
+     · Nonlinearities                Attention                                    Output
+     · Masking                                                                 Embedding
+
+                                             Input
+                                          Embedding
+Inject Order Information through                                Jane visite l'Afrique en septembre
+
+Positional Encodings                                   Word
+                                                  embeddinget
+
+· Consider:"a man eats a small dinosaur."           Positional
+                                                   encoding pt
+· Problem: How could we inject thpeositional
+  informationto the input representations?                      Dimension of a single encoding vector;
+                                                                       The same as word vectors
+· Solution:
+                                              be 2 the 1 Number of
+     · Represent each sequence index as a                          positions can be
+        uniquevectorpt for t = 1, ... , T .   to                3
+                                              of                   the length of the
+     · Use et + pt instead ofet as input                        4
+     · pt can either belearned from dataor
+                                              and               5  longest possible
+        fixed beforehand.
+                                              a                 6  sequences
+
+                                                                
+
+                                                   Word embedding Positional encoding
+
+                                                                tf.keras.layers.Embedding
+An example offixed positionalencodings
+
+(Optional)                                     p80: encoding for the80th position
+
+· Sinusoidal positional
+
+encodings:Use a collection of
+sine and cosine functions to
+generate
+
+positionalencodings.
+
+· This encoding scheme can     Token Position
+  effectively capture both
+  absolute and relative
+  positional information.
+
+                                               Encoding Dimension
+                                               Multilayer                         ...
+                                               processing
+Add Non- linearities                                                      Multi- Head Self- Attention
+                                                                 FF
+· Problem: Since there are no nonlinearities,                             FF      FF         FF        FF
+  self- attention is simply performing are-                     FF
+  averaging of the value vectors.                                         Multi- Head Self- Attention
+
+· Easy fix: add a feedforward network to                                  FF      FF         FF        FF
+  postprocess each output vector, providing
+  nonlinear activation (and additional                                    Multi- Head Self- Attention
+  expressive power).
+                                                      e1                   e2        e3      e4        e5
+· Some studies suggest transformers                 Jane                  visite  l'Afrique
+  memorizereal- world facts with these MLPs.                                                 en septembre
+                                                          ...
+
+                                               ...  ...              ...            A two- layer network with the
+                                                                                    1st layerReLU activated
+
+                                                                          ...
+
+                                                                                          typically 4 times the size ofdmodel
+
+                                                         ...
+Masking the Future in Decoders
+
+                                            Encoder a1                   a2      a3         a4              a5
+
+· Problem: How do we keep the decoder                                    Multi- Head Self- Attention
+  from "cheating"?
+
+· If we have a language modeling            e1                            e2        e3      e4              e5
+                                                                         visite  l'Afrique
+objective, can't the network just           Jane                                            en septembre
+
+look ahead and "see" the answer?
+
+                                                             Decoder a1  a2 a3 a4           a5 a6 a7
+
+· Solution:Masked attention(sometimes                                    Masked Mult-iHead Self- Attention
+  also called causal attention).
+
+· Mask the future steps in self- attention
+
+                                            e1                           e2 e3 e4           e5 e6 e7
+
+                                            <start>                      Jane is visiting African in September
+Masked Attention Implementation
+
+(Optional)                                                     Attention Scores
+
+                                                                           0.11 0.28 0.81 0.79 0.23
+
+                             K
+
+                                                                           0.19 0.50 0.30 0.48 0.36
+
+              Q = 0.65 0.65 0.65 0.14 0.72
+
+                                                       0.81 0.86 0.38 0.90 0.53
+
+              d 0.76 0.45 0.87 0.55 0.69
+
+                             Set future attention scores to-;
+
+              Masked Scores             Recall e- = 0
+
+              0.11 - - - -                             1 0000
+
+              0.19 0.50 - - -                          0.42 0.58 0 0 0
+
+  softmax     0.65 0.65 0.65 - -        =              0.33 0.33 0.33 0 0
+(along rows)
+              0.81 0.86 0.38 0.90 -                    0.30 0.33 0.12 0.25 0
+
+              0.76 0.45 0.87 0.55 0.69                 0.26 0.14 0.31 0.15 0.14
+Optimization Trick No. 1: Residual Connections
+
+· Problem: Deep networks are surprisingly bad at learning                     tf.keras.layers.Add
+  the identity function, i.eh.,[l] = h[l-1].
+                                                                                  Feed Forward
+· Solution: Using residual connections.                                          Mult-i Head Self-
+
+     · Instead ofh[l] = layer(h[l-1]), we leth[l] = h[l-1] +                         Attention
+        layer(h[l-1]).
+
+                                "the residual"
+
+h[l-1]  Layer  h[l]
+
+                                                                  Positional
+                                                                  Encoding
+
+So, we only have to learnt"he residual" from the previous layer.                 Input
+                                                                              Embedding
+Optimization Trick No. 2L:ayer Normalization
+
+· Problem: Difficult to train the parameters of a given layer,            tf.keras.layers.LayerNormalization
+  because its input from the layer beneath keeps shifting.
+                                                                                             Layer Norm
+· Solution: "layer normalization"                                                           Feed Forward
+                                                                                             Layer Norm
+      · Like BatchNorm, but not across the batch.                                         Mult-i Head Self-
+      · Avoid dependence on batch size and padded positions in varia-ble
+                                                                                              Attention
+         length sequences.
+
+Without normalization       With
+                       normalization
+
+                                                                          Positional
+                                                                          Encoding
+
+                                                                                         Input
+                                                                                      Embedding
+Architecture Variations:                                          x[l+1]                  x[l+1]
+Pre- vs- post Norm
+                                                                  Layer                                 FFN
+· Don't let normalization layers affect the main residual signal  Norm                                 Layer
+  path.                                                                                                Norm
+                                                                                 FFN
+· Almost all modern LMs use pr-enorm.                                                               Mult-i Head
+                                                                  Layer                              Attention
+                                                                  Norm
+                                                                                                       Layer
+                                                                             Mult-i Head               Norm
+                                                                              Attention
+
+Validation Loss                                                       x[l]                   x[l]
+                                                         BLUE
+                                                                  Post- LN                Pre- LN
+
+                                                                  Source: https://arxiv.org/pdf/2002.04745
+Transformer  TransformerNeural Net 3Dvisualizer:                                Repeat N      Linear Classifier
+             https://bbycroft.net/llm                                           times
+
+                                                                                              Layer Norm
+
+· Transformer = Encoder+ Decoder             Repeat N                                         Feed Forward
+                                             times                                             Layer Norm
+· The transformer encoder is a stack of
+  encoder blocks. (Repeat 6x)                                   Layer Norm      Keys, Values    Mult-i Head
+                                                                                              Cross- Attention
+· The transformer decoder is a stack of                        Feed Forward
+  decoder blocks. (Repeat 6x)                                                                                 Queries
+                                                                Layer Norm
+                                                                                                Layer Norm
+                                                             Mult-i Head Self-
+                                                                 Attention                    Masked Mult-iHead
+                                                                                                 Self- Attention
+
+· Cross attention only attends to the final  Positional                                                           Positional
+  layer output of theencoder.                Encoding                                                             Encoding
+
+                                                            Input                               Output
+                                                         Embedding                            Embedding
+Mult-i head Attention inKeras
+
+                              tf.keras.layers.MultiHeadAttention
+
+# num_heads: number of attention heads
+# key_dim: the size for both key and query vectors
+# value_dim: the size for value vectors; defaults to the same size as key_dim
+
+mha = layers.MultiHeadAttention(num_heads=2, key_dim=16, use_bias=False)
+
+                 16 elements                                      Linear
+
+kt                            Head 1                              Concat                        Head 2
+qt
+vt                                  Scaled Dot- Product                    Scaled Dot- Product
+                                          Attention                             Attention
+
+                              Queries Keys  Values                         Queries Keys  Values
+
+                                                                   Word
+                                                                  Vectors
+Mult-i head Attention inKeras                                     Global self- attention
+
+# query: inputs used for extracting queries                       Casual self- attention
+# value: inputs used for extracting values                        Cross attention
+# By default, keys and values are generated from the same inputs
+
+# global self-attention
+global_attn = mha(query=x, value=x)
+
+# causal self-attention
+causal_attn = mha(query=x, value=x, use_causal_mask=True)
+
+# cross attention
+cross_attn = mha(query=x, value=context)
+
+                                                                  Context vectors         Input vectors
+
+                                                                  to generate keys, values to generate queries
+Transformers are now everywhere!
+
+Computer Vision            Biological sequences  Transformer+ Multimodality+ Diffusion
+
+Vision Transformer (2021)  AlphaFold 2 (2021)    Prompt: An astronaut riding a   Prompt: A stylish woman walks down a
+                                                 horse in photorealistic style.  Tokyo street filled with warm glowing neon
+                                                                                 and animated city signage...
+                                                    DALL·E- X (2021- 2024)
+                                                                                              Sora (2024)
+Speech Recognition--OpenAIWhisper
+
+ Trained on 680,000 hours of
+ multilingual multitask speech data
+ Multilingual speech transcription and
+ to- English translation
+
+ Pair each 30- second audio segment
+ with the transcript that occurs within
+ that time segment
+
+Source: https://openai.com/research/whisper
+Audio Input Processing
+
+                                               Input audio
+
+                                           Break audio files into 30- second segments
+                                                                                          A spectrogram is just
+
+                                                                  a "snapshot" of an audio wave; We can just treat audio as vision
+
+                                                      E.g., 80
+                                                      frequency
+                                                      channels
+
+                                              Convert waveforms to spectrograms
+
+                                                                                     See how:https://www.tensorflow.org/tutorials/audsiiom/ple_audoi
+Audio Input Processing
+
+                                                                  
+                                                               1     eT
+                                                            e
+· Use convolutional layers to process audio
+input 
+          A convolutional layer
+
+                                              1st filter
+
+The shape of each 
+
+filter is 3 × 80
+
+                                              2nd filter
+
+· A convolutional layer consists of a set of                      
+
+filters.
+
+· Each filter learns a distinct output feature Last filter
+   dimension.
+
+· The number of filters corresponds to the
+   dimensionality of the embeddings.
+Raw Audio- text Pairs
+
+Transcription only  To- English Speech translation  No speech
+Text Tokens Intermixed with Special Tokens
+
+· Boundary markers:<|startoftranscript|> and <|endoftext|>
+· Task specifiers: <|transcribe|> and <|translate|>
+· Language identifiers:<|en|>, <|zh|>, <|ko|>, etc.
+· Timestamp tokens formatted as<|hh.mm|>, e.g.<|12.34|> (times are quantized in 20- ms increments; In total,1500 distinct
+
+   timestamp tokens)
+· ...
+
+                Special tokens are essential building blocks foreffective multitasklearning.
+What's Whisper's vocabulary?
+
+· Recall:
+                   In a typical Machine Translation setup (e.g., French to English),
+
+       we use 2 language- specific vocabularies (e.g.o, ne for French and one for Englis)h
+
+· Here, in Whisper, we usesaingle vocabularythatcontains texttokens across languagesand
+  all special tokens.
+
+     · The encoder operates on speech features rather than text tokens.
+     · The decoder must do multilingual text prediction, so it uses one shared vocabulary rather than
+
+        alternating between different vocabularies.
+                                                                                                   Source: https://github.com/lint-oai/whisper- timestamped
+
+ An Example of Audio- word Alignment
+
+Cross- attention
+             map
+
+            Input
+   spectrogram
+Vision Transformers for Image Classification
+
+              Class
+
+                    MLP Head    Transformer Encoder                   Patch +     N ×
+                                                                      Positional            Add & Norm
+Extra learnable               Linear Projection of Flattened Patches  Encoding
+class embedding                                                                            Feed Forward
+
+                                                                                            Add & Norm
+                                                                                            Mult-i Head
+                                                                                          Self- Attention
+
+                                                                                  Positional
+                                                                                  Encoding
+
+                                                                                              Patch
+
+                                                                      Source: https://arxiv.org/abs/2010.11929
+                                                         Audio Event Class
+
+Audio Spectrogram Transformer                                               No. of examples
+
+              Class
+             MLP Head
+
+                                    Transformer Encoder
+
+Linear Projection of Flattened Patches                                     Trained onAudioSet:
+                                                         Over 2M 1-0second audio clips drawn from YouTube
+
+                                                          videos and labeled with 527 audio event classes
+
+                                                         Source: https://arxiv.org/pdf/2104.01778
+

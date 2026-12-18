@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISOM3310 期末作战室 · 两天拿分版</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles.css?v=5">
+</head>
+<body>
+<div class="global-progress" aria-hidden="true"><i id="global-progress"></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">考</div>
+    <div class="brand-text">
+      <div class="brand-title">ISOM3310 期末作战室</div>
+      <div class="brand-sub">Web Analytics · Platform Economy · RecSys</div>
+    </div>
+  </div>
+  <nav class="top-tabs" aria-label="主导航">
+    <button class="tab active" data-panel="map">作战地图</button>
+    <button class="tab" data-panel="wa">Web Analytics</button>
+    <button class="tab" data-panel="pe">平台经济</button>
+    <button class="tab" data-panel="rec">推荐系统</button>
+    <button class="tab" data-panel="cheat">一页纸</button>
+    <button class="tab" data-panel="exam">模拟考场</button>
+  </nav>
+  <div class="top-meta">
+    <span class="exam-chip">两场连考 <b>40%</b></span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-block">
+      <div class="rail-title">模块</div>
+      <button class="rail-link active" data-panel="map"><span class="rail-dot" style="background:#c2410c"></span>作战地图</button>
+      <button class="rail-link" data-panel="wa"><span class="rail-dot" style="background:#1d4ed8"></span>Web Analytics<span class="mini" data-pct="wa">0%</span></button>
+      <div class="rail-progress"><i data-progress="wa"></i></div>
+      <button class="rail-link" data-panel="pe"><span class="rail-dot" style="background:#b45309"></span>平台经济<span class="mini" data-pct="pe">0%</span></button>
+      <div class="rail-progress"><i data-progress="pe"></i></div>
+      <button class="rail-link" data-panel="rec"><span class="rail-dot" style="background:#047857"></span>推荐系统<span class="mini" data-pct="rec">0%</span></button>
+      <div class="rail-progress"><i data-progress="rec"></i></div>
+      <button class="rail-link" data-panel="cheat"><span class="rail-dot" style="background:#181511"></span>一页纸公式</button>
+      <button class="rail-link" data-panel="exam"><span class="rail-dot" style="background:#b91c1c"></span>模拟考场</button>
+    </div>
+
+    <div class="rail-card">
+      <h4>今日复习</h4>
+      <p>按 4h / 12h / 24h / 72h 的间隔，把到期的错题捞出来。考前只刷这里。</p>
+      <button class="btn sm" id="rail-review">开始复习 <span id="due-count">0</span></button>
+    </div>
+
+    <div class="rail-card" style="margin-top:12px">
+      <h4>掌握规则</h4>
+      <p>同一道题连续 <b>2 次</b> 无提示答对，才算掌握。答对一次不加分，防止蒙对。</p>
+      <div class="small muted">已掌握 <b id="mastered-total">0</b> / <span id="question-total">0</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= 作战地图 ================= -->
+    <section class="panel active" id="panel-map">
+      <div class="panel-head map-head" data-index="00">
+        <div class="kicker">Exam-first · 48 hours</div>
+        <h1 class="display">两天，把 40 分拆成<br>考场上能执行的动作</h1>
+        <p class="lead">这门课不考“知识的本质”，考的是：看到题，能不能在 10 秒内判断它属于哪一类，然后套对公式、选对分母。下面的内容按“哪里得分、哪里必须记住、计算为什么这么算”组织。</p>
+        <div class="hero-actions">
+          <button class="btn accent" data-jump-exam="diagnostic">开始 12 题诊断</button>
+          <a class="btn accent" href="ISOM3310_一天抢分.html">一天抢分</a>
+          <a class="btn ghost" href="ISOM3310_考前抢分清单.html">考前清单</a>
+          <button class="btn ghost" data-jump-panel="pe">先补平台经济</button>
+          <button class="btn ghost" data-jump-panel="cheat">打开一页纸</button>
+          <a class="btn ghost" href="papers.html">多套模拟卷</a>
+          <a class="btn ghost" href="ISOM3310_讲稿.pdf" target="_blank" rel="noopener">完整讲稿 PDF</a>
+        </div>
+      </div>
+
+      <div class="exam-row">
+        <div>
+          <h4>Web Analytics + Platform Economy</h4>
+          <div class="small muted">与推荐系统考试连着考 · 25 分 · 12 道选择 + 6 道填空</div>
+        </div>
+        <div class="pts">25<small>%</small></div>
+      </div>
+      <div class="exam-row">
+        <div>
+          <h4>Recommendation Systems</h4>
+          <div class="small muted">同一考试周 · 15 分 · 8 道选择 + 3 道填空 · 搜索/数字营销基础仍在范围</div>
+        </div>
+        <div class="pts">15<small>%</small></div>
+      </div>
+
+      <div class="callout" style="margin-top:12px">
+        <b>最强信号：Practice Final Exam。</b> 它已经暴露了题型、公式、分母和陷阱。实际卷很可能只是换数字、换场景。把练习卷的 29 道题做到“不看答案也能复现步骤”，比重新看一遍课件更值。
+      </div>
+
+      <h2 class="sec"><span class="no">01</span>分数地图：先拿哪 20 分 <span class="en-sub">Score map</span></h2>
+      <div class="score-map">
+        <div class="score-cell"><b>20</b><span>填空计算（WA/PE 13 + Rec 7）</span></div>
+        <div class="score-cell"><b>20</b><span>选择题（12 + 8）</span></div>
+        <div class="score-cell"><b>12</b><span>平台经济（6 选择 + 6 填空）· 偏难</span></div>
+        <div class="score-cell"><b>15</b><span>推荐系统（8 选择 + 7 填空）</span></div>
+      </div>
+      <div class="callout green" style="margin-top:10px">
+        如果推荐系统那场出现搜索/数字营销题，去“一页纸”页底部的附录；优先看 GSP、Quality Score、四种付费模式。
+      </div>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="card">
+          <h4>最高 ROI：填空计算</h4>
+          <p>20 分全是“公式 + 代数”。只要分母、符号、单位不错，就能拿满。练习卷的填空只有 9 个模板，本站每个模板都配了“为什么这么算”和可视化。</p>
+        </div>
+        <div class="card">
+          <h4>最容易被拖分：平台经济概念</h4>
+          <p>12 分里有 6 分是概念选择。它不是算术难，而是“同侧/跨侧、正/负、平台/管道”容易混。用三问判断法，不要靠感觉。</p>
+        </div>
+      </div>
+
+      <h2 class="sec"><span class="no">02</span>考场 10 秒决策树 <span class="en-sub">10-second decision tree</span></h2>
+      <div class="grid g2">
+        <div class="card">
+          <h4>第 1 问：定义还是算数？</h4>
+          <p><b>定义/区别题</b>：先排除“绝对化”“反因果”“偷换主体”的选项。平台题特别注意“是否拥有交换物”“是否只连接不治理”。<br>
+          <b>算数题</b>：先写公式，再代数。不要一上来按计算器。</p>
+        </div>
+        <div class="card">
+          <h4>第 2 问：信号词是什么？</h4>
+          <p><span class="mono">combined / overall</span> → 合并分子分母；<span class="mono">per visit / bounce</span> → 分母 visits；<span class="mono">relative / improvement</span> → 除以 control；<span class="mono">additional</span> → 率差 × N。</p>
+        </div>
+        <div class="card">
+          <h4>第 3 问：网络还是收费？</h4>
+          <p><span class="mono">network value</span> → \(n(n-1)/2\)，新增要减旧值；<span class="mono">participation</span> → 两侧联立；<span class="mono">fee / profit</span> → 收入 − 服务成本 − 固定成本；<span class="mono">who bears</span> → 看斜率。</p>
+        </div>
+        <div class="card">
+          <h4>第 4 问：相似度怎么算？</h4>
+          <p><span class="mono">TF-IDF</span> → 先乘 IDF 再余弦；<span class="mono">user-CF</span> → 邻居评分减邻居均值；<span class="mono">item-CF</span> → 目标用户对相似物品的评分；分母永远取 <b>|相似度|</b>。</p>
+        </div>
+      </div>
+
+      <h2 class="sec"><span class="no">03</span>48 小时计划 <span class="en-sub">48-hour plan</span></h2>
+      <div class="plan" id="plan-list"></div>
+
+      <h2 class="sec"><span class="no">04</span>怎么用这个站 <span class="en-sub">How to use</span></h2>
+      <div class="grid g3">
+        <div class="card"><h4>① 先摸底</h4><p>去“模拟考场”做 12 题诊断。答对升难度，答错降难度，定位你的地板和天花板。</p></div>
+        <div class="card"><h4>② 再看公式</h4><p>每个模块的公式卡都写了“为什么/算什么/陷阱”。先遮住答案自己推，再展开。</p></div>
+        <div class="card"><h4>③ 最后模拟</h4><p>30 分钟 20 题，不查资料。交卷后只看错题的错因标签，不再从头看课件。</p></div>
+      </div>
+
+      <h2 class="sec"><span class="no">05</span>这个站为什么这样设计 <span class="en-sub">Design rationale</span></h2>
+      <details class="plain">
+        <summary>来自 9 个教育 Agent 开源项目的四个机制（点开看映射）</summary>
+        <div class="small" style="margin-top:8px;line-height:1.7">
+          <p><b>证据门槛：</b>答对不算会，连续 2 次无提示答对才算掌握（education-agent-skills 的 unassisted checkpoint、socratic-workshop 的等级证据表）。本站的掌握度按 streak 计算，蒙对不会点亮。</p>
+          <p><b>错因编码：</b>每个错误选项绑定一个真实误解，填空错题带“分母/符号/单位/公式”标签（ProjectSchola 的干扰项编码、learning-skill 的三类错因）。本站答错后直接告诉你错在哪一类。</p>
+          <p><b>变式检测：</b>同一公式换数字、换场景再考一次（teach-me 的“变式题是唯一掌握证据”）。题库里 practice 与 variant 成对出现。</p>
+          <p><b>突袭复习：</b>按间隔把旧题捞回来（socratic-workshop 的每第 4 题突袭、OpenTutor 的 FSRS）。本站用 4h/12h/24h/72h 的轻量 Leitner。</p>
+          <p class="muted">9 个项目各自的架构与教学法拆解，见同目录的 <a href="教育Agent研究笔记.md">《教育Agent研究笔记.md》</a>。</p>
+        </div>
+      </details>
+
+      <div class="callout amber" style="margin-top:16px">
+        <b>注意：</b>最终考试形式以老师最后一课/SIS 通知为准。本页按 Practice Final Exam 的“选择 + 填空、答案唯一、无部分分”设计；若实际卷有变化，优先保计算模板和概念判断。
+      </div>
+    </section>
+
+    <!-- ================= Web Analytics ================= -->
+    <section class="panel" id="panel-wa">
+      <div class="panel-head">
+        <div class="kicker" style="color:#1d4ed8">Module 01 · 25 分里的前半</div>
+        <h1 class="display">Web Analytics</h1>
+        <p class="lead">计算只有 6 个动作；概念只考采集方式、cookie 边界、KPI 层级。先背公式，再用“分母是谁”检查每一题。</p>
+      </div>
+      <div id="wa-hero"></div>
+
+      <h2 class="sec"><span class="no">01</span>必须记住的 6 句话 <span class="en-sub">Must-memorize</span></h2>
+      <div id="wa-must"></div>
+
+      <h2 class="sec"><span class="no">02</span>概念卡：点一下翻面 <span class="en-sub">Concept cards</span></h2>
+      <p class="small muted">正面是考点，背面是定义 + 考场识别 + 陷阱。翻过一遍即可，不要逐字背。</p>
+      <div class="concept-deck" id="wa-concepts"></div>
+
+      <h2 class="sec"><span class="no">03</span>公式与可视化 <span class="en-sub">Formulas & visuals</span></h2>
+      <p class="small muted">每张卡先看“为什么”，再看“怎么用”，最后看“陷阱”。带图的可以拖参数，观察结果往哪边变。</p>
+      <div id="wa-formulas"></div>
+
+      <h2 class="sec"><span class="no">04</span>例题：遮住答案，先自己算 <span class="en-sub">Worked examples</span></h2>
+      <div id="wa-examples"></div>
+
+      <h2 class="sec"><span class="no">05</span>自测 <span class="en-sub">Self-test</span></h2>
+      <div id="wa-quiz-launch"></div>
+      <div id="wa-quiz-stage" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ================= Platform Economy ================= -->
+    <section class="panel" id="panel-pe">
+      <div class="panel-head">
+        <div class="kicker" style="color:#b45309">Module 02 · 老师说偏难</div>
+        <h1 class="display">Platform Economy</h1>
+        <p class="lead">难点在概念判断，不在算术。计算只有三类：Metcalfe、两侧联立、收费与利润。概念题用“三问”排除，不要靠语感。</p>
+      </div>
+      <div id="pe-hero"></div>
+
+      <h2 class="sec"><span class="no">01</span>必须记住的 9 句话 <span class="en-sub">Must-memorize</span></h2>
+      <div id="pe-must"></div>
+
+      <h2 class="sec"><span class="no">02</span>概念卡：点一下翻面 <span class="en-sub">Concept cards</span></h2>
+      <p class="small muted">平台经济的 6 道概念选择基本都在这 22 张卡里。重点看“陷阱”那一行。</p>
+      <div class="concept-deck" id="pe-concepts"></div>
+
+      <h2 class="sec"><span class="no">03</span>公式与可视化 <span class="en-sub">Formulas & visuals</span></h2>
+      <p class="small muted">拖交易费滑块，看 wedge 怎么把买卖价分开；拖 access fee，看“降价不一定增利”。</p>
+      <div id="pe-formulas"></div>
+
+      <h2 class="sec"><span class="no">04</span>例题：先判断题型，再动笔 <span class="en-sub">Worked examples</span></h2>
+      <div id="pe-examples"></div>
+
+      <h2 class="sec"><span class="no">05</span>自测 <span class="en-sub">Self-test</span></h2>
+      <div id="pe-quiz-launch"></div>
+      <div id="pe-quiz-stage" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ================= Recommendation ================= -->
+    <section class="panel" id="panel-rec">
+      <div class="panel-head">
+        <div class="kicker" style="color:#047857">Module 03 · 15 分</div>
+        <h1 class="display">Recommendation Systems</h1>
+        <p class="lead">填空只有四个模板：TF-IDF + 余弦、User-CF、Item-CF、基线偏差。选择题考“三种方法的分工与局限”。</p>
+      </div>
+      <div id="rec-hero"></div>
+
+      <h2 class="sec"><span class="no">01</span>必须记住的 8 句话 <span class="en-sub">Must-memorize</span></h2>
+      <div id="rec-must"></div>
+
+      <h2 class="sec"><span class="no">02</span>概念卡：点一下翻面 <span class="en-sub">Concept cards</span></h2>
+      <p class="small muted">先分清 content-based / user-CF / item-CF 各自用什么数据，再看冷启动与偏差。</p>
+      <div class="concept-deck" id="rec-concepts"></div>
+
+      <h2 class="sec"><span class="no">03</span>公式与可视化 <span class="en-sub">Formulas & visuals</span></h2>
+      <p class="small muted">拖 k，看“多一个邻居”如何改变预测；注意负相似度与分母的绝对值。</p>
+      <div id="rec-formulas"></div>
+
+      <h2 class="sec"><span class="no">04</span>例题：每一步在算什么 <span class="en-sub">Worked examples</span></h2>
+      <div id="rec-examples"></div>
+
+      <h2 class="sec"><span class="no">05</span>自测 <span class="en-sub">Self-test</span></h2>
+      <div id="rec-quiz-launch"></div>
+      <div id="rec-quiz-stage" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ================= 一页纸 ================= -->
+    <section class="panel" id="panel-cheat">
+      <div class="panel-head">
+        <div class="kicker">Last mile · 考前只看这一页</div>
+        <h1 class="display">一页纸公式 <span class="en-sub">One-page formulas</span></h1>
+        <p class="lead">考前一晚和进考场前只看这里。不要推导，认公式的形状和分母。</p>
+      </div>
+      <div class="quiz-actions" style="margin-bottom:14px">
+        <button class="btn" id="print-cheat">打印 / 存 PDF</button>
+        <a class="btn ghost" href="ISOM3310_一页纸.pdf" target="_blank" rel="noopener">打开一页纸 PDF</a>
+        <span class="small muted">打印建议直接打开一页纸 PDF；浏览器打印只输出速查区。</span>
+      </div>
+      <div class="cheat-grid" id="cheat-grid"></div>
+
+      <details class="plain appendix" style="margin-top:22px">
+        <summary>附录：前半学期保底 16 条（推荐系统那场仍可能考）</summary>
+        <p class="small muted" style="margin:8px 0 10px">只认概念，不展开；时间不够时优先看 GSP、Quality Score、四种付费模式。</p>
+        <div class="grid g3" id="appendix-grid"></div>
+      </details>
+
+      <details class="plain glossary" style="margin-top:18px">
+        <summary>术语表 Glossary · 中文 / English</summary>
+        <p class="small muted" style="margin:8px 0 10px">先记中文，再记英文；考场题干是英文，看到英文要能立刻反应。</p>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </details>
+
+      <h2 class="sec"><span class="no">01</span>最后 10 分钟检查清单 <span class="en-sub">Final check</span></h2>
+      <div class="grid g2">
+        <div class="card">
+          <h4>计算题</h4>
+          <ul class="checklist">
+            <li>百分号写了吗？率是否超过 100%？</li>
+            <li>分母是 visits、visitors 还是 clicks？</li>
+            <li>“相对提升”是否除以了 control？</li>
+            <li>Metcalfe 是否用“新值 − 旧值”？</li>
+            <li>两侧参与是否把另一侧整条代入了？</li>
+            <li>Access fee 是否减了每侧 c 和固定成本 F？</li>
+            <li>CF 分母是否用了 |sim| 之和？</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>概念题</h4>
+          <ul class="checklist">
+            <li>平台是否“拥有交换物”？——不是，排除。</li>
+            <li>同侧还是跨侧？看“谁增加、谁受益”。</li>
+            <li>正效应还是负效应？看“更多”是否降低质量。</li>
+            <li>Piggyback 是否借了另一个平台的用户？</li>
+            <li>Winner-takes-all 是否三个条件都满足？</li>
+            <li>Content-based 是否只能救新物品、救不了新用户？</li>
+            <li>“没点击”是否被误读成“不喜欢”？</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 模拟考场 ================= -->
+    <section class="panel" id="panel-exam">
+      <div class="panel-head">
+        <div class="kicker">Practice under pressure</div>
+        <h1 class="display">模拟考场 <span class="en-sub">Mock exam</span></h1>
+        <p class="lead">不查资料、不看笔记。做完再看错因，不看分数。目标是让计算题变成条件反射。</p>
+      </div>
+
+      <div class="mode-grid" id="exam-launch">
+        <button class="mode" data-mode="diagnostic">
+          <b>12 题诊断</b>
+          <span>自适应难度：答对升档、答错降档，定位地板与天花板。</span>
+          <span class="go">开始 →</span>
+        </button>
+        <button class="mode" data-mode="mock">
+          <b>20 题模拟卷</b>
+          <span>7 WA + 7 PE + 6 Rec，30 分钟，交卷后统一批改。</span>
+          <span class="go">开始 →</span>
+        </button>
+        <button class="mode" data-mode="fill">
+          <b>填空专练</b>
+          <span>只做 20 道填空，练分母、符号、单位。</span>
+          <span class="go">开始 →</span>
+        </button>
+        <button class="mode" data-mode="review">
+          <b>到期错题</b>
+          <span>按 4h/12h/24h/72h 捞出的错题；没有到期就做全部错题。</span>
+          <span class="go">开始 →</span>
+        </button>
+      </div>
+
+      <div id="exam-stage" style="margin-top:14px"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<noscript><div style="padding:20px">需要启用 JavaScript 才能使用自测与可视化。</div></noscript>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/data.js?v=5"></script>
+<script src="assets/questions.js?v=5"></script>
+<script src="assets/latex.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
+</body>
+</html>

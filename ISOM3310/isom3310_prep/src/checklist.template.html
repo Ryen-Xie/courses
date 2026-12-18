@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISOM3310 考前抢分清单 · 概念背诵版</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="checklist.css">
+</head>
+<body>
+<div class="sheet">
+
+  <div class="head">
+    <div class="eyebrow">ISOM3310 · Last-minute score sheet + concept review</div>
+    <h1>考前抢分清单 · 概念背诵版</h1>
+    <div class="sub">严格按 Practice Final Exam 的结构：20 道选择 + 9 个填空模板。没有题目，只有概念对比、公式、易错点和考场动作。</div>
+    <div class="chips">
+      <span class="chip">填空 <b>20 分</b> · 9 个模板</span>
+      <span class="chip">选择 <b>20 分</b> · 概念对比</span>
+      <span class="chip">目标 <b>B</b>：30–32 / 40</span>
+      <span class="chip">时间 <b>60 分钟</b></span>
+    </div>
+  </div>
+
+  <div class="map">
+    <div><b>Q1–Q6</b>Web Analytics · 选择（6 分）</div>
+    <div><b>Q7–Q12</b>Platform Economy · 选择（6 分）</div>
+    <div><b>Q13–Q15</b>Web Analytics · 填空（7 分）</div>
+    <div><b>Q16–Q18</b>Platform Economy · 填空（6 分）</div>
+    <div><b>Q19–Q26</b>Recommendation · 选择（8 分）</div>
+    <div><b>Q27–Q29</b>Recommendation · 填空（7 分）</div>
+    <div><b>填空总计</b>20 分 · 只看 9 个模板</div>
+    <div><b>选择总计</b>20 分 · 只看概念对比</div>
+  </div>
+
+  <h2><span>01</span> 9 个公式 <span class="en">Fill-in templates</span><span class="pts">20 分</span></h2>
+  <p class="lead">每个公式只记三件事：长什么样、分母是谁、陷阱是什么。</p>
+  <table class="formula-table">
+    <thead><tr><th>名称</th><th>公式</th><th>分母 / 陷阱 / 操作</th></tr></thead>
+    <tbody>
+      <tr><td>合并 CTR / 转化率</td><td>\( \displaystyle \mathrm{CTR}=\frac{\sum\text{clicks}}{\sum\text{impressions}},\quad \mathrm{CVR}=\frac{\sum\text{purchases}}{\sum\text{clicks}} \)</td><td><span class="trap">先加分子、再加分母；绝不平均两个百分比。</span><span class="op">总点击/总展示；总购买/总点击（题目说 among clicks 才用 clicks）</span></td></tr>
+      <tr><td>平均浏览 / 弹跳率</td><td>\( \displaystyle \frac{\sum\text{page views}}{\sum\text{visits}},\quad \frac{\text{single-page visits}}{\text{visits}} \)</td><td><span class="trap">两个分母都是 visits；不是 visitors，也不是 page views。</span><span class="op">总浏览/总访问；单页访问/总访问</span></td></tr>
+      <tr><td>A/B 相对提升 / 增量</td><td>\( \displaystyle \text{lift}=\frac{B-A}{A},\quad \Delta=N\times(B-A) \)</td><td><span class="trap">lift 除以 control；增量用率差 × N，不是 lift × N。</span><span class="op">算 A、B 转化率 → 差除以 A → 差乘 N</span></td></tr>
+      <tr><td>Metcalfe 增量</td><td>\( \displaystyle V(n)=\frac{n(n-1)}{2},\quad \Delta V=V(n+k)-V(n) \)</td><td><span class="trap">Δ 用新值 − 旧值；百分比除以旧值 V(n)。</span><span class="op">V(n)、V(n+k) → 相减 → 除以 V(n)</span></td></tr>
+      <tr><td>两侧参与联立</td><td>\( \displaystyle Q^E=a-bp^E+cQ^F,\quad Q^F=d-ep^F+gQ^E \)</td><td><span class="trap">整条代入；先解 QE，再回代 QF，不能只解一半。</span><span class="op">代价格 → 一条代入另一条 → 解 QE → 回代 QF</span></td></tr>
+      <tr><td>Access fee 利润</td><td>\( \displaystyle \pi=(p^D-c^D)Q^D+(p^S-c^S)Q^S-F \)</td><td><span class="trap">每侧减服务成本 c，最后减固定成本 F；不是乘交易量。</span><span class="op">每侧(价格−成本)×人数 → 相加 → 减 F</span></td></tr>
+      <tr><td>TF-IDF / 余弦</td><td>\( \displaystyle \mathrm{TF}=\frac{\text{count}}{|d|},\quad \mathrm{IDF}=\log_{10}\frac{N}{\mathrm{DF}},\quad \cos=\frac{\sum xy}{\sqrt{\sum x^2}\sqrt{\sum y^2}} \)</td><td><span class="trap">先乘 IDF 再余弦；不是原始词频；分母是长度乘积。</span><span class="op">DF → IDF → TF×IDF → 点积 ÷ 长度</span></td></tr>
+      <tr><td>User-CF 预测</td><td>\( \displaystyle \hat r=\bar r(u)+\frac{\sum \mathrm{sim}(r-\bar r(v))}{\sum|\mathrm{sim}|} \)</td><td><span class="trap">分子减邻居均值；分母取 |sim| 绝对值。</span><span class="op">算每个邻居 dev → 加权和 ÷ |sim| 和 → 加目标均值</span></td></tr>
+      <tr><td>Item-CF 预测</td><td>\( \displaystyle \hat r=\frac{\sum \mathrm{sim}\,r(u,j)}{\sum|\mathrm{sim}|} \)</td><td><span class="trap">用目标用户对相似物品的评分；负 sim 保留负号，分母绝对值。</span><span class="op">sim×rating → 相加 ÷ |sim| 和</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span>02</span> Web Analytics 对比 <span class="en">Concepts & comparisons</span><span class="pts">Q1–Q6 / Q13–Q15</span></h2>
+
+  <h3>2.1 Server-based vs Page tagging（服务器日志 vs 页面埋点）</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>Server-based（服务器日志）</th><th>Page tagging（页面埋点 / cookie）</th></tr></thead>
+    <tbody>
+      <tr><td>记录在哪</td><td>服务器的 log file，每次请求写一行</td><td>浏览器里的脚本 / cookie，回传给第三方</td></tr>
+      <tr><td>能记什么</td><td>所有到达服务器的交互；<span class="yes">包括失败的页面请求（错误 URL）</span></td><td>页面/脚本事件；<span class="yes">包括不经过服务器的事件</span>（暂停视频、滚动）</td></tr>
+      <tr><td>记不到什么</td><td><span class="no">不经过服务器的行为</span>（暂停视频）</td><td><span class="no">失败的页面请求</span>；浏览器不支持 JS 时丢记录</td></tr>
+      <tr><td>优点</td><td>准确记录每次交互；能记 failed requests；换服务器软件供应商容易</td><td>不需要自己的服务器；第三方帮忙分析；支持跨域 tracking</td></tr>
+      <tr><td>缺点</td><td>要自己的服务器+日志软件；domain specific</td><td>丢记录（无 JS）；记不到失败请求；换供应商困难</td></tr>
+      <tr><td>考场</td><td>看到 <span class="k">failed page requests</span> → 选 server-based</td><td>看到 <span class="k">non-server events</span> → 选 page tagging</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 First-party vs Third-party cookie（第一方 vs 第三方）</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>First-party cookie</th><th>Third-party cookie</th></tr></thead>
+    <tbody>
+      <tr><td>谁创建</td><td>你正在访问的网站</td><td>其他方（广告/分析公司）</td></tr>
+      <tr><td>常见用途</td><td>购物车、登录状态、识别新/老访客</td><td>跨站广告、跨站追踪</td></tr>
+      <tr><td>隐私限制</td><td>相对宽松</td><td>GDPR、浏览器屏蔽、第三方淘汰压力</td></tr>
+      <tr><td>识别单位</td><td colspan="2"><span class="no">Cookie 识别 browser，不识别 person。</span>同一人换 Chrome/Safari → 两个 visitor；删 cookie 就“消失”。</td></tr>
+      <tr><td>跨设备</td><td colspan="2">Cookie 本身不行；GA4 依次用 <span class="k">User-ID → Google Signals → device proxy</span>。</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>第三方 cookie 现状：</b>Chrome 原计划 2024 Q3 淘汰，2024 年 7 月撤回；没有“完全消失”。替代：contextual targeting、cohort-based、anonymized ID、AI predictive、device ID（MAID）。</p>
+
+  <h3>2.3 Objective / Goal / KPI 与流量/行为指标</h3>
+  <table class="compare">
+    <thead><tr><th>层级</th><th>定义</th><th>例子（提高忠诚度）</th></tr></thead>
+    <tbody>
+      <tr><td>Objective</td><td>概念性的成就</td><td>increase loyalty</td></tr>
+      <tr><td>Goal</td><td>用户应该采取的行动</td><td>encourage repeat purchases</td></tr>
+      <tr><td>KPI</td><td>衡量 Goal 的可测指标</td><td>number of returning customers</td></tr>
+    </tbody>
+  </table>
+  <table class="compare">
+    <thead><tr><th>类别</th><th>指标</th><th>定义 / 考场</th></tr></thead>
+    <tbody>
+      <tr><td>Traffic</td><td>Page views / Visits / Unique visitors / New / Returning</td><td>Page views 是成功请求数；Traffic = visits，不是 visitors；一个 visitor 可以有多次 visits。</td></tr>
+      <tr><td>Behavior</td><td>Page views per visit</td><td>total page views ÷ total visits；分母 visits。</td></tr>
+      <tr><td>Behavior</td><td>Bounce rate</td><td>single-page-view visits ÷ total visits；分母 visits。</td></tr>
+      <tr><td>Behavior</td><td>Page exit ratio</td><td>exits from page ÷ views of page；分母是该页 views。</td></tr>
+      <tr><td>Behavior</td><td>Link CTR</td><td>link clicks ÷ link seen；不是页面浏览数。</td></tr>
+      <tr><td>页面</td><td>Entry / Landing / Exit</td><td>访问第一页 / 广告落地页 / 访问最后一页。</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Funnel：</b>高流量低转化 → 找哪一步流失；每一步除以上一步。<b>Heatmap：</b>click density 看“点在哪”，attention density 看“看哪里”。<b>Segmentation：</b>按共享特征分组比较行为。<b>A/B vs multivariate：</b>一次一个变量 vs 同时多个变量。<b>GA4：</b>Standard Reports（预置）vs Explorations（自定义）；生命周期 Acquisition / Engagement / Monetization / Retention。</p>
+
+  <h2><span>03</span> Platform Economy 对比 <span class="en">Concepts & comparisons</span><span class="pts">Q7–Q12 / Q16–Q18</span></h2>
+
+  <h3>3.1 Platform vs Pipeline（平台 vs 管道）</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>Pipeline（管道）</th><th>Platform（平台）</th></tr></thead>
+    <tbody>
+      <tr><td>定义</td><td>控制内部资源，线性创造并销售价值</td><td>服务两类用户，帮助它们互动；至少一侧在乎另一侧规模</td></tr>
+      <tr><td>资产</td><td>原材料、工厂、房地产、知识产权</td><td>生产者与消费者的网络</td></tr>
+      <tr><td>价值来源</td><td>控制内部资源生产/销售</td><td>协调外部生产者与消费者的互动</td></tr>
+      <tr><td>例子</td><td>传统制造、传统零售</td><td>Uber（不拥有车）、Airbnb（不拥有房）、Alibaba（无库存）、Facebook（不生产内容）</td></tr>
+      <tr><td>考场</td><td>看到“own products / internal resources” → pipeline</td><td>看到“facilitate interactions / network” → platform</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Digital transformation：</b>管道企业采用平台战略（Apple 从设备/内容到用 iTunes 连接用户与内容）；不是“把业务搬到网上”。</p>
+
+  <h3>3.2 网络效应：四种对比</h3>
+  <table class="compare">
+    <thead><tr><th>对比</th><th>含义</th><th>考场识别</th></tr></thead>
+    <tbody>
+      <tr><td>Stand-alone vs Network value</td><td>技术本身的功能/便利 vs 随其他用户数量上升的价值</td><td>“更多朋友用” → network value</td></tr>
+      <tr><td>Same-side vs Cross-side</td><td>一侧增加使同侧/另一侧更有价值</td><td>更多司机让乘客更愿意用 → positive cross-side</td></tr>
+      <tr><td>Positive vs Negative</td><td>更多用户提升价值 vs 拥堵/污染降低价值</td><td>更多用户导致拥堵 → negative</td></tr>
+      <tr><td>Network value 来源</td><td>Direct exchange、complementary benefits、switching costs</td><td>“降低生产成本”不是网络效应，是规模经济</td></tr>
+      <tr><td>Metcalfe</td><td>\(V(n)=n(n-1)/2\)，新增 \(V(n+k)-V(n)\)</td><td>新增 10 人 ≠ V(10)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Chicken-and-egg 三策略</h3>
+  <table class="compare">
+    <thead><tr><th>策略</th><th>做法</th><th>例子 / 识别</th></tr></thead>
+    <tbody>
+      <tr><td>Big-bang</td><td>同时向两侧 push marketing，制造高兴趣</td><td>Airbnb 进入新城市：本地推广、说明会、摊位、传单</td></tr>
+      <tr><td>Piggyback</td><td>接入另一个平台的用户基础</td><td>PayPal 搭 eBay；Airbnb cross-post 到 Craigslist</td></tr>
+      <tr><td>Seeding</td><td>先拿下关键用户/最看重 stand-alone 功能的人</td><td>先请专家/核心用户，其他人跟进</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Transaction fee vs Access fee（交易费 vs 接入费）</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>Transaction fee</th><th>Access fee</th></tr></thead>
+    <tbody>
+      <tr><td>收费基础</td><td>每完成一次交易/匹配</td><td>只要参与就收，不论是否成交；可以为负</td></tr>
+      <tr><td>核心公式</td><td>\(P^D=P^S+f\)；\(\pi=(f-F)Q\)</td><td>\(\pi=(p^D-c^D)Q^D+(p^S-c^S)Q^S-F\)</td></tr>
+      <tr><td>谁承担</td><td>看相对供需斜率：买方 \(d/(b+d)\)，卖方 \(b/(b+d)\)，不是谁被收费</td><td>平台可补贴一侧；低/负 fee 吸引能提升另一侧价值的人</td></tr>
+      <tr><td>考场</td><td>先做 wedge，替换 \(P^D\)，再令 \(Q^D=Q^S\)</td><td>每侧减 c，最后减 F；不是乘交易量</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Subsidy side：</b>补贴质量/价格敏感、且能提升另一侧价值的一侧；money side 是另一侧。<b>Fee incidence：</b>费用归属看斜率，不看法律上向谁收。</p>
+
+  <h3>3.5 赢家通吃、Homing、包抄</h3>
+  <table class="compare">
+    <thead><tr><th>概念</th><th>要点</th><th>易错</th></tr></thead>
+    <tbody>
+      <tr><td>Winner-takes-all</td><td>强正网络效应 + 至少一侧高 multi-homing 成本 + 低 niche specialization（需求同质）</td><td>低 multi-homing 成本、需求异质 → 多平台共存</td></tr>
+      <tr><td>Homing costs</td><td>Mono：1 setup+1 ongoing；Switching：2 setups+1 termination+1 ongoing；Multi：2 setups+2 ongoing</td><td>Multi-homing 是同时维持两个平台，不是多次 setup</td></tr>
+      <tr><td>Platform envelopment</td><td>同一批用户的相邻平台，把你的功能打包进它的产品（BAT）</td><td>不是“新平台进入你的市场”</td></tr>
+      <tr><td>应对包抄</td><td>提高质量/降价、差异化、DTC、找更大伙伴、鼓励 multi-homing、法律、收购/退出</td><td>单纯价格战通常打不过更大平台</td></tr>
+      <tr><td>Governance</td><td>验证、评价、争议解决；严格规则提高信任但可能减少合法参与者</td><td>不是越严格越好</td></tr>
+      <tr><td>Welfare / antitrust</td><td>消费者剩余 + 生产者剩余 + 平台成本 + 网络外部性；利润最大化 ≠ 福利最大化</td><td>竞争政策还要看质量、准入、创新、排斥</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span>04</span> Recommendation 对比 <span class="en">Concepts & comparisons</span><span class="pts">Q19–Q26 / Q27–Q29</span></h2>
+
+  <h3>4.1 Content-based vs Collaborative filtering</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>Content-based</th><th>Collaborative filtering</th></tr></thead>
+    <tbody>
+      <tr><td>用什么数据</td><td>物品属性（genre、文本、标签、图像）+ 该用户自己的历史</td><td>只用 user-item 交互矩阵；不需要 item content</td></tr>
+      <tr><td>新物品</td><td><span class="yes">能推</span>：有属性就能建 item profile</td><td><span class="no">冷启动</span>：没有交互就没有相似度</td></tr>
+      <tr><td>新用户</td><td><span class="no">仍然冷启动</span>：没有 profile</td><td><span class="no">冷启动</span>：没有历史</td></tr>
+      <tr><td>优势</td><td>新物品、不需要其他用户、易解释</td><td>能捕捉口味/质量、能推荐跨 genre 的惊喜</td></tr>
+      <tr><td>局限</td><td>过度专业化、特征质量决定上限</td><td>冷启动、稀疏、popularity bias</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Explicit vs Implicit feedback（显式 vs 隐式）</h3>
+  <table class="compare">
+    <thead><tr><th></th><th>Explicit</th><th>Implicit</th></tr></thead>
+    <tbody>
+      <tr><td>例子</td><td>星级、点赞/点踩、评论</td><td>点击、观看时长、购买、跳过</td></tr>
+      <tr><td>数量</td><td>稀少</td><td>丰富、自动记录</td></tr>
+      <tr><td>信号</td><td>清晰喜欢/不喜欢</td><td>有噪声：是置信度，不是偏好</td></tr>
+      <tr><td>负样本</td><td>低分是真正负反馈</td><td><span class="no">没点击 ≠ 不喜欢</span>，可能没看到</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3 User-CF vs Item-CF</h3>
+  <table class="compare">
+    <thead><tr><th>维度</th><th>User-based CF</th><th>Item-based CF</th></tr></thead>
+    <tbody>
+      <tr><td>相似对象</td><td>相似的用户（在共同评过的物品上）</td><td>相似的物品（被同一批人相似地评分）</td></tr>
+      <tr><td>预测</td><td>\(\bar r(u)+\frac{\sum sim(r-\bar r(v))}{\sum|sim|}\)</td><td>\(\frac{\sum sim\cdot r(u,j)}{\sum|sim|}\)</td></tr>
+      <tr><td>分母</td><td>|sim| 绝对值和</td><td>|sim| 绝对值和</td></tr>
+      <tr><td>效率</td><td>用户多时计算重</td><td>物品相似度稳定，可离线预计算；物品通常少于用户</td></tr>
+      <tr><td>考场</td><td>减邻居均值；负 sim 取绝对值进分母</td><td>用目标用户对相似物品的评分，不是其他用户</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Pearson：</b>先减每个用户自己的均值，再算余弦；消除松/紧评分者差异，可以为负。<b>TF-IDF：</b>TF=count/|d|，IDF=log10(N/DF)，权重=TF×IDF；先用权重再余弦。<b>User profile：</b>把用户喜欢过的物品向量按评分加权平均。<b>k：</b>太小噪声大，太大弱邻居稀释。<b>Significance weighting：</b>共同评分少 → 相似度往 0 拉（min(n,50)/50 或 n/(n+β)）。<b>Matrix factorization：</b>\(\hat r=p_u\cdot q_i\)，隐因子学出来。<b>Hybrid：</b>weighted / switching / mixed / cascade / feature augmentation；缓解但不能消除冷启动/稀疏。</p>
+
+  <h2><span>05</span> 概念速记 <span class="en">One-line recall</span><span class="pts">看到关键词 → 反应</span></h2>
+  <div class="concept-cols">
+    <div class="concept-group">
+      <h4>Web Analytics</h4>
+      <div class="concept-item wa"><b>Web analytics：</b>collect → define → analyze → optimize；不是做报表。</div>
+      <div class="concept-item wa"><b>Session / visit：</b>连续活动；一个 visitor 可多次 visits，一次 visit 可多 page views。</div>
+      <div class="concept-item wa"><b>Entry / landing / exit：</b>访问第一页 / 广告落地页 / 最后一页。</div>
+      <div class="concept-item wa"><b>Funnel：</b>把转化拆成 micro-conversions；每步除以上一步。</div>
+      <div class="concept-item wa"><b>Click vs attention density：</b>点在哪 vs 看哪里。</div>
+      <div class="concept-item wa"><b>Segmentation：</b>按共享特征分组，比较行为差异。</div>
+      <div class="concept-item wa"><b>GA4：</b>Standard Reports vs Explorations；Acquisition/Engagement/Monetization/Retention。</div>
+      <div class="concept-item wa"><b>Privacy：</b>GDPR 要求披露 cookie、取得同意；第三方 cookie 受限但没有完全消失。</div>
+    </div>
+    <div class="concept-group">
+      <h4>Platform Economy</h4>
+      <div class="concept-item pe"><b>Platform 三条件：</b>两类用户；帮助互动；至少一侧在乎另一侧规模。</div>
+      <div class="concept-item pe"><b>Stand-alone vs network：</b>技术本身价值 vs 随用户数上升的价值。</div>
+      <div class="concept-item pe"><b>Network value 三来源：</b>direct exchange、complementary benefits、switching costs。</div>
+      <div class="concept-item pe"><b>Negative effect：</b>congestion（拥堵）、pollution（spam/scam/质量下降）。</div>
+      <div class="concept-item pe"><b>Subsidy side：</b>质量/价格敏感、能提升另一侧价值的一侧；不是“谁穷补谁”。</div>
+      <div class="concept-item pe"><b>Fee incidence：</b>看相对斜率，不看谁被收费；线性时买方 d/(b+d)。</div>
+      <div class="concept-item pe"><b>Marquee users：</b>有影响力/创新的招牌用户，可带动其他人。</div>
+      <div class="concept-item pe"><b>Multi-sided：</b>超过两组用户（LinkedIn 还服务广告主）。</div>
+      <div class="concept-item pe"><b>Welfare：</b>消费者剩余 + 生产者剩余 + 平台成本 + 网络外部性。</div>
+    </div>
+    <div class="concept-group">
+      <h4>Recommendation</h4>
+      <div class="concept-item rec"><b>Rating prediction vs Top-N：</b>预测分数 vs 推荐 N 个最高分。</div>
+      <div class="concept-item rec"><b>Popularity baseline：</b>所有人同一张列表；作为 baseline，不是个性化。</div>
+      <div class="concept-item rec"><b>Mean/bias baseline：</b>\(\hat r=\mu+b_u+b_i\)；用户/物品偏差相对全局均值。</div>
+      <div class="concept-item rec"><b>Content-based 三步：</b>item profile → user profile（评分加权平均）→ cosine 打分。</div>
+      <div class="concept-item rec"><b>CF：</b>矩阵填 ?；用户/物品相似度；显式/隐式反馈。</div>
+      <div class="concept-item rec"><b>User-CF：</b>相似用户 + 超额评分（rating − 邻居均值）加权。</div>
+      <div class="concept-item rec"><b>Item-CF：</b>相似物品 + 目标用户对它们的评分加权；可预计算。</div>
+      <div class="concept-item rec"><b>Pearson：</b>中心化后的余弦；可负；消除评分尺度。</div>
+      <div class="concept-item rec"><b>k：</b>小 → 噪声；大 → 弱邻居稀释。</div>
+      <div class="concept-item rec"><b>Significance weighting：</b>共同评分少 → 相似度乘小于 1 的权重。</div>
+      <div class="concept-item rec"><b>Matrix factorization：</b>\(\hat r=p_u\cdot q_i\)；隐因子不可命名。</div>
+      <div class="concept-item rec"><b>Hybrid：</b>组合 content + CF；缓解冷启动/稀疏，不消除。</div>
+      <div class="concept-item rec"><b>CF 三局限：</b>cold start、sparsity、popularity bias。</div>
+    </div>
+  </div>
+
+  <h2><span>06</span> 易错点 <span class="en">Traps</span><span class="pts">看到就停一下</span></h2>
+  <div class="two-col">
+    <ul class="trap-list">
+      <li><b>Combined</b>：先加后除，绝不平均两个百分比。</li>
+      <li><b>Bounce</b>：分母是 visits，不是 visitors。</li>
+      <li><b>Relative lift</b>：分母是 control，不是 treatment。</li>
+      <li><b>Additional</b>：用率差 × N，不是相对提升 × N。</li>
+      <li><b>Metcalfe</b>：Δ 用新−旧；百分比除旧值。</li>
+      <li><b>两侧联立</b>：整条代入，不要只解一半。</li>
+    </ul>
+    <ul class="trap-list">
+      <li><b>Access fee</b>：减每侧 c，再减固定成本 F。</li>
+      <li><b>CF 分母</b>：永远取 |sim| 绝对值之和。</li>
+      <li><b>TF-IDF</b>：先乘 IDF，再算余弦。</li>
+      <li><b>Cookie</b>：识别 browser，不是 person。</li>
+      <li><b>没点击</b>：不等于不喜欢，可能没看到。</li>
+      <li><b>平台</b>：不拥有交换物；拥有是管道。</li>
+    </ul>
+  </div>
+
+  <h2><span>07</span> 考场执行 <span class="en">Execution</span><span class="pts">60 分钟</span></h2>
+  <div class="exec-grid">
+    <div class="exec"><b>时间</b><p>选择 20 分钟；填空 30 分钟；检查 10 分钟。选择平均 45–60 秒。</p></div>
+    <div class="exec"><b>填空四步</b><p>写公式 → 圈分母 → 代数 → 看单位和量级。先写公式再按计算器。</p></div>
+    <div class="exec"><b>选择规则</b><p>90 秒没结论就排除两个选一个；绝对化、反因果、偷换主体的选项先删。</p></div>
+    <div class="exec"><b>取舍</b><p>填空超过 3 分钟没思路 → 标记跳过；先拿最有把握的 5 道填空。</p></div>
+    <div class="exec"><b>检查</b><p>分母、百分号、正负号、|sim|、单位。率不超过 100%，相似度在 −1 到 1。</p></div>
+    <div class="exec"><b>B 线</b><p>填空 17–18；选择 13–14；总分 30–32 / 40。不会的题果断放。</p></div>
+  </div>
+
+  <div class="final">
+    <b>进考场前最后 60 秒：</b>只看 9 个公式的分母 + 12 个易错点 + 6 张对比表的关键行。不要做题，不要推导，不要翻新内容。<br>
+    <b>拿到卷子先做：</b>草稿纸写下 9 个公式形状 → 扫一遍填空圈出模板 → 先做会的 5 道填空 → 再回头做选择。
+  </div>
+
+  <div class="foot">
+    <span>ISOM3310 考前抢分清单 · 依据 Practice Final Exam 的结构与课件内容整理</span>
+    <span>公式由 KaTeX 渲染 · 建议 A4 打印</span>
+  </div>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.body, {
+    delimiters: [{ left: "\\(", right: "\\)", display: false }],
+    throwOnError: false
+  });
+</script>
+</body>
+</html>

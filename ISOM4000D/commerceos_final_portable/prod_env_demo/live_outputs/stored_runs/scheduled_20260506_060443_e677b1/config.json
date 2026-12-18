@@ -1,0 +1,20 @@
+{
+  "retailer_id": "demo_scheduled_retailer",
+  "budget_amount": 9000.0,
+  "cash_reserve_ratio": 0.25,
+  "max_spend_per_sku": 2200.0,
+  "min_roi_threshold": 0.1,
+  "run_frequency": "weekly",
+  "planning_period_days": 30,
+  "report_lookback_days": 90,
+  "auto_approval_enabled": true,
+  "auto_approval_limit": 700.0,
+  "allow_partial_purchase": true,
+  "max_auto_delay_probability": 0.35,
+  "extra_user_inputs": {
+    "seller_segment": "individual",
+    "runMode": "scheduled",
+    "cycles": 2,
+    "use_past_reports": true
+  }
+}

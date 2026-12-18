@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SOSC1859 Final · A4 双面记忆卡</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#d9d4c9;color:#14161a;
+  font-family:"Times New Roman","SimSun","Songti SC",serif;
+  font-size:6pt;line-height:1.15;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet{
+  width:210mm;height:297mm;padding:2.1mm 2.3mm 1.7mm;
+  background:#fff;overflow:hidden;position:relative;page-break-after:always;
+}
+.sheet:last-child{page-break-after:auto}
+.cols{column-count:3;column-gap:1.9mm;column-rule:0.1mm solid #d6cec0;column-fill:auto;height:293.2mm}
+.s1{font-size:6.58pt;line-height:1.18}
+.s1 .t-name{font-size:7.45pt}
+.s1 .t-num{font-size:5.75pt}
+.s1 .t-note{font-size:5.3pt}
+.s1 .r{font-size:6.8pt}
+.s1 .s{font-size:6.6pt}
+.s1 .s .sn{font-size:5.6pt}
+.s1 table{font-size:5.85pt}
+
+/* ---------- topic palette ---------- */
+.t1{--c:#4a5d7e;--cs:#edf0f6;--cd:#2f3f5c}
+.t2,.t3{--c:#7a7366;--cs:#f2efe9;--cd:#555046}
+.t4{--c:#a8691f;--cs:#fbf1df;--cd:#74450f}
+.t5{--c:#1f7a6e;--cs:#e4f3ef;--cd:#11544b}
+.t6{--c:#5b4b9a;--cs:#eeeaf8;--cd:#3d316f}
+.t7{--c:#a84764;--cs:#fae9ee;--cd:#792b43}
+.t8{--c:#7a5a38;--cs:#f5eee2;--cd:#533a20}
+.t9{--c:#9a3d2e;--cs:#faeae5;--cd:#6c281d}
+.t10{--c:#2c4f78;--cs:#e7eef7;--cd:#1b3450}
+
+/* ---------- topic card ---------- */
+.topic{border-left:0.5mm solid var(--c);padding-left:0.6mm;margin:0 0 0.85mm}
+.topic.mini{padding-left:0.55mm;margin-bottom:0.85mm}
+.topic.mini .t-head{padding:0.26mm 0.6mm;margin-bottom:0.1mm}
+.topic.mini .t-name{font-size:5.95pt}
+.topic.mini .t-num{font-size:4.8pt}
+.topic.mini .t-note{font-size:4.5pt}
+.mini-list{margin:0;padding:0 0 0 1.45mm;font-size:5.2pt;line-height:1.11}
+.mini-list li{margin:0;padding-left:1.05mm}
+.mini-list li::before{content:"·";top:-0.02mm}
+.t-head{
+  background:var(--c);color:#fff;padding:0.34mm 0.65mm;
+  border-radius:0.5mm;display:flex;align-items:baseline;gap:0.8mm;
+  break-after:avoid;margin-bottom:0.14mm;
+}
+.t-num{font-size:5.1pt;font-weight:700;letter-spacing:.08em;opacity:.88;white-space:nowrap}
+.t-name{font-size:6.55pt;font-weight:700;line-height:1.1;letter-spacing:.01em}
+.t-note{font-size:4.75pt;font-weight:500;opacity:.82;margin-left:auto;white-space:nowrap}
+
+/* ---------- roman + numbered headings ---------- */
+.r{
+  background:var(--cs);color:var(--cd);border-left:0.75mm solid var(--c);
+  padding:0.15mm 0.5mm;margin:0.34mm 0 0.1mm;border-radius:0 0.4mm 0.4mm 0;
+  font-size:6pt;font-weight:700;line-height:1.14;break-after:avoid;
+}
+.r .rn{font-weight:800;margin-right:0.55mm}
+.s{color:var(--cd);font-weight:700;margin:0.2mm 0 0.03mm;font-size:5.8pt;line-height:1.14;break-after:avoid}
+.s .sn{
+  display:inline-block;background:var(--c);color:#fff;border-radius:0.3mm;
+  padding:0 0.38mm;font-size:4.95pt;font-weight:700;margin-right:0.4mm;vertical-align:0.06mm;
+}
+.ss{font-weight:700;color:var(--cd);margin:0.1mm 0 0.01mm;break-after:avoid}
+
+/* ---------- text ---------- */
+p{margin:0 0 0.09mm;text-align:justify}
+ul{margin:0 0 0.09mm;padding:0 0 0 1.55mm;list-style:none}
+li{position:relative;padding-left:1.18mm;margin:0}
+li::before{content:"·";position:absolute;left:0;top:-0.05mm;font-weight:900;color:var(--c)}
+b,.k{font-weight:700}
+.k{color:var(--cd)}
+.n{font-weight:700;color:var(--cd);background:var(--cs);padding:0 0.2mm;border-radius:0.2mm}
+.q{font-style:italic;color:#22201c}
+.tip{font-style:italic;color:#4a4439}
+.d{
+  background:var(--cs);border-left:0.5mm solid var(--c);
+  padding:0.11mm 0.42mm;margin:0.09mm 0 0.12mm;border-radius:0 0.35mm 0.35mm 0;
+  break-inside:avoid;
+}
+.d b:first-child{color:var(--cd)}
+.crit{color:#4b2a22}
+.crit::before{content:"Crit: ";font-weight:700;color:#9a3d2e}
+.tip{font-style:italic;color:#4a4439}
+hr{border:0;border-top:0.1mm dashed #cfc6b5;margin:0.4mm 0}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:5.2pt;line-height:1.1;margin:0.12mm 0 0.2mm;break-inside:avoid}
+th,td{border:0.1mm solid #bdb4a2;padding:0.09mm 0.28mm;vertical-align:top;text-align:left}
+th{background:var(--cs);color:var(--cd);font-weight:700;border-color:var(--c)}
+.two{columns:2;column-gap:1.4mm}
+.two li{break-inside:avoid}
+.small{font-size:5.65pt;color:#4c463b}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="sheet s1">
+<div class="cols">
+
+<!-- ===== TOPIC 1 ===== -->
+<div class="topic t1">
+  <div class="t-head"><span class="t-num">TOPIC 1</span><span class="t-name">Sociological Theories</span></div>
+  <div class="t-body">
+    <p><span class="n">Sociological Imagination</span> (C. Wright Mills 1959): awareness of the relationship between <b>personal experience</b> and the <b>wider society</b> — private troubles ↔ public issues (poverty, unemployment, loneliness, body image anxiety).</p>
+    <p><b>Sociological focuses:</b> recurring patterns in attitudes &amp; action; how formed culturally, socially, economically, politically; how vary across time, societies, social groups; how generate social inequalities &amp; conflicts.</p>
+    <p><b>Theories:</b> social reality is very complicated, more complicated than theories can explain; different theories co-exist to (a) complement one another or (b) compete with one another in explaining social reality; evaluate how far each theory helps us understand society.</p>
+    <p><b>Approaches:</b> <b>Macro</b> — Functionalism, Marxism, Feminism; <b>Micro</b> — Interactionism, Feminism; <b>Consensus</b> — Functionalism; <b>Conflict</b> — Marxism, Feminism.</p>
+
+    <div class="r"><span class="rn">I.</span>Functionalism</div>
+    <p><b>Main concern:</b> origin &amp; maintenance of order and stability. How are societies created and sustained over time? <span class="n">Durkheim</span>: <b>social solidarity</b> = state of unity, cohesion, social harmony when members share the same moral rules &amp; practices; key = <b>functional integration</b>.</p>
+    <p><b>Structure:</b> behavior is structured; relationships organized in terms of rules; social relationships patterned &amp; recurrent.</p>
+    <div class="d"><b>Function:</b> effect; contribution an institution makes to meet <b>functional prerequisites</b> (basic requirements) for maintenance &amp; survival of the social system. E.g. major function of family = socialization of new members.</div>
+    <p><b>Value consensus</b> &amp; functional integration among institutions (e.g. materialism).</p>
+
+    <div class="r"><span class="rn">II.</span>Marxism</div>
+    <p><b>Conflict:</b> fundamental differences of interest between social groups → conflict common &amp; persistent.</p>
+    <p><b>Exploitation:</b> contradiction between forces/means of production and relations of production; goods collectively produced, means of production privately owned; capitalists exploit workers.</p>
+    <p><b>Change through class struggle:</b> history of human society = process of class struggle; social change proceeds from contradictions built into society.</p>
+
+    <div class="r"><span class="rn">III.</span>Feminism</div>
+    <p><b>Exploitation:</b> exploitation of women by men = most important source. <b>Patriarchy:</b> social system structured from men’s perspective, men dominated.</p>
+    <p><b>Aim:</b> end men’s domination; look for explanation &amp; solution. <b>Difference feminists:</b> women not equally oppressed; recognize different experiences &amp; problems of various groups of women.</p>
+
+    <div class="r"><span class="rn">IV.</span>Interactionism</div>
+    <p><b>Focus:</b> small-scale phenomena of everyday interaction; how individuals subjectively experience &amp; understand social worlds; how different people come to share a common definition of reality.</p>
+    <p><b>Assumption:</b> it is people that exist &amp; act, and it is only through their social behavior that society can come into being at all; society created, maintained, changed by social interaction of members.</p>
+    <p><b>Norm/role:</b> general guidelines, improvisation. <b>Meaning:</b> not fixed, negotiated. <b>Social change:</b> piecemeal, not changing the social system.</p>
+  </div>
+</div>
+
+<!-- ===== TOPIC 2-3 MINI ===== -->
+<div class="topic t2 mini">
+  <div class="t-head"><span class="t-num">TOPIC 2–3</span><span class="t-name">Culture · Socialization &amp; Interaction</span><span class="t-note">NOT IN FINAL SCOPE</span></div>
+  <ul class="mini-list">
+    <li><b>T2 Culture — Linton:</b> way of life; ideas &amp; habits learned, shared, transmitted.</li>
+    <li><b>I. Elements:</b> Values · Norms (explicit/implicit) · Symbols · Language · Knowledge.</li>
+    <li><b>II.</b> Ethnocentrism vs Relativism; Dominant / Sub / Counter-culture.</li>
+    <li><b>III.</b> Cultural imperialism; cyberculture (open-source; platformization); netiquette.</li>
+    <li><b>T3 Socialization —</b> nature/nurture; socialization; internalization; reinforcement (pos/neg, formal/informal); agents: family, school, peers, media.</li>
+    <li><b>Status/Role:</b> inconsistency; conflict; status set; ascribed/achieved; adult socialization.</li>
+    <li><b>Goffman Dramaturgy:</b> impression management; frontstage / backstage.</li>
+    <li><b>Emotions:</b> social construction; emotional labor. <b>Online:</b> mediated interaction.</li>
+  </ul>
+</div>
+
+<!-- ===== TOPIC 4 ===== -->
+<div class="topic t4">
+  <div class="t-head"><span class="t-num">TOPIC 4</span><span class="t-name">Social Stratification &amp; Economy</span></div>
+  <div class="t-body">
+
+    <div class="r"><span class="rn">I.</span>General Concepts</div>
+    <div class="s"><span class="sn">1.1</span>Social Inequality</div>
+    <div class="d"><b>Social inequality</b> = unequal distribution of three major kinds of societal resources: <b>power</b>, <b>prestige</b>, <b>wealth</b>. <span class="q">Q: result of natural inequalities (talents, good qualities)?</span></div>
+    <div class="s"><span class="sn">1.2</span>Social Stratification</div>
+    <div class="d"><b>Social stratification:</b> presence of certain social groups ranked one above the other (<b>social hierarchy</b>), resulting in a particular form of social inequality (amount of power, prestige, wealth members possess).</div>
+    <p>For sociologists, one of the tasks is to explain how our society is stratified, why it is stratified in the way it is, and what factors explain its persistent structure.</p>
+    <div class="s"><span class="sn">1.3</span>Social Mobility</div>
+    <p><b>Social mobility:</b> movement from one stratum to another; <b>ascribed status</b> (class of origin, sex, race, kinship) vs <b>achieved status</b> (merit); <b>open vs closed system</b> (rate of mobility); <b>intragenerational</b> vs <b>intergenerational</b> mobility.</p>
+    <p><b>India caste system:</b> 4 castes ranked in order + fifth group of outcastes (untouchables); hierarchy of prestige based on notions of <b>ritual purity</b> (Brahmins/priests top); also hierarchy of power &amp; wealth; little cross-caste mixing (rituals; marriage).</p>
+    <div class="s"><span class="sn">1.4</span>Class Reproduction &amp; Class Subcultures</div>
+    <p>Social classes may reproduce themselves &amp; maintain positions in social structure within &amp; across generations.</p>
+    <ul>
+      <li><b>Upper class:</b> direct transfer of private property from generation to next; conversion of economic assets into social &amp; cultural assets (education, personal ties — old boys’/old girls’ network); inter-family ties — business &amp; marriage.</li>
+      <li><b>Middle class:</b> purposive approach to life — future time gratification, <b>deferred gratification</b>, discipline; emphasis on individual rather than collective strategy — individual achievement &amp; individual effort.</li>
+      <li><b>Traditional working class:</b> <b>fatalism</b>; emphasis on mutual aid &amp; group solidarity (e.g. trade unions), which discourages individual achievement.</li>
+    </ul>
+
+    <div class="r"><span class="rn">II.</span>Theories of Social Stratification</div>
+    <div class="s"><span class="sn">2.1</span>Structural Functional Perspective</div>
+    <p>Social stratification is <b>inevitable, functional &amp; even desirable</b>.</p>
+    <p><b>Economic Liberalism — Laissez-faire:</b> Adam Smith, <i>The Wealth of Nations</i> (1776); profit-seeking individuals’ economic activities result in greatest economic good for society as a whole; freedom of individuals; market forces (supply &amp; demand); non-intervention of state.</p>
+
+    <div class="s"><span class="sn">2.2</span>Conflict Perspective</div>
+    <div class="ss">(a) Marxist Theory</div>
+    <p>Social stratification = conflict of class interests; ruling class exploits subject class.</p>
+    <ul>
+      <li><b>Capitalists:</b> ownership of means of production → control over production process.</li>
+      <li><b>Workers:</b> sell labor power to capitalists for a wage; sell labor in terms of time — promise employer use of labor power for a period in return for fixed money; no control over actual laboring process (not knowing specific tasks in advance).</li>
+      <li><b>Exploitation:</b> <b>surplus value</b> = unpaid hours of laboring. General law of capitalist accumulation: “constant tendency of capital is to force the cost of labor back towards … zero” (Marx).</li>
+      <li><b>Alienation:</b> creations of humanity appear to humans as alien objects — independent from their creators and invested with the power to control them.</li>
+      <li><b>Class struggle &amp; social change:</b> “the history of all societies up to the present is the history of the class struggle.”</li>
+    </ul>
+    <div class="ss">(b) Weberian Theory</div>
+    <p>Stratification is <b>multidimensional</b> — social position shaped by economic wealth, power &amp; prestige. <b>Class</b> = economic resources &amp; life chances; <b>Status</b> = social prestige &amp; honor; <b>Party (Power)</b> = ability to influence or control others; distinct but interconnected.</p>
+    <p>Unlike Marx, Weber did not anticipate the polarization of classes or the inevitability of the proletarian revolution.</p>
+    <table>
+      <tr><th style="width:20%"></th><th>Marx</th><th>Weber</th></tr>
+      <tr><td>basis</td><td>economic class</td><td>class + status + power</td></tr>
+      <tr><td>core</td><td>ownership of means of production</td><td>multiple dimensions of inequality</td></tr>
+      <tr><td>classes</td><td>two major classes</td><td>complex &amp; layered stratification</td></tr>
+      <tr><td>change</td><td>polarization / proletarian revolution</td><td>weak social bases for revolution; no inevitable polarization</td></tr>
+    </table>
+
+    <div class="r"><span class="rn">III.</span>Economic Inequality</div>
+    <div class="s"><span class="sn">3.1</span>Measurement</div>
+    <p>Top X% (or number) holding top Y% of national/global wealth; % of people with much less than average income (less than half average income of individual/household); <b>Gini coefficient</b>: single number between 0 &amp; 1 measuring overall extent of inequality.</p>
+    <div class="s"><span class="sn">3.2</span>Income Inequality</div>
+    <p>Substantial increase in many countries since 1970s: <b>deindustrialization</b> (post-Fordist); <b>decline of labor union</b>; <b>technological advances</b>.</p>
+    <div class="s"><span class="sn">3.3</span>Poverty &amp; Social Exclusion</div>
+    <div class="d"><b>Absolute deprivation:</b> objective measure — inability to meet minimal standards for food, shelter, clothing, health care. <b>Relative deprivation:</b> relative to standard of living in a particular society.</div>
+    <p><b>Social exclusion:</b> marginalized from society by limited/no access to benefits &amp; rights considered normal; inequalities in other key areas (e.g. access to communication &amp; information); draws attention to complex, multidimensional inequality.</p>
+    <div class="d"><b>Underclass:</b> poorest who suffer growing exclusion from normal society, locked into cycle of socioeconomic &amp; cultural deprivation (appalling conditions, without work, trapped in poverty).</div>
+    <p class="q"><b>Q:</b> Who are most likely to suffer from poverty, as well as social exclusion?</p>
+    <div class="s"><span class="sn">3.4</span>Inequality, Consumption &amp; Environment</div>
+    <p>Wealthy consume disproportionately more resources; costs of environmental degradation often borne by poorer populations; climate change <b>reinforces</b> existing inequalities (impacts heaviest on disadvantaged groups, regions, nations); conspicuous consumption &amp; wealth concentration → unsustainable production, consumption, waste.</p>
+    <div class="s"><span class="sn">3.5</span>Digital Inequality (Digital Divide)</div>
+    <p>Access unevenly distributed, reflecting income, education, social status; digital exclusion limits educational &amp; employment opportunities → new forms of social disadvantage; access &amp; competence increasingly important social &amp; economic capital; new sharing economy — some free of profit-making, but big businesses deeply engaged &amp; economy highly stratified.</p>
+  </div>
+</div>
+
+<!-- ===== TOPIC 5 ===== -->
+<div class="topic t5">
+  <div class="t-head"><span class="t-num">TOPIC 5</span><span class="t-name">Social Stratification &amp; Education</span></div>
+  <div class="t-body">
+    <p class="q"><b>Focal questions:</b> education and inequality; education and social reproduction.</p>
+    <p><b>Historical:</b> late 19C mass, universal schooling established; early postwar decades: <b>equal opportunities / meritocracy</b> (merit = ability + effort); 1980s–90s: <b>assessment &amp; employability</b>.</p>
+    <p><span class="n">Bilton et al. 2002:</span> pre-WWII UK education unashamedly gender biased &amp; class-confirming; postwar education = ladder of opportunity for working class; equal opportunity = key to a more open society — meritocracy in which people move up/down occupational hierarchy according to personal merit; education allocates individuals by ability; born into humble home no barrier, wealthy/powerful family no cushion against failure; dominant 1950s–60s belief in positive power of education; mid-1970s concern for equal opportunities → anxiety about standards &amp; assessment (for economy).</p>
+
+    <div class="r"><span class="rn">I.</span>Functionalist Theory</div>
+    <div class="s"><span class="sn">1.1</span>Theoretical Focus</div>
+    <p>Social order: <b>value consensus → socialization</b>; <b>functional integration</b> of whole society → specialized skills, division of labor, interdependence; stratification functions to maintain social order.</p>
+    <div class="s"><span class="sn">1.2</span>Parsons</div>
+    <p>Stratification inevitable &amp; desirable — necessary for (a) coordination &amp; integration of a specialized division of labor; (b) achievement of collective goals based on shared values.</p>
+    <p><b>School:</b> agent of socialization; bridge between family &amp; society (society in miniature); <b>universalistic standard</b> (vs particularistic standard in family) → meritocracy / achievement; values instilled: (i) achievement, (ii) equality of opportunity; function: <b>selection of individuals for role allocation</b>.</p>
+    <div class="s"><span class="sn">1.3</span>Davis &amp; Moore</div>
+    <p>Functional prerequisite: effective role allocation &amp; performance. Stratification ensures it: match most able people with functionally most important positions.</p>
+    <p><b>High rewards:</b> incentive for competition (distribution of innate ability &amp; talent); compensation; inducement for conscientious performance. <b>Functional importance:</b> degree of uniqueness + degree of dependence.</p>
+    <p><b>Education:</b> “proving ground for ability and hence the selective agency for placing people in different statuses according to their capacities.”</p>
+
+    <div class="r"><span class="rn">II.</span>Conflict Theories</div>
+    <div class="s"><span class="sn">2.1</span>Tumin’s Criticisms of Davis &amp; Moore</div>
+    <ol class="small" style="margin:0 0 0.14mm;padding-left:3mm">
+      <li>No objectivity for “functional importance.”</li>
+      <li>Ignoring influence of power on stratification (bargaining power of professional groups, occupational groups, classes).</li>
+      <li>Questionable assumption about measurement, requirement &amp; distribution of talents.</li>
+    </ol>
+    <div class="s"><span class="sn">2.2</span>Bowles &amp; Gintis: Correspondence Theory</div>
+    <p>Mechanical application of Marxist approach; education reproduces capitalist system through <b>hidden curriculum</b> = not explicit content of lessons, but implicit values, form teaching &amp; learning take, way schools are organized.</p>
+    <p>Provides capitalists with workforce having personality, attitudes &amp; values useful to them: hardworking, docile, obedient, highly motivated, <b>divided &amp; fragmented</b>.</p>
+    <div class="crit">(a) unclear whether capitalists actually intervene in education or economic/employment considerations become predominant; other non-economic factors? (b) assumes hidden curriculum actually influences students; students not passive recipients — some do not conform / respect teacher authority; not enough attention to micro level: class subculture &amp; classroom interaction.</div>
+    <div class="s"><span class="sn">2.3</span>Class Subculture Theory — Paul Willis, <i>Learning to Labor</i></div>
+    <p>Marxist perspective + micro dynamics in schools. Observation: <b>counter-school culture</b> (against simple view of conformist students). Lower-class kids rejected school → eventually suitable for unskilled/semi-skilled manual workforce; education <b>indirectly &amp; unintentionally</b> prepared workforce for capitalist economy → exploitation &amp; subordination.</p>
+    <p class="q">Working-class kids know jobs available require little skill; studies won’t help; even if work hard, couldn’t get high qualifications; at most clerical job, but sacrifices for little extra pay not worthwhile.</p>
+    <div class="s"><span class="sn">2.4</span>Bourdieu: Cultural Capital Theory</div>
+    <p>Education system systematically biased toward culture of dominant classes; places high value on knowledge, manners &amp; skills of upper/middle class (<b>cultural capital</b>) &amp; devalues those of working class.</p>
+    <p>Family socialization before schooling → uneven distribution of cultural capital; children of dominant classes internalized skills, knowledge &amp; style during pre-school years. <b>Working-class failure = fault of education system, not working-class culture.</b></p>
+
+    <div class="r"><span class="rn">III.</span>Interactionist Perspective</div>
+    <p>Instead of looking at structural &amp; institutional forces outside the individual, interactionists focus on the micro social context: educational processes, people’s adaptation, interaction with teachers &amp; classmates; details of day-to-day life in school.</p>
+    <p>Through social interaction, development of self-image &amp; self-conception → variety of student subcultures (<b>compliance, opportunism, ritualism, rebellion</b>) &amp; different levels of achievement.</p>
+    <p><b>Labelling and the self-fulfilling prophecy:</b> e.g. banding and streaming.</p>
+  </div>
+</div>
+
+<!-- ===== TOPIC 6 ===== -->
+<div class="topic t6">
+  <div class="t-head"><span class="t-num">TOPIC 6</span><span class="t-name">Race &amp; Ethnicity</span></div>
+  <div class="t-body">
+    <p class="q"><b>Q: Is race real?</b></p>
+    <div class="r"><span class="rn">I.</span>The Myth of Race</div>
+    <div class="d"><b>Race:</b> a social category that classifies people based on <b>perceived physical characteristics</b> (skin color, facial features, hair texture). <b>Ethnicity:</b> a social category; shared cultural identity based on <b>cultural heritage</b> (language, religion, traditions).</div>
+    <p class="q"><b>Pure races?</b> Lines among races are blurry rather than fixed.</p>
+
+    <div class="r"><span class="rn">II.</span>Racism</div>
+    <div class="d"><b>Racism:</b> a system of beliefs, practices, and social arrangements that create, justify, or reproduce unequal treatment of people based on racial categories.</div>
+    <div class="s"><span class="sn">2.1</span>Historical Explanations</div>
+    <p><b>(i) “Scientific” justifications:</b> <b>Social Darwinism</b> — racial &amp; ethnic differences result of evolution → one race better off, another worse off; justify unequal distribution of important societal resources. <b>Genetics &amp; heredity</b> — genetic makeup → <b>eugenics</b>: human population can be genetically improved by selective breeding.</p>
+    <p><b>(ii) Cultural justifications:</b> cultural superiority/inferiority replaces biological superiority/inferiority.</p>
+    <div class="s"><span class="sn">2.2</span>Racism in Different Forms</div>
+    <p><b>(i) Prejudice:</b> idea about characteristics of a group applied to all members; unlikely to change regardless of evidence against it. <b>Discrimination:</b> unequal treatment of individuals based on membership in a social group; usually motivated by prejudice.</p>
+    <p><b>(ii) Institutional racism:</b> education system; labor market; criminal justice system; health care system.</p>
+    <div class="d"><b>Intersectionality:</b> people’s experiences of inequality shaped by interaction of multiple social categories, rather than any single identity alone.</div>
+    <p class="q"><b>Q: What is a minority?</b></p>
+    <div class="s"><span class="sn">2.3</span>Majority–Minority Relations</div>
+    <p><b>Majority group:</b> dominant position in wealth, prestige, power. <b>Minority group:</b> subordinate position in those dimensions.</p>
+    <p><b>(i) Reverse racism:</b> claim members of historically dominant racial group experience discrimination/disadvantage because of race. <b>Affirmative action:</b> policies, programs, practices to create opportunities for underrepresented minorities in education &amp; employment; several states banned affirmative action in higher education.</p>
+    <p><b>(ii) Social movements:</b> defending racial hierarchy — hate groups: Ku Klux Klan (KKK), contemporary white supremacist movements; challenging inequality — <b>Civil Rights Movement (1960s)</b>: formally abolished legal discrimination in public life oppressing Black people &amp; other minority groups; <b>Black Lives Matter (2010s)</b>: against prejudice &amp; discrimination faced by Black people; affirmation of Black people’s contribution to society &amp; humanity.</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="sheet">
+<div class="cols">
+
+<!-- ===== TOPIC 7 ===== -->
+<div class="topic t7">
+  <div class="t-head"><span class="t-num">TOPIC 7</span><span class="t-name">Sex &amp; Gender</span></div>
+  <div class="t-body">
+    <div class="r"><span class="rn">I.</span>General Concepts</div>
+    <div class="d"><b>Sex:</b> biological distinction between males &amp; females. <b>Gender:</b> physical, behavioral, personality traits a group considers normal for its male &amp; female members — “masculinity” &amp; “femininity”. <b>Sexuality:</b> sexual behavior, desires &amp; fantasy; also sexual orientation &amp; identity.</div>
+    <div class="d"><b>Heteronormativity:</b> belief &amp; social system assuming heterosexuality (romantic &amp; sexual attraction between opposite sexes) is the default, normal, or natural sexual orientation.</div>
+    <p><b>*** genders are socially constructed.</b></p>
+    <div class="ss">Ideology of the Gender Binary System</div>
+    <p class="q">“By ‘ideology’ we mean a pattern of ideas (common-sense) — both presented as factual and evaluative — which purports to explain and legitimate the social structure and culture of a social group or society and which serves to justify social actions which are in accordance with that pattern of ideas … Ideologies, especially dominant ones, also serve to construct certain aspects of the social world as natural and universal, and therefore unquestionable and unchangeable.”</p>
+    <p>Gender binary system supports <b>patriarchy</b>: male &amp; female are not just different, but treated unequally in society.</p>
+
+    <div class="r"><span class="rn">II.</span>Social Construction of Gender Roles</div>
+    <div class="s"><span class="sn">2.1</span>Social Institutions</div>
+    <ul>
+      <li><b>Family:</b> role-modelling; gender-role expectation (e.g. naming) &amp; everyday interaction → socializing children into typical gender roles.</li>
+      <li><b>School:</b> <b>hidden curriculum</b> — implicit norms, values &amp; roles behind or outside formal curriculum; gender role stereotyping in textbooks &amp; by teachers; sexual segregation in curriculum &amp; school activities; male domination in classroom.</li>
+      <li><b>Media:</b> representation of woman usually (a) wife, mother &amp; housewife; (b) sex object which appeals to men.</li>
+    </ul>
+    <div class="s"><span class="sn">2.2</span>Interaction</div>
+    <p><b>(i) Language — linguistic sexism:</b> male-centredness (e.g. “mankind”, “chairman”, “he”, “Mrs”); sexualization of women; trivialization of women; differential evaluation/connotation.</p>
+    <p><b>(ii) Non-verbal communication:</b> use of space, gesture, gaze.</p>
+
+    <div class="r"><span class="rn">III.</span>Gender Inequalities &amp; Pay Gap in Employment</div>
+    <p>Women tend to be paid less than men; concentrated in lower grades of occupations &amp; lower-status jobs; more likely to be in part-time work.</p>
+    <ul>
+      <li><b>i) Occupational segregation:</b> division between men’s job &amp; women’s job — <b>horizontal</b> gender segregation (within same rank) &amp; <b>vertical</b> gender segregation (across different ranks).</li>
+      <li><b>ii) Promotional prospects:</b> preconception about women’s ability &amp; character; consideration of women’s caring role at home.</li>
+      <li><b>iii) Part-time employment:</b> strategy by women to shoulder the <b>double burden</b> of housework &amp; wage work.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== TOPIC 8 ===== -->
+<div class="topic t8">
+  <div class="t-head"><span class="t-num">TOPIC 8</span><span class="t-name">Family</span></div>
+  <div class="t-body">
+    <p><b>Nuclear family:</b> parents &amp; their dependent children living together. <b>Extended family:</b> extension of nuclear form, either vertically or horizontally. <b>Other forms of family?</b></p>
+
+    <div class="r"><span class="rn">I.</span>Is “The Family” a Universal Social Institution?</div>
+    <div class="s"><span class="sn">1.1</span>Functionalism</div>
+    <div class="ss">(i) Murdock — universal functions (without them society cannot function)</div>
+    <ul>
+      <li><b>Sexual:</b> rules permitting marital sex &amp; limiting extra-marital sex — satisfying individual needs &amp; maintaining social order.</li>
+      <li><b>Reproductive.</b></li>
+      <li><b>Economic:</b> e.g. provision of food.</li>
+      <li><b>Educational:</b> socialization.</li>
+    </ul>
+    <p class="tip">Q: alternatives? is the family idealized?</p>
+    <div class="ss">(ii) Parsons — two “basic &amp; irreducible functions” of the (nuclear) family</div>
+    <p>Loss of some functions over time, still two irreducible functions: <b>Primary socialization of children</b>; <b>Stabilization of adult personalities</b> — emotional security husband &amp; wife provide for each other (expression of love &amp; childish whims); counterweight to stresses &amp; strains of everyday life in modern society where nuclear family remote from kin support; to act out “childish” elements.</p>
+    <div class="crit">(1) idealizing the family — overlooking tensions &amp; conflicts in reality; (2) over-generalizing based on typical American middle-class family.</div>
+
+    <div class="s"><span class="sn">1.2</span>Alternatives to the Family?</div>
+    <p><b>(i) Matrilineal society</b> (female-headed or matriarchal): kinship groupings based on female biological relatives; only women live with children; husband/marriage plays no significant part in formation of households &amp; childrearing; household consists of brothers &amp; sisters, sisters’ children, &amp; their daughters’ children. Footnote: <b>matrilineal</b> = property passed down female line; <b>matriarchal</b> = considerable authority of female head.</p>
+    <p><b>(ii) Collective childrearing</b> (Israeli communes — kibbutz): children living in communal dormitories &amp; raised by child caregivers; protecting children from bad mothering; economic cooperation community-based rather than family-based.</p>
+    <p><b>(iii) Other variants:</b> lone-parent family; gay &amp; lesbian family; single-person household.</p>
+
+    <div class="r"><span class="rn">II.</span>Industrialization/Modernization &amp; the Nuclear Family</div>
+    <div class="s"><span class="sn">2.1</span>Pre-Industrial Society</div>
+    <p><b>Extended family:</b> male head, his wife, children, his aging parents who have passed on the farm to him, any unmarried brothers &amp; sisters. <b>Structure:</b> patrilineal; patriarchal; patrilocal.</p>
+    <p><b>Multiple functions:</b> <b>Economic</b> — unit of production (lineage land, shared produce); <b>Welfare</b> — caring &amp; nurturing; <b>Educational/Cultural</b> — integrate into larger value system.</p>
+    <div class="s"><span class="sn">2.2</span>Parsons: “Isolated Nuclear Family” in Industrial Society</div>
+    <p>Extended family → nuclear family with industrialization (modernity). “Isolated nuclear family”: no longer integral part of wider system of kinship relationships; kinship relationship matter of choice rather than binding obligations.</p>
+    <p>Functionalism: nuclear family shaped to meet requirements of economic system: <b>Structural differentiation</b> (institutions specializing in fewer functions); <b>geographical mobility of the labor force</b>; <b>social mobility</b> (differential statuses among family members may cause conflicts); <b>rise of individualism</b> (beliefs in individual merits &amp; achievement).</p>
+    <div class="s"><span class="sn">2.3</span>Institutionalization of the Mother-Housewife Role</div>
+    <p>Pre-industrial: family = basic unit of production (textile: husband weave, wife spin/dye; agriculture: couple farm, unmarried children clean/childcare).</p>
+    <p>Industrialization → initially greater labor demand for both → restriction on women’s employment: male workers’ pressure/exclusion (threat) + Victorian ideology (woman’s place = home).</p>
+    <p>→ work/home distinction → sexual division of labour (workplace vs home; esp. middle-class suburbs) → new familial ideology: <b>husband breadwinner, wife caregiver</b>; domestic ideal = feminine ideal.</p>
+
+    <div class="r"><span class="rn">III.</span>Gender Inequality in the Family</div>
+    <div class="s"><span class="sn">3.1</span>Research on Conjugal Roles</div>
+    <p>Allocation of housework; decision-making power; money management; invisible &amp; emotional work. Men’s participation in housework increased over years, but gender gap still prominent; stay-at-home dad on the rise.</p>
+    <div class="s"><span class="sn">3.2</span>Feminist View: Family as Source of Women’s Oppression</div>
+    <p>Financial dependence; family ideology → women put family before own interests; masks gender injustice (battery, rape, abuse).</p>
+  </div>
+</div>
+
+<!-- ===== TOPIC 9 ===== -->
+<div class="topic t9">
+  <div class="t-head"><span class="t-num">TOPIC 9</span><span class="t-name">Crime &amp; Deviance</span></div>
+  <div class="t-body">
+    <p><b>Deviance:</b> activities which do not conform to norms of a particular community; relative concept (culturally defined); social reaction: positive sanction, negative sanction, toleration without formal sanction.</p>
+    <p><b>Crime:</b> activities which break legal norms of a society and are punishable by law; social reaction: negative sanction if found/reported &amp; convicted.</p>
+    <p><b>Non-sociological:</b> individual pathology (biological/psychological). <b>Sociological:</b> nature of society.</p>
+    <p><b>Perspectives:</b> (i) Structural-Functionalist — functionalist theory, structural strain theory, subcultural theory; (ii) Interactionist — labelling theories; (iii) Conflict — Marxist theory.</p>
+
+    <div class="r"><span class="rn">I.</span>Structural Functionalist Perspective</div>
+    <p><b>Structure:</b> sources of crime &amp; deviance found in structure of society. <b>Functionalism:</b> deviance is normal — necessary part of all societies; functional — performs positive functions.</p>
+    <div class="s"><span class="sn">1.1</span>Functionalist Theory — Durkheim</div>
+    <p><b>Value consensus:</b> shared values, beliefs, norms. A certain amount of deviance = normal &amp; inevitable aspect of social life. <b>Functional:</b> defining boundary of morality → creates <b>social solidarity</b> (unity); opening up space for change (anticipation of a new morality).</p>
+    <div class="crit">justifies whatever exists / conservative, not critical of present system; overlooks conflicts &amp; inequalities; unanswered: (a) why some people more prone to deviance? (b) why certain forms associated with particular groups?</div>
+    <div class="s"><span class="sn">1.2</span>Structural Strain Theory — Merton</div>
+    <p><b>Value consensus</b> (e.g. American value: money); <b>social structure</b> — people located in different class positions, different access to <b>institutionalized means</b>; <b>deviance = discrepancy between social values/goals (culture) &amp; institutionalized means (social structure)</b>.</p>
+    <p class="q">“The social and cultural structure generates pressure for socially deviant behavior upon people variously located in that structure.”</p>
+    <table>
+      <tr><th style="width:27%">Adaptation</th><th class="center">Cultural Goals</th><th class="center">Institutionalized Means</th><th style="width:27%">Social Position</th></tr>
+      <tr><td><b>Conformity</b></td><td class="center">+</td><td class="center">+</td><td></td></tr>
+      <tr><td><b>Innovation</b></td><td class="center">+</td><td class="center">−</td><td>Lower class</td></tr>
+      <tr><td><b>Ritualism</b></td><td class="center">−</td><td class="center">+</td><td>Lower middle class</td></tr>
+      <tr><td><b>Retreatism</b></td><td class="center">−</td><td class="center">−</td><td></td></tr>
+      <tr><td><b>Rebellion</b></td><td class="center">+/−</td><td class="center">+/−</td><td>(a rising class)</td></tr>
+    </table>
+    <p><b>Strength:</b> nature of society rather than individual; the culture; overall social structure. <span class="q">Q: explain non-utilitarian crimes among working-class youths?</span></p>
+    <div class="s"><span class="sn">1.3</span>Theory of Delinquent Subculture — Cohen</div>
+    <p>Drawing on Merton: unequal access to opportunity. Beyond Merton: <b>collective</b> response (not individual), <b>non-utilitarian</b> crime (e.g. vandalism); collective solution to <b>status frustration</b> — rejection &amp; reversion of mainstream culture; delinquent subculture: malice, enjoyment of discomfort of others, delight in defiance of taboos; reward = recognition &amp; prestige within group. <span class="q">Unanswered: why different types of deviant subcultures &amp; acts?</span></p>
+    <div class="s"><span class="sn">—</span>Crime &amp; Official Statistics</div>
+    <p>Based on official stats: working class, young, males, some ethnic minorities more likely; <b>3 biases:</b> unrecorded crimes; white-collar underestimated (bribery, professional misconduct, misuse of trademarks); differential treatment by class.</p>
+
+    <div class="r"><span class="rn">II.</span>Interactionist Perspective</div>
+    <div class="s"><span class="sn">2.1</span>Labelling Theories</div>
+    <p><span class="n">Becker:</span> “social groups create deviance by making the rules whose infraction constitutes deviance, and by applying those rules to particular people and labelling them as outsiders” — importance of societal reaction.</p>
+    <p><b>Focus:</b> not motivations &amp; causes, but:</p>
+    <ul>
+      <li><b>(i) interaction</b> between deviants &amp; those who define them as deviant (agents of social control: family, school, doctors, police, judges, probation officers); definition of deviance <b>negotiated</b> in interaction (e.g. mental illness); meanings actors bring.</li>
+      <li><b>(ii) effects of labelling on self-conception</b> → more deviance, <b>self-fulfilling prophecy</b>. <span class="n">Lemert:</span> <b>primary deviation</b> — deviant acts not (yet) publicly labelled (search for causes largely fruitless &amp; unimportant; little implications for self-concept); <b>secondary deviation</b> — deviant acts “produced” by societal reaction (focus of study: major impact on self-concept, status in community, future actions).</li>
+      <li><b>(iii) definition of deviance itself:</b> power involved in definition of rules &amp; norms; not possible to set up commonly agreed rules (vs structural-functionalists); rules set down by powerful group.</li>
+    </ul>
+    <div class="crit">origins of deviance? labelling deterministic? why labelling? why laws? (why some people not others labelled? why some activities against law &amp; others not — e.g. marijuana vs cigarettes?) good at raising question of power but not explaining power distribution.</div>
+
+    <div class="r"><span class="rn">III.</span>Conflict Perspective — Marxism</div>
+    <p>Questions: who makes the law? who benefits? who breaks the law? who gets caught? why break the law? why enforce the law?</p>
+    <p>In capitalist society, laws are made &amp; administered by the state which serves interests of the ruling class (capitalists).</p>
+    <div class="crit">capitalism does not always produce high crime rates in some places (e.g. Sweden); legal system can work to prevent &amp; prosecute illegal undertakings among capitalists; undue emphasis on corporate crime.</div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 10 ===== -->
+<div class="topic t10">
+  <div class="t-head"><span class="t-num">TOPIC 10</span><span class="t-name">Power &amp; Politics</span></div>
+  <div class="t-body">
+    <div class="r"><span class="rn">I.</span>POWER</div>
+    <p><b>Politics:</b> process of deciding “who get what, when &amp; how”. <b>Power:</b> capacity to influence decisions &amp; outcomes. <b>Focus:</b> nature &amp; distribution of power — who hold power? how used?</p>
+    <div class="s"><span class="sn">(1)</span>Weberian Conception of “Power”</div>
+    <p class="q">“The <b>chance</b> of a man (woman) or a number of men (women) to realize their own will in a communal action <b>even against the resistance of others</b> who are participating in the action.”</p>
+    <p>(a) Those who hold power do so at expense of others [<b>constant-sum game</b>]; (b) power holders tend to use power to further their own interests.</p>
+    <p><b>Forms of power:</b> <b>authority</b> (legitimate power — perceived as just &amp; right); <b>coercion</b> (illegitimate power).</p>
+    <p><b>Types/sources of authority:</b> (a) <b>Charismatic</b> — belief in exceptional qualities of a leader; (b) <b>Traditional</b> — established customs, birthright, divine right; (c) <b>Rational-legal</b> — “legal”: acceptance of set of impersonal rules (legal framework); “rational”: rules created to achieve particular goal (e.g. justice) &amp; specify means; e.g. Chief Executive, President, Prime Minister. In reality, 3 types may not be clearly distinguished.</p>
+    <div class="s"><span class="sn">(2)</span>Lukes — A Radical View: Power has 3 dimensions</div>
+    <ul>
+      <li><b>a) Decision making</b> (Weberian measurement): if collective decision follows policies advocated by X → X has power.</li>
+      <li><b>b) Non-decision making:</b> action before decision (agenda setting) — prevention of certain issues from being discussed (e.g. changing required credits for Common Core, required credits for major, changing major subjects); action after decision — prevention of certain decisions from being taken (delay, lack of commitment, lack of resources).</li>
+      <li><b>c) Shaping desire</b> (ideological power): manipulating wishes &amp; desires of social groups (e.g. ideology) <span class="q">— highly arguable point.</span></li>
+    </ul>
+
+    <div class="r"><span class="rn">II.</span>STATE THEORIES (Focus: Western Democracies)</div>
+    <p>Who have political power? What is power for? Role of the state?</p>
+
+    <div class="s"><span class="sn">1</span>Pluralism</div>
+    <p><b>Power:</b> constant-sum concept (conflicts of interest). <b>Dispersion</b> (vs concentration) of power in Western democracies: freedom of individual; existence of numerous interest groups (professional associations, workers’ trade unions, Friends of the Earth, women’s groups, religious groups); overlapping memberships of groups.</p>
+    <p><b>Dispersion of power (« democracy: rule by the people):</b></p>
+    <ul>
+      <li>(a) power in hands of the people (vs the elite), especially numerous interest groups &amp; political groups seeking to exert power/influence on or through government;</li>
+      <li>(b) power dispersed among different people/groups — different groups have chance to compete for power; some win at one time &amp; others at other times;</li>
+      <li>(c) power dispersed among multiple interests (vs single interest of permanent majority, e.g. workers) — overlapping interests → no permanent majority, but <b>changing majorities with multiple &amp; overlapping interests</b> (workers also property-owners, religious, anti-discrimination activists, parents…); permanent majority → tyranny of majority; democracy unworkable if one division dominates all — N. Ireland: Protestants vs Catholics;</li>
+      <li>(d) institutions — <b>balance of power</b>: executive proposes/executes; legislature makes law; judiciary interprets/adjudicates.</li>
+    </ul>
+    <p><b>Ways:</b> election, protest, public opinion campaign, donations, bribery, lobbying, advisory committee. Parties representative &amp; accountable to electorate.</p>
+    <p><b>Decision-making:</b> accommodation, bargaining, compromise among parties &amp; interest groups. <b>Role of state:</b> <b>neutral “broker”</b>, negotiating among groups, ensuring all have some influence at different times. <b>Evidence:</b> policies reflect compromise — stated policies + opinion polls.</p>
+    <div class="crit">(a) unequal resources → unequal competition [neo-pluralists: big business more influence, but many diverse groups — debatable]; (b) unrepresented/unorganized interests (unemployed, housewives); (c) little majority involvement — few leaders active; (d) one-dimensional power, misses 2nd/3rd faces (agenda; media/values); (e) assumes open structure &amp; neutral state — state own interests?</div>
+
+    <div class="s"><span class="sn">2</span>Elitism</div>
+    <p><b>Concentration of power (ruling elite).</b></p>
+    <div class="ss">A. Classical Elite Theory — Pareto (1915–19); Mosca (1939)</div>
+    <p><b>Elite rule:</b> inevitable. <b>Basis:</b> superior personal qualities; ability to form united, cohesive minority. <b>Mass:</b> apathetic, passive, unorganized, fragmented, easily manipulated.</p>
+    <div class="ss">B. Mills: <i>The Power Elite</i> (1956)</div>
+    <p>Research focus: American society in 1950s. Elite rule: not inevitable, but fairly recent development in USA; based on exploitation of masses.</p>
+    <p><b>Institutional (not psychological) explanation:</b> elite hold power not because exceptional personal qualities but because of <b>institutional position</b> — command posts in critical institutions: major corporations; the military; central government. <b>The state:</b> part of power elite; political power &amp; own interests to take care of.</p>
+    <p><b>Formation of power elite (cohesive group):</b> interests; socio-economic background (ethnicity, religion, educational, kinship &amp; marital ties, social life); interchange of personnel among 3 groups.</p>
+    <p><b>Evidence of self-recruitment:</b> Britain — elite positions recruited among similarly privileged socio-economic backgrounds; elite children likely recruited. <b>Elite dominance:</b> “unprecedented power and unaccountability.”</p>
+    <div class="crit">(a) assumption of ordinary people as passive, apathetic, unorganized mass; (b) assumption &amp; measurement of “power”: assumes elites have political &amp; cultural power over mass who consistently make decisions in favor of own interests; scholars measure power in terms of surrogates — social position of elites — rather than actual decision-making [pluralist critique]; <span class="n">Dahl (1973):</span> Mills shown power elite had “potential for control” without showing whether these people have “actual control”; actual control shown by examination of concrete cases where key decisions are made; Marxist critique: fails to identify underlying basis for power — ownership of means of production.</div>
+
+    <div class="s"><span class="sn">3(A)</span>Classical Marxism</div>
+    <p>Concentration of power (ruling class/capitalists); power used to further interests of capitalists. <b>Role of state in capitalist society:</b> preserve existing economic (property) relations; further interests of capitalists; control proletariats &amp; dampen working-class activism. Capitalists = ruling class; state actors = governing elites. <span class="n">Engels:</span> democracy in capitalist society is an illusion.</p>
+    <p class="tip"><b>Unanswered questions:</b> (1) welfare provision in capitalist societies? (2) state autonomy vis-à-vis ruling class? state own interests? (3) why working class accept a state acting against their interests?</p>
+
+    <div class="s"><span class="sn">3(B)</span>Contemporary Marxism</div>
+    <div class="ss">(a) Instrumentalist View — Miliband (1969)</div>
+    <p>State acts as <b>direct instrument of capitalists</b> — preserve their economic dominance, maintain political power, stabilize capitalist society by preventing challenges from working class. Evidence: (i) business background of many cabinet members in US — direct interference by capitalists; (ii) state action benefits ruling class. State: some degree of autonomy — serving capitalist interests on behalf of capitalists but not under direct command/control.</p>
+    <p><span class="q"><b>Q: Why majority accept state working in interests of capitalists?</b></span> [third face of power] — process of legitimation; legitimation as disguise — workers’ challenges prevented:</p>
+    <ul>
+      <li><b>(a) Ideology:</b> capitalist class seeks to “persuade society not only to accept the policies it advocates but also the ethos, the values and the goals which are its own, the economic system of which it is the central part, the ‘way of life’ which is the core of its being.” <span class="q">Example: advertising</span> (private residential estates, banks) — appealing to material comfort, love &amp; concern, reliability &amp; economic security while disguising exploitative &amp; oppressive nature of capitalism.</li>
+      <li><b>(b) Welfare provision</b> (e.g. public housing): in HK, provision of public housing in 1960s &amp; 1970s enhanced legitimacy of government; helped keep wages down among working class → maintained competitive economy at that time → worked in interests of capitalists.</li>
+    </ul>
+    <div class="ss">(b) Structuralist View — Poulantzas (1969)</div>
+    <p><b>Structural predetermination</b> — maintenance of capitalist system. Criticism of instrumentalist: ruling class need not occupy elite positions within state to exercise power: “the capitalist state best serves the interests of the capitalist class only when members of this class do not participate directly in the state apparatus, that is to say when the ruling class is not the politically governing class.”</p>
+    <p><b>Relative Autonomy of the State:</b> state needs freedom/independence to serve ruling-class interests: (a) mediate internal conflicts → common interests; (b) long-term system interests vs short-term individual capitalists; (c) united front vs workers; (d) concessions to defuse resistance; (e) appear to serve general public — myth.</p>
+    <p><b>Functions of the Capitalist State:</b> (1) unite fragmented capitalist class (relative autonomy); (2) dampen working-class unity — stratified housing sector creates differences (mortgage vs not), motivating harder work to clear mortgage / move up “housing ladder”; (3) gain support of other classes — middle classes buy apartments via loan &amp; subsidy; (4) ideological: disguise partisan role as “public interest”/“unity”.</p>
+    <div class="crit">(a) “structural super-determinism” — unable to explain differences in state forms (democratic vs authoritarian) within capitalist systems; (b) not backed by empirical evidence; impossible to prove or disprove — any action of state can be interpreted one way or another as benefiting capitalists (directly or indirectly via concessions to workers).</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

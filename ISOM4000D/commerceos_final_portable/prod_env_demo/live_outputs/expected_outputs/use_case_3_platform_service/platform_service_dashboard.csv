@@ -1,0 +1,3 @@
+retailer_id,status,budget_amount,budget_used,expected_profit,seller_roi,platform_profit,num_hitl,output_dir
+platform_seller_001,completed,18000.0,10233.633723520232,9416.847562918125,0.9201861056718431,589.5144385931507,4,/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/use_case_3_platform_service/seller_001
+platform_seller_002,completed,18000.0,10601.782653029499,10836.882811591779,1.0221755308759417,643.1599639386383,5,/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/use_case_3_platform_service/seller_002

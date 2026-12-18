@@ -1,0 +1,19 @@
+{
+  "budget_amount": 18000.0,
+  "cash_reserve_ratio": 0.15,
+  "max_spend_per_sku": 3500.0,
+  "min_roi_threshold": 0.08,
+  "run_frequency": "daily",
+  "planning_period_days": 30,
+  "report_lookback_days": 120,
+  "auto_approval_enabled": true,
+  "auto_approval_limit": 900.0,
+  "allow_partial_purchase": true,
+  "extra_user_inputs": {
+    "n_retailers": 2,
+    "use_olist_benchmarks": true,
+    "sku_mapping_mode": "category_proxy",
+    "runMode": "platform",
+    "use_past_reports": true
+  }
+}

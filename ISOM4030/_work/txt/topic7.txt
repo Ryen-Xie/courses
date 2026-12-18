@@ -1,0 +1,579 @@
+                 ISOM 4030
+
+Deep Learning for Business Applications
+
+                 Topic 7 Feedforward Networks II:
+
+        Optimization, Regularization & Hyperparameter Tuning
+
+                                                                                                                                                                                                                                                                    1
+Recap: Forward Prop and Back Prop
+
+· Forward propagation: Take a batch of training data and perform forward propagation to compute the
+
+loss.  a [1]   a [2]                                   a [L-1]   a [L]
+
+                                                  ...
+
+       da [1]  da [2]                                  da [L-1]  da [L]
+
+       Input layer Hidden layer 1 Hidden layer 2       Hidden layer L- 1 Output layer
+
+· Backpropagation: Backpropagate the loss to get the gradient of the loss with respect to each weight.
+Computationally Expensive
+
+· Gradient updatesbased on all training examplescould be very expensive to
+  compute for large neural networks, because:
+
+    · The number of parametersis quite large.
+    · The number of data points is generally also very large.
+
+· Very bad ideafor pretty much all neural networks!
+Minibatch Learning
+
+              J = 1  -y i log  i - 1 - y i log 1 -  i
+                       m i 
+
+· Solution: Compute gradients based omn inibatches(fixed- size subsets) of training examples
+· Minibatch learning is used almost universally in training deep neural networks.
+Minibatch Learning
+
+The training set is divided
+up into batches
+
+wt, 0    Gradient            wt, 1    Gradient  wt, 2    Gradient  wt, 3 = wt+1, 0
+
+       based on 1                   based on 2         based on 3
+
+        A single pass over the entire dataset is called anepoch,
+       during which we performm  updates to the parameters.
+Full- Batch vs. Minibatch Learning
+
+· Full- batch learning always travels  · Minibatch learning zigzags around the
+  perpendicular to the contour lines.    direction of steepest descent:
+
+w1                                     w1
+
+    w2                                     w2
+
+Gradient descent based on minibatches is also known astsochastic gradient descen.t
+Minibatch Learning with Different Batch Sizes
+
+ · The trajectory of stochastic gradient descent becomes noisier as the minibatch size decreases
+ · But it still makes good progresson average!
+Learning Curves
+
+                 Sometimes cost functions can look
+                  funnylossfunctions.tumblr.com.
+Concept Check: Is there a flaw here?
+
+· Train a dog/cat image classifier using min- bi atch gradient descent; The classes are
+  balanced.
+
+· You have split your dataset into train, validation, and test sets.
+
+· Within the training set, the images are ordered in such a way that all the dog images come
+  first and all the cat images come after.
+Concept Check: Is there a flaw here?
+
+· Train a dog/cat image classifier using min- bi atch gradient descent; The classes are
+  balanced.
+
+· You have split your dataset into train, validation, and test sets.
+
+· Within the training set, the images are ordered in such a way that all the dog images come
+  first and all the cat images come after.
+
+                       In practice: Shuffle the dataset (like a deck of cards) oncine advance;
+                              Then, construct each batches out of consecutive samples.
+Choosing Minibatch Size
+
+· The minibatch size is ahyperparameterthat needs to be set.
+
+    · For small datasets (e.g.,< 2000 examples), just use fu-llbatch gradient descent
+
+    · For large neural networks with large and redundant training sets
+
+          · Typically, a power of 2 (e.g., 64, 128, 256, 512, or 1024) for computational efficiency on
+             modern hardware.
+
+          · Make sure minibatches fit in GPU/CPU memory
+The Loss Surface for Large Networks
+
+· The loss surface for large networks could be very
+  complicated.
+
+     · Most zeros of the loss gradient are in facstaddles.
+
+· Saddle point: A point where
+
+     · The loss gradient is zero
+     · The surface increases in some directions, but decreases in
+
+        others
+
+· Gradient descent algorithms often get "stuck" in saddle
+  points.
+The Loss Landscape of Neural Nets
+
+Loss
+
+                                                                    Pretty hard to visualize, because neural networks
+                                                                    have very large numbers of parameters
+
+                                                                    But we can give it a try with some clever
+                                                                    dimensionality reductiontricks
+
+Neural Network Params
+
+                       Source: https://arxiv.org/pdf/1712.09913.pdf
+Popular Hypotheses
+
+· In large networks,saddle pointsare far more common than local
+  minima.
+
+     · Frequency of occurrence exponential in network size
+
+· Most local minima are equivalenatnd close to global minimum
+    · This is not true for small networks.
+
+Source: https://arxiv.org/pdf/1412.0233.pdf
+How to deal with extremely hilly loss
+landscape?
+
+· Idea 1: Try lots of different learning rates and see what works "just right"
+
+· Idea 2: Design an adaptive learning rate that "adapts" to the landscape.
+     · Learning rates are no longer fixed and can be made larger or smaller depending on:
+
+            · How large gradient is; how fast learning is happening; size of particular weighetst;c
+
+     · Examples of adaptive optimization algorithms: AdaAmd,agrad,RMSProp, etc.
+Effects of Learning Rate Magnitudes
+
+                 Loss
+                              very high learning rate
+
+                      low learning rate                         Plateau
+
+                high learning rate
+good learning rate
+
+                                         Epoch
+
+· A practical guideline that allows us to search over the space of this hyperparameter more efficiently:
+
+... , 0.0001 , 0.001 , 0.01 , 0.1 ,                    1 , ...
+Learning Rate Decay
+
+  Reduce                               Plateau
+  learning
+  rate helps        Bad local optimum
+
+Good local optimum
+
+· When the cost function is not convex, having a large learning rate can actually help escape
+  local optimaand get out ofplateaus.
+
+· However, always having a large learning rate will ensure that you never ever find a solution.
+Case Study:AlexNet
+
+       AlexNet(2012), a deepconvolutional neural network architectu,reachieved a nea-rhuman-
+       level accuracy in image recognition tasks and wotnhe ImageNetchallenge in 2012.
+Concept Check: Why accuracy jumps when we
+reduce LR?
+
+          AlexNettrained on ImageNet
+
+Accuracy   = 0.01  = 0.001   = 0.0001
+
+                            Training accuracy
+                            Validation accuracy
+
+          Epoch: number of passes over the
+          dataset
+3D loss landscape visualizerh: ttps://losslandscape.com/explorer
+Concept Check: Why accuracy jumps when we
+reduce LR?
+
+Loss
+
+      High learning rate    Lower learning rate
+      explores broad basin  resolves finer structure
+
+                            Smallest learning rate settles
+                            into deep, narrow ravine
+
+                                                      Entering a deeperregion
+                                                      can lead to a jump in
+                                                      accuracy.
+Learning Rate Decay Schedule
+
+· Option 1: Decrease the learning ratevery fixed number of steps
+
+tf.keras.optimizers.schedules
+
+E.g., ExponentialDecay(initial_learning_rate, decay_steps, decay_rate, ...)
+
+· Option 2: Adjust the learning rate only when needed
+
+· Step 1: Train with a fixed learning rate until loss stagnates   tf.keras.callbacks
+· Step 2: Let  , where typically < 0.1
+
+· Step 3: Return to step 1 and continue training from where we left off
+
+ReduceLROnPlateau(monitor='val_loss', factor=0.1, patience=10, ...)
+Intuition: Separating learning rates for
+different dimensions
+
+· Many of the convergence issues arisbeecause we force the same learning rate on all
+
+parameters.              · Observation: Steps in "oscillatory"
+
+                         directions showhigh variance.
+
+                      1  · We want tochoose the right learning rate
+             2             for each dimensionto damp oscillations.
+
+                              · Algorithms such asAdam,Adagrad, and
+                                 RMSPropcan effectivelyshrinklearning rate
+                                 alongoscillatory directions.
+Comparison among Different Optimization
+Algorithms
+
+                     Source: https://medium.com/@LayanSA/comple-tgeuide- to- adam- optimization- 1e5f29532c3d
+How to choose among all these optimizers?
+
+· A rule of thumb:
+
+    · Adam is a good default choicein many cases; it often works okay even with
+      constant learning rate.
+
+    · Some variants of SGDcan outperformAdam but may require more tuning of
+      learning rate and its decay schedule.
+Putting It All Together                              Can be replaced with any
+                                                     Keras optimizer
+   import tensorflow as tf
+   from tensorflow.keras import layers, Sequential
+   from tensorflow.keras import losses, optimizers
+
+   # model Specification
+   model = Sequential([...])
+
+   # choose the right loss function
+   loss_fn = losses.SparseCategoricalCrossentropy()
+
+   # pick your favorite optimizer
+   opt_algo = optimizers.Adam(...)
+
+   model.compile(optimizer=opt_algo, loss=loss_fn)
+   model.fit(x_train, y_train)
+   model.predict(x_new)
+Recap: Feature Scaling
+
+· We want all input features to be roughly on the same scale.
+· Simple solution: Normalize the inputs to have zero mean and unit standard deviation
+Normalizing Activations?
+
+                                                                                          W [3] , b [3]
+
+Input layer             a [2]                                                                            Output layer
+
+             Hidden layers
+
+What if we start getting really different scales for each dimension here?
+            Question:Can we normalize these activations, too?
+Batch Normalization
+
+· Batch normalizationis a popular and effective technique that
+  consistently accelerates the convergence of deep network.
+
+· It normalizesthe activations of a layerover each minibatch.
+
+· Makes deep networks much easier totrain by putting the
+  parametersa priori on similar scales.
+     · Improves the gradient flow through the network.
+     · Allows for higher learning rates
+     · Acts as a form of regularization (later)
+
+                                                                                          Source: https://arxiv.org/pdf/1502.03167.pdf
+Batch Normalization (Optional)
+
+· Step 1: Standardize the output of a laybearsed on the statistics ofthe current minibatcht
+
+                E.g. 8 features          1  minibatch          1  minibatch standard
+                                         2  mean               2  deviation
+                                 t =                   t = 
+                                                                  z i = x i - t
+                                         8                     8                t
+
+ examples in t
+
+                1 , 1
+Batch Normalization (Optional)
+
+· Step 2: Rescale each dimension withj and shift the output withj. Learn them as part of
+  model training.
+
+     · If we denote a normalized example bzy i , the output oBf atch Norm is  z i +  .
+
+          E.g. 8 features        1         scale                    1  shift
+zi                               2         parameter                2  parameter
+                           =                                 = 
+                                                  z1 i
+                                 8                z2 i              8
+                                            
+                                    1                           1
+                                    2                           2
+                                                           +
+                                                  z8 i
+                                                                8
+                                    8
+Batch Normalization During Inference (Optional)
+
+· During training, the mean and variance         · During inference, we should usesome
+   estimates are calculated for each minibatch.    fixed statistics of the entire datase.t
+
+     · Can't do this at inference time!
+
+Exponential moving averages   t   t-1 + 1 -  t
+of the mean and variance     2t   2t-1 + 1 -  2t
+
+At the end of training, save the final values oft and 2t as  and 2
+
+So, batch norm functions differently betweetrnaining& inferencemodes.
+Implementation inKeras
+
+tf.keras.layers.BatchNormalization
+
+BatchNormalization(...,
+                               center=True, scale=True,
+                               beta_initializer='zeros', gamma_initializer='ones',
+                               ...)
+
+After activation step:                                  Before activation step:
+
+Sequential([...,                                        Sequential([...,
+                    Dense(unit=64, activation='relu'),                      Dense(unit=64),
+                    BatchNormalization(),                                   BatchNormalization(),
+                    ...])                                                   ReLU(),
+                                                                            ...])
+Combatting Overfitting of Deep Learning Models
+
+· Neural networks areover- parameterized, possessing many more parameters than are
+  needed to fit the training data. Theteynd to fit it perfectl.y
+
+· There are several ways of controlling the capacity of neural networks to prevent overfitting:
+
+     · Weight decay
+     · Early stopping
+     · Noise injection
+
+· Typically, acombination of several of these methodissused.
+regularizers
+
+     Regularizing NeuralNetworks: Weight Decay
+
+        · In deep learning, weight decay remains a popular tool for addressing overfitting.
+
+        · Penalize large weights using penalties or constraints on their squared valuesL(2
+          regularization) or absolute values (L1 regularization).
+
+tf.keras.layers.Dense  tf.keras.regularizers
+
+kernel_regularizer=regularizers.L2(0.01)
+             or regularizers.L1(0.001)
+Early Stopping
+
+· If we have lots of data and a big model, it's very expensive to keep-rteraining it with
+  different weight penalties or different architectures.
+
+· It is much cheaper tostart with very small weightsand let them grow until the
+  performance on the validation set starts getting wors.e
+
+    · Smaller weights give the network less capacity.
+    · The capacity of the model is limited because the weights have not had time to grow big.
+Regularizing NeuralNetworks:Early Stopping
+
+· In practice, stop training when the validation error has not decreased for some number of
+  epochs (called apatience period).
+
+Loss                                                             tf.keras.callbacks.EarlyStopping
+                   Underfitting
+                                 Overfitting
+
+                                                     Validation
+
+                                 Stop traininghere!
+
+                                                     Training
+                                                                TrainingEpochs
+Regularizing NeuralNetworks:Dropout
+
+· While training, randomly "drop" neurons with some probabiplitdyuring each forward/
+  backward pass.
+
+                                                                       A sub-
+                                                                       network
+                                                                       sampled on
+                                                                       one step
+
+Full network  A different
+              sub- network
+              sampled on
+              a different
+              step
+                                                                                 In layer 1:
+                                                                                 Dropout Prob.= 0.4
+                                                                                 In layer 3:
+                                                                                 Dropout Prob.= 0.2
+
+Different layers can have different dropout probabilities.
+How could Dropout possibly be a good Idea?
+
+· Forces the network to have a redundant representation
+· Intuition:Can't rely on any one featu;reTry to spread out weights
+
+has an ear
+
+has a tail   X
+
+is furry                                                             cat score
+
+has claws    X
+
+mischievous
+look
+Why having redundant representations
+is a good thing?
+
+· If the network sees a lot of fluffy/furry cats during training, an easy
+  shortcut is to just use "is furry" to predict "cat".
+
+     · E.g., Set a very high weight on "is furry"
+
+                                                               · The resulting model will have difficulty
+                                                                  distinguishing a cat vs. non- cat, when it is
+                                                                  fed a hairless cat or a fluffy- looking being.
+
+A fluffy- looking goldfish  A hairless cat
+Different Behaviors Between Training &
+Inference (Optional)
+
+At training time, the output oef ach       At inference time, no dropout
+neuronis set to 0 with probabilityp
+
+If we denote the output of a
+neuron byx, theexpected output
+from this neuron is
+
+            1-p x+p0
+during training.
+
+                                Trainning  Prediction
+
+                                So, expected output at training time output at prediction time
+
+                   Question: How to keep the same expected output?
+Solution: We typicallydivide the output of each neuron by1 - p at trainning time.
+Implementation inKeras
+
+                                                                         tf.keras.layers.Dropout
+
+                                                     Dropout(rate, seed=None, ...)
+
+                                   Sequential([...,
+                                                       Dense(unit=64, activation='relu'),
+                                                       Dropout(rate=0.2),
+                                                       ...
+
+                                   ])
+
+                     Even the state- of- the- art neural networks get a -12% accuracy boost
+                                               simply by adding dropout
+How to combine Batch Norm and Dropout
+
+· Each mini- batch is scaled by the mean/variance computeodn just that min-ibatch.
+
+     · So similar to dropout, Batch Normadds some noise to eachhidden layer's activationsT.his has a
+        slight regularization effec!t
+
+     · But it is justa secondary (serendipitous) benef!it
+     · Side note:Minibatch gradient descent with small batch sizes can introduce a similar regularizing
+
+        effect due to the randomness it injects into the learning process.
+
+· Don't place a Batch Norm after a Dropout
+
+     · If you were to doso, the variancelearned by BatchNorm during training would not apply to the
+        untouchedinputsduring testing.
+HyperparameterTuning
+A Variety of Hyperparameters
+
+· With all these tricks,we have a lot of hyperparameters
+
+· Some ofthemaffectoptimization(training)
+
+    · Learningrate
+    · Batchnormalization
+    · etc.
+
+· Some ofthemaffectgeneralization(validation)
+
+    · Dropout
+    · Weight decay
+    · Architecture (#and size of layers)
+Howdo we pick them?                                                               Loss
+
+                                                                                        very high learning rate
+
+· Recognize which is whicht:his can really matter!
+
+· Bad learning rate, etc. Their effects show up very early on in the                         low learning rate
+  training process.                                                                     high learning rate
+
+· Effect of architecture usually only apparent after training is good learning rate                              Epoch
+
+done.
+
+          Accuracy still going up,  Huge train/validation gap means overfitting!  No gap between train/validation means underfitting.
+          you need to train longer  Increase regularization, get more data        train longer, use a bigger model
+
+Accuracy                             Accuracy                                         Accuracy
+
+Train                               Train                                               Train
+
+Validation                                                   Validation                 Validation
+
+                                    Time                                 Time                                    Time
+Howdo we pick them?
+
+· Some hyperparameters are more important than others
+
+· Use randomhyperparametersearch instead ofgrid one
+
+Grid Layout                                                                                 Random Layout
+
+UnimportantParameter
+                                                                      UnimportantParameter
+
+                                          ImportantParameter                                ImportantParameter
+
+Source: https://jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf
+Howdo we pick them?
+
+· Coarse to fine:start with broadsweep, then
+  zero in
+
+    · First stage: onlya few epochs to getrough
+       idea of what valueswork
+
+    · Secondstage:finer search, longerrunning
+       time
+
+    · repeatas necessary
+
+for count in range(100):                    adjustrange  for count in range(100):
+      reg = 10 ** np.random.uniform(-5, 5)                     reg = 10 ** np.random.uniform(-4, 0)
+      lr = 10 ** np.random.uniform(-3, -6)                     lr = 10 ** np.random.uniform(-3, -4)
+

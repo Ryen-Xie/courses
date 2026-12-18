@@ -1,0 +1,423 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+       Topic 4 ML Fundamentals II: Classification
+Classification: Breast Cancer Detection
+
+1
+
+                                Benign                         Feature Training Set       Label
+                                Malignant
+
+0                                                              Tumor Size (cm) Malignant?
+
+   Tumor Size (diameter in cm)                                 (x)                   (y)
+
+                                                 An example    10                    1
+
+                                                 A data point
+
+                                                               2                     0
+
+   A binary classificationproblem                              5                     1
+   because there are only two possible outcomes
+                                                               12                    1
+
+                                                               ...                   ...
+Classification: Breast Cancer Detection
+
+                                                       · Problem: When a new patient walks in,
+
+1                                                      how can we determine the malignancy
+
+                                                       of thetumorbased on its size?
+
+                                Benign
+
+                                Malignant              · Goal: find a partitioning of the feature
+
+0                                                      space that makes the examples in each
+
+                                                       resulting region as pure as possible in
+
+   Tumor Size (diameter in cm)                         terms of their classes
+
+                                A new patient's tumor
+
+   Benign  Malignant
+Can we use linear regression to do classification?
+
+(Yes) 1         Benign          · A linear regression prediction:
+ Malignant?0.5  Malignant                   = f x; w, b = w x + b
+
+(No) 0             Tumor Sizex  · Classification:
+                                          If f x; w, b  0.5  1
+                                          If f x; w, b < 0.5  0
+
+                                · Problems:
+                                     · Susceptible to outliers
+                                     ·  can be > 1 or < 0
+
+                What about using a function with its range restricted[t0o, 1]?
+Formulation of Logistic Regression
+
+ Sigmoid or                    z = wx+b
+ Logistic function
+                                z = 1 + e- 1 z e  2.71828
+                            1
+                               Saturating                  (Yes) 1
+                          0.5
+Saturating 0                                               Malignant?0.5                      Benign
+                                                                                              Malignant
+                                         z                 (No) 0
+                                                                                                  Tumor Sizex
+
+A logistic regression prediction:
+                                = f x; w, b = 1
+                                            1 + e- w x + b          ; and0 < f x; w, b < 1
+
+Classification:                                                                             Decision Boundary!
+
+                                if f x; w, b  0.5 is equivalent to  if z = w x + b  0
+                               if f x; w, b < 0.5                         if z = w x + b < 0
+Probabilistic Interpretation
+
+· f x; w, b can be interpreted asP(y = 1|x; w, b)                                                                           z = 1 + e- 1 z
+                                                                                                                                   z = w x + b
+     · Probability thaty is 1, given inputx and parametersw, b
+     · E.g.,f x; w, b = 0.7 means there is a70% chance thaty is 1
+     · Equivalently,P(y = 0|x; w, b) = 1 - P(y = 1|x; w, b) = 0.3
+
+                                                                                Sigmoid function
+
+                                                                                                                       1
+
+                                                                                                                      0.5
+
+                                                                                                                       0
+Adding features makes separation easier
+
+Age x2  Tumor Sizex1  f x ; w, b = 1
+                                      1 + e- wx + b
+         Malignant
+         Benign       f x1 , x2 ; w1 , w2 , b = 1 1 + e- w1 x1 + w2 x2 + b
+
+        Add features can reduce the number of misclassified points
+        that end up in the wrong ha-lfspace
+
+        Tumor Sizex1
+The Graph of Logistic Function with 2
+Features
+
+x1  x2                               x2
+        x1
+Concept Check: Nonlinear DecisioBnoundary
+
+         x2             x1  A reasonable decision boundarsyhould no longerbe
+                            a straight line.
+            1   1
+                            Question:
+-1
+            -1              How would you draw a decision boundary to create a
+                            desired partitioning between circles and crosses?
+Nonlinear DecisionBoundary
+
+    x2  z>0      · Model specification:
+                     z = w1 x12 + w2 x22 + w3 x1 + w4 x2 + b
+
+    1
+
+    z < 0 · Decision boundary:
+
+             x1  x12 + x22 - 1 = 0
+
+-1      1
+
+    -1 ·  z = 1 1 + e-z where z = x12 + x22 - 1
+Concept Check:Can we have something like this?
+
+                             x2
+
+                                                                                  z = b + w1x1 + w2x2
+                                                                                  + w3x12 + w4x22 + w5x1x2
+                                                                                  + w6x13 + w7x12x2 + 
+                                                                                  +
+
+                                                                                  x1
+Training Set                              Features       Labels
+
+              Tumor Size (cm)(x1)         ...       Patient's Age (years()xn) Malignant?(y)
+
+An example 10  52 1
+A data point
+              2                                     73   0
+
+              5                                     55   0
+
+              12                                    49   1
+
+              ...                         ...       ...  ...
+
+Notation:                                           m = number of examples
+                                                    x(i) or x(i) = features ofith training example
+       n = number of features
+       xj = jth input variable orfeature
+
+               xj (i) = value of featurej in ith training example
+
+Givenz = w · x + b, f x ; w, b =  z =  w · x + b = 1
+                                                                       1 + e- w · x + b
+
+             How to choosew = w1 , w2 ,  , wn and b?
+Logistic Regression Cost Function
+
+                                               1
+
+        2                                      0
+· Use squared error y i - f x i ; w, b again?
+
+Convex                                         Non- convex
+Cross- entropy Loss: Intuition
+
+· Cross- entropy loss(a.k.a. negative lo-glikelihood loss):       - y i log  i  where = f x ; w, b
+
+                           J w, b = 1m im=1 - 1 - y i log 1 -  i
+
+· Recall that i and 1 -  i represent the model'psredictedprobability distributionover the positive and negative classes
+   for theith example.
+Cross- entropy Loss: Intuition
+
+· Cross- entropy loss(a.k.a. negative lo-glikelihood loss):       - y i log  i  where = f x ; w, b
+
+                           J w, b = 1m im=1 - 1 - y i log 1 -  i
+
+· y i and 1 - y i representtheith example'strue probability distributioonver the positive and negative classe.s
+
+ Malignanty i = 1         Predicted          1                    i
+                        probabilities
+               yi =1                         0.5 1 -  i                         Question:
+                      Scenario 1:  i = 0.8
+  1                   Scenario 2 :  i = 0.4  0                                  Which predicted distribution is more
+                                                                                consistent with what we observe in
+0.5                                            1                                data?
+
+   1-y i =0                                         1 -   i i                   Which prediction produces a larger
+                                                                                additive term forJ w, b
+  0                                          0.5
+
+ True probabilities
+
+                                             0
+Cross- entropy Loss: Intuition
+
+· Cross- entropy loss(a.k.a. negative lo-glikelihood loss):                                  - y i log  i  where = f x ; w, b
+
+                           J w, b = 1m im=1 - 1 - y i log 1 -  i
+
+· y i and 1 - y i representtheith example'strue probability distributioonver the positive and negative classes.
+
+   Benign y i = 0         Predicted             1 1- i                                                     Question:
+                        probabilities
+   1-y i =1                                   0.5  i                                                       Which predicted distribution is more
+                      Scenario 1:  i = 0.15                                                                consistent with what we observe in
+  1                   Scenario 2 :  i = 0.55    0                                                          data?
+
+0.5                                             1                                                          Which prediction produces a larger
+                                                                                                           additive term forJ w, b
+               yi =0                                 1- i  i
+
+  0                                           0.5
+
+True probabilities
+
+                                                                                          0
+Cross- entropy Loss
+
+· Cross- entropy loss (a.k.a. negative log- likelihood loss):        where  = f x ; w, b
+                 J w, b = 1m im=1 - 1 - y i log 1 -  i - y i log  i
+
+· It quantifies how far the predicted distribution deviates from the true distribution.
+
+    True Label       1-y i  yi  Reduces to
+Malignanty i = 1         0
+ Benign y i = 0          1  1   - log  i
+
+                            0   - log 1 -  i
+
+· Our objective is, again, tominimize J over w and b.
+
+      · J w, b is convexand thereby has a single global minimum.
+      · But we cannot solve for it analytically! Again, sue gradient descentfor parameter learning.
+Gradient Descentfor Logistic Regression
+
+· Repeat until convergence {
+
+   wjt = wjt-1 -   w J wt-1, bt-1
+    bt = bt-1 -  b J wt-1, bt-1
+
+}
+
+   Simultaneously updatew and b  Same concepts:
+
+                                 · Monitor gradient descent
+
+                                 · Vectorized implementation
+
+                                 · Feature scaling
+What is dz d z when z = 1 + e- 1 z ? (Optional)
+
+             d z d 1
+               dz = dz 1 + e-z
+
+ d = dz 1 1  + e-z - ddz 1 + e-z =   - ddz e-z
+        e-z     1 + e-z 2             1 + e-z 2
+                                     z 1- z
+= 1 + e-z    1  e-z
+             2 = 1 + e-z 1 + e-z = 
+Gradient of Cross- entropy Loss (Optional)
+
+                m                  - 1-y i  log 1 - f x i ; w, b
+J w, b = 1  -y i log f x i ; w, b
+
+            m i=1
+
+Looks like derivatives   J w, b = 1  f x ; w m i , b - y i xj i
+for linear regression   wj  m i=1
+
+                             J w, b = 1 m f x i ; w, b - y i
+                        b   m i=1
+
+But in linear regression:   f(x; w, b) = w · x + b
+In Logistic regression:     f x ; w, b =  w · x + b = 1
+
+                                                                1 + e- w · x+ b
+Mult-i class Classification
+
+· Email tagging: Work, friends, family, hobby, ...
+
+· Object detectionP: edestrian, car, bicycle, truck, road
+  sign...
+
+    Binary classification        Mult-i class classification
+
+x2                           x2
+
+    x1                                                     x1
+Multiple Outputs
+
+            Pedestrianclass 1         Car class 2        Motorcycleclass 3  Truck class 4
+
+                               No. of output units       Specify a model that can outpuCt values at a
+                               equals no. of classes     time
+
+E.g.,                                                 0  Ideally, the designated unit output1s, while the
+                                                         others all output0.
+Feed in a                                             0
+                                                         In practice, the model outputs a discrete
+motorcycle       Model                                   probability distribution oveCr classes.
+
+example     ...                                       1
+
+                                                      0
+
+Feature x                      Prediction 
+How to let the model producCe outputs?
+
+Feature x         Prediction     Just use C sets of parameters!
+
+                               z1 = w11 x1 +w12 x2 +  +w1n xn + b1
+
+                               z2 = w21 x1 +w22 x2 +  + w2nxn + b2
+
+           Model                        
+
+...                            zC = wC1x1 +wC2 x2 +  +wCn xn + bC
+
+                                     But these outputs are arbitrary values!
+                               We want them to be no-negative andadd up to1!
+Softmax Function
+
+· Transformz1 , z2 , ..., zC with thesoftmax function:
+
+                                 ez1                    ez2                     ezC
+                  softmax z = C ezk , C ezk ,  , C ezk
+                                 k=1                    k=1                k=1
+
+Arbitrary Values  Probabilities                              Arbitrary Values                                Probabilities
+
+z1                p1                                                       1.3                                   0.02
+                                                                                                                 0.9
+z2 p2 Every entry is now in(0, 1) 5.1                                                                            0.05
+                                                                                                    softmax2.2   0.01
+                  softmax                                                                                        0.02
+                                 and they sum up to1
+
+                                                                           0.7
+
+zC                pC                                                       1.1
+
+                      "max" because "amplifies" probability of largesztk
+                  "soft" because still assigns some probability to smallerzk
+
+· This generalization of logistic regression is calledsoftmax regression.
+One- Hot Encoding                                         1              0                0                          0
+                                                          0              1                0                          0
+· Each class label is encoded inone- hotformat            0              0                1                          0
+                                                          0              0                0                           1
+      · No. of distinct vectors= No. of classes
+                                                 Pedestrian class 1  Car class 2  Motorcycleclass 3             Truck class 4
+
+· Clearly, aone- hot vectorhas a probabilistic interpretation.
+
+· 100% sure that an example belongs to a certain class (because we observe it).
+
+· Trivially, all its entries sum up to1.                                                                        One- hot
+                                                                                                                vector y(i)
+                                                                                                 Prediction(i)
+
+                                                                                                 0.1            0
+
+                                                                                        softmax  0.2            0
+
+                                          ...
+                                                 Model                                           0.6
+
+                                                                                                                1
+
+ith example: motorcycle                                                                          0.1            0
+
+                      Feature x                                                                  Predicted      True
+
+                                                                                                 Probabilities Probabilities
+Mult-i class Cross - entropy Loss
+
+· Themulti- class cross - entropy loss:             where i = f x i ; W, b
+                    J W, b = 1 m C -yk(i) log k(i)
+                                 m i=1 k=1
+
+· It quantifies thediscrepancy between two discrete probability distributio.ns
+· Our objective is to minimize the loss w.r.t. model parameters.
+
+                         Predicted  True
+
+                         probabilities(i) probabilitiesy(i)  The inner summation is a sum ove(rC - 1) zero
+                                                             values, since yk = 1 only at a single index
+                         0.1              0
+                                                                     4
+                         0.2              0                       -yk(i) log k(i) = - log 0.6
+
+                         0.6              1                          k=1
+
+ith example: motorcycle  0.1              0
+Concept Check
+
+· For a 5- class classification problem, a model may produce the following predictions for an example
+  fromthe 4th class . Whichpredictionadds the lowest cross- entropy loss to the overall loss function?
+
+· Recall: J W, b = 1m im=1 kC=1 -yk(i) log k(i)
+
+                                         [0.1, 0.1, 0.2, 0.5, 0.1]
+                                         [0.05, 0.05, 0.6, 0.2, 0.1]
+                                        [0.1, 0.08, 0.04, 0.72, 0.06]
+

@@ -1,0 +1,23 @@
+{
+  "run_id": "prod_scheduled_cycle_2",
+  "timestamp": "2026-05-06T06:04:43",
+  "retailer_id": "demo_scheduled_retailer",
+  "run_mode": "scheduled",
+  "run_frequency": "weekly",
+  "planning_period_days": 30,
+  "report_lookback_days": 90,
+  "budget_settings": {
+    "budget_amount": 9000.0,
+    "cash_reserve_ratio": 0.25,
+    "available_budget": 6750.0,
+    "max_spend_per_sku": 2200.0,
+    "min_roi_threshold": 0.1,
+    "risk_tolerance": "medium",
+    "auto_approval_enabled": true,
+    "auto_approval_limit": 700.0,
+    "max_auto_delay_probability": 0.35,
+    "max_auto_external_risk": "Medium",
+    "allow_partial_purchase": true
+  },
+  "audit_log": []
+}

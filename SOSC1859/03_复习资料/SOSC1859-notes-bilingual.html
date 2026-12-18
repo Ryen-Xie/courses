@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOSC1859 Exploring Society · Lecture Notes 双语精读</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --paper-2:#efe9dc;
+  --card:#fffdf8;
+  --ink:#1b1d21;
+  --ink-2:#39362f;
+  --muted:#716b5f;
+  --line:#ddd4c3;
+  --line-2:#ebe4d6;
+  --accent:#9a6a25;
+  --shadow:0 1px 2px rgba(40,30,10,.04), 0 14px 40px rgba(60,45,20,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:
+    radial-gradient(1100px 620px at 82% -8%, #fcf9f2 0%, rgba(252,249,242,0) 62%),
+    radial-gradient(900px 520px at 8% 18%, #f8f4eb 0%, rgba(248,244,235,0) 60%),
+    linear-gradient(180deg,#f6f2e9 0%,#f1ece1 100%);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+::selection{background:#e9d9b6;color:#1b1d21}
+a{color:inherit}
+button{font:inherit}
+
+/* ---------- topic palettes ---------- */
+.t1{--c:#4c5f82;--cs:#edf1f7;--cd:#2f405d}
+.t4{--c:#a8691f;--cs:#fbf1df;--cd:#754610}
+.t5{--c:#1f7a6e;--cs:#e4f3ef;--cd:#12564d}
+.t6{--c:#5b4b9a;--cs:#eeeaf8;--cd:#3f3371}
+.t7{--c:#a84764;--cs:#fae9ee;--cd:#7a2d45}
+.t8{--c:#7a5a38;--cs:#f5eee2;--cd:#563d22}
+.t9{--c:#9a3d2e;--cs:#faeae5;--cd:#6d2a1f}
+.t10{--c:#2c4f78;--cs:#e7eef7;--cd:#1c3652}
+.tx{--c:#7a7366;--cs:#f2efe9;--cd:#565046}
+
+/* ---------- progress + topbar ---------- */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:120;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c5f82,#a8691f,#1f7a6e,#5b4b9a,#a84764);transition:width .12s linear}
+.topbar{
+  position:fixed;left:256px;right:0;top:0;height:52px;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:0 26px;background:rgba(246,242,233,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.tb-title{font-size:11.5px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.tb-title b{color:var(--ink-2);letter-spacing:.04em}
+.tb-controls{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:#fffdf8;padding:2px}
+.seg button{appearance:none;border:0;background:transparent;color:#6f695d;font-size:11.5px;padding:4px 9px;border-radius:6px;cursor:pointer;line-height:1.3}
+.seg button.on{background:#1f2328;color:#fff}
+.toggle{appearance:none;border:1px solid var(--line);background:#fffdf8;color:#4a463d;font-size:11.5px;padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.toggle:hover{background:#f5efe2}
+.toggle.off{color:#928b7d;background:#efe9dc}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:256px;padding:26px 18px 20px;z-index:100;
+  background:rgba(255,253,248,.86);border-right:1px solid var(--line);
+  backdrop-filter:blur(16px);overflow-y:auto;
+}
+.brand{padding:0 8px 17px;border-bottom:1px solid var(--line-2)}
+.brand .k{font-size:10px;letter-spacing:.18em;color:#9a9283}
+.brand .t{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:23px;line-height:1.15;margin:6px 0 3px;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.toc{margin-top:16px}
+.toc .cap{font-size:10px;letter-spacing:.16em;color:#a39b8c;padding:0 10px 8px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;margin:1px 0;border-radius:8px;text-decoration:none;color:#46423a;font-size:12.5px;line-height:1.35;border-left:2px solid transparent;transition:background .15s,color .15s}
+.toc a .n{font-size:10px;color:#a59d8e;min-width:22px;font-variant-numeric:tabular-nums}
+.toc a:hover{background:#f4eee1}
+.toc a.active{background:#f1e9d8;border-left-color:var(--accent);color:#1b1d21;font-weight:600}
+.toc a.active .n{color:var(--accent)}
+.toc .gap{height:8px}
+.side-foot{margin-top:22px;padding:14px 10px 0;border-top:1px solid var(--line-2);font-size:10.5px;color:#958c7c;line-height:1.65}
+
+/* ---------- main ---------- */
+main{margin-left:256px;padding:52px 0 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 44px 130px}
+section{scroll-margin-top:64px}
+
+/* ---------- cover ---------- */
+.hero{position:relative;padding:76px 0 50px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-ghost{position:absolute;right:-10px;top:2px;font-family:"Source Han Serif SC","Noto Serif SC",Georgia,serif;font-size:240px;line-height:.8;color:#e7dfcf;opacity:.55;letter-spacing:-.06em;pointer-events:none;user-select:none}
+.hero-kicker{position:relative;font-size:10.5px;letter-spacing:.2em;color:#8d8575}
+.hero h1{position:relative;font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:48px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px;font-weight:600}
+.hero h1 em{font-style:normal;color:#a8691f}
+.hero-sub{position:relative;font-size:13.5px;letter-spacing:.06em;color:#6d6659;margin:0 0 18px}
+.hero-lede{position:relative;max-width:760px;font-size:14.5px;line-height:1.85;color:#4f4a40;margin:0 0 22px}
+.hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.hero-meta span{font-size:11.5px;color:#5c564b;background:#faf6ed;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.legend-row{position:relative;display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:#6f685b}
+.legend-row span{display:flex;align-items:center;gap:6px}
+.legend-row i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.lg-en{background:#d9d0bf}
+.lg-zh{background:#efe9dc;border:1px solid #d6cbb8}
+.lg-note{background:#cde6df;border:1px solid #8fc4b8}
+
+/* ---------- topic ---------- */
+.topic{padding:66px 0 34px;border-top:1px solid var(--line)}
+.topic:first-of-type{border-top:0}
+.topic-head{display:grid;grid-template-columns:82px 1fr;gap:20px;align-items:start}
+.t-num{font-family:"Source Han Serif SC","Noto Serif SC",Georgia,serif;font-size:64px;line-height:.9;color:var(--c);letter-spacing:-.04em}
+.t-kicker{font-size:10.5px;letter-spacing:.16em;color:#8e8677;margin-bottom:3px}
+.topic-head h2{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:31px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em;font-weight:600}
+.t-zh{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:18px;color:var(--cd);letter-spacing:.02em}
+.t-lead{margin:18px 0 0;padding:12px 17px;border-left:3px solid var(--c);background:var(--card);border-radius:0 9px 9px 0;font-size:14.5px;line-height:1.75;color:#35322b;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.t-lead b{color:var(--cd)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}
+.chain span{font-size:11.5px;color:var(--cd);background:var(--cs);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;line-height:1.4}
+.chain i{font-style:normal;color:#b6ac9a;font-size:11px}
+
+/* ---------- section headings ---------- */
+.sec-h{display:flex;align-items:baseline;gap:11px;margin:38px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sec-h .rn{font-family:"Source Han Serif SC","Noto Serif SC",Georgia,serif;font-size:27px;line-height:1;color:var(--c);min-width:30px}
+.sec-h .et{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sec-h .zt{font-size:12px;color:#8b8374;letter-spacing:.02em}
+.sub-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:22px 0 3px;font-size:15px;font-weight:600;color:#27251f;line-height:1.4}
+.sub-h .sn{display:inline-block;background:var(--c);color:#fff;font-size:10px;font-weight:700;letter-spacing:.02em;padding:2px 6px;border-radius:4px;transform:translateY(-1px)}
+.sub-h em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--cd);margin-left:2px}
+.mini-h{font-size:13px;font-weight:700;color:var(--cd);margin:15px 0 2px;letter-spacing:.01em}
+
+/* ---------- bilingual rows ---------- */
+.bi{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-2);padding:12px 0}
+.bi:first-of-type{border-top:0}
+.bi .en{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;font-size:14.4px;line-height:1.66;color:#2a2823;padding-right:26px;border-right:1px solid var(--line-2)}
+.bi .zh{font-size:13.5px;line-height:1.85;color:#5a5449;padding-left:26px}
+.bi .en b,.bi .zh b{font-weight:700}
+.bi .en i{font-style:italic}
+.bi .zh i{font-style:normal;color:var(--cd)}
+.bi ul{margin:4px 0 0;padding-left:17px}
+.bi li{margin:2px 0}
+.bi .en ul li::marker{color:var(--c)}
+.bi .zh ul li::marker{color:#b4a996}
+
+/* ---------- notes / explanations ---------- */
+.note{margin:16px 0 18px;padding:15px 19px 14px;background:var(--cs);border-left:3px solid var(--c);border-radius:0 10px 10px 0;max-width:1000px}
+.note-k{font-size:9.5px;letter-spacing:.16em;color:var(--c);font-weight:700;margin-bottom:2px}
+.note h5{margin:0 0 5px;font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:15.5px;line-height:1.4;color:#22201c;font-weight:600}
+.note p{margin:5px 0 0;font-size:13.4px;line-height:1.82;color:#3f3b33}
+.note p b{color:var(--cd)}
+.note ul{margin:5px 0 0;padding-left:17px;font-size:13.2px;line-height:1.8;color:#3f3b33}
+.note li{margin:2px 0}
+.note li::marker{color:var(--c)}
+
+/* ---------- quote ---------- */
+.quote{margin:18px 0;padding:16px 22px 14px 48px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;font-size:16px;line-height:1.62;color:#2d2a24;font-style:italic}
+.quote::before{content:"“";position:absolute;left:14px;top:4px;font-size:46px;line-height:1;color:var(--c);opacity:.55;font-style:normal}
+.quote .src{display:block;margin-top:7px;font-family:"Inter","Segoe UI","PingFang SC",sans-serif;font-style:normal;font-size:11px;letter-spacing:.08em;color:#8d8475}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;margin:14px 0 16px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line-2);border-right:1px solid var(--line-2);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--cs);color:var(--cd);font-weight:700;font-size:12px;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{border-right:0}
+td b{color:#27251f}
+.c{text-align:center}
+.plus{color:#3b7545;font-weight:700}
+.minus{color:#a34a3a;font-weight:700}
+
+/* ---------- cards / flow ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:9px;padding:14px 16px}
+.card h4{margin:0 0 5px;font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:15.5px;color:#22201c}
+.card p{margin:4px 0;font-size:13px;line-height:1.72;color:#4b463c}
+.card .k{font-size:9.5px;letter-spacing:.12em;color:#938a7b;margin-bottom:2px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 14px}
+.flow span{font-size:12px;background:var(--cs);border:1px solid var(--line-2);color:var(--cd);border-radius:7px;padding:4px 9px;line-height:1.4}
+.flow i{font-style:normal;color:#b4aa98;font-size:11px}
+
+/* ---------- mode switches ---------- */
+body.mode-zh .bi{grid-template-columns:1fr}
+body.mode-zh .bi .en{display:none}
+body.mode-zh .bi .zh{padding-left:0}
+body.mode-en .bi{grid-template-columns:1fr}
+body.mode-en .bi .zh{display:none}
+body.mode-en .bi .en{padding-right:0;border-right:0}
+body.no-notes .note{display:none}
+
+/* ---------- footer / backtop ---------- */
+.foot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#948b7a}
+.backtop{position:fixed;right:22px;bottom:22px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fffdf9;color:#6f6758;cursor:pointer;box-shadow:0 6px 16px rgba(60,45,20,.10);display:none;z-index:80;font-size:15px}
+.backtop.show{display:block}
+.backtop:hover{background:#f5efe2}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .hero-ghost{font-size:190px;opacity:.4}
+  .wrap{padding:0 30px 100px}
+}
+@media (max-width:900px){
+  .topbar{left:0;height:48px;padding:0 12px}
+  .tb-title{display:none}
+  .sidebar{position:static;width:auto;height:auto;inset:auto;border-right:0;border-bottom:1px solid var(--line);padding:62px 14px 16px}
+  .toc{display:flex;flex-wrap:wrap;gap:2px}
+  .toc .cap,.side-foot,.toc .gap{display:none}
+  .toc a{padding:5px 8px;font-size:11.5px;border-left:0;border:1px solid transparent}
+  .toc a.active{border-color:#d9c9a9}
+  main{margin-left:0;padding-top:48px}
+  .wrap{padding:0 18px 80px}
+  .hero{padding:44px 0 30px}
+  .hero-ghost{display:none}
+  .hero h1{font-size:34px}
+  .topic{padding:44px 0 24px}
+  .topic-head{grid-template-columns:52px 1fr;gap:12px}
+  .t-num{font-size:42px}
+  .topic-head h2{font-size:24px}
+  .t-zh{font-size:15px}
+  .bi{grid-template-columns:1fr;padding:11px 0}
+  .bi .en{border-right:0;padding-right:0;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:9px}
+  .bi .zh{padding-left:0}
+  .cards{grid-template-columns:1fr}
+  .sec-h .et{font-size:18px}
+  .quote{padding-left:40px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .sidebar,.topbar,.progress,.backtop,.hero-ghost{display:none!important}
+  main{margin:0;padding:0}
+  .wrap{max-width:none;padding:0}
+  .topic{page-break-before:always;padding:18px 0}
+  .topic:first-of-type{page-break-before:auto}
+  .note{break-inside:avoid}
+  .reveal{opacity:1;transform:none}
+  .bi{grid-template-columns:1fr 1fr}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="progress"><i id="progressBar"></i></div>
+
+<div class="topbar">
+  <div class="tb-title"><b>SOSC1859</b> · Lecture Notes 双语精读</div>
+  <div class="tb-controls">
+    <div class="seg" id="langSeg" role="group" aria-label="语言显示">
+      <button data-lang="both" class="on">双语</button>
+      <button data-lang="zh">中文</button>
+      <button data-lang="en">English</button>
+    </div>
+    <button class="toggle" id="noteToggle">讲解：开</button>
+  </div>
+</div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="k">HKUST · SOSC1859</div>
+    <div class="t">Exploring<br>Society</div>
+    <div class="s">Lecture Notes · 双语精读</div>
+  </div>
+  <nav class="toc" id="toc">
+    <div class="cap">CONTENTS</div>
+    <a href="#top"><span class="n">00</span>导读</a>
+    <div class="gap"></div>
+    <a href="#t1"><span class="n">T1</span>理论工具箱</a>
+    <a href="#t4"><span class="n">T4</span>经济与阶级不平等</a>
+    <a href="#t5"><span class="n">T5</span>教育</a>
+    <a href="#t6"><span class="n">T6</span>种族与族裔</a>
+    <a href="#t7"><span class="n">T7</span>性别</a>
+    <a href="#t8"><span class="n">T8</span>家庭</a>
+    <a href="#t9"><span class="n">T9</span>越轨与犯罪</a>
+    <a href="#t10"><span class="n">T10</span>权力与政治</a>
+    <div class="gap"></div>
+    <a href="#appendix"><span class="n">附</span>T2–T3 非考点速览</a>
+  </nav>
+  <div class="side-foot">
+    按 Lecture Notes 原结构呈现<br>
+    左栏英文原文 · 右栏中文翻译<br>
+    色块为讲解，不做空泛评述
+  </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-ghost">1859</div>
+  <div class="hero-kicker">FALL 2026 · FINAL READER</div>
+  <h1>把笔记读成<br><em>一条论证链。</em></h1>
+  <p class="hero-sub">Lecture Notes 1–10 · 英文原文 / 中文翻译 / 重点讲解</p>
+  <p class="hero-lede">这份资料按 Lecture Notes 的原始结构（Topic → I / II / III → 1.1 / 2.2）完整呈现英文原文，并在右侧给出中文翻译。讲解只做三件事：补出笔记省略的逻辑步骤，划清容易混淆的概念边界，指出理论之间的真正分歧——不讲空话，也不把话说圆。</p>
+  <div class="hero-meta">
+    <span>期末范围 Topic 4–10</span>
+    <span>T1 作分析工具</span>
+    <span>T2–T3 附于文末</span>
+    <span>可切换：双语 / 中文 / English</span>
+  </div>
+  <div class="legend-row">
+    <span><i class="lg-en"></i>左栏：Lecture Note 英文原文</span>
+    <span><i class="lg-zh"></i>右栏：中文翻译</span>
+    <span><i class="lg-note"></i>色块：讲解</span>
+  </div>
+</header>
+
+<!-- ================= T1 ================= -->
+<section class="topic t1" id="t1">
+  <div class="topic-head reveal">
+    <div class="t-num">01</div>
+    <div>
+      <div class="t-kicker">TOPIC 1 · THE TOOLKIT</div>
+      <h2>Sociological Theories</h2>
+      <div class="t-zh">社会学理论：四副眼镜</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">这一讲不单独出题，但它定义了 T4–T10 每一道题的分析语言：<b>你看的是结构还是互动，你假设的是共识还是冲突。</b>先把四个理论的分歧记成一个坐标，而不是四段定义。</p>
+  <div class="chain reveal"><span>社会学想象力</span><i>→</i><span>功能论</span><i>→</i><span>马克思主义</span><i>→</i><span>女性主义</span><i>→</i><span>互动论</span><i>→</i><span>两轴定位</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">0</span><span class="et">Sociological Imagination &amp; Approaches</span><span class="zt">社会学想象力与基本取向</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Sociological Imagination</b> (C. Wright Mills, 1959): an awareness of the relationship between <b>personal experience</b> and the <b>wider society</b> — private troubles ↔ public issues (e.g. poverty, unemployment, loneliness, body image anxiety).</div>
+    <div class="zh" lang="zh-CN"><b>社会学想象力</b>（C. 赖特·米尔斯，1959）：意识到<b>个人经历</b>与<b>更广阔的社会</b>之间的关系——私人困扰 ↔ 公共议题（如贫困、失业、孤独、身体形象焦虑）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Sociological focuses:</b>
+      <ul>
+        <li>the recurring patterns in people’s attitudes and action;</li>
+        <li>how such patterns are formed culturally, socially, economically and politically;</li>
+        <li>how such patterns vary across time, societies, and social groups (e.g. classes);</li>
+        <li>how such patterns generate social inequalities (e.g. gender inequality) and social conflicts.</li>
+      </ul>
+    </div>
+    <div class="zh" lang="zh-CN"><b>社会学关注的四个问题：</b>
+      <ul>
+        <li>人们的态度与行动中反复出现的模式；</li>
+        <li>这些模式如何在文化、社会、经济与政治层面形成；</li>
+        <li>这些模式如何随时间、社会与社会群体（如阶级）而变化；</li>
+        <li>这些模式如何产生社会不平等（如性别不平等）与社会冲突。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>What are sociological theories for?</b> Social reality is very complicated, much more complicated than theories can explain. Different theories co-exist to (a) <b>complement</b> one another or (b) <b>compete</b> with one another in explaining social reality. The task is to evaluate how far each theory helps us understand society.</div>
+    <div class="zh" lang="zh-CN"><b>社会学理论是做什么的？</b>社会现实非常复杂，远比任何理论能解释的更复杂。不同理论同时存在，在解释社会现实时（a）<b>互补</b>，或（b）<b>竞争</b>。学习理论的任务，是评估每个理论能在多大程度上帮助我们理解社会。</div>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:16%">取向</th><th style="width:32%">包含理论</th><th>关注点</th></tr>
+      <tr><td><b>Macro 宏观</b></td><td>Functionalism；Marxism；Feminism</td><td>Social structure and institution 社会结构与制度</td></tr>
+      <tr><td><b>Micro 微观</b></td><td>Interactionism；Feminism</td><td>Social action and social interaction 社会行动与互动</td></tr>
+      <tr><td><b>Consensus 共识</b></td><td>Functionalism</td><td>Social order and stability 社会秩序与稳定</td></tr>
+      <tr><td><b>Conflict 冲突</b></td><td>Marxism；Feminism</td><td>Fundamental differences of interest between social groups → persistent conflict 群体之间根本利益差异 → 持续冲突</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">Functionalism</span><span class="zt">功能论</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Main concern:</b> the origin and maintenance of order and stability in society. How are societies created and sustained over time? <b>Durkheim</b> uses the term <b>social solidarity</b> to refer to a state of unity, cohesion, or social harmony that exists when members of a group or society at large share the same moral rules and practices. The key to social solidarity is <b>functional integration</b>.</div>
+    <div class="zh" lang="zh-CN"><b>核心关切：</b>社会秩序与稳定的起源和维持。社会如何被创造出来，又如何随时间延续？<b>涂尔干</b>用<b>社会团结</b>指一种统一、凝聚或和谐的状态：当一个群体或整个社会的成员共享相同的道德规则与实践时，这种状态就存在。社会团结的关键是<b>功能整合</b>。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Structure:</b> behavior in society is structured; relationships between members are organized in terms of rules; social relationships are patterned and recurrent.</div>
+    <div class="zh" lang="zh-CN"><b>结构：</b>社会中的行为是有结构的；成员之间的关系按规则组织；社会关系因此是模式化、反复出现的。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Function and functional prerequisites:</b> at its simplest, function means <b>effect</b> — the effect of the family on other parts of the social structure and on society as a whole. In practice, function indicates the <b>contribution</b> an institution makes to meet the <b>functional prerequisites</b> (basic requirements) for the maintenance and survival of the social system. E.g. a major function of the family is the socialization of new members of society.</div>
+    <div class="zh" lang="zh-CN"><b>功能与功能先决条件：</b>最简单地说，功能就是<b>效果</b>——家庭对社会结构其他部分以及整个社会产生的效果。在实践中，功能指一个制度为满足社会系统维持与存续所需的<b>功能先决条件</b>（基本要求）所作的<b>贡献</b>。例如，家庭的一项主要功能是对新成员进行社会化。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Value consensus and functional integration:</b> functional integration among institutions is based largely on <b>value consensus</b> (e.g. materialism).</div>
+    <div class="zh" lang="zh-CN"><b>价值共识与功能整合：</b>制度之间的功能整合，很大程度上建立在<b>价值共识</b>之上（如物质主义）。</div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Marxism</span><span class="zt">马克思主义</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Conflict:</b> there are fundamental differences of interest between social groups, giving rise to conflict being a common and persistent feature of society. <b>Exploitation:</b> contradiction between forces and means of production and relations of production; goods are collectively produced, but means of production are privately owned — e.g. in capitalist society, capitalists exploit workers.</div>
+    <div class="zh" lang="zh-CN"><b>冲突：</b>社会群体之间存在根本利益差异，因此冲突是社会的常见且持续的特征。<b>剥削：</b>生产力/生产资料与生产关系之间的矛盾；产品被集体生产，但生产资料私人占有——例如在资本主义社会，资本家剥削工人。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Change through class struggle:</b> the history of human society is a process of class struggle; social change proceeds from contradictions built into society.</div>
+    <div class="zh" lang="zh-CN"><b>通过阶级斗争的变迁：</b>人类社会的历史是阶级斗争的过程；社会变迁来自社会内部固有的矛盾。</div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Feminism</span><span class="zt">女性主义</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Exploitation:</b> exploitation of women by men as the most important source of exploitation. <b>Patriarchy:</b> the social system is structured from men’s perspective; men dominated. <b>Aim:</b> to end men’s domination; look for explanation and solution.</div>
+    <div class="zh" lang="zh-CN"><b>剥削：</b>男性对女性的剥削是最重要的剥削来源。<b>父权制：</b>社会系统从男性视角建构，男性处于支配地位。<b>目标：</b>结束男性支配；寻找解释与解决方案。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Difference feminists:</b> women are not equally oppressed; it is important to recognize the different experiences and problems faced by various groups of women.</div>
+    <div class="zh" lang="zh-CN"><b>差异女性主义：</b>女性并非受到同等程度的压迫；必须承认不同群体女性所面对的不同经验与问题。</div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">IV</span><span class="et">Interactionism</span><span class="zt">互动论</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Focus:</b> the small-scale phenomena that make up everyday interaction; to understand how individuals subjectively experience and understand their social worlds, and how different people come to share a common definition of reality.</div>
+    <div class="zh" lang="zh-CN"><b>关注：</b>构成日常互动的微观现象；理解个人如何主观地经验与理解自己的社会世界，以及不同的人如何形成对现实的共同定义。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Assumption:</b> it is people that exist and act, and it is only through their social behavior that society can come into being at all. Society is ultimately created, maintained, and changed by the social interaction of its members.</div>
+    <div class="zh" lang="zh-CN"><b>基本假设：</b>存在并行动的是人；只有通过人的社会行为，社会才可能形成。社会最终是由其成员的社会互动创造、维持和改变的。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Norm/role:</b> general guidelines, improvisation. <b>Meaning:</b> not fixed, but negotiated. <b>Social change:</b> piecemeal, not changing the social system.</div>
+    <div class="zh" lang="zh-CN"><b>规范/角色：</b>一般性指引，可即兴发挥。<b>意义：</b>不是固定的，而是在互动中协商的。<b>社会变迁：</b>零散的，不改变整个社会系统。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · FUNCTIONALISM</div>
+    <h5>“功能”是贡献，不是目的</h5>
+    <p>功能论最容易被误读成“存在即合理”。笔记的定义其实更严格：function 是一个制度对系统<strong>存续所需条件</strong>的贡献。它不追问制度是不是“有意”这样设计，也不评价它好不好，而是看它<strong>产生了什么效果</strong>。因此，家庭的功能不是“家庭想社会化孩子”，而是“没有一定规模的社会化，社会无法延续”。这也解释了功能论为什么容易保守：它习惯用“维持秩序”来解释一切，却难以解释冲突与变迁。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · MARXISM</div>
+    <h5>冲突来自位置，不来自情绪</h5>
+    <p>马克思主义的“冲突”不是指人与人脾气不合，而是指<strong>位置决定利益</strong>：占有生产资料的人与只能出卖劳动力的人，在结构上处于不同位置。剥削也不是道德指责，而是一个可计算的机制——工人出卖的是<strong>一段时间的劳动力</strong>，这段时间创造的价值中，有一部分没有被支付。只要这个结构不变，冲突就会反复出现，与资本家的个人品格无关。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · FEMINISM</div>
+    <h5>女性主义为什么在坐标轴上“跨两格”</h5>
+    <p>它既是宏观的——父权制是一套<strong>社会系统</strong>，可以通过制度、法律、家庭结构来运作；也是微观的——性别角色在每一次日常互动、语言使用和身体姿态中被生产。它同时是冲突取向，因为男女在父权结构中的利益并不对等。差异女性主义再补一刀：<strong>“女性”不是一个同质整体</strong>，阶级、种族、性取向会改变一个人所受压迫的具体形态。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · INTERACTIONISM</div>
+    <h5>秩序不是给定的，是被“做”出来的</h5>
+    <p>功能论假设共享价值先于互动存在；互动论反过来看：现实的共同定义是在互动中<strong>协商</strong>出来的。规范和角色只是“一般指引”，因为同一套规则在具体情境中需要被解释、调整、甚至违背。也正因为意义是协商的，越轨、性别、种族这些看似固定的类别，在互动论眼里都带有<strong>被定义、可变化</strong>的一面。</p>
+  </aside>
+
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:17%">理论</th><th style="width:13%">层次</th><th style="width:25%">社会图像</th><th style="width:17%">变迁</th><th>核心概念</th></tr>
+      <tr><td><b>功能论</b></td><td>宏观</td><td>互相依赖的系统；靠价值共识整合</td><td>渐进、演化</td><td>social solidarity；functional integration；value consensus；functional prerequisites</td></tr>
+      <tr><td><b>马克思主义</b></td><td>宏观</td><td>阶级冲突；剥削关系</td><td>革命、结构断裂</td><td>exploitation；class struggle；means of production</td></tr>
+      <tr><td><b>女性主义</b></td><td>跨层次</td><td>父权与性别秩序；冲突</td><td>从法律平等到身体与差异</td><td>patriarchy；difference feminists</td></tr>
+      <tr><td><b>互动论</b></td><td>微观</td><td>意义在互动中协商</td><td>零散、日常</td><td>negotiated meaning；norm/role；improvisation</td></tr>
+    </table>
+  </div>
+
+  <div style="background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:10px;margin:14px 0 4px">
+    <svg viewBox="0 0 760 390" style="width:100%;height:auto;display:block" role="img" aria-label="四理论坐标图">
+      <rect x="90" y="28" width="290" height="167" fill="#eef1f7" opacity=".7"/>
+      <rect x="380" y="28" width="290" height="167" fill="#f8ebe7" opacity=".6"/>
+      <rect x="90" y="195" width="290" height="167" fill="#e6f3ef" opacity=".6"/>
+      <rect x="380" y="195" width="290" height="167" fill="#f9e9ee" opacity=".65"/>
+      <line x1="90" y1="195" x2="670" y2="195" stroke="#b9b0a0" stroke-width="1.2"/>
+      <line x1="380" y1="28" x2="380" y2="362" stroke="#b9b0a0" stroke-width="1.2"/>
+      <text x="380" y="18" text-anchor="middle" font-size="11" letter-spacing="2" fill="#736e63">宏观 MACRO</text>
+      <text x="380" y="381" text-anchor="middle" font-size="11" letter-spacing="2" fill="#736e63">微观 MICRO</text>
+      <text x="82" y="191" text-anchor="end" font-size="11" fill="#736e63">共识</text>
+      <text x="678" y="191" text-anchor="start" font-size="11" fill="#736e63">冲突</text>
+      <text x="235" y="103" text-anchor="middle" font-size="18" font-weight="600" fill="#4c5f82">功能论</text>
+      <text x="235" y="121" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#7d7566">FUNCTIONALISM</text>
+      <text x="235" y="141" text-anchor="middle" font-size="10" fill="#7d7566">秩序 · 整合 · 价值共识</text>
+      <text x="525" y="103" text-anchor="middle" font-size="18" font-weight="600" fill="#9a3d2e">马克思主义</text>
+      <text x="525" y="121" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#7d7566">MARXISM</text>
+      <text x="525" y="141" text-anchor="middle" font-size="10" fill="#7d7566">剥削 · 阶级 · 冲突</text>
+      <text x="235" y="276" text-anchor="middle" font-size="18" font-weight="600" fill="#1f7a6e">互动论</text>
+      <text x="235" y="294" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#7d7566">INTERACTIONISM</text>
+      <text x="235" y="314" text-anchor="middle" font-size="10" fill="#7d7566">意义 · 协商 · 日常</text>
+      <text x="525" y="266" text-anchor="middle" font-size="18" font-weight="600" fill="#a84764">女性主义</text>
+      <text x="525" y="284" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#7d7566">FEMINISM</text>
+      <text x="525" y="304" text-anchor="middle" font-size="10" fill="#7d7566">父权 · 性别秩序</text>
+      <text x="525" y="322" text-anchor="middle" font-size="9" fill="#a08a90">横跨宏观与微观</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= T4 ================= -->
+<section class="topic t4" id="t4">
+  <div class="topic-head reveal">
+    <div class="t-num">04</div>
+    <div>
+      <div class="t-kicker">TOPIC 4 · EXAM SCOPE</div>
+      <h2>Social Stratification &amp; Economy</h2>
+      <div class="t-zh">社会分层与经济不平等</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">这一讲回答三个问题：社会为什么有高低（<b>分层</b>）、位置如何被传递（<b>再生产</b>）、用什么尺子量（<b>测量</b>）。功能论、马克思主义与韦伯的分歧，决定了他们如何解释前两个问题。</p>
+  <div class="chain reveal"><span>三资源</span><i>→</i><span>分层</span><i>→</i><span>流动</span><i>→</i><span>阶级再生产</span><i>→</i><span>功能论 / Marx / Weber</span><i>→</i><span>测量</span><i>→</i><span>贫困</span><i>→</i><span>环境 / 数字不平等</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">General Concepts</span><span class="zt">基本概念</span></h3>
+
+  <h4 class="sub-h reveal"><span class="sn">1.1</span>Social Inequality <em>社会不平等</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">The unequal distribution of three major kinds of societal resources: <b>power</b>, <b>prestige</b>, and <b>wealth</b>. Q: Are social inequalities a result of natural inequalities (e.g. natural differences in talents, good qualities)?</div>
+    <div class="zh" lang="zh-CN">三种主要社会资源的<b>不平等分配</b>：<b>权力</b>、<b>声望</b>与<b>财富</b>。问题：社会不平等是不是自然差异（如天赋、品质的自然差异）的结果？</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">1.2</span>Social Stratification <em>社会分层</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Social stratification:</b> refers to the presence of certain social groups that are ranked one above the other (<b>social hierarchy</b>), resulting in a particular form of social inequality (usually in terms of the amount of power, prestige and wealth their members possess).</div>
+    <div class="zh" lang="zh-CN"><b>社会分层：</b>某些社会群体被排在彼此之上，形成<b>社会等级</b>，从而产生一种特定的社会不平等——通常按成员拥有的权力、声望与财富多少来排列。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">For sociologists, one of the tasks is to explain how our society is stratified, why it is stratified in the way it is, and what factors explain its persistent structure.</div>
+    <div class="zh" lang="zh-CN">对社会学家来说，任务之一是解释：我们的社会如何分层、为什么以这种方式分层、以及哪些因素解释了这种结构的持续存在。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">1.3</span>Social Mobility <em>社会流动</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Social mobility:</b> movement from one stratum to another; <b>ascribed status</b> (e.g. class of origin, sex, race and kinship relationships) vs. <b>achieved status</b> (merit); <b>open vs. closed system</b> (rate of mobility).</div>
+    <div class="zh" lang="zh-CN"><b>社会流动：</b>从一个阶层移动到另一个阶层；<b>先赋地位</b>（如出身阶级、性别、种族、亲属关系）对应<b>成就地位</b>（能力与努力）；<b>开放系统 vs 封闭系统</b>（看流动率）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Example: Caste System in India:</b> 4 castes ranked in order and a fifth group of the outcaste (untouchables); a hierarchy of prestige based on notions of <b>ritual purity</b> (e.g. Brahmins/priests ranked top); also a hierarchy of power and wealth; little cross-caste mixing (e.g. rituals; marriage).</div>
+    <div class="zh" lang="zh-CN"><b>例子：印度种姓制度：</b>四个种姓按序排列，外加第五组“不可接触者”（outcastes/untouchables）；声望等级以<b>仪式洁净</b>观念为基础（婆罗门/祭司排在最上）；同时也是权力与财富的等级；跨种姓的混合极少（如仪式、通婚）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Types of Social Mobility:</b> Intragenerational mobility; Intergenerational mobility.</div>
+    <div class="zh" lang="zh-CN"><b>社会流动的类型：</b>代内流动（一个人一生中的位置变化）；代际流动（子女相对父母的位置变化）。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">1.4</span>Class Reproduction &amp; Class Subcultures <em>阶级再生产与阶级亚文化</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Social classes may reproduce themselves and maintain their positions in the social structure within and across generations.</div>
+    <div class="zh" lang="zh-CN">社会阶级会自我复制，并在代内与代际维持自己在社会结构中的位置。</div>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:17%">Class</th><th style="width:48%">Mechanism (Lecture Note)</th><th>中文</th></tr>
+      <tr>
+        <td><b>Upper class</b><br><span style="color:#8b8374;font-size:11.5px">上层阶级</span></td>
+        <td>direct transfer of private property from one generation to the next; conversion of economic assets into social and cultural assets — education, personal ties (old boys’/old girls’ network); inter-family ties — business &amp; marriage.</td>
+        <td>私人财产直接代际转移；把经济资产转换为社会与文化资产——教育、私人关系（校友网络）；家族之间的联结——商业与婚姻。</td>
+      </tr>
+      <tr>
+        <td><b>Middle class</b><br><span style="color:#8b8374;font-size:11.5px">中产阶级</span></td>
+        <td>a purposive approach to life — emphasis on future time gratification, <b>deferred gratification</b>, and discipline; emphasis on individual rather than collective strategy — individual achievement and individual effort.</td>
+        <td>对生活采取目的性取向——强调未来时间、<b>延迟满足</b>与纪律；强调个人而非集体策略——个人成就与个人努力。</td>
+      </tr>
+      <tr>
+        <td><b>Traditional working class</b><br><span style="color:#8b8374;font-size:11.5px">传统工人阶级</span></td>
+        <td><b>fatalism</b>; emphasis on mutual aid and group solidarity (e.g. trade unions), which discourages individual achievement.</td>
+        <td><b>宿命论</b>；强调互助与群体团结（如工会），这种团结反而抑制个人成就。</td>
+      </tr>
+    </table>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 三资源</div>
+    <h5>为什么要把权力、声望、财富分开看？</h5>
+    <p>因为三者并不总是同步：一位大学教授可能声望高、财富中等、权力有限；一个地方官员可能权力大、声望一般、财富并不突出。如果把不平等只看成“谁钱多”，这些位置差异就会被抹掉。<strong>三种资源分开，才能解释“地位不一致”</strong>，也才能理解韦伯为什么要用多维分层来反驳马克思的单一经济阶级。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 流动</div>
+    <h5>“先赋/成就”与“开放/封闭”不是同一组区分</h5>
+    <p><b>先赋/成就</b>问的是：一个人的位置主要<strong>凭什么</strong>得到——出身还是能力？<b>开放/封闭</b>问的是：整个系统的<strong>流动率</strong>有多高。一个社会可以在原则上承认“成就”，却因为教育、财富、关系而让流动率很低——这就是“形式上开放、实质上封闭”。印度种姓是封闭系统的典型：仪式洁净给声望等级提供正当化语言，使先赋身份看起来像自然秩序。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 再生产</div>
+    <h5>三条路，同一个结果</h5>
+    <p>上层靠<strong>继承与转换</strong>：不仅传钱，还把经济资本转成教育、人脉、婚姻联盟。中产靠<strong>延迟满足与个人策略</strong>：把现在的克制换成未来的位置。传统工人靠<strong>宿命论与互助团结</strong>：互助能在内部提供支持，却也可能让“个人向上”显得没有意义。三种亚文化的内容不同，功能相同——都在复制原有的阶级位置。这是理解“为什么流动率没有想象中高”的关键。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Theories of Social Stratification</span><span class="zt">分层理论</span></h3>
+
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Structural Functional Perspective <em>结构功能视角</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Social stratification is <b>inevitable, functional and even desirable</b> (more discussion on functionalism in “Education”).</div>
+    <div class="zh" lang="zh-CN">社会分层是<b>不可避免的、有功能的、甚至是可欲的</b>（功能论的展开见“教育”一讲）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Economic Liberalism — Laissez-faire:</b> Adam Smith, <i>The Wealth of Nations</i> (1776). Its centrepiece is the analysis of the mechanism by which “the economic activities of profit-seeking individuals result in the greatest economic good for society as a whole”: freedom of individuals; market forces (supply &amp; demand mechanism); non-intervention of the state.</div>
+    <div class="zh" lang="zh-CN"><b>经济自由主义——自由放任：</b>亚当·斯密《国富论》（1776）。其核心是分析“追求利润的个人的经济活动，如何为整个社会带来最大的经济善”这一机制：个人自由；市场力量（供求机制）；国家不干预。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2.2</span>Conflict Perspective <em>冲突视角</em></h4>
+  <div class="mini-h">(a) Marxist Theory 马克思主义</div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Social stratification:</b> conflict of class interests; a ruling class exploits a subject class.</div>
+    <div class="zh" lang="zh-CN"><b>社会分层：</b>阶级利益的冲突；统治阶级剥削被统治阶级。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Capitalists:</b> ownership of the means of production → control over the production process. <b>Workers:</b> have to sell their labor power to capitalists to earn a wage. They sell their labor in terms of <b>time</b>: they promise to let an employer use their labor power for a period of time in return for a fixed amount of money — wage workers. Yet they have no control over the actual laboring process, i.e. not knowing in advance what specific tasks they are required to do.</div>
+    <div class="zh" lang="zh-CN"><b>资本家：</b>占有生产资料 → 控制生产过程。<b>工人：</b>为了挣工资，必须把劳动力卖给资本家。他们按<b>时间</b>出售劳动力：承诺让雇主在一段时间内使用自己的劳动力，换取固定金额——即工资劳动者。但他们对实际劳动过程没有控制权，事先并不知道具体被要求做什么任务。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Exploitation:</b> <b>surplus value</b> = unpaid hours of laboring. The general law of capitalist accumulation: “The constant tendency of capital is to force the cost of labor back towards … zero.” (Marx)</div>
+    <div class="zh" lang="zh-CN"><b>剥削：</b><b>剩余价值</b>＝未获支付的劳动时间。资本主义积累的一般规律：“资本的持续倾向，是把劳动成本压回到……零。”（马克思）</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Alienation:</b> a situation in which the creations of humanity appear to humans as alien objects — as independent from their creators and invested with the power to control them.</div>
+    <div class="zh" lang="zh-CN"><b>异化：</b>人类自己的创造物反过来以“异己对象”的面目出现在人面前——独立于创造者，并被赋予了控制创造者的力量。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Class struggle and social change:</b> “the history of all societies up to the present is the history of the class struggle.”</div>
+    <div class="zh" lang="zh-CN"><b>阶级斗争与社会变迁：</b>“至今一切社会的历史都是阶级斗争的历史。”</div>
+  </div>
+
+  <div class="mini-h">(b) Weberian Theory 韦伯理论</div>
+  <div class="bi">
+    <div class="en" lang="en">Social stratification is <b>multidimensional</b> — social position is shaped not only by economic wealth, but also by power and prestige. <b>Class</b> = economic resources and life chances; <b>Status</b> = social prestige and honor; <b>Party (Power)</b> = the ability to influence or control others. They are distinct but interconnected sources of inequality.</div>
+    <div class="zh" lang="zh-CN">社会分层是<b>多维的</b>——社会位置不只由经济财富塑造，也由权力与声望塑造。<b>阶级</b>＝经济资源与生活机会；<b>地位</b>＝社会声望与荣誉；<b>政党（权力）</b>＝影响或控制他人的能力。它们是不同但相互连接的不平等来源。</div>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:20%"></th><th>Marx</th><th>Weber</th></tr>
+      <tr><td><b>分层基础</b></td><td>Economic class 经济阶级</td><td>Class + Status + Power 阶级＋地位＋权力</td></tr>
+      <tr><td><b>核心机制</b></td><td>Ownership of means of production 生产资料所有权</td><td>Multiple dimensions of inequality 多维不平等</td></tr>
+      <tr><td><b>阶级数量</b></td><td>Two major classes 两大阶级</td><td>Complex and layered stratification 复杂、层叠的分层</td></tr>
+      <tr><td><b>变迁</b></td><td>Polarization / proletarian revolution 极化与无产阶级革命</td><td>Weak social bases for revolution; no inevitable polarization 革命的社会基础较弱；不必然极化</td></tr>
+    </table>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Social changes:</b> unlike Marx, Weber did not anticipate the polarization of classes or the inevitability of the proletarian revolution.</div>
+    <div class="zh" lang="zh-CN"><b>社会变迁：</b>与马克思不同，韦伯不预期阶级会两极分化，也不认为无产阶级革命必然发生。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 马克思</div>
+    <h5>剩余价值与异化：结构问题，不是道德指责</h5>
+    <p>马克思的关键区分是<strong>劳动力</strong>与<strong>劳动</strong>：工人按时间出卖的是“能干活的能力”，而这段时间里实际创造出的价值，与他拿到的工资并不相等；差额就是剩余价值。异化也不是“心情不好”，而是指人创造出来的东西（产品、制度、机器）反过来变成独立力量，控制创造者。把这两点连起来看：剥削是<strong>价值分配</strong>的结构，异化是<strong>人与自己创造物关系</strong>的颠倒——它们都不依赖资本家个人是否“坏”。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 韦伯</div>
+    <h5>为什么要加“地位”和“权力”两个维度？</h5>
+    <p>因为经济利益并不自动变成共同行动。一群收入相近的人，可能因为<strong>声望</strong>（地位）不同、或能否进入<strong>权力</strong>位置（政党）不同，而无法形成统一的阶级行动。韦伯加这两个维度，是为了解释：为什么资本主义没有像马克思预期那样走向两极化和革命——身份、荣誉、组织与政治权力会把阶级切碎，革命的社会基础因此变弱。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Economic Inequality</span><span class="zt">经济不平等</span></h3>
+
+  <h4 class="sub-h reveal"><span class="sn">3.1</span>Measurement <em>测量</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">X% or number of people holding top Y% of national (or global) wealth; % of people with much less than the average income in society — e.g. less than half the average income of an individual/household. <b>Gini coefficient:</b> a statistical measure of the overall extent of inequality (a single number between zero and one).</div>
+    <div class="zh" lang="zh-CN">前 X% 或多少人数持有全国（或全球）财富的前 Y%；收入远低于社会平均水平的人所占比例——例如低于个人/家庭平均收入的一半。<b>基尼系数：</b>衡量整体不平等程度的统计指标（0 到 1 之间的单一数字）。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">3.2</span>Income Inequality <em>收入不平等</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">A substantial increase in many countries since the 1970s: <b>deindustrialization</b> (post-Fordist approach); <b>decline of labor union</b>; <b>technological advances</b>.</div>
+    <div class="zh" lang="zh-CN">自 1970 年代以来，许多国家的收入不平等显著上升：<b>去工业化</b>（后福特制）；<b>工会衰落</b>；<b>技术进步</b>。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">3.3</span>Poverty &amp; Social Exclusion <em>贫困与社会排斥</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Absolute deprivation:</b> an objective measure of poverty — the inability to meet minimal standards for food, shelter, clothing, or health care. <b>Relative deprivation:</b> a relative measure based on the standard of living in a particular society.</div>
+    <div class="zh" lang="zh-CN"><b>绝对剥夺：</b>客观的贫困测量——无法满足食物、住所、衣着或医疗的最低标准。<b>相对剥夺：</b>以特定社会的生活水平为基准的相对测量。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Social exclusion:</b> the way in which people are marginalized from society by having limited or no access to the benefits and rights that are considered as normal; inequalities in other key areas of social life, e.g. access to sources of communication and information. The patterns of social exclusion draw attention to the complex, multidimensional aspects of inequality.</div>
+    <div class="zh" lang="zh-CN"><b>社会排斥：</b>人们因为无法获得或很少获得“被视为正常”的利益与权利而被边缘化；也包括社会生活中其他关键领域的不平等，例如获取传播与信息资源的渠道。社会排斥的模式提醒我们：不平等是复杂的、多维的。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Underclass:</b> the poorest who suffer growing exclusion from normal society and get locked into a cycle of socioeconomic and cultural deprivation (living in appalling conditions, without work and trapped in poverty).</div>
+    <div class="zh" lang="zh-CN"><b>底层阶级：</b>最贫困者，越来越被排斥在正常社会之外，并被锁进社会经济与文化剥夺的循环（居住条件恶劣、没有工作、困于贫困）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Q: Who are most likely to suffer from poverty, as well as social exclusion?</div>
+    <div class="zh" lang="zh-CN">问题：谁最可能同时遭受贫困与社会排斥？</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 概念边界</div>
+    <h5>基尼、相对贫困、社会排斥、underclass 不是同一件事</h5>
+    <p><b>基尼系数</b>量的是<strong>整体分布</strong>，一个数字概括全社会，不看具体是谁。<b>相对贫困</b>是一条<strong>收入线</strong>（如低于平均收入一半），告诉你多少人落在线下。<b>社会排斥</b>把视角从“钱”扩展到<strong>权利与渠道</strong>：没有网络、交通、信息、公共服务，即使收入不算最低，也可能被排除在正常生活之外。<b>Underclass</b>则是一个更有争议的概念：它主张存在一个被锁在 deprivation 循环里、与主流社会脱节的底层。四者从“整体分布”到“具体机制”，层次不同。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">3.4</span>Inequality, Consumption &amp; the Environment <em>不平等、消费与环境</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Economic inequality can be a social and environmental problem — the wealthy consume disproportionately more resources while the costs of environmental degradation are often borne by poorer populations. Climate change <b>reinforces</b> existing inequalities — its impacts tend to fall most heavily on disadvantaged groups, regions, and nations. Conspicuous consumption and wealth concentration contribute to unsustainable patterns of production, consumption, and waste.</div>
+    <div class="zh" lang="zh-CN">经济不平等既是社会问题，也是环境问题——富人不成比例地消费更多资源，而环境退化的代价往往由较贫困人口承担。气候变化<strong>强化</strong>既有不平等——其影响最重地落在弱势群体、地区与国家身上。炫耀性消费与财富集中，推动不可持续的生产、消费与浪费模式。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">3.5</span>Digital Inequality (Digital Divide) <em>数字不平等</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Access to digital technologies is unevenly distributed, reflecting broader social inequalities such as income, education, and social status. Digital exclusion limits educational and employment opportunities, creating new forms of social disadvantage. Technological access and competence have become increasingly important forms of social and economic capital. New sharing economy: although some sharing is free of profit-making, big businesses have become deeply engaged and the economy is growing highly stratified.</div>
+    <div class="zh" lang="zh-CN">数字技术的获取分布不均，反映收入、教育、社会地位等更广泛的社会不平等。数字排斥限制教育与就业机会，制造新的社会劣势。技术接入与使用能力，越来越成为社会与经济资本的重要形式。新的共享经济：虽然有些共享不以盈利为目的，但大企业已深度介入，经济变得高度分层。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 新前线</div>
+    <h5>环境与数字不平等：不是新问题，是旧裂缝的新表现</h5>
+    <p>这两节常被当成“附加内容”，其实它们延续了同一套逻辑：<strong>资源与代价的分配不对称</strong>。环境上，富人消费更多、穷人承担更多环境成本；数字上，有资本、教育、网络的人把技术变成新的资本，没有的人被排除在机会之外。气候变化和平台经济不是把社会“洗牌”，而是沿既有阶级、地区、国家的裂缝<strong>放大</strong>原有不平等。</p>
+  </aside>
+</section>
+
+<!-- ================= T5 ================= -->
+<section class="topic t5" id="t5">
+  <div class="topic-head reveal">
+    <div class="t-num">05</div>
+    <div>
+      <div class="t-kicker">TOPIC 5 · EXAM SCOPE</div>
+      <h2>Social Stratification &amp; Education</h2>
+      <div class="t-zh">社会分层与教育</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">教育同时被期待做两件相反的事：促进机会均等（<b>电梯</b>），为经济筛选排序（<b>闸门</b>）。三种理论的分歧，就是它们各自盯着这两件事的哪一面。</p>
+  <div class="chain reveal"><span>历史转向</span><i>→</i><span>功能论：Parsons / Davis-Moore</span><i>→</i><span>冲突论：Tumin / Bowles-Gintis / Willis / Bourdieu</span><i>→</i><span>互动论：标签与分流</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">0</span><span class="et">Focal Questions &amp; Historical Development</span><span class="zt">焦点问题与历史转向</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Focal questions:</b> Education and inequality; Education and social reproduction.</div>
+    <div class="zh" lang="zh-CN"><b>焦点问题：</b>教育与不平等；教育与社会再生产。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Historical development:</b> Late 19thC: the institution of mass, universal schooling was established. Second half of 20thC — two successive perspectives on the nature and purpose of education: early postwar decades: <b>equal opportunities (meritocracy)</b>; 1980s &amp; 1990s: <b>assessment and employability</b>.</div>
+    <div class="zh" lang="zh-CN"><b>历史发展：</b>19 世纪末：大众、普及的学校教育制度建立。20 世纪下半叶，关于教育的性质与目的先后出现两种视角：战后早期——<b>机会均等（精英体制）</b>；1980 年代与 1990 年代——<b>评估与就业能力</b>。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Bilton et al. (2002):</b> “Before the Second World War, education in the UK was, on the whole, unashamedly gender biased and class-confirming … In contrast, post-war education was heralded as a ladder of opportunity for the working class. Equal opportunity in education was seen as the key to a more open society – a meritocracy in which people would move up or down the occupational hierarchy according to personal merit (merit = ability + effort). The education system would ensure that individuals were allocated by ability; being born into a humble home would be no barrier to success, and being born into a wealthy or powerful family would provide no cushion against failure … The dominant factor in the educational philosophy of the 1950s and 1960s was the widespread belief in the positive power of education … In the mid 1970s … concern for equal opportunities had given way to anxiety about standards and assessment (for the sake of the economy).”</div>
+    <div class="zh" lang="zh-CN"><b>Bilton 等（2002）：</b>“二战前，英国教育整体上毫不掩饰地带有性别偏见，并确认阶级差异……相比之下，战后教育被宣称为工人阶级的机会阶梯。教育机会均等被视为通向更开放社会的关键——一个人们按个人才能（merit＝ability＋effort）在职业层级中上升或下降的精英体制。教育系统将确保个体按能力被分配；出身寒门不应成为成功的障碍，出身富贵也不应成为失败的缓冲……1950 与 60 年代教育哲学的主导因素，是对教育积极力量的普遍信念……到 1970 年代中期，对机会均等的关注让位于对标准与评估的焦虑（为了经济）。”</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 历史转向</div>
+    <h5>“电梯”话语为什么会变成“闸门”话语？</h5>
+    <p>战后早期，教育被赋予<strong>社会整合</strong>的任务：让有能力的工人子弟也能上升，用“机会均等”证明社会是开放的。到 1970 年代，关注点转向<strong>标准、评估与就业能力</strong>，教育开始更多被当作<strong>经济竞争力</strong>的工具。这不是教育“变坏”了，而是它所服务的对象从“更开放的社会”滑向了“更有竞争力的经济”。理解这个转向，才能理解为什么同一个教育系统会被同时指责“不够公平”和“不够高效”。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">Functionalist Theory</span><span class="zt">功能论</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">1.1</span>Theoretical Focus <em>理论焦点</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Social order: <b>value consensus → socialization</b>; <b>functional integration</b> of the whole society → specialized skills, division of labor, interdependence. Social stratification functions to maintain social order.</div>
+    <div class="zh" lang="zh-CN">社会秩序：<b>价值共识 → 社会化</b>；整个社会的<b>功能整合</b> → 专门技能、分工、相互依赖。社会分层的作用是维持社会秩序。</div>
+  </div>
+  <h4 class="sub-h reveal"><span class="sn">1.2</span>Parsons <em>帕森斯</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Social stratification is inevitable and desirable because it is necessary for: (a) the coordination and integration of a specialized division of labor; and (b) the achievement of collective goals based on shared values.</div>
+    <div class="zh" lang="zh-CN">社会分层不可避免且可欲，因为它是以下两件事的必要条件：(a) 专门化分工的协调与整合；(b) 基于共享价值实现集体目标。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>School:</b> an agent of socialization; a bridge between the family and society (“society in miniature”); <b>universalistic standard</b> (vs. particularistic standard in the family) → meritocracy / achievement; values instilled: (i) achievement, (ii) equality of opportunity; function: <b>selection of individuals for role allocation</b> in society.</div>
+    <div class="zh" lang="zh-CN"><b>学校：</b>社会化的代理人；家庭与社会之间的桥梁（“微型社会”）；采用<b>普遍主义标准</b>（区别于家庭中的特殊主义标准）→ 精英体制/成就取向；灌输的价值：(i) 成就；(ii) 机会均等；功能：<b>为社会中角色分配筛选个体</b>。</div>
+  </div>
+  <h4 class="sub-h reveal"><span class="sn">1.3</span>Davis &amp; Moore <em>戴维斯与摩尔</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Functional prerequisite:</b> effective role allocation and performance. Social stratification is a mechanism for ensuring effective role allocation and performance — matching the most able people with the functionally most important positions.</div>
+    <div class="zh" lang="zh-CN"><b>功能先决条件：</b>有效的角色分配与表现。社会分层是确保有效角色分配与表现的机制——把最有能力的人匹配到功能上最重要的位置。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>High rewards:</b> provide incentive for competition (distribution of innate ability and talent among individuals); compensation; inducement for conscientious performance. <b>Functional importance:</b> degree of uniqueness; degree of dependence.</div>
+    <div class="zh" lang="zh-CN"><b>高报酬：</b>为竞争提供激励（天赋与才能在个体间分布不均）；补偿；诱导认真履职。<b>功能重要性：</b>独特性程度；依赖程度。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Education:</b> the “proving ground for ability and hence the selective agency for placing people in different statuses according to their capacities.”</div>
+    <div class="zh" lang="zh-CN"><b>教育：</b>“能力的试验场，从而是根据能力把人安放到不同地位的筛选机构。”</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 功能论内部的分工</div>
+    <h5>Parsons 与 Davis-Moore 不是同一个论证</h5>
+    <p>帕森斯关心的是<strong>整合</strong>：学校教共同价值、用普遍标准筛选，让个人从家庭的特殊主义过渡到社会的普遍主义，从而把“人”分配到角色上。戴维斯与摩尔关心的是<strong>为什么必须有高低</strong>：重要位置需要稀缺人才，所以必须用高报酬吸引人。前者解释“教育为什么能促进秩序”，后者解释“不平等为什么有功能”。把两者混成一句“功能论认为教育重要”，就会丢掉它们各自要回答的问题。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Conflict Theories</span><span class="zt">冲突理论</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Tumin’s Criticisms of Davis &amp; Moore <em>图明对功能论的批评</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">(1) No objectivity for “functional importance.” (2) Ignoring the influence of power on stratification (i.e. bargaining power of professional groups, occupational groups, classes). (3) Questionable assumption about the measurement, requirement and distribution of talents.</div>
+    <div class="zh" lang="zh-CN">(1) “功能重要性”没有客观标准。(2) 忽略权力对分层的影响（即专业群体、职业群体、阶级的议价能力）。(3) 关于天赋的测量、需求与分布的假设可疑。</div>
+  </div>
+  <aside class="note reveal">
+    <div class="note-k">讲解 · Tumin 三处断点</div>
+    <h5>功能论最致命的是“循环论证”</h5>
+    <p>戴维斯与摩尔的推理是：某个位置很重要 → 所以给它高报酬。但图明指出，我们通常是<strong>从高报酬反推</strong>这个位置重要——这就成了循环：因为它报酬高，所以说它重要；因为它重要，所以该给高报酬。第二刀问：谁定义“重要”？专业群体可以通过限制入口、提高议价能力来让自己显得“重要”。第三刀问：天赋真的能被客观测量并按“需求”分配吗？三刀分别打在<strong>测量、权力、天赋假设</strong>上。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">2.2</span>Bowles &amp; Gintis: Correspondence Theory <em>鲍尔斯与金蒂斯：对应理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">A mechanical application of the Marxist approach: education reproduces the capitalist system through a <b>hidden curriculum</b> — not the explicit content of lessons, but the implicit values, the form that teaching and learning take, and the way schools are organized.</div>
+    <div class="zh" lang="zh-CN">对马克思主义方法的机械应用：教育通过<b>隐性课程</b>复制资本主义制度——不是课程的显性内容，而是隐含的价值、教与学所采取的形式，以及学校的组织方式。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">How? By providing capitalists with a workforce that has the personality, attitudes and values most useful to them — e.g. a hardworking, docile, obedient, highly motivated, <b>divided and fragmented</b> workforce.</div>
+    <div class="zh" lang="zh-CN">如何做到？为资本家提供具备最有用的人格、态度与价值的劳动力——例如勤奋、温顺、服从、高度积极，但<strong>被分化、碎片化</strong>的劳动力。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Major criticism:</b> (a) it is unclear whether capitalists actually intervene in education, or whether economic/employment considerations become predominant in educational policy; are other non-economic factors involved? (b) the theory assumes that the hidden curriculum actually influences students; in reality students may not be passive recipients — some do not conform to school rules or show respect for teacher authority. It does not pay enough attention to the micro level: class subculture and classroom interaction.</div>
+    <div class="zh" lang="zh-CN"><b>主要批评：</b>(a) 不清楚资本家是否真的干预教育，或经济/就业考虑是否真的主导教育政策；是否还有其他非经济因素？(b) 理论假设隐性课程真的影响学生；但现实中学生并非被动接受者——有人不遵守校规、不尊重教师权威。它没有足够关注微观层面：阶级亚文化与课堂互动。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2.3</span>Class Subculture Theory — Paul Willis, <i>Learning to Labor</i> <em>威利斯：阶级亚文化理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Approach: adopted a Marxist perspective but also focused on the micro dynamics in schools. Observation: a <b>counter-school culture</b> (against a simple view of conformist students). Argument: the lower-class kids rejected school, which made them eventually suitable for the unskilled or semi-skilled manual workforce; education <b>indirectly and unintentionally</b> prepared the workforce for the capitalist economy, resulting in their exploitation and subordination.</div>
+    <div class="zh" lang="zh-CN">取径：采用马克思主义视角，同时关注学校内部的微观动态。观察：存在一种<b>反学校文化</b>（反对“学生都顺从”的简单图景）。论点：底层阶级的孩子拒绝学校，最终反而使他们适合非技术或半技术体力劳动；教育<strong>间接地、非意图地</strong>为资本主义经济准备了劳动力，导致他们被剥削与从属。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">“The working class kids know that the jobs available for them mostly require little skill, and that their studies at school will not help them prepare for their work. Even if they work hard at school, they could not get very high qualifications. At most, they might get a clerical job but the sacrifices for the little extra pay are not worthwhile.”</div>
+    <div class="zh" lang="zh-CN">“工人阶级的孩子知道，等着他们的工作大多不需要什么技能，学校里的学习也帮不上他们为工作做准备。即使在学校努力，也拿不到很高的学历。最多也许能做个文书工作，但为那一点额外工资所做的牺牲并不值得。”</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 结构 vs 能动性</div>
+    <h5>Bowles-Gintis 与 Willis：同一结果，两条路径</h5>
+    <p>鲍尔斯与金蒂斯的结构是<strong>自上而下</strong>的：学校像工厂，通过隐性课程“生产”顺从劳动力，学生基本是被动的。威利斯则把镜头转到<strong>学生自己</strong>：底层孩子不是被学校塑造成工人，而是<strong>主动创造</strong>反学校文化、拒绝读书，最后“自愿”走进体力劳动。结果都是阶级再生产，但机制不同：前者是<strong>结构压制</strong>，后者是<strong>能动性的意外后果</strong>。这也是威利斯常被说成“给了学生 agency”的原因。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">2.4</span>Bourdieu: Cultural Capital Theory <em>布迪厄：文化资本理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">The education system is systematically biased towards the culture of the dominant classes; it places high value on the knowledge, manners and skills of the upper/middle class (<b>cultural capital</b>) and devalues those of the working class.</div>
+    <div class="zh" lang="zh-CN">教育系统系统性地偏向支配阶级的文化；它高度评价上层/中产阶级的知识、举止与技能（<b>文化资本</b>），贬低工人阶级的文化。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Family socialization among different classes before schooling → uneven distribution of cultural capital; children from the dominant classes have internalized the skills, knowledge and style during their pre-school years. Working-class failure is the fault, not of working-class culture, but of the education system.</div>
+    <div class="zh" lang="zh-CN">入学前不同阶级的家庭社会化 → 文化资本分配不均；支配阶级的孩子在学前阶段就已内化这些技能、知识与风格。工人阶级的失败，不是工人阶级文化的错，而是<strong>教育制度</strong>的错。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 文化资本</div>
+    <h5>不是“穷孩子没文化”，而是“学校只认一种文化”</h5>
+    <p>布迪厄的批判点很精确：学校宣称自己用中立标准评价所有人，但它评价的“知识、举止、表达方式”其实来自优势阶层的家庭教养。优势孩子从小在家里就练习了这套代码，学校把它当作“天赋”或“素养”；工人阶级孩子的文化没有被承认，于是被判定为“缺乏”。所以问题不在孩子缺什么，而在<strong>学校把一种阶级文化伪装成普遍标准</strong>。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Interactionist Perspective</span><span class="zt">互动论视角</span></h3>
+  <div class="bi">
+    <div class="en" lang="en">Instead of looking at structural and institutional forces outside the individual, interactionists focus on the micro social context, including educational processes, people’s adaptation, and their interaction with other people in the school (e.g. teachers and classmates). Focus: the processes within the education system (the details of day-to-day life in school).</div>
+    <div class="zh" lang="zh-CN">互动论不看个人之外的结构与制度力量，而关注微观社会情境：教育过程、人们的适应，以及他们在学校中与老师、同学的互动。焦点：教育系统内部的过程（学校日常生活的细节）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Through social interaction, the development of self-image and self-conception gives rise to: a variety of student subcultures (e.g. compliance, opportunism, ritualism, rebellion) and different levels of achievement among different students.</div>
+    <div class="zh" lang="zh-CN">通过社会互动，自我形象与自我概念的发展会产生：多样的学生亚文化（如顺从、机会主义、仪式主义、反叛），以及不同学生之间不同水平的成就。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Labelling and the self-fulfilling prophecy:</b> e.g. banding and streaming.</div>
+    <div class="zh" lang="zh-CN"><b>标签与自我实现预言：</b>例如分班（banding）与分流（streaming）。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 标签回路</div>
+    <h5>标签如何把“差异”做成“现实”</h5>
+    <p>互动论看的不是学生“本来”有什么能力，而是标签如何形成一个回路：老师根据出身、言行或早期成绩给学生贴标签 → 对“好班/差班”投入不同资源与期待 → 学生接受或反抗这个自我概念 → 表现发生变化 → 标签被“证实”。分班与分流之所以关键，是因为它们把临时的判断变成<strong>制度化的路径</strong>：一旦被分到某条轨道，接触的课程、同伴、期待都不同，最初的标签就越来越像事实。</p>
+  </aside>
+</section>
+
+<!-- ================= T6 ================= -->
+<section class="topic t6" id="t6">
+  <div class="topic-head reveal">
+    <div class="t-num">06</div>
+    <div>
+      <div class="t-kicker">TOPIC 6 · EXAM SCOPE</div>
+      <h2>Race &amp; Ethnicity</h2>
+      <div class="t-zh">种族与族裔</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">种族不是生物学事实，而是按“被感知的身体特征”所做的社会分类；族裔是按共享文化传承形成的认同。社会建构一旦成立，就会通过制度分配机会。</p>
+  <div class="chain reveal"><span>race 的神话</span><i>→</i><span>racism 定义</span><i>→</i><span>生物 / 文化正当化</span><i>→</i><span>偏见 / 歧视 / 制度性</span><i>→</i><span>交错性</span><i>→</i><span>多数–少数</span><i>→</i><span>社会运动</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">The Myth of Race</span><span class="zt">种族的神话</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Race:</b> a social category that classifies people based on <b>perceived physical characteristics</b>, e.g. skin color, facial features, or hair texture.</div>
+    <div class="zh" lang="zh-CN"><b>种族：</b>一种社会类别，依据<strong>被感知的身体特征</strong>对人进行分类，例如肤色、面部特征或发质。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Ethnicity:</b> also a social category; refers to a shared cultural identity based on <b>cultural heritage</b>, e.g. language, religion, traditions.</div>
+    <div class="zh" lang="zh-CN"><b>族裔：</b>同样是一种社会类别；指基于<strong>文化传承</strong>的共享文化认同，例如语言、宗教、传统。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Q: Pure races? — the lines among races are <b>blurry</b> rather than fixed.</div>
+    <div class="zh" lang="zh-CN">问题：存在“纯种族”吗？——种族之间的界线是<strong>模糊的</strong>，而不是固定的。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 两个概念</div>
+    <h5>race 与 ethnicity：一个从外面分类，一个从里面认同</h5>
+    <p><strong>race</strong> 的关键词是“perceived（被感知的）”：它往往由外部社会根据身体特征强加给人，分类者与被分类者的关系是不对等的。<strong>ethnicity</strong> 的关键词是“shared cultural heritage”：语言、宗教、传统构成一种可宣称、可传承的集体认同。两者都是社会建构，但机制不同：一个是<strong>外表被读成身份</strong>，一个是<strong>文化被组织成归属</strong>。现实中两者常被混在一起，比如把某种肤色等同于某种文化。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Racism</span><span class="zt">种族主义</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Racism:</b> a system of beliefs, practices, and social arrangements that create, justify, or reproduce unequal treatment of people based on racial categories.</div>
+    <div class="zh" lang="zh-CN"><b>种族主义：</b>一套信念、实践与社会安排的体系，它基于种族类别<strong>创造、正当化或复制</strong>对人们的不平等对待。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Historical Explanations <em>历史上的正当化</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) “Scientific” justifications:</b> <b>Social Darwinism</b> — racial and ethnic differences were the result of evolution → one race better off, another worse off; justifies the unequal distribution of important societal resources. <b>Genetics and heredity</b> — based on genetic makeup → <b>eugenics</b>: the human population can be genetically improved by selective breeding.</div>
+    <div class="zh" lang="zh-CN"><b>(i) “科学”正当化：</b><b>社会达尔文主义</b>——种族与族裔差异被说成进化的结果 → 一个种族更优、另一个更劣；以此正当化重要社会资源的不平等分配。<b>遗传学与遗传</b>——以基因构成为依据 → <b>优生学</b>：通过选择性繁殖改良人类人口。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(ii) Cultural justifications:</b> cultural superiority/inferiority replaces biological superiority/inferiority.</div>
+    <div class="zh" lang="zh-CN"><b>(ii) 文化正当化：</b>文化上的优越/低劣，取代了生物上的优越/低劣。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 换壳不换功能</div>
+    <h5>从生物种族主义到文化种族主义</h5>
+    <p>19 世纪到 20 世纪初，正当化不平等的主要语言是“生物”：社会达尔文主义把贫富强弱说成进化结果，优生学把不平等包装成“改良基因”。二战后，公开的生物优越论在政治上失去合法性，于是<strong>文化优越/低劣</strong>接替了它：不再说“你天生低等”，而说“你的文化落后、不现代”。形式变了，功能没变——仍然是在为<strong>资源与机会的不平等分配</strong>找理由。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">2.2</span>Racism in Different Forms <em>种族主义的不同形式</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) Prejudice:</b> an idea about the characteristics of a group that is applied to all members of that group and is unlikely to change regardless of the evidence against it. <b>Discrimination:</b> unequal treatment of individuals based on their membership in a social group; usually motivated by prejudice.</div>
+    <div class="zh" lang="zh-CN"><b>(i) 偏见：</b>关于某个群体特征的想法，被套用到该群体所有成员身上，并且即使有反证也很难改变。<b>歧视：</b>基于个体所属社会群体而给予的不平等对待；通常由偏见驱动。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(ii) Institutional racism:</b> education system; labor market; criminal justice system; health care system.</div>
+    <div class="zh" lang="zh-CN"><b>(ii) 制度性种族主义：</b>教育系统；劳动市场；刑事司法系统；医疗系统。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(iii) Intersectionality:</b> people’s experiences of inequality are shaped by the interaction of multiple social categories, rather than by any single identity alone.</div>
+    <div class="zh" lang="zh-CN"><b>(iii) 交错性：</b>人们的不平等经验由多个社会类别的<strong>交互作用</strong>塑造，而不是由任何单一身份单独决定。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 偏见、歧视、制度</div>
+    <h5>“没有偏见的歧视”为什么最麻烦？</h5>
+    <p><strong>Prejudice</strong> 是态度，<strong>discrimination</strong> 是行为；一个人可以没有明显偏见，却执行了一条看起来中立的规则，而这条规则的效果沿族裔分布——这就是<strong>制度性种族主义</strong>。它不问行为人“心里怎么想”，而问<strong>效果落在谁身上</strong>：谁被分到资源较少的学校、谁在招聘中被筛掉、谁被截查更多、谁得到的医疗服务更少。把注意力从个人恶意转到制度效果，是这一节最重要的转向。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 交错性</div>
+    <h5>intersectionality 不是“种族＋性别＋阶级”的加法</h5>
+    <p>加法式理解会说：黑人女性受到的压迫＝种族压迫＋性别压迫。交错性指出，<strong>交叉位置会产生单独维度解释不了的经验</strong>：一个黑人女性面对的刻板印象，既不是“黑人男性”的经验，也不是“白人女性”的经验。类别在具体位置上互相塑造，所以不能把每个维度拆开来计算总和。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">2.3</span>Majority–Minority Relations <em>多数–少数关系</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Majority group:</b> in a dominant position in terms of wealth, prestige and power. <b>Minority group:</b> in a subordinate position in terms of those dimensions.</div>
+    <div class="zh" lang="zh-CN"><b>多数群体：</b>在财富、声望与权力上处于支配位置。<b>少数群体：</b>在这些维度上处于从属位置。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) Reverse racism:</b> refers to the claim that members of a historically dominant racial group experience discrimination or disadvantage because of their race. <b>Affirmative action:</b> policies, programs, and practices established to help create opportunities for underrepresented minorities in education and employment; several states have passed laws banning affirmative action in higher education.</div>
+    <div class="zh" lang="zh-CN"><b>(i) 反向种族主义：</b>主张历史上处于支配地位的种族群体，因其种族而遭受歧视或劣势。<b>平权行动：</b>为教育、就业等领域中代表性不足的少数群体创造机会的政策、项目与实践；若干州已通过法律，禁止高等教育中的平权行动。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(ii) Social movements:</b> Movements defending racial hierarchy — hate groups such as the Ku Klux Klan (KKK) and contemporary white supremacist movements. Movements challenging racial inequality — <b>Civil Rights Movement (1960s)</b>: formally abolished legal discrimination in various areas of public life that oppressed Black people and other racial/ethnic minority groups; <b>Black Lives Matter Movement (2010s)</b>: against prejudice and discrimination faced by Black people; affirmation of Black people’s contribution to society and humanity.</div>
+    <div class="zh" lang="zh-CN"><b>(ii) 社会运动：</b>维护种族等级的运动——仇恨团体，如三K党（KKK）与当代白人至上主义运动。挑战种族不平等的运动——<b>民权运动（1960s）</b>：正式废除了公共生活中压迫黑人及其他种族/族裔少数群体的法律歧视；<b>Black Lives Matter（2010s）</b>：反对黑人面临的偏见与歧视；肯定黑人对社会与人类的贡献。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 多数与少数</div>
+    <h5>minority 是权力概念，不是人数概念</h5>
+    <p>笔记把 majority/minority 直接定义在<strong>财富、声望、权力</strong>上，而不是人口比例上。这一点很关键：南非种族隔离时期，白人在人数上是少数，却在财富、声望、权力上是“多数群体”；香港的外籍家庭佣工人数不少，但在这些维度上处于从属位置，所以仍是“少数群体”。判断标准是<strong>支配/从属</strong>，不是数人头。</p>
+  </aside>
+</section>
+
+<!-- ================= T7 ================= -->
+<section class="topic t7" id="t7">
+  <div class="topic-head reveal">
+    <div class="t-num">07</div>
+    <div>
+      <div class="t-kicker">TOPIC 7 · EXAM SCOPE</div>
+      <h2>Sex &amp; Gender</h2>
+      <div class="t-zh">性别</div>
+    </div>
+  </div>
+  <p class="t-lead reveal"><b>sex</b> 是生理区分，<b>gender</b> 是一个群体认为“正常”的身体、行为与人格特质，<b>sexuality</b> 是欲望与认同。三者被假定彼此一致，实际各自独立变化；性别不平等就藏在这套“假定”里。</p>
+  <div class="chain reveal"><span>sex / gender / sexuality</span><i>→</i><span>异性恋常规</span><i>→</i><span>二元意识形态</span><i>→</i><span>家庭 / 学校 / 媒体</span><i>→</i><span>语言 / 非语言</span><i>→</i><span>职业隔离 / 工资差距</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">General Concepts</span><span class="zt">基本概念</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Sex:</b> the biological distinction between males and females. <b>Gender:</b> the physical, behavioral, and personality traits that a group considers normal for its male and female members — “masculinity” and “femininity”. <b>Sexuality:</b> sexual behavior, desires and fantasy; also describes sexual orientation and identity.</div>
+    <div class="zh" lang="zh-CN"><b>生理性别（sex）：</b>男性与女性之间的生物学区分。<b>社会性别（gender）：</b>一个群体认为其男性与女性成员“正常”应具备的身体、行为与人格特质——即“男性气质”与“女性气质”。<b>性欲/性认同（sexuality）：</b>性行为、欲望与幻想；也描述性取向与性认同。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Heteronormativity:</b> the belief and social system that assumes heterosexuality — romantic and sexual attraction between people of the opposite sex — is the default, normal, or natural sexual orientation.</div>
+    <div class="zh" lang="zh-CN"><b>异性恋常规：</b>一种信念与社会系统，假定异性恋——异性之间的浪漫与性吸引——是默认的、正常的或自然的性取向。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">*** Genders are <b>socially constructed</b>.</div>
+    <div class="zh" lang="zh-CN">*** 社会性别是<strong>社会建构</strong>的。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Ideology of the Gender Binary System:</b> “By ‘ideology’ we mean a pattern of ideas (common-sense) – both presented as factual and evaluative – which purports to explain and legitimate the social structure and culture of a social group or society and which serves to justify social actions which are in accordance with that pattern of ideas … Ideologies, especially dominant ones, also serve to construct certain aspects of the social world as natural and universal, and therefore unquestionable and unchangeable.” Gender binary system supports <b>patriarchy</b>: male and female are not just different, but are treated unequally in society.</div>
+    <div class="zh" lang="zh-CN"><b>性别二元体系的意识形态：</b>“所谓‘意识形态’，我们指的是一套观念模式（常识）——既以事实形式呈现，也带有评价——它声称能够解释并正当化一个群体或社会的社会结构与文化，并为符合这套观念模式的社会行动提供理由……意识形态，尤其是主导意识形态，还会把社会世界的某些方面建构为<strong>自然的、普世的</strong>，从而是不容置疑、不可改变的。”性别二元体系支持<b>父权制</b>：男性与女性不只是“不同”，而是在社会中受到<strong>不平等对待</strong>。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 意识形态</div>
+    <h5>“自然化”是意识形态最有效的动作</h5>
+    <p>这套定义的关键在最后一句：意识形态不只是“骗人”，它做的是把<strong>历史形成的安排</strong>说成“自然的、普世的”。一旦男女分工被当成自然事实，它就不再需要论证，也不再显得可以改变——“男主外女主内”于是从一种社会安排变成“天性”。所以性别研究反复追问：哪些差异被说成自然？谁从这种“自然”中受益？</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Social Construction of Gender Roles</span><span class="zt">性别角色的社会建构</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Social Institutions <em>社会制度</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) Family:</b> role-modelling; gender-role expectation (e.g. naming) and everyday interaction → socializing children into typical gender roles.</div>
+    <div class="zh" lang="zh-CN"><b>(i) 家庭：</b>角色示范；性别角色期待（如取名）与日常互动 → 把儿童社会化成典型的性别角色。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(ii) School:</b> <b>hidden curriculum</b> — implicit norms, values and roles behind or outside the formal curriculum; gender role stereotyping in textbooks and by teachers; sexual segregation in curriculum and school activities; male domination in classroom.</div>
+    <div class="zh" lang="zh-CN"><b>(ii) 学校：</b><b>隐性课程</b>——正式课程背后或之外的隐含规范、价值与角色；教材与教师中的性别角色刻板印象；课程与学校活动中的性别隔离；课堂中的男性主导。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(iii) Media:</b> representation of woman is usually (a) wife, mother and housewife; (b) sex object which appeals to men.</div>
+    <div class="zh" lang="zh-CN"><b>(iii) 媒体：</b>女性的再现通常是 (a) 妻子、母亲与家庭主妇；(b) 吸引男性的性对象。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 三个机构</div>
+    <h5>三个机构，各管一段“性别训练”</h5>
+    <p>家庭管<strong>早期角色</strong>：取名、玩具、家务分工、父母榜样，让孩子知道“男孩/女孩应该怎样”。学校管<strong>制度化筛选</strong>：教材里的男女形象、教师的不同期待、体育与课程的分隔，以及课堂上谁被允许占用更多发言空间。媒体管<strong>文化脚本</strong>：把女性放进“主妇”或“性对象”两个框里，提供全社会共享的想象资源。三者不是各自独立，而是互相强化：家庭里学到的角色，在学校被制度确认，在媒体被反复再现。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">2.2</span>Interaction <em>互动</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) Language — linguistic sexism:</b> male-centredness (e.g. “mankind”, “chairman”, “he”, “Mrs”); sexualization of women; trivialization of women; differential evaluation/connotation. <b>(ii) Non-verbal communication:</b> use of space, gesture, gaze.</div>
+    <div class="zh" lang="zh-CN"><b>(i) 语言——语言性别歧视：</b>以男性为中心（如 “mankind”、“chairman”、“he”、“Mrs”）；对女性的性化；对女性的琐碎化/轻视；不同的评价与含义。<b>(ii) 非语言沟通：</b>空间的用法、手势、凝视。</div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Gender Inequalities &amp; Pay Gap in Employment</span><span class="zt">就业中的性别不平等与工资差距</span></h3>
+  <div class="bi">
+    <div class="en" lang="en">Women tend to be paid less than men, concentrated in the lower grades of occupations and in jobs with a lower status, and more likely to be in part-time work.</div>
+    <div class="zh" lang="zh-CN">女性往往收入低于男性，集中在职业层级的较低等级与地位较低的工作中，也更可能从事兼职。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>i) Occupational segregation:</b> division between men’s job and women’s job, within the same rank (<b>horizontal</b> gender segregation) and across different ranks (<b>vertical</b> gender segregation).</div>
+    <div class="zh" lang="zh-CN"><b>i) 职业隔离：</b>“男性的工作”与“女性的工作”之间的划分：同一等级内的<strong>横向</strong>性别隔离，以及跨不同等级的<strong>纵向</strong>性别隔离。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>ii) Promotional prospects:</b> preconception about women’s ability and character; consideration of women’s caring role at home.</div>
+    <div class="zh" lang="zh-CN"><b>ii) 升迁前景：</b>对女性能力与性格的预先判断；以及考虑女性在家庭中的照顾角色。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>iii) Part-time employment:</b> part-time employment as a strategy by women to shoulder the <b>double burden</b> of housework and wage work.</div>
+    <div class="zh" lang="zh-CN"><b>iii) 兼职就业：</b>女性用兼职来承担家务与有薪工作的<strong>双重负担</strong>的一种策略。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 工资差距</div>
+    <h5>“她自己选择兼职”背后，是三条结构通道</h5>
+    <p>工资差距常被解释成“女性选择照顾家庭”。笔记把这条解释拆开：<strong>横向隔离</strong>让女性集中在较少、较低薪的职业；<strong>纵向隔离</strong>让女性在本行业里难以进入高层；<strong>升迁预判</strong>在还没发生之前就假设她“要顾家”“不适合领导”；最后，<strong>兼职</strong>成了一种“策略”——不是自由选择，而是在双重负担下最不坏的选择。每一步看似个人决定，合起来是结构在分配机会与收入。</p>
+  </aside>
+</section>
+
+<!-- ================= T8 ================= -->
+<section class="topic t8" id="t8">
+  <div class="topic-head reveal">
+    <div class="t-num">08</div>
+    <div>
+      <div class="t-kicker">TOPIC 8 · EXAM SCOPE</div>
+      <h2>Family</h2>
+      <div class="t-zh">家庭</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">家庭不是“住在一起”这么简单：它由血缘、婚姻、领养等<b>社会承认的关系</b>界定；家庭形式也不是自然的，而是随工业化和现代化变形。</p>
+  <div class="chain reveal"><span>核心 / 扩展 / 变体</span><i>→</i><span>Murdock 四功能</span><i>→</i><span>Parsons 两功能</span><i>→</i><span>批评</span><i>→</i><span>替代形式</span><i>→</i><span>工业化 → 孤立核心</span><i>→</i><span>主妇角色的发明</span><i>→</i><span>家庭内性别不平等</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">0</span><span class="et">General Concepts</span><span class="zt">一般概念</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Nuclear family:</b> parents and their dependent children living together. <b>Extended family:</b> extension of the nuclear form, either vertically or horizontally. <b>Other forms of family?</b></div>
+    <div class="zh" lang="zh-CN"><b>核心家庭：</b>父母与其受抚养子女住在一起。<b>扩展家庭：</b>核心家庭形式的延伸，可以纵向（上下代）或横向（旁系）延伸。<b>还有哪些家庭形式？</b></div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">Is “The Family” a Universal Social Institution?</span><span class="zt">“家庭”是普世的社会制度吗？</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">1.1</span>Functionalism <em>功能论</em></h4>
+  <div class="mini-h">(i) Murdock — universal functions of the family (without them society cannot function)</div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Sexual:</b> rules permitting marital sex and limiting extra-marital sex — satisfying individual needs and maintaining social order. <b>Reproductive.</b> <b>Economic:</b> e.g. provision of food. <b>Educational:</b> socialization.</div>
+    <div class="zh" lang="zh-CN"><b>性功能：</b>允许婚内性行为、限制婚外性行为的规则——满足个人需要并维持社会秩序。<b>生育功能。</b><b>经济功能：</b>如提供食物。<b>教育功能：</b>社会化。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Q: Could these functions be performed by other alternatives? Is the family being idealized?</div>
+    <div class="zh" lang="zh-CN">问题：这些功能能否由其他替代安排完成？家庭是否被理想化了？</div>
+  </div>
+  <div class="mini-h">(ii) Parsons — two “basic &amp; irreducible functions” of the (nuclear) family</div>
+  <div class="bi">
+    <div class="en" lang="en">Loss of some functions of the family over time; still, two irreducible functions remain: <b>Primary socialization of children</b>; <b>Stabilization of adult personalities</b> — the emotional security that husband and wife provide for each other (e.g. expression of love and childish whims); serving as a counterweight to the stresses and strains of everyday life in modern society, where the nuclear family has become largely remote from kin support; to act out “childish” elements.</div>
+    <div class="zh" lang="zh-CN">随着时间推移，家庭丧失了一些功能；但仍有两项不可约的功能：<b>儿童的初级社会化</b>；<b>成人人格的稳定</b>——夫妻互相提供情感安全（如表达爱与“孩子气”的任性）；作为现代社会中日常压力与紧张的平衡物（此时核心家庭已很大程度上远离亲属支持）；允许成人“演”出“孩子气”的成分。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Queries and criticisms:</b> (1) idealizing the family — overlooking tensions and conflicts in the family in reality; (2) over-generalizing the family based on a typical American middle-class family.</div>
+    <div class="zh" lang="zh-CN"><b>质疑与批评：</b>(1) 理想化家庭——忽略现实中家庭内部的紧张与冲突；(2) 以典型的美国中产阶级家庭为代表，过度概括。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 两套功能</div>
+    <h5>Murdock 与 Parsons 不能混着背</h5>
+    <p>默多克（Murdock）列的是<strong>四项普世功能</strong>：性、生育、经济、教育——他在问“所有社会里的家庭都在做什么”。帕森斯（Parsons）承认家庭丧失了很多功能（如生产、福利），但坚持剩下<strong>两项不可约</strong>：儿童的初级社会化，以及成人人格的稳定——他在问“现代核心家庭为什么还不可替代”。一个偏<strong>功能清单</strong>，一个偏<strong>现代核心家庭的情感功能</strong>；把“成人人格稳定”记成 Murdock 的第四项，是常见混淆。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">1.2</span>Alternatives to the Family? <em>家庭的替代形式？</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>(i) Matrilineal society</b> (female-headed or matriarchal families): kinship groupings are based on female biological relatives; only the women live with children; husband (or marriage) plays no significant part in the formation of households and childrearing; the household consists of brothers and sisters, sisters’ children, and their daughters’ children. Footnote: “matrilineal” means property is passed down the female line; “matriarchal” refers to the considerable authority of the female head.</div>
+    <div class="zh" lang="zh-CN"><b>(i) 母系社会</b>（女性为户主或母权家庭）：亲属群体以女性血亲为基础；只有女性与孩子同住；丈夫（或婚姻）在家庭形成与育儿中不扮演重要角色；家庭由兄弟姊妹、姊妹的孩子、以及她们女儿的孩子组成。脚注：“matrilineal（母系）”指财产沿女性一线传递；“matriarchal（母权）”指女性家长拥有相当权威。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(ii) Collective childrearing</b> (e.g. the Israeli communes — kibbutz): children living in communal dormitories and being raised by child caregivers; protecting children from bad mothering; economic cooperation is community-based rather than family-based.</div>
+    <div class="zh" lang="zh-CN"><b>(ii) 集体育儿</b>（如以色列公社 kibbutz）：孩子住在公共宿舍，由育儿员抚养；保护孩子免受糟糕母职的伤害；经济合作以社区为基础，而不是以家庭为基础。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>(iii) Other variants:</b> lone-parent family; gay and lesbian family; single-person household.</div>
+    <div class="zh" lang="zh-CN"><b>(iii) 其他变体：</b>单亲家庭；同性恋家庭；单人户。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 替代形式</div>
+    <h5>这些例子证明了什么，又没有证明什么？</h5>
+    <p>母系社会、kibbutz、单亲/同性/单人户共同说明：<strong>家庭形式不是自然的、唯一的</strong>。亲属关系可以沿女性组织，育儿可以由社区承担，家庭可以没有“丈夫/父亲”这个位置。但它们并没有取消一个需求：<strong>稳定的照顾单位</strong>。所以这些例子反驳的是“核心家庭是唯一正常形式”，而不是“人不需要照顾”。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Industrialization / Modernization &amp; the Nuclear Family</span><span class="zt">工业化/现代化与核心家庭</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Pre-Industrial Society <em>前工业社会</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Extended family:</b> the classic type consists of the male head, his wife, and children, his aging parents who have passed on the farm to him, and any unmarried brothers and sisters. <b>Structure:</b> patrilineal; patriarchal; patrilocal.</div>
+    <div class="zh" lang="zh-CN"><b>扩展家庭：</b>经典类型包括男性家长、他的妻子与孩子、把农场传给他之后年迈的父母，以及任何未婚的兄弟姊妹。<b>结构：</b>父系（patrilineal）；父权（patriarchal）；从父居（patrilocal）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Multiple functions:</b> <b>Economic</b> — a unit of production (a lineage or family may own agricultural land which is worked, and its produce shared, by members); <b>Welfare</b> — caring and nurturing role; <b>Educational/Cultural</b> — integrating family members into the larger value system in society.</div>
+    <div class="zh" lang="zh-CN"><b>多重功能：</b><b>经济</b>——生产单位（家族拥有农地，成员共同耕作、共享产出）；<b>福利</b>——照顾与养育角色；<b>教育/文化</b>——把家庭成员整合进社会更大的价值体系。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2.2</span>Parsons: “Isolated Nuclear Family” in Industrial Society <em>帕森斯：工业社会中的“孤立核心家庭”</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">“Isolated nuclear family” as the typical family form in modern industrial society: the family no longer forms an integral part of a wider system of kinship relationships; kinship relationship is a matter of choice rather than binding obligations.</div>
+    <div class="zh" lang="zh-CN">“孤立核心家庭”是现代工业社会的典型家庭形式：家庭不再构成更广泛亲属体系的整合部分；亲属关系变成一种<strong>选择</strong>，而不是有约束力的义务。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Functionalism: the nuclear family is shaped to meet the requirements of the economic system: <b>Structural differentiation</b> — institutions specializing in fewer functions; <b>geographical mobility of the labor force</b>; <b>social mobility</b> — differential statuses among family members may cause conflicts; <b>rise of individualism</b> — beliefs in individual merits and achievement.</div>
+    <div class="zh" lang="zh-CN">功能论解释：核心家庭被塑造成满足经济系统要求的形式：<b>结构分化</b>——制度专门化，各自承担更少功能；<b>劳动力的地理流动</b>；<b>社会流动</b>——家庭成员之间的地位差异可能引发冲突；<b>个人主义兴起</b>——相信个人能力与成就。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2.3</span>Institutionalization of the Mother-Housewife Role <em>“母亲–主妇”角色的制度化</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Pre-industrial society: the family was the basic unit of production. In textile production, the husband did the weaving and the wife spun and dyed the yarn. In agriculture, husband and wife worked on the farm; unmarried children were responsible for cleaning and childcare.</div>
+    <div class="zh" lang="zh-CN">前工业社会：家庭是基本生产单位。纺织业中，丈夫织布，妻子纺纱、染纱；农业中，夫妻一起在农场劳作，未婚子女负责清洁与育儿。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Industrialization → initially, greater labor demand for men and women → restriction on women’s employment, due to pressure and exclusion from male workers (perception of threat) + Victorian ideology stating that a woman’s place was in the home.</div>
+    <div class="zh" lang="zh-CN">工业化 → 起初对男性与女性劳动力的需求都增加 → 随后女性就业受到限制：来自男性工人的压力与排斥（把女性视为威胁）＋ 维多利亚意识形态（女性的位置在家庭）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">Industrialization → work/home distinction → sexual division of labour between workplace and home (especially among middle-class people who move to reside in the suburb area) → a new familial ideology: <b>husband as the breadwinner, wife as the caregiver</b>; the domestic ideal, which simultaneously defines the feminine ideal.</div>
+    <div class="zh" lang="zh-CN">工业化 → 工作/家庭的区分 → 工作场所与家庭之间的性别分工（尤其搬到郊区居住的中产阶级）→ 新的家庭意识形态：<b>丈夫作为养家者，妻子作为照顾者</b>；家庭理想同时定义了女性理想。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 主妇的发明</div>
+    <h5>“男主外、女主内”不是自古如此</h5>
+    <p>前工业家庭是<strong>生产单位</strong>：妻子纺纱、染色，参与农业，和丈夫一起干活。“主妇”作为“不从事有薪劳动、专门照顾家庭”的角色，是工业化之后才成形的。顺序很关键：工业化初期先<strong>增加了</strong>对女性劳动力的需求；随后男性工人用排斥与“女性应在家里”的意识形态把女性挤回家庭；工作与住所分离，才出现“丈夫养家、妻子照顾”的家庭理想。也就是说，<strong>先有经济与制度变化，再有“天性如此”的说法</strong>。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Gender Inequality in the Family</span><span class="zt">家庭中的性别不平等</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">3.1</span>Research on Conjugal Roles <em>夫妻角色研究</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Allocation of housework; decision-making power; money management; invisible and emotional work. Men’s participation in housework increased over the years, but the gender gap is still prominent; stay-at-home dad on the rise.</div>
+    <div class="zh" lang="zh-CN">家务分配；决策权；金钱管理；隐形与情绪劳动。男性参与家务多年来有所增加，但性别差距仍然显著；全职爸爸在增加。</div>
+  </div>
+  <h4 class="sub-h reveal"><span class="sn">3.2</span>Feminist View: The Family as a Source of Women’s Oppression <em>女性主义观点：家庭作为女性受压迫的来源</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Financial dependence of women on men; family ideology encourages women to put the family before their own interests; family ideology masks gender injustice (e.g. battery, rape, abuse).</div>
+    <div class="zh" lang="zh-CN">女性在经济上依赖男性；家庭意识形态鼓励女性把家庭放在自身利益之前；家庭意识形态掩盖性别不公（如殴打、强奸、虐待）。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 四个维度</div>
+    <h5>家庭不平等不只看“谁洗碗”</h5>
+    <p>夫妻角色研究把不平等拆成四维：<strong>家务</strong>（时间与类型）、<strong>决策</strong>（大事与小事谁说了算）、<strong>金钱</strong>（谁管账、谁可支配）、<strong>隐形与情绪劳动</strong>（记住日程、安抚情绪、维持关系）。男性参与家务上升，往往集中在可见、可计时的任务；<strong>规划、提醒、情绪照料</strong>仍多由女性承担。这也是为什么“他也会洗碗”并不等于家务平等。</p>
+  </aside>
+</section>
+
+<!-- ================= T9 ================= -->
+<section class="topic t9" id="t9">
+  <div class="topic-head reveal">
+    <div class="t-num">09</div>
+    <div>
+      <div class="t-kicker">TOPIC 9 · EXAM SCOPE</div>
+      <h2>Crime &amp; Deviance</h2>
+      <div class="t-zh">越轨与犯罪</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">越轨是相对的、被文化定义的；犯罪是违反法律且可罚的。三个视角分别追问：<b>越轨对社会有什么功能？谁有权力贴标签？法律为谁服务？</b></p>
+  <div class="chain reveal"><span>越轨 vs 犯罪</span><i>→</i><span>社会反应三型</span><i>→</i><span>Durkheim 功能论</span><i>→</i><span>Merton 紧张理论</span><i>→</i><span>Cohen 亚文化</span><i>→</i><span>Becker / Lemert 标签</span><i>→</i><span>马克思主义</span><i>→</i><span>官方统计偏差</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">0</span><span class="et">General Concepts</span><span class="zt">基本概念</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Deviance:</b> activities which do not conform to the norms of a particular community; a relative concept (culturally defined); social reaction: positive sanction, negative sanction, toleration without formal sanction.</div>
+    <div class="zh" lang="zh-CN"><b>越轨：</b>不遵守特定社群规范的活动；是一个相对概念（由文化定义）；社会反应：正向制裁、负向制裁、不带正式制裁的容忍。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Crime:</b> activities which break the legal norms of a society and are punishable by law; social reaction: negative sanction applied if found/reported and convicted.</div>
+    <div class="zh" lang="zh-CN"><b>犯罪：</b>违反社会法律规范、可被法律惩罚的活动；社会反应：若被发现/举报并被定罪，则施加负向制裁。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Non-sociological explanations:</b> biological and psychological explanations look for the source of deviance in the biological or psychological nature — pathology — of the individual. <b>Sociological explanations:</b> look for the source in the nature of society.</div>
+    <div class="zh" lang="zh-CN"><b>非社会学解释：</b>生物学与心理学解释把越轨的来源放在个人的生物或心理<strong>病理</strong>上。<b>社会学解释：</b>把来源放在<strong>社会的性质</strong>。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Sociological perspectives:</b> (i) Structural-Functionalist — functionalist theory, structural strain theory, subcultural theory; (ii) Interactionist — labelling theories; (iii) Conflict — Marxist theory.</div>
+    <div class="zh" lang="zh-CN"><b>社会学视角：</b>(i) 结构功能主义——功能论、结构紧张理论、亚文化理论；(ii) 互动论——标签理论；(iii) 冲突论——马克思主义。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 概念边界</div>
+    <h5>越轨 ≠ 犯罪；越轨 ≠ 坏</h5>
+    <p>犯罪一定是越轨（违法必然违反某种规范），但越轨未必是犯罪：插队、穿奇装异服、在课堂上顶撞老师，都可能越轨但不违法。笔记列出的三种社会反应——<strong>正向制裁、负向制裁、不带正式制裁的容忍</strong>——说明越轨不总是被惩罚：有些越轨被奖励（如创新），有些被容忍（如某些生活方式的差异）。因此，“越轨”是一个<strong>关系性、情境性</strong>的概念：同一行为在不同社群、不同时代可能完全不同。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">Structural Functionalist Perspective</span><span class="zt">结构功能视角</span></h3>
+  <div class="bi">
+    <div class="en" lang="en">Structure: the sources of crime and deviance should be found in the structure of society. Functionalism: deviance is <b>normal</b> — a necessary part of all societies; deviance is <b>functional</b> — it performs positive functions for society.</div>
+    <div class="zh" lang="zh-CN">结构：犯罪与越轨的来源应到社会结构里寻找。功能论：越轨是<b>正常的</b>——所有社会不可避免的一部分；越轨是<b>有功能的</b>——它为社会执行正面的功能。</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">1.1</span>Functionalist Theory — Durkheim <em>涂尔干</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Value consensus:</b> a set of shared values, beliefs and norms in society. A certain amount of deviance is a normal and inevitable aspect of social life. Deviance is functional: defining the boundary of morality and thereby creating <b>social solidarity</b> (unity); opening up a space for change (anticipation of a new morality).</div>
+    <div class="zh" lang="zh-CN"><b>价值共识：</b>社会共享的一套价值、信念与规范。一定量的越轨是正常且不可避免的社会生活面向。越轨有功能：划定道德边界，从而创造<b>社会团结</b>；为改变打开空间（对一种新道德的预期）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> it justifies whatever exists in terms of the functions it serves in maintaining social order — conservative rather than critical of the present system; it overlooks conflicts and inequalities; it leaves unanswered (a) why some people are more prone to deviance than others, and (b) why certain forms of deviance are associated with particular groups.</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>它按“维持社会秩序的功能”来正当化现存的一切——保守而非批判；忽略社会系统中的冲突与不平等；没有回答：(a) 为什么有些人比其他人更容易越轨？(b) 为什么某些越轨形式与特定群体相关？</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · Durkheim</div>
+    <h5>“越轨是正常的”到底是什么意思？</h5>
+    <p>这句话不是在道德上赞成犯罪，而是在<strong>功能意义</strong>上说：任何社会都有规范，有规范就必然有被违反的边缘；而越轨本身会触发集体反应，让社会重申“什么不能做”，从而<strong>强化团结、划出道德边界</strong>。它也为社会变迁留出空间：今天被定为越轨的行为，可能是明天新规范的先声。但这也暴露了功能论的问题：它太容易把“存在”说成“必要”，却解释不了<strong>谁更容易被定为越轨</strong>。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">1.2</span>Structural Strain Theory — Merton <em>默顿：结构紧张理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Value consensus</b> (e.g. American value: money); <b>social structure</b> — people are located in different class positions, and therefore have different access to institutionalized means to achieve socially shared goals. <b>Deviance:</b> the result of a discrepancy between social values/goals (culture) and institutionalized means (social structure).</div>
+    <div class="zh" lang="zh-CN"><b>价值共识</b>（如美国价值：金钱）；<b>社会结构</b>——人们处在不同阶级位置，因此对实现社会共享目标的制度化手段有不同获取机会。<b>越轨：</b>社会价值/目标（文化）与制度化手段（社会结构）之间出现落差的结果。</div>
+  </div>
+  <div class="quote reveal">“The social and cultural structure generates pressure for socially deviant behavior upon people variously located in that structure.”<span class="src">— Merton</span></div>
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:24%">Adaptation</th><th class="c">Cultural Goals</th><th class="c">Institutionalized Means</th><th style="width:26%">Social Position</th></tr>
+      <tr><td><b>Conformity</b> 顺从</td><td class="c"><span class="plus">+</span></td><td class="c"><span class="plus">+</span></td><td></td></tr>
+      <tr><td><b>Innovation</b> 创新</td><td class="c"><span class="plus">+</span></td><td class="c"><span class="minus">−</span></td><td>Lower class</td></tr>
+      <tr><td><b>Ritualism</b> 仪式主义</td><td class="c"><span class="minus">−</span></td><td class="c"><span class="plus">+</span></td><td>Lower middle class</td></tr>
+      <tr><td><b>Retreatism</b> 退却</td><td class="c"><span class="minus">−</span></td><td class="c"><span class="minus">−</span></td><td></td></tr>
+      <tr><td><b>Rebellion</b> 反叛</td><td class="c"><span class="plus">+</span>/<span class="minus">−</span></td><td class="c"><span class="plus">+</span>/<span class="minus">−</span></td><td>(a rising class)</td></tr>
+    </table>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Strength:</b> nature of society rather than the individual; the culture; the overall social structure. Query: could Merton’s theory explain non-utilitarian crimes among the working-class youths?</div>
+    <div class="zh" lang="zh-CN"><b>优点：</b>把越轨来源放在社会性质、文化与整体社会结构，而不是个人。追问：默顿的理论能解释工人阶级青年的非功利性犯罪吗？</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · Merton 五格</div>
+    <h5>“目标–手段”两列，怎么读出五种人</h5>
+    <p>先看两列：<strong>文化目标</strong>（社会鼓励你追求什么，如金钱成功）与<strong>制度化手段</strong>（社会认可的合法路径，如教育、工作）。两列都接受＝<b>顺从</b>；接受目标但没有合法手段＝<b>创新</b>（如走捷径、非法手段）；放弃目标但继续遵守手段＝<b>仪式主义</b>（只按规矩办事，不再相信能成功）；两者都放弃＝<b>退却</b>（退出竞争）；两者都拒绝并想换一套＝<b>反叛</b>。关键不是“哪种人坏”，而是<strong>社会结构让某些位置的人更容易落到某一格</strong>：下层更容易“创新”，下层中产更容易“仪式主义”。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">1.3</span>Theory of Delinquent Subculture — Cohen <em>科恩：少年犯罪亚文化理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Drawing on Merton: unequal access to opportunity. Going beyond Merton: <b>collective</b> response rather than individual response; <b>non-utilitarian</b> crime (e.g. vandalism); collective solution to <b>status frustration</b> — rejection and reversion of the mainstream culture; a delinquent subculture: “throughout there is a kind of malice apparent, an enjoyment of the discomfort of others, a delight in the defiance of taboos”; reward: recognition and prestige within the group. Unanswered: why are there different types of deviant subcultures and acts?</div>
+    <div class="zh" lang="zh-CN">承自默顿：机会获取不平等。超出默顿：越轨是<strong>集体</strong>回应而非个人回应；犯罪是<strong>非功利性</strong>的（如破坏公物）；对<strong>地位挫败</strong>的集体解决——拒绝并反转主流文化；少年犯罪亚文化：“处处可见一种恶意，以他人的不适为乐，以违抗禁忌为乐”；回报：群体内的认可与声望。未回答：为什么会有不同类型的越轨亚文化与行为？</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · Cohen vs Merton</div>
+    <h5>科恩比默顿多走了哪一步？</h5>
+    <p>默顿解释的是<strong>个人</strong>为什么“创新”：目标太远、手段被堵。但现实中的少年破坏公物、涂鸦、挑衅，很多时候<strong>并不赚钱</strong>，也不像“理性选择”。科恩说：这是<strong>集体</strong>的尊严政治——穷区少年在主流地位体系里反复受挫（status frustration），于是自己造一套亚文化，把主流看不起的行为变成“我们自己的价值”，在群体内获得认可与声望。缺的不是钱，是<strong>尊严与位置</strong>。这也是“非功利性”三个字的份量。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">—</span>Crime &amp; Official Statistics <em>犯罪与官方统计</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Theories are mostly based on official statistics. Official statistics show that the working class, the young, males and members of some ethnic minorities are more likely to commit crimes than others. But: <b>unrecorded crimes</b>; <b>white-collar crime underestimated</b> (e.g. bribery, professional misconduct, misuse of trademarks); <b>differential treatment</b> of delinquents of different classes.</div>
+    <div class="zh" lang="zh-CN">上述理论大多建立在官方统计上。官方统计显示：工人阶级、年轻人、男性以及某些少数族裔更可能犯罪。但是：存在<strong>未被记录的犯罪</strong>；<strong>白领犯罪被低估</strong>（如贿赂、职业不当行为、商标滥用）；不同阶级的越轨者受到<strong>差别对待</strong>。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 官方统计</div>
+    <h5>统计记录的是“社会反应”，不只是“行为”</h5>
+    <p>官方统计的三重偏差各有机制：<strong>未记录</strong>——很多犯罪没被报案或没被立案；<strong>白领犯罪被低估</strong>——贿赂、职业不当行为、商标滥用发生在办公室与合同里，难发现、难举报、难定罪；<strong>差别对待</strong>——同样的行为，不同阶级/族裔的青少年被报警、抓捕、定罪的概率不同。于是统计上的“某群体更常犯罪”，可能同时是“某群体更容易被看见、被记录、被处理”。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">Interactionist Perspective</span><span class="zt">互动论视角</span></h3>
+  <h4 class="sub-h reveal"><span class="sn">2.1</span>Labelling Theories <em>标签理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Becker:</b> “social groups create deviance by making the rules whose infraction constitutes deviance, and by applying those rules to particular people and labelling them as outsiders” — the importance of societal reaction.</div>
+    <div class="zh" lang="zh-CN"><b>贝克尔：</b>“社会群体通过制定规则（违反规则即构成越轨），并把这些规则套用到特定的人身上、给他们贴上‘局外人’的标签，从而<strong>制造</strong>越轨。”——强调社会反应的重要性。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Focus:</b> not motivations and causes, but: (i) the process of interaction between deviants and those who define them as deviant (agents of social control: family, school, doctors, police, judges, probation officers); the definition of deviance is not fixed and clear-cut but <b>negotiated</b> in the interaction situation (e.g. the definition of mental illness); meanings the actors bring to and develop within the interaction.</div>
+    <div class="zh" lang="zh-CN"><b>关注点：</b>不是动机与原因，而是：(i) 越轨者与“把他们定义为越轨”的人之间的互动过程（社会控制代理人：家庭、学校、医生、警察、法官、缓刑官）；越轨的定义不是固定清晰的，而是在互动情境中被<strong>协商</strong>出来的（如精神疾病的定义）；行动者带入并在互动中发展的意义。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">(ii) the effects of labelling on self-conception → more deviance, <b>self-fulfilling prophecy</b>. <b>Lemert:</b> <b>primary deviation</b> — deviant acts that are not (yet) publicly labelled (search for causes is largely fruitless and unimportant; little implications for self-concept); <b>secondary deviation</b> — deviant acts that are “produced” by societal reaction (focus of study: major impact on self-concept, status in the community, and future actions).</div>
+    <div class="zh" lang="zh-CN">(ii) 标签对自我概念的影响 → 更多越轨，<b>自我实现预言</b>。<b>莱默特：</b><b>初级越轨</b>——尚未被公开标签的越轨行为（追问其原因基本无益、不重要；对自我概念影响很小）；<b>次级越轨</b>——由社会反应“生产”出来的越轨行为（研究重点：对自我概念、社区地位与未来行动有重大影响）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">(iii) the definition of deviance itself — power is involved in the definition of rules and norms; it is not possible to set up commonly agreed rules (in contrast to structural-functionalists); rules are set down by the powerful group.</div>
+    <div class="zh" lang="zh-CN">(iii) 越轨定义本身——规则与规范的定义中有<strong>权力</strong>的介入；不可能建立人人同意的规则（与结构功能论相反）；规则是由<strong>有权力的群体</strong>制定的。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> the origins of deviance? Is labelling deterministic? Why the labelling? Why the laws? (why some people — not others — are labelled? why are some activities against the law and others not — e.g. marijuana vs cigarettes?) It is good at raising the question of power but not at explaining power distribution in society.</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>越轨的起源是什么？标签是否太决定论？为什么会被标签？为什么有这样的法律？（为什么某些人而不是另一些人被标签？为什么某些行为违法而另一些不违法——如大麻 vs 香烟？）它很好地提出了权力问题，却没有解释权力在社会中如何分布。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 标签回路</div>
+    <h5>从“做了一件事”到“成为一种人”</h5>
+    <p>标签理论的核心不是“标签不好”，而是标签会改变<strong>身份与机会</strong>。莱默特把过程切成两段：<strong>初级越轨</strong>只是行为本身，谁都会有；<strong>次级越轨</strong>是社会反应介入之后的产物——被叫“问题少年”“疯子”之后，自我概念、周围人的期待、可用的机会都改变了，于是更多行为被推向那个标签。标签理论还追问：谁有权制定规则，谁有权把规则套在谁身上。这正是它比功能论更“政治”的地方，也是它被批评“只提权力、不解释权力分布”的原因。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">III</span><span class="et">Conflict Perspective — Marxism</span><span class="zt">冲突视角：马克思主义</span></h3>
+  <div class="bi">
+    <div class="en" lang="en">Questions: who makes the law? Who benefits? Who breaks the law? Who gets caught? Why break the law? Why enforce the law?</div>
+    <div class="zh" lang="zh-CN">问题：谁制定法律？谁受益？谁犯法？谁被抓？为什么犯法？为什么执法？</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en">In a capitalist society, laws are made and administered by the state which serves the interests of the ruling class (i.e. the capitalists).</div>
+    <div class="zh" lang="zh-CN">在资本主义社会，法律由国家制定与执行，而国家服务于统治阶级（即资本家）的利益。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> capitalism does not always produce high crime rates in some places (e.g. Sweden); the legal system can work to prevent and prosecute illegal undertakings among capitalists in many instances; undue emphasis on corporate crime.</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>资本主义并不总是在所有地方都产生高犯罪率（如瑞典）；法律体系在许多情况下也会防止并起诉资本家的违法行为；过度强调公司犯罪。</div>
+  </div>
+</section>
+
+<!-- ================= T10 ================= -->
+<section class="topic t10" id="t10">
+  <div class="topic-head reveal">
+    <div class="t-num">10</div>
+    <div>
+      <div class="t-kicker">TOPIC 10 · EXAM SCOPE</div>
+      <h2>Power &amp; Politics</h2>
+      <div class="t-zh">权力与政治</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">权力不只是“谁拍板”，还包括<b>谁决定什么能上桌</b>、<b>谁让你根本不想反对</b>。三种国家理论的分歧，最终落在：权力到底从哪里来。</p>
+  <div class="chain reveal"><span>Weber 权力定义</span><i>→</i><span>权威 vs 强制</span><i>→</i><span>三权威类型</span><i>→</i><span>Lukes 三面向</span><i>→</i><span>多元主义 / 精英理论 / 马克思主义</span><i>→</i><span>工具论 vs 结构论</span><i>→</i><span>相对自主</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">I</span><span class="et">POWER</span><span class="zt">权力</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Politics:</b> the process of deciding “who get what, when &amp; how”. <b>Power:</b> the capacity to influence decisions and outcomes. <b>Focus:</b> the nature and distribution of power in society — who hold power? How is power used?</div>
+    <div class="zh" lang="zh-CN"><b>政治：</b>决定“谁得到什么、何时、如何”的过程。<b>权力：</b>影响决策与结果的能力。<b>焦点：</b>社会中权力的性质与分布——谁掌握权力？权力如何被使用？</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">(1)</span>Weberian Conception of “Power” <em>韦伯的权力定义</em></h4>
+  <div class="quote reveal">“The <b>chance</b> of a man (woman) or a number of men (women) to realize their own will in a communal action <b>even against the resistance of others</b> who are participating in the action.”<span class="src">— Max Weber</span></div>
+  <div class="bi">
+    <div class="en" lang="en">(a) Those who hold power do so at the expense of others — a <b>constant-sum game</b>. (b) Power holders will tend to use power to further their own interests.</div>
+    <div class="zh" lang="zh-CN">(a) 掌权者是在他人付出的代价上掌权——<b>零和博弈</b>。(b) 掌权者倾向于用权力推进自己的利益。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Forms of power:</b> <b>authority</b> (legitimate power) — perceived as just and right; <b>coercion</b> (illegitimate power).</div>
+    <div class="zh" lang="zh-CN"><b>权力的形式：</b><b>权威</b>（合法的权力）——被视为正当与正确；<b>强制</b>（不合法的权力）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Types/sources of authority:</b> (a) <b>Charismatic authority</b> — based on a belief in the exceptional qualities of a leader; (b) <b>Traditional authority</b> — based on established customs, birthright or divine right; (c) <b>Rational-legal authority</b> — “legal”: based on the acceptance of a set of impersonal rules (e.g. the legal framework); “rational”: the rules are created to achieve a particular goal (e.g. justice) and specify the means; e.g. the Chief Executive, the President, the Prime Minister. In reality, the 3 types may not be clearly distinguished.</div>
+    <div class="zh" lang="zh-CN"><b>权威的类型/来源：</b>(a) <b>卡里斯玛型权威</b>——基于对领袖非凡品质的信念；(b) <b>传统型权威</b>——基于既定习俗、出生权或神授权利；(c) <b>法理型权威</b>——“法”：基于对一套非人格化规则的接受（如法律框架）；“理”：规则是为达成特定目标（如正义）而制定，并规定实现目标的手段；例：行政长官、总统、总理。现实中三种类型不一定能清楚区分。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 定义</div>
+    <h5>Weber 定义里的两个关键词：chance 与 against resistance</h5>
+    <p><b>chance</b> 是“机会/概率”，不是“必然”：有权力的机会，不等于每次都能实现。重心在 <b>even against the resistance of others</b>：即使别人反抗，仍能实现自己的意志。注意：把权力说成“零和”是笔记从定义推出的（constant-sum game），不是定义本身；现实中权力也可以被共同做大（如合作）。分权威与强制，分界不在暴力程度，而在<strong>正当性</strong>：被承认为正当的权力是权威，不被承认的是强制。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">(2)</span>Lukes — A Radical View: Power Has 3 Dimensions <em>卢克斯：权力的三个面向</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>a) Decision making</b> (the Weberian measurement): if the collective decision is to follow the policies advocated by X, it shows X has power.</div>
+    <div class="zh" lang="zh-CN"><b>a) 决策</b>（韦伯式测量）：如果集体决定跟随 X 主张的政策，就说明 X 有权力。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>b) Non-decision making:</b> action taken before the decision (e.g. agenda setting) — the prevention of certain issues from being discussed (e.g. the possibility of changing required credits for Common Core subjects, of changing required credits for the major subject, or of changing the major subjects); action taken after the decision — the prevention of certain decisions from being taken (e.g. delay, lack of commitment, lack of resources).</div>
+    <div class="zh" lang="zh-CN"><b>b) 非决策：</b>决定前采取行动（如议程设定）——阻止某些议题被讨论（如改变 Common Core 科目所需学分、改变主修学分、改变主修科目的可能性）；决定后采取行动——阻止某些决定被作出（如拖延、缺乏承诺、缺乏资源）。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>c) Shaping desire</b> (ideological power): power can be exercised by manipulating the wishes and desires of social groups (e.g. ideology). [This is a highly arguable point.]</div>
+    <div class="zh" lang="zh-CN"><b>c) 塑造欲望</b>（意识形态权力）：通过操纵社会群体的愿望与欲望来行使权力（如意识形态）。［这一点高度可争议。］</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 三面向</div>
+    <h5>三者的分界是：冲突是否“可见”</h5>
+    <p>第一面向看<strong>公开的决策</strong>：谁的主张在桌面上赢了。第二面向看<strong>什么没被放上桌</strong>：议程设定（决定前）与拖延/不投入资源（决定后）都能让某些决定“不发生”。第三面向更深：<strong>让你根本不想反对</strong>——通过意识形态、媒体、教育塑造你的偏好，使冲突在你心里就不存在。第三面向最难验证：如果一个人“真的”不想要，怎么区分这是他的真实偏好，还是被塑造的偏好？这也是卢克斯自己承认的高度可争议之处。</p>
+  </aside>
+
+  <h3 class="sec-h reveal"><span class="rn">II</span><span class="et">STATE THEORIES (Focus: Western Democracies)</span><span class="zt">国家理论（聚焦西方民主国家）</span></h3>
+  <div class="bi">
+    <div class="en" lang="en">Who have political power? What is power for? Role of the state?</div>
+    <div class="zh" lang="zh-CN">谁拥有政治权力？权力为了什么？国家的角色是什么？</div>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <tr><th style="width:14%"></th><th>多元主义 Pluralism</th><th>精英理论 Elitism</th><th>马克思主义 Marxism</th></tr>
+      <tr><td><b>权力分布</b></td><td>分散（dispersion）</td><td>集中（ruling elite）</td><td>集中（ruling class / capitalists）</td></tr>
+      <tr><td><b>权力基础</b></td><td>组织与竞争</td><td>关键制度的职位</td><td>生产资料所有权</td></tr>
+      <tr><td><b>国家角色</b></td><td>中立经纪人（neutral broker）</td><td>权力精英的一部分</td><td>服务资本家利益</td></tr>
+      <tr><td><b>主要弱点</b></td><td>忽略资源不平等；“中立国家”假设</td><td>以地位代替权力（Dahl）</td><td>经济决定论；难以证伪</td></tr>
+    </table>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">1</span>Pluralism <em>多元主义</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Power:</b> constant-sum concept (conflicts of interest). <b>Dispersion</b> (vs. concentration) of power in Western democracies: freedom of the individual; existence of numerous interest groups (e.g. professional associations, workers’ trade unions, Friends of the Earth, women’s groups, religious groups); overlapping memberships of groups.</div>
+    <div class="zh" lang="zh-CN"><b>权力：</b>零和概念（利益冲突）。西方民主国家权力的<b>分散</b>（而非集中）：个人自由；存在大量利益集团（如专业协会、工会、地球之友、女性团体、宗教团体）；成员身份互相重叠。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Dispersion of power</b> (“democracy: rule by the people”): (a) power is in the hands of the people (vs. the elite), especially the numerous interest groups and political groups which seek to exert power or influence on or through the government; (b) power is dispersed among different people/groups — different groups have the chance to compete for power, some win at one time and others at other times; (c) power is dispersed among multiple interests (vs. a single interest of a permanent majority, e.g. workers’ interests) — divergent, overlapping interests → no permanent majority with a single interest, but changing majorities with multiple and overlapping interests (e.g. some workers are also property-owners, religious people, anti-discrimination activists, members of parents’ associations…); a permanent majority could lead to the tyranny of the majority; democracy would become unworkable if one division in society dominates all others (e.g. Northern Ireland: majority Protestants vs. minority Catholics); (d) in government, power is dispersed among different institutions — <b>balance of power</b>: executive proposes and executes policies; legislature makes law; independent judiciary interprets law and adjudicates legal cases.</div>
+    <div class="zh" lang="zh-CN"><b>权力的分散</b>（“民主：人民统治”）：(a) 权力在人民手中（而非精英），尤其是众多试图对政府或通过政府施加权力/影响的利益集团与政治集团；(b) 权力分散在不同人/群体之间——不同群体有机会竞争权力，有些此时赢、另一些彼时赢；(c) 权力分散在多重利益之间（而不是永久多数派的单一利益，如工人利益）——利益分歧且重叠 → 不存在单一利益的永久多数，而是<strong>多重、重叠利益下的变动多数</strong>（如某些工人同时也是有产者、宗教人士、反歧视行动者、家长会成员……）；永久多数可能导致<strong>多数暴政</strong>；如果社会中某一条分裂线压倒其他所有分裂线，民主将无法运作（如北爱尔兰：新教多数 vs 天主教少数）；(d) 政府内部权力分散于不同机构——<b>权力平衡</b>：行政提出并执行政策；立法制定法律；独立司法解释法律并裁决案件。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Ways of exercising power and influence:</b> election, protest, public opinion campaign, donations to parties, bribery, lobbying, advisory committee membership. Political parties in democratic societies are representative because the parties in power are elected by and hence accountable to the public (the electorate).</div>
+    <div class="zh" lang="zh-CN"><b>行使权力与影响的方式：</b>选举、抗议、舆论运动、向政党捐款、贿赂、游说、加入咨询委员会。民主社会的政党具有代表性：执政党由选民选出，因此对公众（选民）负责。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Decision-making:</b> a complex process of accommodation, bargaining and compromise among the demands of various political parties and interest groups attempting to influence the government. <b>Role of the state:</b> like a <b>neutral “broker”</b>, negotiating among the different political groups and ensuring that all of them have some influence on government policy at different times.</div>
+    <div class="zh" lang="zh-CN"><b>决策：</b>试图影响政府的各政党与利益集团，其诉求之间进行迁就、讨价还价与妥协的复杂过程。<b>国家角色：</b>像一个<b>中立的“经纪人”</b>，在不同政治群体之间谈判，确保它们在不同时期都能对政府政策产生一些影响。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Evidence (first dimension — decision-making):</b> showing that a government’s policies reflect a compromise between the wishes of different sectional interests by studying the stated policies of different groups and public opinion polls.</div>
+    <div class="zh" lang="zh-CN"><b>证据（第一面向——决策）：</b>通过研究不同群体的公开政策主张与民意调查，显示政府政策反映不同部分利益之间的妥协。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> (a) overlooking unequal distribution of resources among different groups → unequal competition [neo-pluralists recognize that particular interest groups such as big business exercise greater political influence, yet maintain that a significant number of diverse interest groups exist — debatable]; (b) overlooking unrepresented interests (unorganized interests, e.g. unemployed people, housewives) — assuming that political parties, through elections, represent the public; (c) little involvement of the majority in decision-making — usually a limited number of leading persons take an active role within a group; (d) one-dimensional conception of power, overlooking the second and third faces (second: issues kept off the public agenda; third: ideological power, mass media, social values); (e) assumption about an open power structure with a neutral state open to influence — does the state have interests of its own and common interests with certain groups?</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>(a) 忽略群体之间资源分配不平等 → 竞争本身不平等［新多元主义者承认大企业等特定利益集团影响力更大，但仍坚持存在大量多元利益集团——有争议］；(b) 忽略未被代表的利益（未组织起来的利益，如失业者、家庭主妇）——假设政党通过选举代表公众；(c) 大多数人对决策参与很少——通常只有少数领袖在群体内积极行动；(d) 一维权力观，忽略第二、第三面向（第二：议题被排除在公共议程外；第三：意识形态权力、大众媒体、社会价值）；(e) 假设权力结构开放、国家中立且可被影响——国家是否有自己的利益、是否与某些群体有共同利益？</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">2</span>Elitism <em>精英理论</em></h4>
+  <div class="bi">
+    <div class="en" lang="en"><b>Concentration of power (ruling elite).</b><br><b>A. Classical Elite Theory</b> (Pareto 1915–19; Mosca 1939): elite rule inevitable; basis of power: superior personal qualities of the elite; ability of the elite to form a united and cohesive minority; the mass: apathetic, passive, unorganized, fragmented, easily manipulated by the elite.</div>
+    <div class="zh" lang="zh-CN"><b>权力集中（统治精英）。</b><br><b>A. 古典精英理论</b>（帕累托 1915–19；莫斯卡 1939）：精英统治不可避免；权力基础：精英优越的个人品质；精英形成团结、有凝聚力少数的能力；大众：冷漠、被动、无组织、碎片化，容易被精英操纵。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>B. Mills: <i>The Power Elite</i> (1956).</b> Research focus: American society in the 1950s. Elite rule: not inevitable, but a fairly recent development in the USA; based on the exploitation of the masses. <b>Institutional (not psychological) explanation:</b> the elite hold power not because of exceptional personal qualities but because of their <b>institutional position</b> — those occupying the command posts in the critical institutions: the major corporations; the military; the central government. <b>The state:</b> part of the power elite, who have political power and their own interests to take care of.</div>
+    <div class="zh" lang="zh-CN"><b>B. 米尔斯《权力精英》（1956）。</b>研究对象：1950 年代的美国社会。精英统治：不是不可避免，而是美国相当晚近的发展；建立在对大众的剥削之上。<b>制度性（而非心理性）解释：</b>精英掌权不是因为非凡的个人品质，而是因为他们的<b>制度位置</b>——占据关键制度中的指挥岗位：大公司、军队、中央政府。<b>国家：</b>是权力精英的一部分，拥有政治权力，也有自己的利益要照顾。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Formation of the power elite (as a cohesive group):</b> interests; socio-economic background (e.g. ethnicity, religion, education, kinship and marital ties, social life); interchange of personnel among the 3 groups of elite (e.g. a corporate director becoming a politician and vice versa). <b>Evidence of elite self-recruitment:</b> studies in Britain — those occupying elite positions are recruited among people with similarly privileged socio-economic backgrounds; children of elite members are likely themselves recruited. <b>Elite dominance:</b> a power elite of “unprecedented power and unaccountability”.</div>
+    <div class="zh" lang="zh-CN"><b>权力精英如何形成凝聚群体：</b>利益；社会经济背景（如族裔、宗教、教育、亲属与婚姻纽带、社交生活）；三组精英之间的人员互换（如公司董事成为政治人物，反之亦然）。<b>精英自我招募的证据：</b>英国研究——占据精英职位的人来自同样享有特权社会经济背景的人群；精英成员的子女很可能自己也被招募。精英支配：一个拥有“前所未有的权力与不可问责性”的权力精英。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> (a) assumption of ordinary people as a passive, apathetic and unorganized mass; (b) assumption and measurement of “power”: assuming elites have political and cultural power over the mass who can consistently make political decisions in favor of their own interests; scholars measure power in terms of surrogates — the social position of the elites — rather than the actual process of decision-making [pluralist critique]; <b>Dahl (1973):</b> Mills has shown the power elite had the “potential for control” without showing whether these people have “actual control”; actual control can be shown by examination of a series of concrete cases where key decisions are made; Marxist critique: elite theory fails to identify the underlying basis for power — ownership of the means of production.</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>(a) 假设普通人只是被动、冷漠、无组织的大众；(b) 对“权力”的假设与测量：假设精英对大众拥有政治与文化权力，且大众持续作出有利于精英利益的决策；学者用<strong>权力的替代指标</strong>——精英的社会位置——而不是实际决策过程来测量权力［多元主义批评］；<b>达尔（1973）：</b>米尔斯只证明了权力精英有“控制的潜力”，没有证明这些人是否拥有“实际控制”；实际控制要通过考察一系列关键决策的具体案例来证明；马克思主义批评：精英理论没有指出权力的根本基础——生产资料所有权。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · Dahl 的批评</div>
+    <h5>“坐在高位”不等于“实际拍板”</h5>
+    <p>米尔斯用制度位置（大公司、军队、政府的指挥岗位）来识别精英，并用“人员互换、同质背景”证明他们是一个凝聚群体。达尔的反驳是方法论上的：这些证据证明的是<strong>控制的潜力</strong>，不是<strong>实际控制</strong>。要证明实际控制，必须去看具体的关键决策——在那些决策里，精英的偏好是否真的转化成了结果？如果有时不是，那么“权力精英”的结论就说得太满。马克思主义的批评则从另一侧来：米尔斯看到了谁坐在位置上，却没有追问<strong>为什么是这些位置拥有权力</strong>——答案是生产资料所有权。</p>
+  </aside>
+
+  <h4 class="sub-h reveal"><span class="sn">3(A)</span>Classical Marxism <em>古典马克思主义</em></h4>
+  <div class="bi">
+    <div class="en" lang="en">Concentration of power (ruling class / capitalists); power is used to further the interests of capitalists. <b>Role of the state in capitalist society:</b> to preserve the existing economic (property) relations; to further the interests of the capitalists; to control the proletariats and to dampen working-class activism. Capitalists = the ruling class; state actors = the governing elites. <b>Engels:</b> democracy in a capitalist society is an illusion.</div>
+    <div class="zh" lang="zh-CN">权力集中（统治阶级/资本家）；权力被用来推进资本家利益。<b>资本主义社会中，国家的角色：</b>维持现存经济（财产）关系；推进资本家利益；控制无产阶级、压制工人阶级行动。资本家＝统治阶级；国家行动者＝治理精英。<b>恩格斯：</b>资本主义社会中的民主是一种幻觉。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Unanswered questions:</b> (1) What explains the existence of welfare provision in capitalist societies? (2) Does the state have autonomy vis-à-vis the ruling class? Does the state have its own interests? (3) Why do the working class accept a state which acts against their interests?</div>
+    <div class="zh" lang="zh-CN"><b>未回答的问题：</b>(1) 如何解释资本主义社会中的福利供给？(2) 国家相对于统治阶级是否有自主性？国家是否有自己的利益？(3) 为什么工人阶级接受一个违背自身利益的国家？</div>
+  </div>
+
+  <h4 class="sub-h reveal"><span class="sn">3(B)</span>Contemporary Marxism <em>当代马克思主义</em></h4>
+  <div class="mini-h">(a) Instrumentalist View — Miliband (1969) 工具论</div>
+  <div class="bi">
+    <div class="en" lang="en">The state acts as a <b>direct instrument of the capitalists</b> — the state is used to preserve the latter’s economic dominance, maintain their political power and stabilize capitalist society by preventing challenges from the working class. Evidence: (i) business background of many cabinet members in the US — direct interference by the capitalists; (ii) state action benefits the ruling class. The state has some degree of autonomy — serving the capitalist interests on behalf of the capitalists but not working under their direct command or control.</div>
+    <div class="zh" lang="zh-CN">国家是<b>资本家的直接工具</b>——用来维持资本家的经济支配、维持其政治权力，并通过阻止工人阶级挑战来稳定资本主义社会。证据：(i) 美国许多内阁成员的商业背景——资本家的直接干预；(ii) 国家行动使统治阶级受益。国家也有某种程度的自主性——代表资本家利益服务，但不受资本家直接指挥或控制。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Q: Why would the majority of the people accept the state which works in the interests of capitalists?</b> [the third face of power] — the process of legitimation; legitimation as a disguise — workers’ challenges prevented. <b>(a) Ideology:</b> the capitalist class seeks to “persuade society not only to accept the policies it advocates but also the ethos, the values and the goals which are its own, the economic system of which it is the central part, the ‘way of life’ which is the core of its being.” Example: advertising (private residential estates, banks) — appealing to material comfort, love and concern, reliability and economic security while disguising the exploitative and oppressive nature of capitalism. <b>(b) Welfare provision by the state</b> (e.g. public housing): in Hong Kong, the provision of public housing in the 1960s and 1970s enhanced the legitimacy of the government; in effect, it helped keep wages down among the working class, which helped maintain a competitive economy at that time and worked in the interests of the capitalists.</div>
+    <div class="zh" lang="zh-CN"><b>问题：为什么多数人接受一个为资本家利益运作的国家？</b>［权力的第三面向］——正当化过程；正当化作为一种伪装——阻止工人的挑战。<b>(a) 意识形态：</b>资本家阶级试图“说服社会不仅接受它主张的政策，也接受它自己的精神气质、价值与目标、它作为中心的经济系统、以及作为其存在核心的‘生活方式’”。例子：广告（私人住宅小区、银行）——诉诸物质舒适、爱与关怀、可靠与经济安全，同时掩盖资本主义的剥削与压迫性质。<b>(b) 国家福利供给</b>（如公共住房）：在香港，1960–70 年代的公共住房供给提升了政府的正当性；实际上帮助压低了工人阶级的工资，维持了当时有竞争力的经济，从而有利于资本家。</div>
+  </div>
+
+  <div class="mini-h">(b) Structuralist View — Poulantzas (1969) 结构论</div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Structural predetermination</b> — the maintenance of the capitalist system. Criticism of the instrumentalist view: the ruling class need not occupy elite positions within the state in order to exercise power: “the capitalist state best serves the interests of the capitalist class only when members of this class do not participate directly in the state apparatus, that is to say when the ruling class is not the politically governing class.”</div>
+    <div class="zh" lang="zh-CN"><b>结构预先决定</b>——资本主义系统的维持。对工具论的批评：统治阶级不必占据国家内的精英职位也能行使权力：“资本主义国家只有在本阶级成员不直接参与国家机器时，才最好地服务资本家阶级的利益；也就是说，当统治阶级不是政治上执政的阶级时。”</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Relative Autonomy of the State:</b> the state requires a certain amount of freedom and independence to serve ruling-class interests: (a) to act in the common interests of the capitalists by mediating among them in case of internal conflicts; (b) to act in the long-term interests of the capitalist system as a whole (vs. the short-term interests of individual capitalists); (c) to present a united front of the general interests of the capitalists vis-à-vis the workers; (d) to stand ready to make concessions to the workers to defuse working-class resistance; (e) to appear to work in the interests of the general public — the creation of myth.</div>
+    <div class="zh" lang="zh-CN"><b>国家的相对自主：</b>国家需要一定的自由与独立，才能服务统治阶级利益：(a) 在资本家内部发生利益冲突时，以共同利益调解；(b) 为资本主义系统的长期利益行动，而不是个别资本家的短期利益；(c) 面对工人时，呈现资本家普遍利益的统一战线；(d) 随时准备向工人让步，以化解工人阶级抵抗；(e) 表现得像是在为一般公众利益工作——制造神话。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Functions of the capitalist state:</b> (1) to unite an otherwise fragmented capitalist class (relative autonomy); (2) to dampen the unity of the working class — e.g. a highly differentiated and stratified housing sector creates differences among the working class (those who are on mortgage vs. those not), motivating people to work harder to clear the mortgage and to move up the “housing ladder”; (3) to get the support of the other classes for capitalist development — e.g. encouraging the middle classes to buy apartments through loan and subsidy; (4) ideological function: disguise its partisan role in the name of “public interest” or “unity”.</div>
+    <div class="zh" lang="zh-CN"><b>资本主义国家的功能：</b>(1) 把本来碎片化的资本家阶级联合起来（相对自主）；(2) 削弱工人阶级的团结——例如高度分化、分层化的房屋部门制造工人阶级内部差异（有房贷 vs 没有房贷），激励人们更努力工作以还清房贷、沿“房屋阶梯”向上爬；(3) 争取其他阶级支持资本主义发展——如通过贷款与补贴鼓励中产阶级买房；(4) 意识形态功能：以“公共利益”或“团结”之名，掩盖其党派角色。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Criticisms:</b> (a) “structural super-determinism” — unable to explain differences in state forms (e.g. between a democratic and an authoritarian state) within capitalist systems; (b) not backed by empirical evidence; impossible to prove or disprove — any action of the state can be interpreted one way or another as benefiting the capitalists (if directly in their interests, or if indirectly by means of concessions to the workers).</div>
+    <div class="zh" lang="zh-CN"><b>批评：</b>(a) “结构超级决定论”——无法解释资本主义系统内不同国家形式的差异（如民主国家与威权国家）；(b) 没有经验证据支持；无法证明也无法证伪——国家的任何行动都可以被解释成有利于资本家（若直接有利，是工具；若通过向工人让步而间接有利，是相对自主）。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 工具论 vs 结构论</div>
+    <h5>米利班德与普兰查斯：国家为什么帮资本家？</h5>
+    <p><strong>工具论（Miliband）</strong>：资本家直接进入国家机器（内阁里的商人、董事会与政府的旋转门），国家像一件被握在手里的工具。<strong>结构论（Poulantzas）</strong>：国家不必由资本家亲自掌管；只要资本主义结构存在，国家为了维持系统本身，就不得不做有利于资本积累的事——甚至要通过<strong>对工人的让步</strong>来稳定系统。所以“相对自主”不是国家中立，而是国家为了资本家的<strong>长期、整体</strong>利益，必须与个别资本家保持距离。它的代价是几乎不可证伪：国家做什么都能被解释成“最终还是帮了资本家”。</p>
+  </aside>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 香港案例</div>
+    <h5>公共住房：福利如何同时是统治技术</h5>
+    <p>笔记里的香港公屋例子把“相对自主”讲得很具体：1960–70 年代的公屋供给提升了政府正当性；同时，有了低价住房，工人的工资可以压得更低，香港的出口经济因此更有竞争力——最终有利于资本家。再往后，<strong>分层化的房屋体系</strong>（有房贷/没房贷、公屋/居屋/私楼）把工人阶级分成不同利益群体，鼓励人们更努力工作去“上楼”，从而削弱工人阶级的团结。这就是结构论说的：国家看起来在提供福利，实际在维持资本主义的条件。</p>
+  </aside>
+</section>
+
+
+<!-- ================= APPENDIX T2-T3 ================= -->
+<section class="topic tx" id="appendix">
+  <div class="topic-head reveal">
+    <div class="t-num">附</div>
+    <div>
+      <div class="t-kicker">TOPIC 2–3 · NOT IN FINAL SCOPE</div>
+      <h2>Culture · Socialization &amp; Interaction</h2>
+      <div class="t-zh">文化与社会化：非考点速览</div>
+    </div>
+  </div>
+  <p class="t-lead reveal">这两讲不单独出题，但它们提供了会在 T4–T10 里反复出现的概念：<b>文化、社会化、status/role、Goffman 的戏剧论</b>。这里只做速览，不展开讲解。</p>
+  <div class="chain reveal"><span>文化五元素</span><i>→</i><span>文化差异</span><i>→</i><span>文化变迁</span><i>｜</i><span>社会化</span><i>→</i><span>status / role</span><i>→</i><span>Goffman 戏剧论</span><i>→</i><span>情感与线上互动</span></div>
+
+  <h3 class="sec-h reveal"><span class="rn">T2</span><span class="et">Culture</span><span class="zt">文化</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Linton:</b> “The culture of a society is the way of life of its members, the collection of ideas and habits which they learn, share and transmit from generation to generation.”</div>
+    <div class="zh" lang="zh-CN"><b>林顿：</b>“一个社会的文化是其成员的生活方式，是他们学习、共享并代代相传的观念与习惯的集合。”</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Basic elements:</b> <b>Values</b> — shared general ideas about what is good, right and desirable; <b>Norms</b> — shared rules prescribing appropriate behavior in a given situation (explicit or implicit); <b>Symbols</b> — objects, gestures, sounds, images that represent something other than themselves; <b>Language</b> — a system of verbal and written symbols organized by rules to convey complex meanings; <b>Knowledge</b> — the body of facts, beliefs and practical skills people accumulate over time.</div>
+    <div class="zh" lang="zh-CN"><b>基本元素：</b><b>价值</b>——关于什么是好、正确、可欲的共享一般观念；<b>规范</b>——规定特定情境中适当行为的共享规则（显性或隐性）；<b>符号</b>——代表自身之外某物的物体、手势、声音、图像；<b>语言</b>——由规则组织、用于传达复杂意义的口头与书面符号系统；<b>知识</b>——人们长期积累的事实、信念与实践技能。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Cross-cultural:</b> <b>Ethnocentrism</b> — viewing everything through the eyes of one’s own culture and its values; <b>Relativism</b> — looking at things in terms of the meanings within their own cultures (distinction between “approval” and “understanding”). <b>Intra-cultural:</b> <b>Dominant culture</b> — culture of the group with the most social power; <b>Subculture</b> — shares the overall culture but has distinctive values, norms and lifestyle; <b>Counter-culture</b> — values and norms fundamentally at odds with the dominant culture.</div>
+    <div class="zh" lang="zh-CN"><b>跨文化：</b><b>民族中心主义</b>——用自己的文化及其价值看待一切；<b>相对主义</b>——从事物在其自身文化中的意义来看（区分“赞同”与“理解”）。<b>文化内部：</b><b>主导文化</b>——拥有最多社会权力的群体的文化；<b>亚文化</b>——共享整体文化，但有独特价值、规范与生活方式；<b>反文化</b>——价值与规范与主导文化根本对立。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Cultural change:</b> global culture? <b>Cultural imperialism</b> — Americanization / Anti-Americanization; <b>Cyberculture</b> — open-source movement / “copyleft” (openness, knowledge sharing and access); <b>platformization</b> — digital platforms increasingly organize, mediate and shape cultural production, circulation and consumption through algorithms, data collection and platform governance; <b>digital living</b> — online etiquette (netiquette).</div>
+    <div class="zh" lang="zh-CN"><b>文化变迁：</b>全球文化是否可能？<b>文化帝国主义</b>——美国化/反美国化；<b>网络文化</b>——开源运动/“copyleft”（开放、知识共享与获取）；<b>平台化</b>——数字平台通过算法、数据收集与平台治理，越来越组织、中介并塑造文化生产、流通与消费；<b>数字生活</b>——网络礼仪。</div>
+  </div>
+
+  <h3 class="sec-h reveal"><span class="rn">T3</span><span class="et">Socialization &amp; Interaction</span><span class="zt">社会化与互动</span></h3>
+  <div class="bi">
+    <div class="en" lang="en"><b>Nature vs. nurture:</b> the respective roles of genetics and socialization in determining individual behaviors and traits. <b>Socialization:</b> the process by which people learn the culture of their society and thereby acquire personality. <b>Internalization:</b> the unconscious process of making conformity to cultural norms a part of one’s personality.</div>
+    <div class="zh" lang="zh-CN"><b>先天 vs 后天：</b>基因与社会化在决定个人行为与特质中各自的作用。<b>社会化：</b>人们学习所在社会文化、从而获得人格的过程。<b>内化：</b>把服从文化规范变成自己人格一部分的无意识过程。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Reinforcement:</b> sanctions applied to encourage/discourage behavior; positive or negative; formal (backed by institutional forces, e.g. demerit) or informal. <b>Agents of socialization:</b> the family, schools, peers, the media.</div>
+    <div class="zh" lang="zh-CN"><b>强化：</b>用于鼓励/阻止行为的制裁；正向或负向；正式（由制度力量支持，如记过）或非正式。<b>社会化代理人：</b>家庭、学校、同辈、媒体。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Status:</b> a position in society (e.g. student, carpenter, son); where an individual “fits” and how they should relate to others. <b>Status inconsistency:</b> aspects of statuses appear contradictory. <b>Role:</b> a set of expected behavior patterns, obligations and privileges attached to a status — you occupy a status, and you play a role. <b>Role conflict:</b> two or more roles have contradictory requirements. <b>Status set:</b> all statuses held simultaneously. <b>Ascribed status:</b> born into, involuntary. <b>Achieved status:</b> entered, voluntary. <b>Adult socialization:</b> lifelong learning and adjusting.</div>
+    <div class="zh" lang="zh-CN"><b>地位：</b>社会中的一个位置（如学生、木匠、儿子）；标示个人“适合”社会何处、应如何与他人相处。<b>地位不一致：</b>个人各项地位之间看起来矛盾。<b>角色：</b>附着于特定地位的一组期待行为模式、义务与特权——你占据一个地位，扮演一个角色。<b>角色冲突：</b>两个或多个角色的要求互相矛盾。<b>地位集：</b>一个人同时拥有的所有地位。<b>先赋地位：</b>出生即得、非自愿。<b>成就地位：</b>进入的、自愿的。<b>成人社会化：</b>终生学习与适应。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Goffman — Dramaturgy:</b> social life can be understood as a series of performances in which individuals present themselves to others and manage the impressions others form of them. <b>Impression management:</b> controlling how one is perceived through self-presentation and performance. <b>Frontstage:</b> settings where individuals perform for an audience and follow expected norms and roles. <b>Backstage:</b> settings where individuals can step out of character, prepare performances, and engage in behaviors hidden from the audience.</div>
+    <div class="zh" lang="zh-CN"><b>戈夫曼——戏剧论：</b>社会生活可理解为一系列表演：个人向他人呈现自己，并管理他人对自己的印象。<b>印象管理：</b>通过自我呈现与表演控制他人如何感知自己。<b>前台：</b>个人为观众表演、遵循期待规范与角色的场景。<b>后台：</b>个人可以脱离角色、准备表演、做观众看不到的行为的场景。</div>
+  </div>
+  <div class="bi">
+    <div class="en" lang="en"><b>Emotions:</b> social construction of emotions — social interaction (appropriate emotions); social institutions (emotional labor). <b>Interacting online:</b> mediated interaction — connecting via social media and beyond face-to-face contact.</div>
+    <div class="zh" lang="zh-CN"><b>情感：</b>情感的社会建构——社会互动（适当的情感）；社会制度（情绪劳动）。<b>线上互动：</b>媒介化互动——通过社交媒体连接，超越面对面接触。</div>
+  </div>
+
+  <aside class="note reveal">
+    <div class="note-k">讲解 · 为什么还要看这两讲</div>
+    <h5>它们不是考题，而是 T4–T10 的“词汇表”</h5>
+    <p>写 T7 性别时，Goffman 的前台/后台可以用来解释性别表演；写 T9 越轨时，社会化与 status/role 可以解释标签如何改变自我概念；写 T4 阶级时，subculture 与 counter-culture 直接对应阶级亚文化。把这两讲当成<strong>概念工具箱</strong>，而不是额外负担。</p>
+  </aside>
+</section>
+
+
+<footer class="foot">
+  <div>SOSC1859 Exploring Society · Fall 2026 · Lecture Notes 双语精读</div>
+  <div>按 Lecture Notes 1–10 原结构编排 · 期末范围 Topic 4–10</div>
+</footer>
+
+</div>
+</main>
+
+<button class="backtop" id="backtop" title="回到顶部">↑</button>
+
+<script>
+const bar = document.getElementById('progressBar');
+const backtop = document.getElementById('backtop');
+function onScroll(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  backtop.classList.toggle('show', window.scrollY > 700);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+backtop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+const tocLinks = [...document.querySelectorAll('#toc a')];
+const targets = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateToc(){
+  const y = window.scrollY + 130;
+  let idx = 0;
+  targets.forEach((s, i) => {
+    const top = s.getBoundingClientRect().top + window.scrollY;
+    if (top <= y) idx = i;
+  });
+  tocLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
+}
+window.addEventListener('scroll', updateToc, {passive:true});
+updateToc();
+
+/* language switch */
+const seg = document.getElementById('langSeg');
+seg.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    seg.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    document.body.classList.remove('mode-zh','mode-en');
+    if (btn.dataset.lang === 'zh') document.body.classList.add('mode-zh');
+    if (btn.dataset.lang === 'en') document.body.classList.add('mode-en');
+  });
+});
+
+/* notes toggle */
+const noteToggle = document.getElementById('noteToggle');
+noteToggle.addEventListener('click', () => {
+  const off = document.body.classList.toggle('no-notes');
+  noteToggle.textContent = off ? '讲解：关' : '讲解：开';
+  noteToggle.classList.toggle('off', off);
+});
+
+/* reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

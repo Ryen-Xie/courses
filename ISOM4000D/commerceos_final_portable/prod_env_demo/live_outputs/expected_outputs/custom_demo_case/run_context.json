@@ -1,0 +1,23 @@
+{
+  "run_id": "expected_custom_demo",
+  "timestamp": "2026-05-06T06:04:44",
+  "retailer_id": "custom_demo_retailer",
+  "run_mode": "manual",
+  "run_frequency": "manual",
+  "planning_period_days": 21,
+  "report_lookback_days": 60,
+  "budget_settings": {
+    "budget_amount": 6500.0,
+    "cash_reserve_ratio": 0.3,
+    "available_budget": 4550.0,
+    "max_spend_per_sku": 1200.0,
+    "min_roi_threshold": 0.15,
+    "risk_tolerance": "medium",
+    "auto_approval_enabled": true,
+    "auto_approval_limit": 400.0,
+    "max_auto_delay_probability": 0.25,
+    "max_auto_external_risk": "Medium",
+    "allow_partial_purchase": true
+  },
+  "audit_log": []
+}

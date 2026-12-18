@@ -1,0 +1,303 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+                 Topic 11 Gated RNNs &
+    Bidirectional/Multi - layer Sequence Models
+Limitations of Vanilla RNNs
+
+· Recall: The goal of using an RNN is to enable propagating context information through far away
+  time steps.
+
+· Sadly, in practice,vanilla RNNs don't seem to be able to learlonng- term effects.
+
+     · E.g.,"I grew up in France but now live in Hong Kong. I speak fluent French"
+     · The effective memory is about 7 time steps.
+
+· Solution: Engineer the network architecture atodd direct connections
+A "Vanilla" RNN Cell vs.
+A Long Short- Term Memory Cell
+
+· Idea: Adda shortcut connection(by includinga cell state vectorc), anduse severalconceptuagl ates to
+
+controwl hatinformationis passed through it.                      ht
+
+                    ht                                                             ct
+                                                            ct-1
+                                                                  tanh
+
+              tanh  ht f t i t ct ot
+xt
+                                                                   tanh 
+
+                                           ht-1 ht
+
+                                                           xt
+
+· The LSTM architecture makes it easier to preserve information over many time steps and provides a
+  direct way for gradient signals to flow uninterruptedly.
+Forget Part (Optional)
+
+· Forget gatef t : controls what is                                                               ct
+  kept vs. forgotten from previous ct-1                                  tanh
+  cell state
+      f t = ( Wf xt ht-1 + bf)                                   tanh  
+
+                                                        ht-1             ht
+
+                     et
+
+forget irrelevantparts of previousstate
+Update Part (Optional)
+
+· Input gatei t : controls what parts of the                                      ct
+   new cell content are written to cell                  tanh
+                            ht-1 ct-1
+            i t = ( Wi t + bi)
+                             x
+
+· New cell contentct : this is the new
+
+content to be written to the cell
+
+ct = tanh( Wc t ht-1 + bc)                       tanh  
+
+x                                       ht-1                                              ht
+
+· Cell state: erase ("forget") some content   et
+   from last cell state, and write ("input")
+   some new cell content                            selectively update cell state values
+
+          ct = f t  ct-1 + i t  ct
+Output Part (Optional)                                                                                                ct
+                                                                                             tanh
+· Output gateo t : controls what
+  parts of cell are output to hidden ct-1                                            tanh  
+  state
+     o t = ( Wo xt ht-1 + bo)                                                                                          ht
+
+                                                                                  
+
+· Hidden state: read ("output")
+  some content from the cell ht-1
+        ht = o t  tanh(ct)
+
+                                                                              et
+
+                                                                                    outputcertain parts of cell state
+Implementation inKeras
+
+Dense                                 t-1                                t                       t+1
+LSTM
+                                             ct-1                                ct                      ct+1
+
+                               tanh                               tanh                     tanh
+
+                        tanh   ht-1                        tanh   ht   tanh                ht+1
+
+Embedding  et-1                                    et                                et+1
+
+           xt-1                                    xt                                xt+1
+
+tf.keras.layers.LSTM    Sequential([Embedding( 10000 , 100 ),
+                                            LSTM( units , return_sequences=True ),
+                                            Dense( units , activation='softmax' )])
+LSTMs: Rea-l World Success
+
+· LSTM provides an easier way for the model tolearn long- distance dependencies.
+
+    · In practice, we getabout 100 time steprsather than about 7.
+
+· In 2013-2015, LSTMs started achieving stat-eof- the- art results
+
+    · Successful tasks: handwriting recognition, speech recognition, machine translation,
+       parsing, image captioning, language models, etc.
+
+    · E.g., Apple'sQuickType(see AppleWWDC Keynote 20)16
+
+· Now,transformers have become dominant for many tasks.
+Gated Recurrent Units (GRUs)                                                                           tf.keras.layers.GRU
+
+· A simplified version of the LSTM cellthat                                                                                            ht
+  performs just as well.
+                                                                                                      ht
+· At each time stept, we have the input and                                                              tanh ut
+  hidden state but no cell state.
+                                                                                                concat ht
+                                                                                      ht-1
+                                                                                                r t           1-ut
+                                                                                                        ut
+
+                                                                                                        
+
+                                                                                                concat  concat
+
+                                                                                            et
+GRUs in Equations (Optional)
+
+· Reset gater t : controls what parts of previous hidden state are used to compute new content
+                                                     r t = (Wr xt ht-1 + br)
+
+· New hidden state conten:tr t selects useful parts of previous hidden state. Use this and current input to
+   compute new hidden content.
+                                                ht = tanh(Wh r xt t  ht-1 + bh)
+
+· Update gateu t : controls what parts of hidden state are updated vs. preserved
+                                                     u t = (Wu xt ht-1 + bu)
+
+· Hidden state: u t simultaneously controls what is kept from previous hidden state, and what is updated to new
+   hidden state content
+                                               ht = 1 - u t  ht-1 + u t  ht
+LSTM vs. GRU
+
+· Researchers have proposed many gated RNN variants, but LSTM and
+ GRU are the most widely used.
+
+· Rule of thumb
+
+    · LSTM is a good default choice, specially if your data has particularly long
+      dependencies, or you have lots of training data.
+
+    · Switch to GRU forspeed and fewer parameters.
+An EntityRecognitionProblem
+
+He said, "Teddy bears are on sale!"                y's for 1st example: 0 0 0 0 0 0 0
+He said, "Teddy Roosevelt was a great president!"  y's for 2nd example: 0 0 1 1 0 0 0 0
+
+Goal: Find if an input word is part of a person's name 1 2 3 T
+
+We have abinary classification objective           h0              ...
+at each time step.
+
+                                                       e1  e2  e3                        eT
+Bidirectional RNNs
+
+leftward context                                          This hidden state can be perceived as a
+                                                          representation of the wordT"eddy" in the
+   He said, "Teddy bears are on sale!"                    context of this sentence (called acontextual
+   He said, "Teddy Roosevelt was a great president!"      representation)
+
+                                                  1       2   3        T
+                                      h0
+But these contextual representations
+only contain information about the
+leftward contex.t
+
+                                                                  ...
+
+                                                      e1  e2  e3       eT
+Bidirectional RNNs 1 2 3 T
+
+He said, "Teddy bears are on sale!"                        Concatenated
+He said, "Teddy Roosevelt was a great president!"          hidden states
+
+                                                                 ...
+
+Generally,                                                                  Backward
+these two RNNs have separate weights.
+                                                           ...              RNN
+
+                                                                            h0
+
+          h0                                       e2  e3       ...
+Forward
+RNN                                                                     eT
+
+              e1
+Bidirectional RNNs
+
+· Bidirectional RNNs are only applicable if youhave access to the entire input
+  sequence.
+
+    · They are not applicable to language modeling, because in LM we only have leftward
+       context available.
+
+· If we do have entire input sequence, bidirectionality is powerful.
+
+    · A bidirectional RNN with LSTM cells would be a reasonable first thing to try.
+Implementing Bidirectional RNNs inKeras
+
+                                                             tf.keras.layers.Bidirectional(layer)
+
+                         Bidirectional(layer, merge_mode='concat', ...)
+
+                         Sequential([...,
+                                             Bidirectional(LSTM(units), merge_mode='concat')
+                                             Dense(units, activation='softmax')
+
+                         ])
+Problem Solving: Named Entity Recognition
+
+· Possible named entities in text:
+
+      · Company names,
+      · People
+      · Monetary amounts
+      · Key financial stats
+      · times and dates
+      · More ...
+
+· Two questions to ask:
+
+      · Is this word part of a named
+          entity?
+
+      · If so, what type is it?
+Encoding Labels forNamed EntityRecognition
+
+· One class label for each type of              A token classification problem with multiple classes
+  entity of interest
+                                                O B-ORG I-ORG  O  O B-MISC O
+     · E.g.,PER, ORG, LOC, MISC, etc.
+                                                                              ...
+
+· To further handle entities                    The European Commission disagreed with German advice ...
+  represented by a span of tex:t
+
+     · B: token at the beginning
+     · I: tokens inside a span
+     · O: tokens that don't belong to any span
+
+        of interest
+Mult-i Layer RNNs
+
+              1    2         t       · RNNs are already "deep" in one dimension (i.e., unroll
+h[L] 0                                 over many time steps)
+                        ...
+              ...                    · We can also make them "deep" in another dimension
+h[2] 0             ...       ...       by applying multiple RNNs--this is a multi- layer
+h[1] 0                                 RNN.
+                        ...
+             e1                      · This allows the network tocompute more complex
+                        ...            representations:
+
+                   e2        et            · The lower RNNs compute lowe- lrevel features, while
+                                              the higher RNNs compute highe-rlevel features.
+
+                                  High- performing RNNs are usually mult-ilayer (but aren't as deep
+                                  as feed-forward networks)
+Implementing Mul-tilayer RNNs in Keras
+
+· Option 1S: imply appendRNNlayers in theSequential container and setreturn_sequences=True
+
+                           Sequential([...,
+                                                LSTM(units, return_sequences=True),
+                                                LSTM(units, return_sequences=True),
+                                                LSTM(units), ...])
+
+· Option 2: Use the generiRcNN layer to wrap a certain number of desired cell classes (e.gS.,impleRNNCell,
+   LSTMCell, GRUCell, etc. inkeras.layers)
+
+                                                                       tf.keras.layers.RNN(cell)
+
+                           Sequential([...,
+                                                RNN([LSTMCell(units) for _ in range(3)]), ...])
+SequenceModelingApplications
+
+One to One        Manyto One      Oneto Many                    Manyto Many           Manyto Many
+
+"Vanillan" eural   Sentiment      Image Captioning              Video Classification  Machine Translation
+   network        Classification
+
+                                  a cat riding on a skateboard
+

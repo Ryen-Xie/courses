@@ -1,0 +1,536 @@
+             ISOM 4030
+
+Deep Learning for Business Applications
+
+           Topic 10 Language Modeling &
+                 Recurrent Neural Networks
+Sequences in theWild
+
+                                                   Audio
+Sequences in theWild
+
+ISOM 4030
+
+Deep Learning for Business Applications
+
+Characters: I S O M 4 0 3 0
+
+Words: deep  learning for  business applications
+Applications
+
+· Time series forecasting
+
+· Video analytics
+
+· Language modeling
+
+· Machine translation      "What a beautiful day today!"  
+· Speech recognition
+                                                          "Today, let's start learning about RNN..."
+We use Language Models every day!
+Motivation from Language Modeling
+
+· Language Modelingis the task of predicting what word comes next.
+
+          ... the students opened their ____         books
+                                                     minds
+                                                     laptops
+                                                     exams
+
+...  the  students  opened                    their  ?
+Computing A Probability Distribution of
+the Next Word
+
+                                    ...      The most likely
+                                    books    next word
+                                    minds
+... the students opened their ____  laptops
+                                    exams
+
+                                    ...
+
+We want to computaeprobability distribution of the next wo,rdi.e.,P(xt+1 | xt, ..., x1)
+                  over a vocabulary (|| represents the vocabulary size).
+Modeling Long- Term Dependencies
+
+As the proctor started the clock,                  ...
+               ... the students opened their ____  books
+                                                   minds
+                                                   laptops
+                                                   exams
+
+                                                   ...
+
+We need information from thdeistant pastto accurately predict the correct word.
+Capturing Differences in Sequence Order
+
+                          A man eats a small dinosaur
+                                          vs.
+
+                          A small dinosaur eats a man
+
+           We needs to take into accountetmporal relationsamong the context words.
+Neurons with Recurrence
+
+                                                                   Recurrent Neural Network
+
+                                                       unroll the network through time
+
+t                                                          1       2                        3                  T
+
+                                                       h0      h1                       h2      h3  ...  hT-1
+
+Input layer Hidden layer Output layer                      x1      x2                       x3                 xT
+
+                                                   xt
+
+                                                            t = f ( xt , ht-1 )
+
+                                                                          Output Input Past memory
+
+ht captures and retains the sequence's historical information up to the current time step.
+"Vanilla" RNN Cell
+
+· The hidden stateht is updated at eachtimestep as a sequence is                    ht-1                      ht
+   processed:
+                                                                                    xt    Whh
+                    ht = tanh(Whh ht-1 + Whx xt + bh )
+                                                                          t+1               Whx
+· Whh , Whx , and bh are parametersshared across time steps.
+                                                                                             ...
+
+                  t-1                     t
+
+            ht-1                      ht                            ht+1
+                           tanh
+      tanh                                                    tanh
+
+xt-1                   xt                    xt+1                                         tf.keras.layers.SimpleRNN
+Making a Prediction at Each Time Step
+
+· The hidden stateht is passed to the output layer to computet as:             ht        ...  t
+                         t = softmax(Wyh ht + by )                                            ht+1
+                                                                                     Wyh
+· Wyh and by are also shared across time steps.
+
+                                                                               xt+1  ...
+
+                  t-1                     t                               t+1
+
+            ht-1                      ht                            ht+1
+                           tanh
+      tanh                                         tanh
+
+xt-1                   xt                    xt+1
+Concept Check                                                                                                                      ...  t
+
+· What's the total number of parameters (including bias ht                                                                              ht+1
+  terms) if the input dimension i1s6, the hidden layer has
+  3 units, and the output layer ha1s0 units?                                                                                       ...
+
+                                                                                                                             xt+1
+Concept Check
+
+                                                            ht-1       ht
+
+· What's the total number of parameters (including bias           Whh
+  terms) if the input dimension i1s6, the hidden layer has
+  3 units, and the output layer ha1s0 units?
+
+                                                                  Whx
+
+                                                            xt    ...
+
+                                                            16 + 3 × 3 + 3 = 60
+Concept Check
+
+                                                                ...               t
+
+· What's the total number of parameters (including bias   ht    Wyh               ht+1
+
+terms) if the input dimension i1s6, the hidden layer has
+
+3 units, and the output layer ha1s0 units?
+
+                                                          xt+1  ...
+
+                                                                3 × 10 + 10 = 40
+Implementation inKeras
+
+Dense                            t                      t                     m, T, size of each output vector
+SimpleRNN        tanh ht-1                       ht
+                                                                                                   t+1
+                                        tanh                                        tanh ht+1
+
+           xt-1                     xt                     xt+1 m, T, size of each input vector
+
+                                    dimension of the hidden state             The number of time steps is not
+           Sequential([...,                                                   part of model specification.
+
+                               SimpleRNN( units ),, return_sequences=True ),  Instead, it is inferred from the
+                               Dense( units , activation='softmax' )])        dimensionality of the input data
+
+                            dimension of the output vector
+Turning Raw Text to Numerical Inputs
+
+             Neural networks cannot            0                 Neural networks require  .2
+                  interpret words
+                                                                 numerical inputs
+deep
+                                               0                                          .15
+
+                                     learning  1                                          .05
+
+                                               0                                          .1
+
+                                               0                                          .5
+
+"The cat sat on the mat."
+
+     cat                                   the  1                the = [1, 0, 0, 0, 0]    Not quite!
+                                           cat  2                cat = [0, 1, 0, 0, 0]
+the       on                               sat  3                sat = [0, 0, 1, 0, 0]
+                                           on  4                 on = [0, 0, 0, 1, 0]
+     sat  mat                              mat  5                mat = [0, 0, 0, 0, 1]
+
+1. Vocabularyof size ||:             2. Indexing: Word to index           3. One- hot encoding:
+  Corpus of|| words                                              Index to fixed- sized vector (size ||)
+Geometric Meanings of On- ehot Vectors
+
+              z                                        z
+
+                                                                                                 fire
+
+                                                    student
+
+                                      fox
+
+   [0, 0, 1]
+
+   0                  [1, 0, 0]                  internet  exam
+
+                                   x0                                             x
+
+   [0, 1, 0]                          computer
+
+y  One- hot vectors:               y  Dense vectors:
+
+   · Perpendicular to and thereby     · The more similar two words, the closer
+
+   independent of each other          they are in the vector space
+Cosine Similarity
+
+                                                          z
+
+                                                                                             fire
+
+                                                fox
+u  v student
+cosine_similarity u, v = u v = cos  u
+                                                                    exam
+                                                internet  
+
+·  is the angle betweenu and v.                           0v x
+
+· Its cosine measures similarity ofu and v.               computer
+
+                                             y
+Word Embeddings
+
+· All words and their meanings live in a hig-h         man   0.6 - 0.1 0.8 1 - 0.1 - 0.9 - 0.7
+  dimensional continuous semantic space.              woman  0.7 0.1 0.9 - 1 0.1 - 0.5 - 0.4
+                                                             0.5 0.7 0.7 0.9 0.9 - 0.7 - 0.6
+· Each dimension in this space represents some        king   0.8 0.6 0.8 - 0.9 0.8 - 0.5 - 0.9
+   aspect of word meanings.                           queen
+
+· Concepts and words that mean similar things should
+   live close to each other in this space.
+
+· Word embeddings is jusdtense vectorsfor
+  representing words.
+Encoding Language for a Neural Network
+
+                                                  0.1  Neural networks require
+                                                  0.8      numerical inputs .2
+                                                  0.6
+                                                                                                             .15
+"The cat sat on the mat."
+                                                                                                            .05
+                                                                                                             .1
+
+                                                                                                             .5
+
+       cat  on                                                 the  1                                                  mat  on
+the           mat                                              cat  2                                             the             cat
+                                                               sat  3
+      sat                                                      on  4                                                                sat
+                                                               mat  5
+1. Vocabular:yCorpus of words                                                                                                3. Embedding:
+                                                       2. Indexing: Word to index                                 Index to fixed- sized dense vector
+Word Embeddings in Action                                        1  2  3           4  5        6
+
+· Turns positive integers (indices) intolower- dimensional   h0
+   dense vectors, which can belearned directly fromdata.
+
+· Can be thought of as a "lookup table", whose value can be      1.0 0.2 1.0 1.0 1.0 0.0
+   learned as part of model training.
+
+the 1  1.0 0.5 0.0   Embedding                                   0.5 1.0 0.5 0.2 0.5 0.5
+cat 2  0.2 1.0 0.0      Index                                    0.0 0.0 0.4 0.0 0.0 1.0
+mat 3  0.0 0.5 1.0
+                                                                    Vector lookup
+
+                                                                 1  2  5           4  1        3
+
+on 4   1.0 0.2 0.0   Input                                       Word- index mapping
+sat 5  1.0 0.5 0.4                                                  the cat sat on the mat
+
+       lookup table                                                 tf.keras.layers.Embedding
+Implementation inKeras: Embedding
+
+                                                                                                           m, T, size of each output vector
+
+Dense                       t-1                           t                         t+1
+
+SimpleRNN
+
+                 tanh ht-1                            ht           tanh ht+1
+
+                                             tanh
+
+Embedding  et-1                  et                          et+1                       m, T, 100
+                                                                                              m, T
+           xt-1                  xt                          xt+1
+                                                                                    Each x is a word index
+                            Vocabulary size
+
+           Sequential([Embedding( 10000 , 100 ),          size of each word vector
+
+                 SimpleRNN( units , return_sequences=True ),
+
+                 Dense( units , activation='softmax' )])
+Using Pretrained Word Vectors
+
+· In addition to learning word vectors from scratcwh,e  tf.keras.layers.Embedding
+  can also use pretrained word vectors (e.gG., loVe,
+
+Word2Vece, ct.)                                         Embedding(input_dim, output_dim,
+  · An instance oftransfer learningin action                            embeddings_initializer='uniform',
+
+                                                        mask_zero=False, ...)
+
+· Reduce substantially the number                       freeze pretrained vectors
+  of parameters to be estimated
+
+· Caution:Ensure the prior           pretrained_lookup_table = ... # load pretrained vectors as a matrix
+  knowledge is indeed applicable in
+  the new context.                   Sequential([Embedding(10000, 100,
+                                                                initializers.Constant(pretrained_lookup_table),
+                                                                trainable=False ),
+
+                                                         SimpleRNN(64, return_sequences=True),
+                                                         ... ])
+GloVeVisualizations
+
+Source: https://nlp.stanford.edu/projects/glove/
+GloVeVisualizations  Embedding Projector:
+                     https://projector.tensorflow.org/
+
+Semantic analogies   Syntactic analogies
+Implementation inKeras:
+Tokenization & Wor-dindex Mapping
+
+                  tf.keras.layers.TextVectorization  corpus = ['The cat sat on the mat.',
+                                                                      'A cat is riding on a skateboard.',
+TextVectorization(                                                    'My cat is fat.']
+      max_tokens=None,
+      standardize='lower_and_strip_punctuation',     layer = layers.TextVectorization()
+      split='whitespace', output_mode='int',
+      output_sequence_length=None,                   # build a vocabulary before training using .adapt()
+      vocabulary=None, ragged=False, ...)            layer.adapt(corpus)
+                                                     layer.get_vocabulary()
+      By default, pad any short sentences to the
+      length of the maximum example in a batch       ['', '[UNK]', 'cat', 'the', 'on', 'is', 'a',
+                                                      'skateboard', 'sat', 'riding', 'my', 'mat', 'fat']
+
+                                                     # convert words to indices
+                                                     layer(corpus)
+
+                                                     <tf.Tensor: shape=(3, 7), dtype=int64, numpy=
+                                                     array([[ 3, 2, 8, 4, 3, 11, 0],
+
+                                                                 [ 6, 2, 5, 9, 4, 6, 7],
+                                                                 [10, 2, 5, 12, 0, 0, 0]])>
+'[UNK]' -- Out- of- vocabulary Token
+
+· Make sure the word- to- index step does not fail due to presence of no-nexistent
+  tokens at prediction time.
+
+    · Some of these may be caused by typos or misspelled words.
+
+                                            new_corpus = ['The cat sits on the mat.',
+                                                                    'A cat is gliding on a skateboard.',
+                                                                    'My act is fat.']
+
+                                            # convert words to indices
+                                            layer(new_corpus)
+
+                                           <tf.Tensor: shape=(3, 7), dtype=int64, numpy=
+                                           array([[ 3, 2, 1, 4, 3, 11, 0],
+
+                                                       [ 6, 2, 5, 1, 4, 6, 7],
+                                                       [10, 1, 5, 12, 0, 0, 0]])>
+How to Train an RNN Language Model?
+
+· Get a big corpus of text, divide it into sentences (or documents), and further tokenize each sentence
+
+     · Truncate or pad all sequences in a batch tohave the same length(e.g., all haveT steps).
+            · This is to facilitate GPU operations on a batch.
+
+     · Suffix an <end> token to each training sequence to help the model learn when to stop .
+
+· Feed into RNN- LM; Computeoutput distributionfor every time stept.
+
+     · I.e., predict probability distribution of every word, given words so far
+
+· Calculate thecross- entropy lossat each time stept: Jt W = || k=1 -ykt log kt
+What does a one- step loss calculate?
+
+                                         ||                                      yt is the one- hot vectorof the true label,
+                                      k - =1 ykt log kt                          e.g.,exams, at time stept.
+
+                 yt       ... 1 ... 0 ... 0 ... 0 ...0                           The index of its1 entry is determined by
+                                                                                 exams 's position in the vocabulary.
+                       0       exams                     books
+                                                                                 t is the softmax activated output,
+                 t                         laptops                   minds       representing the model's predicted
+                                                                                 distribution over|| possible outcomes
+         t  ht            ...         ...           ...         ...         ...  at time stept.
+ht-1
+                          ...         ...           ...         ...         ...   also includes all special tokens.
+
+et
+Training an RNN Language Model
+
+Mult-i step loss for one example     J1 +      J2 +   J3     + J4 +          J5    = 1  J 5 t
+True next word                    students  opened   their        exams     <end>     5 t=1
+                                                      3
+                                  1         2                        4      4
+
+                                       h1       h2           h3         h4
+
+h0                                                                          ...
+
+"Teacher forcing":                e1        e2       e3          e4           e4
+
+use ground truth as input         the       students opened      their      exams
+Training an RNN Language Model
+
+Mult-i step loss for one example     J1 +   J2 +          J3 +     J4                = 1  J 4 t
+True next word                    learning   is                                         4 t=1
+                                            2
+                                                          fun      <end>      <pad>
+
+                                  1                       3        4          4
+
+                                        h1            h2       h3         h4
+
+                          h0                                                  ...
+
+The number of loss terms          e1        e2            e3       e4         e4
+can vary across examples
+                                  deep      learning      is       fun        <pad>
+Training an RNN Language Model
+
+· The cross- entropy loss for a sequences of lengtTh is:
+                                          1 T ||
+
+                               J W = T t  - =1 k=1 ykt log kt
+
+· Computing loss and gradients across entire corpus is too expensive!
+· Minibatch gradient descen: tCompute gradients and update weights based on a batch of
+
+  sequences of lengthT
+Prediction: Generating Text                       students
+                                                                instructor
+
+Recall:                         sample  students  ...                       ...
+                                           1
+t is a predicted probability
+distribution over all words in                         Sample from the output distribution
+vocabulary                                             instead of deterministically picking
+                                                       the most likely next word
+
+                                h0
+
+                                                       This way, we can have some variations
+                                                       across different rounds of prediction.
+
+                                        e1
+                                        the
+Prediction: Generating Text
+
+                                                       students opened  their  exams
+
+Recall:                                                1    2           3      4
+t is a predicted probability
+distribution over all words in                              h1 h2 h3 h4 ...
+vocabulary
+
+                                                   h0
+
+Model output becomes next step's input
+
+                                                       e1   e2          e3     e4
+
+Repeat until<end> gets sampled                         the  students opened    their
+Prediction: Generating Text
+
+                                             Instructor explained  the  concepts
+
+If "instructor" had been sampled at the      1    2                3                   4
+1st time step, we could have ended up
+with a completely different sentence.
+
+students  instructor                     h0       h1 h2 h3 h4 ...
+
+...                   ...
+
+                                             e1   e2               e3                  e4
+
+                                             the  instructor explained                 the
+
+          Language Modeling is one of the earliest and most fundamental formsGoefnAI!
+                                                                      Original:
+
+Temperature: Scaling Randomness (Optional) z2 p2 z1 p1
+                                                                                                                                                         softmax
+                                                                                                                                                                  
+           softmax
+    divide by                                                                                                                                                     pC
+· We can apply a temperature hyperparameterto thesoftmaxfunction to rebalancep zC
+
+· Lower the temperature < 1:
+
+    · Less diverse output (probability is concentrated on top words)
+
+· Raise the temperature > 1:
+
+    · More diverse output (probability is spread around vocabulary)
+
+With temperature:
+
+z1                 p1
+
+z2                 p2
+
+                   
+
+zC                 pC
+Generating Text with an RNN Language Model
+
+· We can train an RNN- LM on any kind of text, then generate text in that style.
+· RNN- LM trained onHarry Potter:
+
+Source: https://medium.com/dee-pwriting/harry- potter- written- by- artificial- intelligence- 8a9431803da6
+

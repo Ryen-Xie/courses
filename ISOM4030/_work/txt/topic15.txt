@@ -1,0 +1,877 @@
+               ISOM 4030
+
+Deep Learning for Business Applications
+
+            Topic 15 Large Language Models II:
+               Turning LLMs into Intelligent Assistants
+Language models as multitask assistants?
+
+How do we get from this
+
+         As the proctor started the clock, the students opened their ____
+
+to this
+
+                      What is 2+2?                           Because of Rayleigh  Why is the sky blue?                                            How can I hack into a
+                                                             scattering.                                     J                                    computer?
+                                                          J
+2+2=4                                                                                      Wow!                                                                                     J
+
+                      What if it was * instead of                                                                      J  I'm sorry. I can't help with
+                      +?                                     Indeed! Let me know if I can                                 that.
+                                                             help with anything else :)
+                                                          J
+2*2=4, same as 2+2!
+Language Models Assisting Users
+
+· Pretrained language models are not aligned with user intent!
+
+Prompt      Explain the moon landing to a 6 year old in a few sentences.
+
+Completion  GPT- 3
+            Explain the theory of gravity to a 6 year old.
+            Explain the theory of relativity to a 6 year old in a few sentences.
+            Explain the big bang theory to a 6 year old.
+            Explain evolution to a 6 year old.
+
+Source: https://openai.com/index/instructio- fnollowing/
+Human- written Demonstrations
+
+· OpenAI'sInstructGPT paper(2022)
+
+Prompt      Explain the moon landing to a 6 year old in a few sentences.
+
+Completion          Human writer
+
+            A giant rocket ship blasted off from Earth carrying astronauts to the moon.
+            The astronauts landed their spaceship on the moon and walked around
+            exploring the lunar surface. Then they returned safely back to Earth,
+            bringing home moon rocks to show everyone.
+
+· Human labelers write demonstrations based on labeling Instructions.
+     · E.g. being helpful, trustful, and harmless
+Post- training:Supervised Fine Tuning
+
+Randomly Initialized               · Trained on a large corpus of Internet documents
+Transformer network                · Take months to train
+                                   · Learns general language patterns (e.g., grammar, semantics,
+                   Pretraining
+                                      knowledge)
+     Base Model
+                                   · Fine- tuned oncurated conversation data with huma-nwritten
+                   Post- training     prompts and responses
+
+    LLM Assistant                  · Can be done in hours or days
+                                   · Learn to follow instructions and produce contextually
+
+                                      appropriate answers
+Fine- tuning on a Single Downstream Task
+
+· Step 1:Pretrainingvia language modelling                 · Step 2: Fine- tune (onyour task)
+
+      · Lots of text; learn general things!                      · Not many labels
+                                                                 · Adapt to the task
+               transformer is a deep learning model <END>
+                                                                                                        /
+
+                                                                                                          FF Classifier
+
+Pretraining a Model via Language Modeling                  Fine- tuning the Pretrained Model
+
+a transformer is a deep learning model                     Smart funny and worth every minute
+Catastrophic Forgetting
+
+· Fine- tuning can significantly increase the performance of a model on a specfiic task...
+
+Prompt                              Model                Completion
+
+                                    Before fine- tuning  eived a very nice book
+                                                         review
+
+Classify this review: I loved this
+movie!
+
+Sentiment:
+
+                                    After fine- tuning   Positive
+Catastrophic Forgetting
+
+· ...but can lead todegradation in performance on other tasks.
+
+Prompt                             Model                        Completion
+
+                                   Before fine- tuning          Charlie
+
+What is the name of the cat?
+
+Charlie the cat roamed the garden
+at night.
+
+                                   After fine- tuning   The garden was positive.
+Scaling up Fine- tuning                                                             many tasks
+                                                           · Step 2: Fine- tune (onyour task)
+· Step 1:Pretrainingvia language modelling
+                                                                 · Many labels
+      · Lots of text; learn general things!
+                                                                 · Do language modelingP; hrase different tasks as
+               transformer is a deep learning model <END>           instructions
+
+Pretraining a Model via Language Modeling                  Fine- tuning the Pretrained Model
+
+a transformer is a deep learning model
+Multitask Instruction Tuning
+
+· Collect examples of instruction + input,output pairs across many tasks and finetune anL LM
+
+Given a diverse set of            Summarize the following text:
+NLP tasks
+
+                                  [EXAMRaPLteE TtEhXiTs]review:              LLM
+
+Compose natural                   [EXAMPLE COMPLETION]
+
+language instructions             [EXAMTrPaLnEsTlEaXtTe] into Python code:
+for each task
+                                  [EXAMPLE COMPLETION]
+
+                                  [EXAMIdPeLnEtTifEyXTt]he places:
+
+                                  [EXAMPLE COMPLETION]
+
+Fine- tunethe modelon many tasks  [EXAMPLE TEXT]
+
+                                  [EXAMPLE COMPLETION]
+
+                                       ...
+
+Source: Scaling Instruction- Finetuned Language Models · Chung et al., 2022
+Sample Instruction Tuning Datasets
+
+                               FLAN: A famous instruction fin-etuning set constructed by Google
+
+                       T0- SF                                             Muffin                                Natural Instructions
+
+           - Commonsense Reasoning           - Natural language inference         - Closed- book QA         - Cause effect classi fication
+           - Question Generation                                                                            - Commonsense reasoning
+           - Closed- book QA                 - Code instruction generation        - Conversational QA       - Named Entity Recognition
+           - Adversarial QA                                                                                 - Toxic Language Detection
+           - Extractive QA                   - Program synthesis                  - Code repair             - Question answering
+           - Title/context generation                                                                       - Question generation
+           - Topic classification            - Dialog context generation          - Summarization (SAMSum)  - Program execution
+           - Struct- to- text                                                                               - Text categorization
+           - ...                                                                  - ...                     -...
+
+              55 Datasets, 14 Categories     69 Datasets, 27Categories, 80 Tasks                              372Datasets, 108 Categories
+                        193 Tasks                                                                                       1554 Tasks
+                                                                  CoT (Reasoning)
+
+                                             - Arithmetic reasoning               - Explanation generation
+                                             - Commonsense reasoning              - Sentence composition
+                                             - Implicit reasoning                 - ...
+
+                                             9 Datasets, 1Categories, 9 Tasks
+
+Held- out  MMLU                                                BBH                                        TyDiQA           MGSM
+tasks
+           - Abstract algebra  - Sociology   - Boolean expressions                - Navigate           - Information  - Grade school math
+                                                                                  - Word sorting       seeking QA     problems
+           - College medicine  - Philosophy  - Tracking shuffled                  - ...
+                                             objects                                                     8 languages      10 languages
+           - Professional law  - ...
+                                             - Dyck languages 27 Tasks
+           57 Tasks
+
+Source: Scaling Instruction- Finetuned Language Models · Chung et al., 2022
+SAMSum: A Dialogue Dataset
+
+  Screenshot of the SAMSum datasetin HuggingFace
+Sample Instruction Templates
+
+      "samsum": [
+             ("{dialogue}\n\nBriefly summarize that dialogue.", "{summary}"),
+             ("Here is a dialogue:\n{dialogue}\n\nWrite a short summary!", "{summary}"),
+             ("Dialogue:\n{dialogue}\n\nWhat is a summary of this dialogue?", "{summary}"),
+             ("{dialogue}\n\nWhat was that dialogue about, in two sentences or less?", "{summary}"),
+             ("Here is a dialogue:\n{dialogue}\n\nWhat were they talking about?", "{summary}"),
+             ("Dialogue:\n{dialogue}\nWhat were the main points in that conversation?", "{summary}"),
+             ("Dialogue:\n{dialogue}\nWhat was going on in that conversation?", "{summary}")
+
+      ]
+                      Source: https://github.com/goog-leresearch/FLAN/blob/2c79a31/flan/v2/templates.py#L3285
+Open- source Conversation Datasets
+
+· OpenAssistant Conversations Dataset (OASST1)
+
+· Today, a huge amount of labeling is LLM assisted
+  (e.g. humans edit more than write), or eve
+  entirely synthetic.
+
+     · E.g.UltraChat
+
+                 { "id": "0",
+                 "data": ["How can cross training benefit groups like runners,
+                 swimmers, or weightlifters?", "Cross training can benefit groups
+                 like runners, swimmers, or weightlifters in the following ways:
+                 ...", "That makes sense. I've been wanting to improve my running
+                 time, but I never thought about incorporating strength training.
+                 Do you have any recommendations for specific exercises?", "Sure,
+                 here are some strength training exercises that can benefit
+                 runners: ...", "Hmm, I'm not really a fan of weightlifting
+                 though. Can I incorporate other forms of exercise into my
+                 routine to improve my running time?", "Yes, absolutely! ...",
+                 "..." ] }
+Self- instruct Instruction Generation
+
+· Generate high- quality synthetic dataset withthe self- instruct method
+· E.g. Alpaca (2023)
+
+Self- instruct                                                            Supervised
+Instruction generation                                                    fine- tuning
+
+Costs less than $500
+
+            Example seed task                       Example Generated task
+Instruction:Brainstorm a list of possible  Instruction:Brainstorm creative ideas
+New Year's resolutions.                    for designing a conference room.
+
+Output:                                    Output:
+· Lose weight                              ... incorporating flexible components,
+· Exercise more                            such as moveable walls and furniture
+· Eat healthier                            ...
+
+                                                              Source: https://crfm.stanford.edu/2023/03/13/alpaca.html
+Prompt Used for Data Generation
+
+You are asked to come up with a set of 20 diverse task instructions. These task instructions will be given to a GPT model and we will evaluate the GPT model
+for completing the instructions.
+
+Here are the requirements:
+
+1. Try not to repeat the verb for each instruction to maximize diversity.
+2. The language used for the instruction also should be diverse. For example, you should combine questions with imperative instructions.
+3. The type of instructions should be diverse. The list should include diverse types of tasks like open-ended generation, classification, editing, etc.
+4. A GPT language model should be able to complete the instruction. For example, do not ask the assistant to create any visual or audio output. For another
+
+   example, do not ask the assistant to wake you up at 5pm or set a reminder because it cannot perform any action.
+5. The instructions should be in English.
+6. The instructions should be 1 to 2 sentences long. Either an imperative sentence or a question is permitted.
+7. You should generate an appropriate input to the instruction. The input field should contain a specific example provided for the instruction. It should
+
+   involve realistic data and should not contain simple placeholders. The input should provide substantial content to make the instruction challenging but
+   should ideally not exceed 100 words.
+8. Not all instructions require input. For example, when a instruction asks about some general information, "what is the highest peak in the world", it is not
+   necessary to provide a specific context. In this case, we simply put "<noinput>" in the input field.
+9. The output should be an appropriate response to the instruction and the input. Make sure the output is less than 100 words.
+
+List of 20 tasks:
+An Example Chat Template
+
+                                                                 · ChatMLused byOpenA:I
+                                                                       · A conversation is represented as a sequence of
+                                                                           messages.
+                                                                       · Each message is marked by several special tokens, and
+                                                                           contains a role (e.g.,user, assistant, system, etc.) and its
+                                                                           content.
+
+                                                                        <|im_start|>user<|im_sep|>...<|im_end|>
+
+                                                                        <|im_start|>assistant<|im_sep|>...<|im_end|>
+
+                                                                        <|im_start|>system<|im_sep|>...<|im_end|>
+
+A single sequence of tokens  · Chat templates may vary across models.
+
+                                                                                    Screenshot from theTiktokenizer app
+During Inference
+
+                  · The actual promptfed to the model may
+                    also begin with a system messag,ee.g.:
+
+                        · <|im_start|>system<|im_sep|>You are a
+                           helpful assisstant.<|im_end|>
+
+                  Screenshot from theTiktokenizer app
+LLM Training Pipeline
+
+Randomly Initialized                    · Trained on a massive corpus of Internet documents
+Transformer network                     · Learns general language patterns (e.g., grammar, semantics,
+
+                           Pretraining     knowledge)
+                                        · Supervised learning; Usually a single large- scale of training
+     Base Model
+                                        · Fine- tuned oncurated conversation data with huma-nwritten
+                    Supervised Fine-       prompts and responses
+                                tuning
+                                        · Learn to follow instructions and produce contextually appropriate
+    LLM Assistant                          answers
+
+                                        · Supervised Learning;Often a one- time effort
+
+Reponses from the SFT model might still fall short of perfection.
+Human Preferences AreInherentlyComplex
+
+· Nuances, trade- offs, andedge cases can't be fully captured byfainite training datase.t
+
+Prompt  Explain the moon landing to a 6 year old in a few sentences.
+
+Completion 1                                                   Completion 2
+                                                                  People went to the Moon, and they took pictures of what
+   In 1969, three astronauts--Neil Armstrong, Buzz Aldrin,        they saw, and sent them back to the Earth so we could all
+   and Michael Collins--travelled to the moon on a spacecraft     see them.
+   called Apollo 11. Neil and Buzz landed on the moon's
+   surface in a special craft called the Lunar Module and                  Simple, relatable, and engaging
+   explored its surface and collected rocks to bring back to
+   Earth, while Michael stayed in orbit to pilot the Command
+   Module. This journey showed that humans could visit and
+   study other worlds.
+
+Factual, thorough, and educational
+Collecting Preference Data
+
+· Idea: Collect preference data and train the model on it
+
+Prompt  Explain the moon landing to a 6 year old in a few sentences.
+
+Completion 1                                                   Completion 2
+
+   In 1969, three astronauts--Neil Armstrong, Buzz Aldrin,        People went to the Moon, and they took pictures of what
+   and Michael Collins--travelled to the moon on a spacecraft     they saw, and sent them back to the Earth so we could all
+   called Apollo 11. Neil and Buzz landed on the moon's           see them.
+   surface in a special craft called the Lunar Module and
+   explored its surface and collected rocks to bring back to
+   Earth, while Michael stayed in orbit to pilot the Command
+   Module. This journey showed that humans could visit and
+   study other worlds.
+Post- training:
+Reinforcement Learning Fine- tuning
+
+Randomly Initialized                    · Trained on a massive corpus of Internet documents
+Transformer network                     · Learns general language patterns (e.g., grammar, semantics,
+
+                           Pretraining     knowledge)
+                                        · Supervised learning; Usually a single large- scale of training
+     Base Model
+                                        · Fine- tuned oncurated conversation data with huma-nwritten prompts
+                    Supervised Fine-       and responses
+                                tuning
+                                        · Learn to follow instructions and produce contextually appropriate
+    LLM Assistant                          answers
+
+            Reinforcement Learning      · Supervised Learning;Often a one- time effort
+                          Fine- tuning
+                                        · Optimized using reward signals (e.g., derived from human feedback)
+Human- aligned LLM                      · Align outputs with nuanced human preferences, style, and ethical
+       Assistant
+                                           considerations
+                                        · Reinforcement Learning; Can be iteratively refined with ongoing
+
+                                           feedback
+Classes of Machine Learning Problems
+
+       Supervised Learning         Unsupervised Learning     Reinforcement Learning
+
+Type                                                                  R =0     R = +2  R = +1
+                                                                        a1       a2      a1
+
+                                                                    a1      R = +1       a2
+                                                                   R = +2     a1       R = -5
+
+                                                              a2
+                                                             R =0
+
+Data:  Features x and labels y     Features x only           States s, actionsa, and rewardsr
+Goal:
+       Learn a function that maps  Learn underlying          Learn a policy s  a that
+       x  y                        structures (e.g., what    maximizes accumulated reward
+                                   examples are in the same
+                                   group)
+A Brief Recap on ReinforcemenLtearning
+
+                                                                      · The field of reinforcement learning (RL) has studied these
+
+Objective:maximize reward received for actions (and related) problems for many years now
+
+          Agent                   · Circa 2013: Asurge of interest in combining RL with deep
+                                     learning.
+
+state st  reward rt    action at
+
+          Environment
+Reinforcement Learning Formulation
+
+                       Policy  at| st
+
+          Agent
+
+state st  reward rt    action at
+
+          Environment
+Reinforcement Learning:
+Preference Tuning for LLMs
+
+                                                    Probability of next token at| st
+
+                 LLM
+
+Current Context             Human  Token vocabulary
+
+state st         reward rt  preference  action at
+
+                 LLM Context
+Reward Modeling
+
+· How toobtainhuman rewardsin the first place? Human- in- the- loopis expensive!
+· Wetrain a separate deep learning modetlo predict r(s , a) .
+
+Prompt (s)                            Completion(a)                               r
+
+What is the capital of France? Paris                 +1.0
+
+What is the capital of France? A city called Paris   +0.9             Reward Mode(l)
+
+What is the capital of France? I don't know ...      -0.1
+
+What is the capital of France? London                -1.0             x3 . . .
+
+                                                              x1  x2              xT
+
+What is the capital of France? Why such stupid question? -10
+Collecting Human Feedback
+
+· To train the reward model, we may ask human labelers to ra(ste, a) directly. But human judgmentsare
+  noisy and poorlycalibrated!
+
+· Insteadof asking for directratings, ask for pairwise comparisons, whichcan be more reliable.
+
+                                                                           A group of human labelers, indexed biy
+
+Prompt  Completion
+
+What is the capital of France? Paris                                       1 1 ... 0
+What is the capital of France? A city called Paris                         0 0 ... 1
+
+                                                                                 Disagreement can reflect
+                                                                           the diversity of human preferences.
+
+Source: Learning to Summarize from Human Feedback · Stiennon et al., 2200
+Bradley- Terry Formulation
+
+                                                         · yw denotes the winning completion,
+                                                         · yl denotes the losing completion
+
+              What is the capital of france <sep> paris  (x, yw)   Reward     r(x, yw)
+                                                         (x, yl)  Model()     r(x, yl)
+                  
+
+What is the capital of france <sep> a city called paris
+
+· Bradley- Terry formulationt:he probability oyf w is better thanyl is defined as
+
+P(yw > yl) =                                             1        =  rw - rl
+
+              1 + e-(rw-rl)
+Maximum Likelihood Objective
+
+                                                           · yw denotes the winning completion,
+                                                           · yl denotes the losing completion
+
+              What is the capital of france <sep> paris  (x, yw)      Reward  r(x, yw)
+                                                         (x, yl)     Model()  r(x, yl)
+                  
+
+What is the capital of france <sep> a city called paris
+
+· Intuition:Make the observed preference dataas likely as possible under the model
+
+max P(yw > yl) = max  r(x, yw) - r(x, yl)
+                                                         
+  i                                                               i
+
+· Maximize the product of the predicted probabilities of the observed human choices.
+Training the Reward Model
+
+max P(yw > yl) = max  r(x, yw) - r(x, yl)
+               
+  i              i
+
+· Taking the log and flipping the sign to define the loss function to train wnitehga( tive log-
+  likelihood loss):
+
+min J() = min  i -log  r(x, yw) - r(x, yl)
+     
+
+· This is a special case ofbinary entropy los,swhere all the target labels are1.
+Using the Reward Model
+
+· Use the reward model to predict the reward value for a completion:
+
+        Reward score: 3.172       non- activated output
+
+                               r
+
+        Reward Mode(l)
+
+x1  x2  x3 . . .        xT
+
+    Prompt+ completion (x , y)
+Using the Reward Model to Fin-etune LLM with
+RL
+
+         Prompt                       LLMSFT             RL Algorithm
+        Dataset        Completion:"... a furry animal."
+
+Prompt: "A dog is..."
+
+                                                         Reward: 0.24
+
+                       Reward Model                                    RLHF
+Using the Reward Model to Fin-etune LLM with
+RL
+
+         Prompt                 RL- updated LLM          RL Algorithm
+        Dataset        Completion:"... a furry animal."
+
+Prompt: "A dog is..."
+
+                                                         Reward: 0.24
+
+                                    Reward Model                       RLHF
+
+                       Iteration 1
+Using the Reward Model to Fin-etune LLM with
+RL
+
+         Prompt                   RL- updated LLM           RL Algorithm
+        Dataset        Completion:"... a friendly animal."
+
+Prompt: "A dog is..."
+
+                                                            Reward: 0.51
+
+                                    Reward Model                          RLHF
+
+                       Iteration 2
+Using the Reward Model to Fin-etune LLM with
+RL
+
+         Prompt                     RL- updated LLM         RL Algorithm
+        Dataset        Completion:"... a human companion."
+
+Prompt: "A dog is..."
+
+                                                            Reward: 0.68
+
+                                    Reward Model                          RLHF
+
+                       Iteration 3
+Using the Reward Model to Fin-etune LLM with
+RL
+
+         Prompt                     RL- updated LLM            RL Algorithm
+        Dataset        Completion:"... the most popular pet."
+
+Prompt: "A dog is..."
+
+                                                               Reward: 1.79
+
+                                    Reward Model                             RLHF
+
+                       Iteration 4
+After Many Iterations, We Get Hum-aanligned LLM!
+
+         Prompt                 Human- aligned LLM           Proximal Policy
+        Dataset        Completion:"... man's best friend."  Optimization (PPO)
+
+Prompt: "A dog is..."                                         RL Algorithm
+
+                                                            Reward: 2.87
+
+                                    Reward Model                          RLHF
+
+                       Iteration n
+An Example of Human- Aligned LLM:InstructGPT
+
+Prompt      Explain the moon landing to a 6 year old in a few sentences.
+
+Completion  GPT- 3
+            Explain the theory of gravity to a 6 year old.
+            Explain the theory of relativity to a 6 year old in a few sentences.
+            Explain the big bang theory to a 6 year old.
+            Explain evolution to a 6 year old.
+
+            InstructGPT
+
+            People went to the moon, and they took pictures of what they saw, and sent them back to the
+            earth so we could all see them.
+Reinforcement Learning from Human
+
+Feedback S(tRepL1 HF)                                  Step 2                                                   Step 3
+
+Collect demonstration data,                            Collect comparison data, and                             Optimize a policy against thereward
+and train a supervised policy.                         train a reward model.                                    model usingreinforcement learning.
+
+A prompt is sample                                     A prompt and several                                     A new prompt is
+                                                                                                                sampledfrom the
+fromour prompt                Explain the moon         model outputs are     Explain the moon                   dataset.               Write a story
+                                                                                                                                       about frogs
+dataset.                      landing to a 6 year old  sampled.              landing to a 6 year old
+
+                                                                             A       B
+
+                                                                             Explain gravity... Explain war...                                            PPO
+
+A labeler                                                                    C       D                          The policy generates
+demonstrates                                                                 Moon is natural People went to     an output.
+the desired output
+behavior.                                                                    satellite of... the moon...
+
+                              Some people went
+                                to the moon...
+
+                                                       A labeler ranks the                                                             Once upon a time...
+                                                       outputs from best
+This data is used to          SFT                      to worst.             D>C>A=B
+
+fine- tune GPT- 3 with                                                                                          The reward model       RM
+
+supervised learning.                                                                                            calculates a reward
+
+                                                                                                                for the output.
+
+Source:                                                                                          RM             The reward is used to  rk
+https://openai.com/research/
+instruction- following                                 This data is used to                                     update the policy
+                                                       train our reward model.
+                                                                                                                using PPO.
+                                                                                          D>C>A=B
+Limitationsof RL + RewardModeling
+
+· "Rewardhacking" is a commonproblemin RL.
+
+ Source: https://openai.com/research/faul-tryeward- functions
+Limitationsof RL + Reward                        ChatGPT rolled back its overly agreeable update (April 2025)
+Modeling
+
+· "Rewardhacking" is a commonproblemin RL.
+
+· Human preferencesare unreliable!               Source:openai.com/index/sycophanc-yin- gpt- 4o/
+
+     · Chatbotsare rewarded toproduce responses
+        thatseem authoritative andhelpful,
+        regardless of truth
+
+     · This can result in, e.g.,hallucination,
+        sycophancy, etc.
+
+                                                 Source: www.bbc.com/news/articles/cd11gzejgz4o
+                           Overfitting to the Reward Model
+
+                                   Over- optimization
+
+                                                             RM prediction
+
+Fraction preferred to ref  1.0                      Kullback- Leibler (KL) divergencebetweenRL (a | s) and FT(a | s):
+                           0.8                                       a ~ RL(a | s) log FT(a | s) RL (a | s)
+                           0.6
+                           0.4     Actual preference
+                           0.2
+                                   2 5 10 25  75                250
+                                0
+
+                                   KL from supervised baseline
+
+                                                                            Source: Learning to Summarize from Human Feedback · Stiennon et al., 2200
+Avoiding Reward Hacking (Optional)
+
+· Add a penalty termto preventreward hacking:
+
+                             r(s, a) -  log RL (a | s) PT(a | s)
+
+Prompt   Reference      RL- updated   Need 3 LLMs to juggle!
+Dataset     LLM             LLM
+                                        RL Algorithm
+
+                        Reward Model
+
+         KL divergence                                            RLHF
+             penalty
+A Textbook Analogy
+
+                        Supervised Finetuning Worked problems
+                        (problem + demonstrated solution, for imitation)
+
+Pretraining Exposition
+(background knowledge)
+
+                        RL  Practice problems
+                        (prompts to practice, trial &
+                        error to get good/correct
+                        answers)
+LLM Reasoning
+Merely Web Page Simulators?
+Emergent Abilities: In- Context Learning
+
+Instruction  A few turns of conversation
+
+                                          The actual
+                                          question to ask
+Emergent Abilities:Chain- of- thought(CoT) Reasoning
+
+Few- shot                                            Few- shot- CoT                                                   Zero- shot- CoT
+
+                  Model input                                          Model input                                            Model input
+
+Q: Roger has 5 tennis balls. He buys 2 more          Q: Roger has 5 tennis balls. He buys 2 more cans       Q: A juggler can juggle 16 balls. Half of the balls
+cans of tennis balls. Each can has 3 tennis          of tennis balls. Each can has 3 tennis balls. How      are golf balls, and half of the golf balls are blue.
+balls. How many tennis balls does he have            many tennis balls does he have now?                    How many blue golf balls are there?
+now?                                                                                                        A: Let's think step by step.
+                                                     A: Roger started with 5 balls. 2 cans of 3 tennis
+A: The answer is 11.                                 balls each is 6 tennis balls. 5 + 6 = 11. The answer                    Model Output
+                                                     is 11.
+Q: A juggler can juggle 16 balls. Half of the balls                                                         There are 16 balls in total. Half of the balls are
+are golf balls, and half of the golf balls are       Q: A juggler can juggle 16 balls. Half of the balls    golf balls. That means there are 8 golf balls. Half
+blue. How many blue golf balls are there?            are golf balls, and half of the golf balls are blue.   of the golf balls are blue. That means there are 4
+                                                     How many blue golf balls are there?                    blue golf balls.
+A:
+                                                     A:
+                 Model Output
+                                                                      Model Output
+The answer is 8.
+                                                     The juggler can juggle 16 balls. Half of the balls
+                                                     are golf balls. So there are 16 / 2 = 8 golf balls.
+                                                     Half of the golf balls are blue. So there are 8 / 2 =
+                                                     4 blue golf balls. The answer is 4.
+
+Source: Large Language Models are Zero- Shot Reasoners · Kojima et al., 2022
+EnhancingModelReasoningAbilities
+
+Untilnow
+
+Question     LLM  Answer
+
+Newparadigm       Teachmodelto explain its reasoningbefore
+                  answering(Chain ofThought)
+
+Question LLM Reasoning chain Answer
+
+                  Output= Reasoning+ Answer
+Reasoning Model in Action                                                                                                      "Thought
+                                                                                                                               summary"
+                                                                                                 How old will Donald Trump be
+                                                                                                 when he leaves office?
+
+  Completechainof
+thoughtusually hidden
+Reasoning models started trending in 202-42025
+
+2024- 09- 12announcement from OpenAI   2024- 12- 19release from Google
+
+2025- 01- 20 release from DeepSeek          2025- 02- 19from xAI
+2025- 02- 24 blog post from Anthropic  2025- 06- 10release from Mistral
+Tasks with Verifiable Answers
+
+· Coding: Solve a coding problem,fix a bug.
+
+You have n apples in a    def second_heaviest_apple(apples):       Test case #1
+line. Each apple has a       heaviest = max(apples)                    Test case #2
+weight.                      return max(                                        Test case #t
+                                b for b in apples if b < heaviest
+Find the heaviest apple      )                                           Verification
+that is lighter than the
+heaviest apple.
+
+Problem                   Solution
+Example Datasets:
+HumanEval,CodeForces, SWE- bench
+
+Screenshot of the HumanEval dataset in HuggingFace
+Tasks with Verifiable Answers
+
+· Math: Solve a challenging mathproblem(e.g.olympiads)
+
+How old will Donald  Donald Trump's current term is             82
+Trump be when he     scheduled to end on January 20,
+leaves office?       2029. He was born on June 14,      Groundtruth
+                     1946, so on that date he would be
+    Problem          82 years old
+
+                     Answer: 82
+
+                               Reasoning
+Example Datasets: AIME, GSM8K
+
+Screenshot of the AIME datasetin HuggingFace
+Reasoning-based benchmarks
+Why Using RL for Training Reasoning Models?
+
+· Idea: Incentivize model to reason before answering.
+
+· Considerations.
+
+  · Reasoning chain is hard to write from scratchSF(T data by hand impractica)l
+  · Don't want to limit the model to hum- awnritten reasoning
+  · Natural verifiable reward ("did it solve the problem?" "yes" or "no")
+
+· Answer: Reinforcement learningwith verifiable reasoning taskslike math and
+  coding.
+Reasoning Prompt & Response
+
+  A conversation between User and A ss is tan t.
+  The user asks a ques tion , and the As sistant
+  solves it. The as s ista nt f ir st th ink s about
+  the reasoning process i n the mind and
+  then provides the user with the answer.
+  The reasoning process and answer are
+  enclosed w ith in <think>...</think > and
+  <answer>...</answer> ta gs , r es p e ct iv e ly,
+  i . e . , <think> reasoning process here
+  </think > <answer> answer here</answer>.
+  User: <this placeholder i s replaced by a
+  prompt> Assistant:
+
+                     Input template
+
+                                                                                              Sample response
+
+Source: DeepSeek- R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning · DeepSee-kAI, 2025
+Reward Design
+
+· Accuracy rewards: correctness of the response
+· Format rewards: presence of<think> delimiters
+
+                       Total reward= accuracy reward+ format reward
+· No reward model is needed!
+What Happens During Training?
+
+Source: DeepSeek- R1 incentivizes reasoning in LLMs through reinforcement learning · Guo et al., 2025
+DeepSeek- R1 as a Case Study                                                                                               Models
+                                                                                                                           Prompts + responses
+                                                                                                                           Training algorithms
+                                                                                                                           Prompts
+                                                                                                                           Rewards
+                                                                                                                           Post- processing
+
+DeepSeek- V3                  DeepSeek- V3      DeepSeek- V3                                           DeepSeek- V3
+     Base                          Base                                                                     Base
+
+          RL                       SFT          Sampling                                                     SFT
+Reasoning prompts         Cold- start long CoT                                                         Non- reasoning
+
+Accuracy and format           DeepSeek- R1                                                               Reasoning
+                                   Dev1
+DeepSeek- R1                                                                                               DeepSeek- R1
+    - Zero                         RL                                                                           Dev3
+                          Reasoning prompts
+            Sampling      Rule- based reward                                                                     RL
+                                                                                                        Diverse prompts
+Reasoning prompts            and language
+                              consistency                                                              Rule- based reward
+   Filter      Refine                                                                                    and preference
+                              DeepSeek- R1                                                                    reward
+ Accuracy   DeepSeek- V3           Dev2
+and format    + human
+
+                                                                                                       DeepSeek- R1
+
+Source: DeepSeek- R1 incentivizes reasoning in LLMs through reinforcement learning · Guo et al., 2025
+

@@ -1,0 +1,298 @@
+               ISOM 4030
+
+Deep Learning for Business Applications
+
+            Topic 14 Large Language Models I:
+                       Pretraining & Task Adaptation
+Large Language Models
+The Pretraining/Fine- tuning Paradigm
+
+Transformers' parallelizability allows for efficient pretraining,
+          and have made them the d-efacto standard.
+
+· Step 1:Pretrainingvia language modeling                 · Step 2: Fine- tune (on your task)
+
+· Train a neural network to perform language modeling on  · Not many labels; adapt to the task!
+
+   a large amount of text to learn something general      · Pretraining can improve NLP applications by serving
+· Save the network parameters                                as parameter initialization
+
+       transformer is a deep learning model <END>                                                 /
+
+                                                                                 FF Classifier
+
+Pretraining a Model via Language Modeling                 Fine- tuning the Pretrained Model
+
+a transformer is a deep learning model                    ... the movie was ...
+OpenAI's Web UI for Fin- teuning
+
+                                                                                             UI: https://platform.openai.com/finetune
+                                                                                             Guide:https://platform.openai.com/docs/guides/f-intuening
+Three Types of TransformeArrchitectures
+
+Encoder- only models               Encoder- decoder models          Output  Decoder- only models
+
+· Good use cases:          Output  · Good use cases:                        · Good use cases:     Output
+
+   · Sentiment analysis               · Translation                            · Text generation
+   · Named entity                     · Text summarization                     · Other emergent
+                                      · Question answering
+      recognition                                                                 behavior
+   · Token classification          · T5, BART, etc.
+
+· BERT and its many                                                         · GPT- X, LaMDA,
+  variants, e.g.,                                                             PaLM, LLaMA,
+  RoBERTa,                                                                    BLOOM, OPT, etc.
+  SpanBERT, etc.
+
+                           Input                            Inputs                                Input
+Pretraining Decoders
+
+· Just language models we've seen so far
+
+     · The target sequence is the input sequence shifted by one token
+     · Use causal attention: for a given word, the attention layers can
+
+        only access the words positioned before it in the sentence.
+     · No cross- attention component
+
+ · Best suited for tasks involving text generation
+Examples of Pretrained Decoders
+
+· GPT (117M parameterRsa; dford et al., 201)8
+     · Transformer decoder with 12 layers trained oBnooksCorpus: over 7000 unique books (4.6GB
+        text).
+
+· GPT- 2 (1.5B parametersR; adford et al., 201)9
+     · Same architecture as GPT (just bigger: 117M 1.5B). Trained onmuch more data: 4GB 40GB of
+        Internet text dataW( ebTex)t
+
+· GPT- 3 (175B parametersB; rown et al., 2020)
+     · Another increase in size (1.5B 175B) and data (40GB over 600GB)
+Fine- tuning Pretrained Decoders for                                            [ target text ]
+Generative Tasks
+
+· Many downstream NLP tasks can be naturally
+  expressed as a language modeling task.
+
+     · E.g., typical seq2seq tasks can be cast as a
+        language modeling task by combining the two
+        sequences with a separator token in between.
+
+                                                            [ context text ] [SEP] [ target text ]
+
+· Can only compute lossover the target           Task              Context        Target
+  sequence.                               Summarization            Article      Summary
+                                                             Dialogue history   Response
+                                              Dialogue      Question + Context   Answer
+                                        Question Answering
+Fine- tuning Pretrained Decoders for
+Classification Tasks
+
+                                                                                                                               /
+
+· Append an[EXTRACT] token to each sequence
+
+· The new task- specific output layer is applied to the
+  representation of the[EXTRACT] token.
+
+· This is how OpenAI fin-etuned the s1t iteration of     Sentence classification:
+  their GPT model (Generative Pretrained                      Holy crap. This was the worst film ...[EXTRACT]
+  Transformer) for various classification tasks (2018).
+                                                         Sentence pair classification:
+                                                               [ 1st sentence ] [SEP] [ 2nd sentence ] [EXTRACT]
+
+Source: https://openai.com/index/langua-guensupervised/
+Pretraining Encoders:
+Masked Language Modeling Objective
+
+· Encoders getbidirectional context                          went  store
+     · But then, how can we train them?
+
+· Idea: Replace some fraction of words in the inpuwtith a
+  special [MASK] token and predict these words.
+
+· Only add loss terms for words that are "masked out"; Also
+  called masked language model.s
+
+· Good atlearning strong representations        Masked version: I [MASK] to the [MASK]
+                                          E.g., Chooses 15% of the token positions at random for prediction
+An Example of Pretrained Encoders: BERT
+
+· Devlinet al.(2018)proposedthe "Masked LM" objectiveand trained an encode-ronly transformer called
+  Bidirectional Encoder Representations fromTransformers.
+
+                                                       Learn representation  Loss = classification loss + masked LM loss
+                                                       for classification
+
+· BERT was also trained to predict
+  whether one segmenftollows
+  the other (1) or is randomly
+  sampled from the corpus0().
+
+ Thepretraininginput was2 separate      [CLS] the man [MASK] to the store [SEP] penguin [MASK] are flightless birds [SEP]
+segments of text with[SEP] in between.
+
+                                        Sentence A                           Sentence B
+Examples of Input Sequences and Labels
+
+                                                    Input Sequences                          Label
+True pair [CLS] the man went to [MASK] store [SEP] he bought a gallon [MASK] milk [SEP]        1
+Fake pair [CLS] the man [MASK] to the store [SEP] penguin [MASK] are flightless birds [SEP]    0
+
+A 50- 50 split between true pairs and fake pairs in the training set
+Extensions of BERT
+
+· Some generally accepted improvements to the BERT pretraining formula:
+
+     · SpanBERT (2019:)masking contiguous spans of text creates a harder, more useful pretraining task
+     · RoBERTa (2019:)mainly just train BERT for longer and remove next sentence prediction!
+
+inviting me  last week                                   thank  inviting  party
+
+                   SpanBERT                                                RoBERTa
+
+thank you for [MASK] [MASK] to your party [MASK] [MASK]  [MASK] you for [MASK] me to your [MASK] last week
+Fine- tuning Pretrained Encoders for
+Paraphrase Identification
+
+· Pack each sentence pair into a single                Sentence 1: The euro rose above US$1.18, the highest price since its
+  sequence, using[SEP] as the delimiter.                                                   January 1999 launch.
+
+· Feed the[CLS] representation into a                  Sentence 2: The euro rose above $1.18 the highest level since its
+  new task- specific output layer for                                                  launch in January 1999.
+  classification
+                                                       Label:  1 (equivalent) or0 (not equivalent)
+
+· A sentence pair classification problem
+
+Dataset:https://huggingface.co/datasets/ny-umll/glue/  [CLS] [ 1st sentence ] [SEP] [ 2nd sentence ] [SEP]
+Fine- tuning Pretrained Encoders for
+Sentiment Analysis
+
+· Feed the[CLS] representation into a new
+  task- specific output layer for classification
+
+· A sentence classification problem                         Label:  1 (positive) or0 (not negative)
+
+                                                            [CLS] Holy crap . This was the worst film I have seen . [SEP]
+
+Dataset: https://huggingface.co/datasets/stanfordnlp/imdb/
+A Named Entity Recognition (NER) Example
+
+· Possible named entities in
+  text:
+
+      · Company names,
+      · People
+      · Monetary amounts
+      · Key financial stats
+      · times and dates
+      · More ...
+Fine- tuning Pretrained Encoders for
+Named EntityRecognition
+
+· One class label for each type of entity  A token classification problem with multiple classes
+  of interest
+
+· E.g.,PER, ORG, LOC, MISC, etc.           O B-ORG I-ORG  O  O B-MISC O
+
+                                                                                                                                                ...
+
+· To further handle entities represented
+  by a span of tex:t
+
+· B: token at the beginning
+
+· I: tokens inside a span
+
+· O: tokens that don't belong to any span of
+   interest
+
+                                                              [CLS] The European Commission disagreed with German advice ... [SEP]
+
+· Ignore the loss terms fromthe steps      Dataset: https://huggingface.co/datasets/eriktks/conll2003
+  corresponding to[CLS] and [SEP].
+Pretraining Encode-rdecoders
+
+· We can train an encode-rdecoder as a language model.            your party last week <end>
+
+     · E.g., split"Thank you for inviting me to your party last
+        week." into 2 parts. Treat the first part as a prefix.
+
+     · A prefix of every input is provided to the encoder and is
+        not predicted.
+
+· The encoder portion benefits frobmidirectional                  <start> your party last week
+  context; the decoder portion is used to train the
+  whole model throughlanguage modeling.
+
+Thank you for inviting me to
+Pretraining Encoder- decoders:                                                                 for inviting<M2>last <M3>
+"Span Corruption" Objective
+
+· Span corruptionis found to work better than LM.
+
+     · Replace differen-tlength spans from the input with unique mask
+        tokens
+
+     · Decode out the spans that were removed!
+
+Original text
+
+Thank you for inviting me to your party last week.
+
+Input                                                                                          <M1> for inviting<M2> last
+
+Thank you <M1> me to your party <M2> week.
+
+Target
+
+<M1> for inviting <M2> last <M3>
+
+                                                    Thank you <M1> me to your party <M2> week
+An Example of Pretrained Encode-rdecoders: T5
+
+· Raffel et al. (2020) trained an encode-rdecoder transformer called the "Te-xtto- text Transfer
+  Transformer", becauseall the tasks it considered were cast into a"text- to- text" forma.t
+
+Filling- in- the- span  Lily couldn't <M>. The waitress had brought the            believe her eyes <M> piece
+                            largest <M> of chocolate cake <M> seen.                     <M> she had ever
+
+Translation             " translate English to German: That is good."                      "Das ist gut."
+
+Sentence acceptability  "cola sentence: The course is                          T5           "not acceptable"
+                                 jumping well."
+                                                                                                  "3.8"
+Sentence similarity     " stsb sentence1: The rhino grazed on the grass.
+                         stsb sentence2: A rhino is grazing in a field."           "six people hospitalized after a
+                                                                                        storm in attala county."
+
+Summarization           " summarize: state authorities dispatched emergency    Language provides a flexible way to
+                        crews tuesday to survey the damage after an onslaught     approach mult-i task learning!
+
+                                     of severe weather in mississippi..."
+Concept Check
+
+· Special tokens are truly ubiquitous for language model training
+
+     · Boundary markers:<start> and <end>
+     · Task specifiers:
+
+            · <transcribe> and <translate> in Whisper;
+            · Task- specific prefixes in T5
+
+     · Language identifiers:<EN>, <ZH>, <JA>, <KO>, etc.
+     · Timestamp tokens in Whisper
+     · Many others ...
+
+· Do we need to suffix an<end> token to an input sequence if we want to train a sequence
+  model for sentiment analysis (a sequence classification task) only?
+ LLM Evolutionary
+ Tree
+
+A popular platform where you can get
+access to all open source models:
+
+Source: https://arxiv.org/pdf/2304.13712.pdf
+

@@ -1,0 +1,46 @@
+{
+  "run_context": {
+    "run_id": "expected_custom_demo",
+    "timestamp": "2026-05-06T06:04:44",
+    "retailer_id": "custom_demo_retailer",
+    "run_mode": "manual",
+    "run_frequency": "manual",
+    "planning_period_days": 21,
+    "report_lookback_days": 60,
+    "budget_settings": {
+      "budget_amount": 6500.0,
+      "cash_reserve_ratio": 0.3,
+      "available_budget": 4550.0,
+      "max_spend_per_sku": 1200.0,
+      "min_roi_threshold": 0.15,
+      "risk_tolerance": "medium",
+      "auto_approval_enabled": true,
+      "auto_approval_limit": 400.0,
+      "max_auto_delay_probability": 0.25,
+      "max_auto_external_risk": "Medium",
+      "allow_partial_purchase": true
+    },
+    "audit_log": []
+  },
+  "roi_summary": {
+    "Total_Revenue": 12027.960942098853,
+    "Total_Cost": 4499.951800943923,
+    "Total_Profit": 7528.009141154931,
+    "Seller_ROI": 1.6729088386181898,
+    "Budget_Used": 4499.951800943923,
+    "Budget_Remaining": 50.048199056076555,
+    "Budget_Utilization": 0.9890003958118513,
+    "Platform_Service_Revenue": 601.3980471049427,
+    "Platform_Service_Cost": 240.5592188419771,
+    "Platform_Profit": 360.83882826296565,
+    "Platform_ROI": 1.5,
+    "Num_SKUs_Purchased": 10,
+    "Num_HITL": 8,
+    "Num_Auto_Execute": 2,
+    "Average_Feasibility": 0.7183037704491789
+  },
+  "archived_files": {
+    "executive": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/custom_demo_case/executive_summary_report.md",
+    "detailed": "/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/custom_demo_case/detailed_decision_report.md"
+  }
+}

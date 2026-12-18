@@ -1,0 +1,101 @@
+﻿SKU,Product type,candidate_type,candidate_reason,candidate_severity,send_to_agent2,health_ratio,stock_critical,profit_opportunity,quality_warning,quality_block
+SKU0,haircare,None,no purchase candidate this cycle,Low,False,1.5378787878787878,False,False,False,False
+SKU1,skincare,None,"quality warning, needs attention",Low,False,0.4793281653746771,False,False,True,False
+SKU2,haircare,None,"quality warning, needs attention",Low,False,0.38888888888888895,False,False,True,False
+SKU3,skincare,Quality Block,quality guardrail triggered,High,False,3.47638326585695,False,False,True,True
+SKU4,skincare,Quality Block,quality guardrail triggered; low health ratio=0.11,High,False,0.10878010878010878,True,False,False,True
+SKU5,haircare,Quality Block,quality guardrail triggered,High,False,4.666666666666667,False,False,False,True
+SKU6,skincare,None,no purchase candidate this cycle,Low,False,1.7855072463768118,False,False,False,False
+SKU7,cosmetics,Quality Block,quality guardrail triggered,High,False,2.79549114331723,False,False,False,True
+SKU8,cosmetics,None,no purchase candidate this cycle,Low,False,0.4575163398692811,False,False,False,False
+SKU9,skincare,Replenishment Risk,"quality warning, needs attention; low health ratio=0.12",High,True,0.12280701754385964,True,False,True,False
+SKU10,skincare,None,no purchase candidate this cycle,Low,False,0.9839793281653746,False,False,False,False
+SKU11,skincare,None,no purchase candidate this cycle,Low,False,0.47076023391812866,False,False,False,False
+SKU12,haircare,Quality Block,quality guardrail triggered,High,False,2.0717721050684426,False,False,False,True
+SKU13,skincare,None,no purchase candidate this cycle,Low,False,4.504776269482153,False,False,False,False
+SKU14,skincare,None,no purchase candidate this cycle,Low,False,0.6815415821501014,False,False,False,False
+SKU15,skincare,None,no purchase candidate this cycle,Low,False,0.34461538461538466,False,False,False,False
+SKU16,skincare,Replenishment Risk,low health ratio=0.28,Medium,True,0.27654320987654324,True,False,False,False
+SKU17,cosmetics,Quality Block,quality guardrail triggered,High,False,3.8009049773755654,False,False,False,True
+SKU18,haircare,Replenishment Risk,low health ratio=0.25,Medium,True,0.24988844265952698,True,False,False,False
+SKU19,skincare,Quality Block,quality guardrail triggered,High,False,4.571428571428571,False,False,True,True
+SKU20,skincare,None,"quality warning, needs attention",Low,False,1.0980392156862744,False,False,True,False
+SKU21,cosmetics,None,no purchase candidate this cycle,Low,False,0.9662415603900975,False,False,False,False
+SKU22,haircare,Quality Block,quality guardrail triggered,High,False,1.8825757575757576,False,False,False,True
+SKU23,cosmetics,None,no purchase candidate this cycle,Low,False,4.215053763440861,False,False,False,False
+SKU24,haircare,Replenishment Risk,"quality warning, needs attention; low health ratio=0.16",Medium,True,0.1568627450980392,True,False,True,False
+SKU25,haircare,None,"quality warning, needs attention",Low,False,9.11111111111111,False,False,True,False
+SKU26,haircare,None,no purchase candidate this cycle,Low,False,2.1594771241830064,False,False,False,False
+SKU27,cosmetics,Quality Block,quality guardrail triggered,High,False,1.7795807978363762,False,False,False,True
+SKU28,cosmetics,Quality Block,quality guardrail triggered,High,False,1.5719298245614035,False,False,False,True
+SKU29,cosmetics,None,"quality warning, needs attention",Low,False,3.2558139534883725,False,False,True,False
+SKU30,haircare,None,no purchase candidate this cycle,Low,False,1.3309566250742721,False,False,False,False
+SKU31,skincare,None,no purchase candidate this cycle,Low,False,0.3950617283950617,False,False,False,False
+SKU32,skincare,None,no purchase candidate this cycle,Low,False,1.714482284141727,False,False,False,False
+SKU33,cosmetics,Quality Block,quality guardrail triggered; low health ratio=0.06,High,False,0.06243032329988852,True,False,True,True
+SKU34,skincare,Replenishment Risk,low health ratio=0.01,High,True,0.011784511784511785,True,False,False,False
+SKU35,cosmetics,None,no purchase candidate this cycle,Low,False,0.5973333333333334,False,False,False,False
+SKU36,skincare,Quality Block,quality guardrail triggered; low health ratio=0.14,High,False,0.1412358133669609,True,False,True,True
+SKU37,skincare,None,no purchase candidate this cycle,Low,False,0.36119711042311664,False,False,False,False
+SKU38,cosmetics,None,no purchase candidate this cycle,Low,False,4.666666666666667,False,False,False,False
+SKU39,skincare,Quality Block,quality guardrail triggered,High,False,3.64,False,False,False,True
+SKU40,skincare,None,"quality warning, needs attention",Low,False,0.8695652173913043,False,False,True,False
+SKU41,skincare,Quality Block,quality guardrail triggered,High,False,1.106172839506173,False,False,False,True
+SKU42,skincare,Quality Block,quality guardrail triggered,High,False,1.103942652329749,False,False,True,True
+SKU43,haircare,None,no purchase candidate this cycle,Low,False,0.368421052631579,False,False,False,False
+SKU44,cosmetics,Quality Block,quality guardrail triggered; low health ratio=0.13,High,False,0.12606060606060607,True,False,False,True
+SKU45,haircare,None,no purchase candidate this cycle,Low,False,33.38461538461539,False,False,False,False
+SKU46,haircare,None,"quality warning, needs attention",Low,False,0.7426306306306307,False,False,True,False
+SKU47,skincare,Replenishment Risk + Profit Opportunity,"low health ratio=0.04; high margin/trend: margin=0.70, trend=1.09",High,True,0.03963198867657467,True,True,False,False
+SKU48,haircare,Quality Block,quality guardrail triggered,High,False,7.36842105263158,False,False,False,True
+SKU49,cosmetics,None,no purchase candidate this cycle,Low,False,7.544444444444444,False,False,False,False
+SKU50,cosmetics,Quality Block,quality guardrail triggered,High,False,0.35070707070707074,False,False,True,True
+SKU51,haircare,None,no purchase candidate this cycle,Low,False,31.11111111111111,False,False,False,False
+SKU52,skincare,None,no purchase candidate this cycle,Low,False,1.4859038142620233,False,False,False,False
+SKU53,skincare,None,no purchase candidate this cycle,Low,False,3.1219512195121952,False,False,False,False
+SKU54,haircare,None,no purchase candidate this cycle,Low,False,0.49279999999999996,False,False,False,False
+SKU55,haircare,Quality Block,quality guardrail triggered,High,False,2.1152647975077885,False,False,True,True
+SKU56,skincare,Profit Opportunity,"high margin/trend: margin=0.30, trend=1.09",Medium,True,2.0833333333333335,False,True,False,False
+SKU57,haircare,Replenishment Risk,low health ratio=0.27,Medium,True,0.2655286865813182,True,False,False,False
+SKU58,skincare,Quality Block,quality guardrail triggered; low health ratio=0.19,High,False,0.1932367149758454,True,False,False,True
+SKU59,cosmetics,Quality Block,quality guardrail triggered,High,False,1.932367149758454,False,False,False,True
+SKU60,skincare,Quality Block,quality guardrail triggered,High,False,0.8251572327044026,False,False,False,True
+SKU61,haircare,Quality Block,quality guardrail triggered,High,False,2.095906432748538,False,False,True,True
+SKU62,cosmetics,None,no purchase candidate this cycle,Low,False,7.927572016460905,False,False,False,False
+SKU63,skincare,None,"quality warning, needs attention",Low,False,2.1378579003181333,False,False,True,False
+SKU64,skincare,Quality Block,quality guardrail triggered,High,False,3.5906895037329822,False,False,False,True
+SKU65,skincare,Quality Block,quality guardrail triggered,High,False,0.875,False,False,True,True
+SKU66,skincare,Quality Block,quality guardrail triggered; low health ratio=0.18,High,False,0.17648484848484847,True,False,False,True
+SKU67,skincare,Replenishment Risk,low health ratio=0.30,Medium,True,0.2962962962962962,True,False,False,False
+SKU68,haircare,Quality Block,quality guardrail triggered; low health ratio=0.00,High,False,0.0,True,False,False,True
+SKU69,skincare,None,no purchase candidate this cycle,Low,False,10.68273092369478,False,False,False,False
+SKU70,haircare,None,no purchase candidate this cycle,Low,False,2.916666666666667,False,False,False,False
+SKU71,cosmetics,None,no purchase candidate this cycle,Low,False,3.6563573883161515,False,False,False,False
+SKU72,cosmetics,None,no purchase candidate this cycle,Low,False,0.7887323943661972,False,False,False,False
+SKU73,cosmetics,Quality Block,quality guardrail triggered,High,False,0.34121863799283153,False,False,True,True
+SKU74,haircare,Quality Block,quality guardrail triggered,High,False,1.0786939159032183,False,False,False,True
+SKU75,skincare,None,no purchase candidate this cycle,Low,False,1.3274074074074076,False,False,False,False
+SKU76,haircare,None,no purchase candidate this cycle,Low,False,3.793226381461676,False,False,False,False
+SKU77,haircare,None,no purchase candidate this cycle,Low,False,2.0363636363636366,False,False,False,False
+SKU78,haircare,Replenishment Risk,"quality warning, needs attention; low health ratio=0.14",High,True,0.14303959131545338,True,False,True,False
+SKU79,haircare,None,no purchase candidate this cycle,Low,False,1.3910256410256412,False,False,False,False
+SKU80,skincare,Quality Block,quality guardrail triggered,High,False,0.7000000000000001,False,False,False,True
+SKU81,haircare,Profit Opportunity,"high margin/trend: margin=0.67, trend=1.16",Medium,True,1.15538362346873,False,True,False,False
+SKU82,skincare,None,"quality warning, needs attention",Low,False,1.568,False,False,True,False
+SKU83,haircare,Quality Block,quality guardrail triggered,High,False,0.7899305555555556,False,False,False,True
+SKU84,haircare,None,"quality warning, needs attention",Low,False,0.7209876543209877,False,False,True,False
+SKU85,cosmetics,Quality Block,quality guardrail triggered,High,False,3.5,False,False,False,True
+SKU86,skincare,None,no purchase candidate this cycle,Low,False,1.7568627450980392,False,False,False,False
+SKU87,haircare,Quality Block,quality guardrail triggered,High,False,0.9982174688057042,False,False,True,True
+SKU88,cosmetics,None,no purchase candidate this cycle,Low,False,0.7168,False,False,False,False
+SKU89,cosmetics,Profit Opportunity,"high margin/trend: margin=0.42, trend=1.08",Medium,True,15.555555555555554,False,True,False,False
+SKU90,skincare,None,no purchase candidate this cycle,Low,False,1.7919999999999998,False,False,False,False
+SKU91,cosmetics,None,no purchase candidate this cycle,Low,False,0.8245811734655548,False,False,False,False
+SKU92,cosmetics,None,no purchase candidate this cycle,Low,False,2.4242424242424243,False,False,False,False
+SKU93,haircare,Quality Block,quality guardrail triggered,High,False,6.8771929824561395,False,False,True,True
+SKU94,cosmetics,None,no purchase candidate this cycle,Low,False,0.554954954954955,False,False,False,False
+SKU95,haircare,Replenishment Risk,low health ratio=0.22,Medium,True,0.22337455125648187,True,False,False,False
+SKU96,cosmetics,None,"quality warning, needs attention",Low,False,10.643971631205675,False,False,True,False
+SKU97,haircare,Quality Block,quality guardrail triggered,High,False,6.814814814814815,False,False,False,True
+SKU98,skincare,None,no purchase candidate this cycle,Low,False,1.7793764988009593,False,False,False,False
+SKU99,haircare,Quality Block,quality guardrail triggered,High,False,1.5602836879432624,False,False,False,True

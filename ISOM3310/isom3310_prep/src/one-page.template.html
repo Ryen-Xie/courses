@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ISOM3310 一页纸</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>
+  @page { size: A4 portrait; margin: 8mm 8mm 7mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #181511; background: #fff;
+    font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10.8px; line-height: 1.4;
+  }
+  .head { border-bottom: 2px solid #181511; padding-bottom: 3.4mm; margin-bottom: 3.4mm; display: flex; align-items: flex-end; gap: 5mm; }
+  .mark { width: 12mm; height: 12mm; background: #c2410c; color: #fff; display: grid; place-items: center; font-family: Georgia, serif; font-size: 20px; font-weight: 700; }
+  h1 { font-family: Georgia, "Noto Serif SC", "Songti SC", serif; font-size: 25px; margin: 0 0 .8mm; letter-spacing: -.01em; }
+  .sub { color: #736a5b; font-size: 8.5px; letter-spacing: .05em; text-transform: uppercase; }
+  .chips { margin-left: auto; display: flex; gap: 2mm; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { border: 1px solid #c3b9a4; padding: 1.1mm 2mm; font-size: 8px; font-weight: 700; white-space: nowrap; }
+  .chip b { color: #c2410c; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+  .col { padding: 0 3.2mm; border-left: 1px solid #d8d0bf; }
+  .col:first-child { border-left: 0; padding-left: 0; }
+  .col:last-child { padding-right: 0; }
+  h2 { font-family: Georgia, "Noto Serif SC", "Songti SC", serif; font-size: 15px; margin: 0 0 2.4mm; padding-bottom: 1.1mm; border-bottom: 1.6px solid #181511; }
+  .item { display: grid; grid-template-columns: 23mm 1fr; gap: 1.8mm; padding: 1.7mm 0; border-bottom: 1px solid #eee8da; align-items: center; }
+  .item b { font-family: Consolas, "SFMono-Regular", monospace; font-size: 9px; color: #c2410c; font-weight: 700; line-height: 1.3; }
+  .item span { font-size: 9.8px; line-height: 1.38; color: #181511; }
+  .katex { font-size: 10.8px !important; }
+  .item.wide .katex { font-size: 8.7px !important; }
+  .katex-display { margin: .1em 0 !important; }
+  .flow { margin-top: 3.6mm; border-top: 2px solid #181511; padding-top: 2.6mm; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2.6mm; }
+  .step { border-left: 2px solid #c2410c; padding-left: 2.2mm; }
+  .step b { display: block; font-family: Georgia, "Noto Serif SC", serif; font-size: 10px; margin-bottom: .6mm; }
+  .step span { font-size: 8.4px; color: #3b352c; line-height: 1.32; }
+  .foot { margin-top: 3.2mm; border-top: 2px solid #181511; padding-top: 2.2mm; display: flex; gap: 3.5mm; align-items: baseline; }
+  .foot b { font-family: Georgia, "Noto Serif SC", serif; font-size: 11px; white-space: nowrap; }
+  .foot span { font-size: 8.6px; color: #3b352c; }
+  .warn { color: #b91c1c; font-weight: 700; }
+  .ok { color: #15803d; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="mark">考</div>
+    <div>
+      <h1>ISOM3310 一页纸</h1>
+      <div class="sub">Web Analytics · Platform Economy · Recommendation Systems</div>
+    </div>
+    <div class="chips">
+      <div class="chip">两场连考 <b>40%</b></div>
+      <div class="chip">WA+PE <b>25</b> · Rec <b>15</b></div>
+      <div class="chip">选择 + 填空 · 答案唯一</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h2>Web Analytics</h2>
+      <div class="item"><b>CTR</b><span>\( \dfrac{\text{Clicks}}{\text{Impressions}} \)</span></div>
+      <div class="item"><b>Conversion</b><span>\( \dfrac{\text{Conversions}}{\text{Visitors}} \)</span></div>
+      <div class="item"><b>合并率</b><span>\( \dfrac{\sum \text{num}}{\sum \text{den}} \)</span></div>
+      <div class="item"><b>平均浏览页数</b><span>\( \dfrac{\text{Page views}}{\text{Visits}} \)</span></div>
+      <div class="item"><b>Bounce rate</b><span>\( \dfrac{\text{Single-page visits}}{\text{Visits}} \)</span></div>
+      <div class="item"><b>Relative lift</b><span>\( \dfrac{\text{New}-\text{Control}}{\text{Control}} \)</span></div>
+      <div class="item"><b>A/B 增量</b><span>\( N\times(\mathrm{CVR}_B-\mathrm{CVR}_A) \)</span></div>
+      <div class="item"><b>Step rate</b><span>\( \dfrac{\text{Stage}_k}{\text{Stage}_{k-1}} \)</span></div>
+      <div class="item"><b>Exit ratio</b><span>\( \dfrac{\text{Exits}}{\text{Page views}} \)</span></div>
+      <div class="item"><b>Link CTR</b><span>\( \dfrac{\text{Clicks}}{\text{Link seen}} \)</span></div>
+      <div class="item"><b>采集方式</b><span>服务器日志能记失败请求；页面埋点不能</span></div>
+      <div class="item"><b>Cookie</b><span>识别浏览器，不是人；跨设备需 User-ID</span></div>
+    </div>
+
+    <div class="col">
+      <h2>Platform Economy</h2>
+      <div class="item"><b>Metcalfe</b><span>\( V(n)=\dfrac{n(n-1)}{2} \)</span></div>
+      <div class="item"><b>ΔV</b><span>\( V(n+k)-V(n) \)</span></div>
+      <div class="item"><b>两侧参与</b><span>\( \begin{aligned}Q^E&=a-bp^E+cQ^F\\Q^F&=d-ep^F+gQ^E\end{aligned} \)</span></div>
+      <div class="item"><b>交易费</b><span>\( P^D=P^S+f \)</span></div>
+      <div class="item"><b>交易费利润</b><span>\( (f-F)Q \)</span></div>
+      <div class="item"><b>Access fee</b><span>\( \begin{aligned}(p^D-c^D)Q^D&+(p^S-c^S)Q^S\\&-F\end{aligned} \)</span></div>
+      <div class="item"><b>费用归属</b><span>\( \text{Buyer}=\dfrac{d}{b+d} \)</span></div>
+      <div class="item"><b>赢家通吃</b><span>强正网络效应 + 高 multi-homing 成本 + 低 niche specialization</span></div>
+      <div class="item"><b>冷启动</b><span>Big-bang；Piggyback；Seeding</span></div>
+      <div class="item"><b>平台三条件</b><span>两类用户；帮助互动；至少一侧在乎另一侧规模</span></div>
+      <div class="item"><b>同侧/跨侧</b><span>谁增加、谁受益；拥堵/污染是负效应</span></div>
+      <div class="item"><b>包抄</b><span>同一批用户的相邻平台打包你的功能；差异化/多归属/法律</span></div>
+    </div>
+
+    <div class="col">
+      <h2>Recommendation</h2>
+      <div class="item"><b>Baseline</b><span>\( \mu+b_u+b_i \)</span></div>
+      <div class="item"><b>TF</b><span>\( \dfrac{\text{count}(t,d)}{|d|} \)</span></div>
+      <div class="item"><b>IDF</b><span>\( \log_{10}\dfrac{N}{\mathrm{DF}(t)} \)</span></div>
+      <div class="item"><b>TF-IDF</b><span>\( \mathrm{TF}\times\mathrm{IDF} \)</span></div>
+      <div class="item"><b>Cosine</b><span>\( \dfrac{\sum xy}{\sqrt{\sum x^2}\sqrt{\sum y^2}} \)</span></div>
+      <div class="item"><b>Pearson</b><span>\( \rho=\dfrac{\operatorname{cov}(x,y)}{\sigma_x\sigma_y} \)</span></div>
+      <div class="item"><b>User-CF</b><span>\( \bar{r}(u)+\dfrac{\sum \mathrm{sim}(r-\bar{r}(v))}{\sum|\mathrm{sim}|} \)</span></div>
+      <div class="item"><b>Item-CF</b><span>\( \dfrac{\sum \mathrm{sim}\,r(u,j)}{\sum|\mathrm{sim}|} \)</span></div>
+      <div class="item"><b>Matrix factorization</b><span>\( \mathbf{p}_u\cdot\mathbf{q}_i \)</span></div>
+      <div class="item"><b>k</b><span>太小噪声大；太大弱邻居稀释</span></div>
+      <div class="item"><b>Implicit</b><span>没点击 ≠ 不喜欢；可能没看到</span></div>
+      <div class="item"><b>冷启动</b><span>Content-based 救新物品；救不了新用户</span></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="step"><b>① 定义还是算数？</b><span>定义题先排“绝对化、反因果、偷换主体”；算数题先写公式。</span></div>
+    <div class="step"><b>② 信号词是什么？</b><span>combined → 先加后除；per visit / bounce → 分母 visits；relative → 除以 control；additional → 率差 × N。</span></div>
+    <div class="step"><b>③ 网络还是收费？</b><span>network value → \(n(n-1)/2\)；participation → 联立；fee / profit → 收入 − 成本 − 固定成本。</span></div>
+    <div class="step"><b>④ 相似度怎么算？</b><span>TF-IDF 先乘 IDF 再余弦；User-CF 减邻居均值；Item-CF 用目标用户评分；分母取 |sim|。</span></div>
+  </div>
+
+  <div class="foot">
+    <b>最后检查</b>
+    <span><span class="warn">分母</span>是 visits / visitors / clicks？ · <span class="warn">相对提升</span>除以 control？ · Metcalfe 减了旧值？ · 两侧都代入了？ · access fee 减了 c 和 F？ · CF 分母取 <span class="warn">|sim|</span>？ · TF-IDF 乘了 IDF？ · <span class="ok">百分号 / 单位 / 量级</span>检查了吗？</span>
+  </div>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/contrib/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [{ left: "\\(", right: "\\)", display: false }],
+      throwOnError: false
+    });
+  </script>
+</body>
+</html>

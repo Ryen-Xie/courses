@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISOM3310 期末讲稿 · 从概念到考场</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="lecture.css?v=4">
+</head>
+<body>
+<div class="layout">
+
+<aside class="toc">
+  <p class="toc-title">Contents</p>
+  <a class="part" href="#part0"><span class="num">00</span>先把考试拆开</a>
+  <a class="sub" href="#p0-1">分数地图</a>
+  <a class="sub" href="#p0-2">怎么用这份讲稿</a>
+  <a class="part" href="#part1"><span class="num">01</span>Web Analytics</a>
+  <a class="sub" href="#p1-1">1.1 网络分析在做什么</a>
+  <a class="sub" href="#p1-2">1.2 数据怎么采</a>
+  <a class="sub" href="#p1-3">1.3 Cookie 的边界</a>
+  <a class="sub" href="#p1-4">1.4 Objective / Goal / KPI</a>
+  <a class="sub" href="#p1-5">1.5 流量与行为指标</a>
+  <a class="sub" href="#p1-6">1.6 漏斗、热图、分群</a>
+  <a class="sub" href="#p1-7">1.7 A/B 与多变量</a>
+  <a class="sub" href="#p1-8">1.8 公式与例题</a>
+  <a class="sub" href="#p1-9">1.9 考场陷阱与总结</a>
+  <a class="part" href="#part2"><span class="num">02</span>Platform Economy</a>
+  <a class="sub" href="#p2-1">2.1 平台 vs 管道</a>
+  <a class="sub" href="#p2-2">2.2 网络效应</a>
+  <a class="sub" href="#p2-3">2.3 同侧、跨侧、负效应</a>
+  <a class="sub" href="#p2-4">2.4 冷启动三策略</a>
+  <a class="sub" href="#p2-5">2.5 定价数学</a>
+  <a class="sub" href="#p2-6">2.6 赢家通吃与包抄</a>
+  <a class="sub" href="#p2-7">2.7 公式与例题</a>
+  <a class="sub" href="#p2-8">2.8 考场陷阱与总结</a>
+  <a class="part" href="#part3"><span class="num">03</span>Recommendation</a>
+  <a class="sub" href="#p3-1">3.1 推荐系统在解决什么</a>
+  <a class="sub" href="#p3-2">3.2 基线模型</a>
+  <a class="sub" href="#p3-3">3.3 Content-based</a>
+  <a class="sub" href="#p3-4">3.4 User-based CF</a>
+  <a class="sub" href="#p3-5">3.5 Item-based CF</a>
+  <a class="sub" href="#p3-6">3.6 矩阵分解与 Hybrid</a>
+  <a class="sub" href="#p3-7">3.7 公式与例题</a>
+  <a class="sub" href="#p3-8">3.8 考场陷阱与总结</a>
+  <a class="part" href="#part4"><span class="num">04</span>考场操作手册</a>
+  <a class="sub" href="#p4-1">4.1 分数地图</a>
+  <a class="sub" href="#p4-2">4.2 10 秒决策树</a>
+  <a class="sub" href="#p4-3">4.3 公式总表</a>
+  <a class="sub" href="#p4-4">4.4 48 小时计划</a>
+  <a class="sub" href="#p4-5">4.5 最后一页检查</a>
+  <a class="part" href="#appA"><span class="num">A</span>搜索 / 数字营销保底</a>
+  <a class="part" href="#appB"><span class="num">B</span>中英术语表</a>
+  <a class="part" href="#appC"><span class="num">C</span>Practice Exam 答案</a>
+</aside>
+
+<main class="paper">
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="eyebrow">ISOM3310 · Final Exam Lecture Notes</div>
+  <h1>期末讲稿：从概念到考场</h1>
+  <div class="sub">Web Analytics · Platform Economy · Recommendation Systems</div>
+  <div class="meta">
+    <span class="chip">两场连考 <b>40%</b></span>
+    <span class="chip">WA + PE <b>25</b></span>
+    <span class="chip">Rec <b>15</b></span>
+    <span class="chip">选择 + 填空 · 答案唯一</span>
+  </div>
+</div>
+
+<div class="print-toc">
+  <h2>目录 / Contents</h2>
+  <div class="print-toc-cols">
+    <div>
+      <a class="part" href="#part0">00 先把考试拆开</a>
+      <a class="sub" href="#p0-1">0.1 分数地图</a>
+      <a class="sub" href="#p0-2">0.2 怎么用这份讲稿</a>
+      <a class="part" href="#part1">01 Web Analytics</a>
+      <a class="sub" href="#p1-1">1.1 网络分析在做什么</a>
+      <a class="sub" href="#p1-2">1.2 数据怎么采</a>
+      <a class="sub" href="#p1-3">1.3 Cookie 的边界</a>
+      <a class="sub" href="#p1-4">1.4 Objective / Goal / KPI</a>
+      <a class="sub" href="#p1-5">1.5 流量与行为指标</a>
+      <a class="sub" href="#p1-6">1.6 漏斗、热图、分群</a>
+      <a class="sub" href="#p1-7">1.7 A/B 与多变量</a>
+      <a class="sub" href="#p1-8">1.8 公式与例题</a>
+      <a class="sub" href="#p1-9">1.9 考场陷阱与总结</a>
+      <a class="part" href="#part2">02 Platform Economy</a>
+      <a class="sub" href="#p2-1">2.1 平台 vs 管道</a>
+      <a class="sub" href="#p2-2">2.2 网络效应</a>
+      <a class="sub" href="#p2-3">2.3 同侧、跨侧、负效应</a>
+      <a class="sub" href="#p2-4">2.4 冷启动三策略</a>
+      <a class="sub" href="#p2-5">2.5 定价数学</a>
+      <a class="sub" href="#p2-6">2.6 赢家通吃与包抄</a>
+      <a class="sub" href="#p2-7">2.7 公式与例题</a>
+      <a class="sub" href="#p2-8">2.8 考场陷阱与总结</a>
+    </div>
+    <div>
+      <a class="part" href="#part3">03 Recommendation Systems</a>
+      <a class="sub" href="#p3-1">3.1 推荐系统在解决什么</a>
+      <a class="sub" href="#p3-2">3.2 基线模型</a>
+      <a class="sub" href="#p3-3">3.3 Content-based</a>
+      <a class="sub" href="#p3-4">3.4 User-based CF</a>
+      <a class="sub" href="#p3-5">3.5 Item-based CF</a>
+      <a class="sub" href="#p3-6">3.6 矩阵分解与 Hybrid</a>
+      <a class="sub" href="#p3-7">3.7 公式与例题</a>
+      <a class="sub" href="#p3-8">3.8 考场陷阱与总结</a>
+      <a class="part" href="#part4">04 考场操作手册</a>
+      <a class="sub" href="#p4-1">4.1 分数地图</a>
+      <a class="sub" href="#p4-2">4.2 10 秒决策树</a>
+      <a class="sub" href="#p4-3">4.3 公式总表</a>
+      <a class="sub" href="#p4-4">4.4 48 小时计划</a>
+      <a class="sub" href="#p4-5">4.5 最后一页检查</a>
+      <a class="part" href="#appA">A 搜索 / 数字营销保底</a>
+      <a class="part" href="#appB">B 中英术语表</a>
+      <a class="part" href="#appC">C Practice Final Exam 答案</a>
+    </div>
+  </div>
+</div>
+
+<p class="lead">这份讲稿不是课件的缩写，而是按“课堂上怎么讲、考场上怎么用”的顺序重写了一遍。每一节都回答三个问题：<strong>它是什么</strong>、<strong>为什么是这样</strong>、<strong>考试会怎么问</strong>。公式全部用 LaTeX 排好，例题全部来自 Practice Final Exam 或同结构变式。</p>
+
+<div class="box tip">
+  <span class="label">使用方式</span>
+  <p>第一遍按顺序读，遇到公式先在纸上自己推一遍，再看下面的“为什么”。第二遍只看每节末尾的<strong>一句话记住</strong>和<strong>考场陷阱</strong>。考前两小时只看第 4 部分和附录 C。</p>
+</div>
+
+<!-- ================= PART 0 ================= -->
+<h2 class="part anchor" id="part0"><span class="part-no">PART 00</span>先把考试拆开 <span class="en">Exam map</span></h2>
+<p class="part-intro">在学任何知识点之前，先知道分数从哪里来。你不需要把课件背完，只需要把“会考的动作”练熟。</p>
+
+<h3 class="anchor" id="p0-1">0.1 分数地图</h3>
+<p>这学期期末是两场连考，合计 40 分：</p>
+<table>
+  <thead><tr><th>考试</th><th class="num">占比</th><th>形式（按 Practice Final Exam）</th><th>范围</th></tr></thead>
+  <tbody>
+    <tr><td>Web Analytics + Platform Economy</td><td class="num">25%</td><td>12 道选择 + 6 道填空</td><td>Web Analytics、Platform Economy</td></tr>
+    <tr><td>Recommendation Systems</td><td class="num">15%</td><td>8 道选择 + 3 道填空</td><td>推荐系统；搜索/数字营销基础仍在范围内</td></tr>
+  </tbody>
+</table>
+<p>把 40 分再拆细一点：<strong>选择题 20 分，填空题 20 分</strong>。填空题几乎全是公式套用，是最确定、最值得先拿的分。平台经济 12 分（6 选择 + 6 填空），推荐系统 15 分（8 选择 + 7 填空），Web Analytics 约 13 分。</p>
+
+<div class="box why">
+  <span class="label">为什么先练填空</span>
+  <p>选择题有四个选项，蒙也有 25% 的机会；填空题没有部分分，答案唯一，但它只考有限的公式模板。你把 9 个模板练到“看到题就知道分母是谁”，这 20 分就基本稳了。</p>
+</div>
+
+<h3 class="anchor" id="p0-2">0.2 怎么用这份讲稿</h3>
+<ol>
+  <li><strong>先读框架</strong>：每部分开头的“这一部分在解决什么”，把知识点挂到框架上。</li>
+  <li><strong>再读定义</strong>：每个概念都用“中文（English）”标出，考场题干是英文，看到英文要能反应。</li>
+  <li><strong>然后手算</strong>：每道例题遮住答案，自己在纸上算一遍；算完对照“为什么这么算”。</li>
+  <li><strong>最后自测</strong>：每节末尾的“停下来想一想”，能不看答案说出来，才算过。</li>
+</ol>
+
+<div class="box">
+  <span class="label">整门课的骨架</span>
+  <p><strong>Web Analytics</strong>：数据从哪来 → 指标怎么定义 → 怎么分析 → 怎么优化。<br>
+  <strong>Platform Economy</strong>：平台是什么 → 网络效应 → 冷启动 → 定价 → 赢家通吃/包抄。<br>
+  <strong>Recommendation</strong>：预测什么 → 三种方法（content / CF / hybrid）→ 公式与局限。</p>
+</div>
+
+<!-- ================= PART 1 ================= -->
+<h2 class="part anchor" id="part1"><span class="part-no">PART 01</span>Web Analytics <span class="en">网络分析</span></h2>
+<p class="part-intro">这一部分只回答四个问题：数据怎么采、绩效怎么定义、数据怎么分析、网页怎么优化。所有概念都挂在这四个钩子上。</p>
+
+<h3 class="anchor" id="p1-1">1.1 网络分析在做什么</h3>
+<p><strong>Web Analytics（网络分析）</strong>的定义是：收集并分析数据，用来监控和改进网页或营销活动的表现。注意两个动词：<em>监控</em>和<em>改进</em>。它不是“做报表”，而是“用数据改变下一步动作”。</p>
+<p>课件把网络分析拆成四个关键问题：</p>
+<ol>
+  <li><strong>How should we collect the data?</strong> 数据怎么采？——服务器日志还是页面埋点？</li>
+  <li><strong>What data can we collect? How do we define performance?</strong> 采什么、怎么定义绩效？——Objective / Goal / KPI。</li>
+  <li><strong>How should we analyze the data?</strong> 怎么分析？——漏斗、热图、分群。</li>
+  <li><strong>How should we optimize?</strong> 怎么优化？——A/B 测试、多变量测试。</li>
+</ol>
+
+<div class="box tip">
+  <span class="label">一句话记住</span>
+  <p>网络分析 = 采集（collect）→ 定义（define）→ 分析（analyze）→ 优化（optimize）。考试里每出现一个概念，先问它属于哪一步。</p>
+</div>
+
+<h3 class="anchor" id="p1-2">1.2 数据怎么采：服务器日志 vs 页面埋点</h3>
+<p>这是网络分析的第一组对比，也是选择题的高频考点。两种方式不是“新 vs 旧”，而是“记录的位置不同”。</p>
+
+<h4>Server-based tracking（服务器日志）</h4>
+<p>每一次用户与服务器交互，服务器就把这次交互写进日志文件（log file）。点链接、提交表单、加入购物车、用用户名密码登录，都会留下记录。课件给了一个量级：如果一个网站每月有 100 万访客，平均每人每次访问发出 15 个页面请求，那么一个月就有 1,500 万条日志。</p>
+<table>
+  <thead><tr><th>优点（Pros）</th><th>缺点（Cons）</th></tr></thead>
+  <tbody>
+    <tr><td>准确记录用户与服务器的每一次交互</td><td>公司需要自己的服务器和服务器管理软件</td></tr>
+    <tr><td><strong>连失败的页面请求也能记录</strong>（例如错误的 URL）</td><td>需要自己开发或维护日志分析软件</td></tr>
+    <tr><td>更换服务器管理软件的供应商比较容易</td><td>无法记录不经过服务器的行为（例如暂停视频）</td></tr>
+    <tr><td>—</td><td>Domain specific：只覆盖自己的域名</td></tr>
+  </tbody>
+</table>
+
+<h4>Page tagging（页面埋点 / cookie-based tracking）</h4>
+<p>在网页里放一段脚本或 cookie，由浏览器记录行为并回传。Cookie 是存在用户电脑上的一小段文本，网站之后可以再读出来。第一方 cookie（first-party cookie）由你访问的网站创建；第三方 cookie（third-party cookie）由其他方创建并放置。</p>
+<table>
+  <thead><tr><th>优点（Pros）</th><th>缺点（Cons）</th></tr></thead>
+  <tbody>
+    <tr><td>不需要自己的服务器</td><td>浏览器不支持 JavaScript 时会丢记录</td></tr>
+    <tr><td>第三方埋点服务商可以帮忙做数据分析</td><td><strong>失败的页面请求记不到</strong></td></tr>
+    <tr><td>可以记录不经过服务器的事件</td><td>更换第三方埋点服务商比较困难（vendor lock-in）</td></tr>
+    <tr><td>支持跨域追踪（cross-domain tracking）</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<div class="box trap">
+  <span class="label">考场陷阱</span>
+  <p>题目问“server-based tracking 的优势”，正确选项通常是<strong>能记录 failed page requests</strong>。如果选项说“能记录不经过服务器的行为”，那是 page tagging 的优势，不是服务器的。反过来，问 page tagging 的缺点，正确选项通常是<strong>不支持 JavaScript 时会丢记录</strong>或<strong>记不到失败请求</strong>。</p>
+</div>
+
+<h3 class="anchor" id="p1-3">1.3 Cookie 的边界与跨设备识别</h3>
+<p>Cookie 最重要的边界是：<strong>它识别的是浏览器，不是人</strong>。同一个人用 Chrome 笔记本、Safari 手机，会被算成两个不同的 visitor；同一个人删掉 cookie，也会“消失”。这就是 Practice Exam Q2 的答案：<em>the customer may be counted as two different visitors</em>。</p>
+<p>Google Analytics 4（GA4）用三层身份识别来解决跨设备问题：</p>
+<ol>
+  <li><strong>User-ID</strong>：网站要求登录，把同一个登录账号写进 User-ID 字段，就能跨设备合并行为。</li>
+  <li><strong>Google Signals</strong>：没有 User-ID 时，GA4 可以使用 Google Signals；它只覆盖登录 Google 且开启 Ads Personalization 的用户。</li>
+  <li><strong>Device as proxy</strong>：前两者都没有时，GA4 用设备作为用户的代理，通过浏览器里的 analytics cookie 识别。</li>
+</ol>
+
+<h4>第三方 cookie 的现状</h4>
+<p>Chrome 曾计划从 2024 年 Q3 开始淘汰第三方 cookie，但该计划在 2024 年 7 月撤回。所以“第三方 cookie 已经完全消失”是错的。隐私法规（如 GDPR）要求网站披露 cookie 使用、取得用户同意；现代浏览器也允许用户屏蔽第三方 cookie。</p>
+<p>第三方 cookie 的替代方案包括：</p>
+<ul class="tight">
+  <li><strong>Contextual targeting</strong>：根据网页内容投放，不依赖用户跨站数据。</li>
+  <li><strong>Cohort-based advertising</strong>：把行为相似的人分成一组，针对整组投放，不针对个人。</li>
+  <li><strong>Anonymized ID</strong>：用匿名标识符追踪行为，不直接识别个人。</li>
+  <li><strong>AI-powered predictive targeting</strong>：用机器学习预测偏好。</li>
+  <li><strong>Device ID（MAID）</strong>：用移动广告 ID 跨 App/网站识别设备。</li>
+</ul>
+
+<div class="box tip">
+  <span class="label">一句话记住</span>
+  <p>Cookie 识别 browser，不识别 person；跨设备要靠 User-ID，其次 Google Signals，最后 device proxy。第三方 cookie 没有“完全淘汰”，只是受限。</p>
+</div>
+
+<h3 class="anchor" id="p1-4">1.4 绩效怎么定义：Objective / Goal / KPI</h3>
+<p>这三个词经常被混用，但考试要求你分清层级：</p>
+<table>
+  <thead><tr><th>层级</th><th>定义</th><th>例子（提高客户忠诚度）</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Objective</strong></td><td>概念性的成就，你想达到什么</td><td>increase loyalty（提高忠诚度）</td></tr>
+    <tr><td><strong>Goal</strong></td><td>用户应该采取的行动</td><td>encourage repeat purchases（鼓励复购）</td></tr>
+    <tr><td><strong>KPI</strong></td><td>衡量 Goal 的可测指标</td><td>number of returning customers（回头客数量）</td></tr>
+  </tbody>
+</table>
+<p>Practice Exam Q3 考的就是这个顺序：Objective 是“increase loyalty”，Goal 是“encourage repeat purchases”，KPI 是“number of returning customers”。如果把 KPI 写成“encourage repeat purchases”，那是把行动当成了指标，顺序反了。</p>
+
+<div class="box why">
+  <span class="label">为什么要有这三层</span>
+  <p>因为“提高忠诚度”本身不可测。你必须先把它翻译成用户行为（复购），再翻译成可数的指标（回头客数量）。这三层是从“想法”到“可执行”的翻译链。</p>
+</div>
+
+<h3 class="anchor" id="p1-5">1.5 流量与行为指标</h3>
+<h4>Session / Visit（会话 / 访问）</h4>
+<p>一次 session 是一段连续的用户活动：从第一次页面请求开始，到关闭所有页面或超时结束。一个 visitor 可以有多次 visits；一次 visit 可以包含多个 page views。这三个概念不要混。</p>
+<table>
+  <thead><tr><th>指标</th><th>定义</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><td>Page views</td><td>成功的页面请求数（hit）</td><td>一次 visit 可以有多个 page views</td></tr>
+    <tr><td>Traffic</td><td>sessions / visits 的数量</td><td>不是 visitors 的数量</td></tr>
+    <tr><td>Unique visitors</td><td>去重后的访客数</td><td>同一人换设备可能被算两次</td></tr>
+    <tr><td>New visitors</td><td>第一次访问的访客</td><td>—</td></tr>
+    <tr><td>Returning visitors</td><td>多次访问的访客</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h4>Behavior KPIs（行为指标）</h4>
+<ul>
+  <li><strong>Page views per visit</strong>：一次访问平均看几个页面 = total page views ÷ total visits。</li>
+  <li><strong>Bounce rate</strong>：只看一页就离开的访问占比 = single-page-view visits ÷ total visits。</li>
+  <li><strong>Page exit ratio</strong>：从某页退出的次数 ÷ 该页被浏览的次数。</li>
+  <li><strong>Clickthrough rate（link）</strong>：链接被点击的次数 ÷ 链接被看到的次数。</li>
+  <li><strong>Entry page / Landing page / Exit page</strong>：一次访问的第一页 / 营销活动指向的落地页 / 最后一页。</li>
+</ul>
+
+<div class="box trap">
+  <span class="label">考场陷阱</span>
+  <p>Bounce rate 的分母是 <strong>visits</strong>，不是 visitors，也不是 page views。Page views per visit 的分母也是 visits，不是 customers。Practice Exam Q14 给了 6 个顾客、13 次访问、32 次浏览：平均浏览页数是 \(32/13=2.46\)，不是 \(32/6=5.33\)；弹跳率是 \(3/13=23.08\%\)，不是 \(3/6=50\%\)。</p>
+</div>
+
+<h3 class="anchor" id="p1-6">1.6 漏斗、热图、分群</h3>
+<h4>Funnel analysis（漏斗分析）</h4>
+<p>转化不是一步发生的，而是一串事件。把从进入到最终转化之间的每个阶段拆开，就是 funnel；每个阶段是一次 event 或 micro-conversion。漏斗的作用是<strong>定位用户在哪一步流失</strong>。</p>
+<p>课件里的 Marriott 例子：</p>
+<table>
+  <thead><tr><th>阶段</th><th class="num">人数</th><th class="num">相对上一步</th></tr></thead>
+  <tbody>
+    <tr><td>Rates &amp; Availability</td><td class="num">2,347,892</td><td class="num">—</td></tr>
+    <tr><td>Review Itinerary</td><td class="num">367,495</td><td class="num">15.65%</td></tr>
+    <tr><td>Guest Info</td><td class="num">103,471</td><td class="num">28.16%</td></tr>
+    <tr><td>Confirmation</td><td class="num">72,498</td><td class="num">70.07%</td></tr>
+  </tbody>
+</table>
+<p>整体转化率是 \(72{,}498/2{,}347{,}892=3.09\%\)。每一步的 step rate 除以上一步，不是都除以第一步。</p>
+
+<h4>Behavioral tracking 与热图</h4>
+<p>知道“哪一步流失”之后，还要知道“为什么”。行为追踪把用户从打开页面到点击链接的过程拆成更细的子阶段，比较“期望的行为”和“实际的行为”。热图有两种：</p>
+<ul class="tight">
+  <li><strong>Click density analysis</strong>：看用户点在哪。如果很多用户反复点一张不是链接的图片，说明页面设计误导。</li>
+  <li><strong>Attention density analysis</strong>：看用户看哪。如果重要内容在用户很少注意的区域，说明布局有问题。</li>
+</ul>
+<p>Practice Exam Q5 问“用户反复点一张不是超链接的图片”，答案是 <strong>click density analysis using heatmaps</strong>。</p>
+
+<h4>Segmentation（分群）</h4>
+<p>按共享特征选一小群访客分析，例如只看新访客、只看法国访客、只看从展示广告进来的访客。分群的目的不是“样本变小”，而是看<strong>不同群体的行为是否不同</strong>。</p>
+
+<div class="box tip">
+  <span class="label">一句话记住</span>
+  <p>Funnel 找“哪一步流失”，heatmap 找“为什么流失”，segmentation 找“谁在流失”。</p>
+</div>
+
+<h3 class="anchor" id="p1-7">1.7 A/B 测试与多变量测试</h3>
+<p><strong>A/B testing</strong>：一次只测一个变量，比较 control 和 treatment 对结果的影响。<strong>Multivariate testing</strong>：同时测多个变量，并能判断每个变量的版本是否对结果有显著影响。</p>
+<p>Practice Exam Q6 的区分点是：A/B 一次一个变量，multivariate 同时多个变量。A/B 也可以有多个版本，但每次只改一个变量。</p>
+<p>两个常用计算：</p>
+<ul>
+  <li><strong>Relative lift</strong>：相对提升 = (new rate − control rate) ÷ control rate。</li>
+  <li><strong>Incremental purchases</strong>：绝对增量 = 未来访客数 × (treatment rate − control rate)。</li>
+</ul>
+<p>Practice Exam Q15：A 是 8,000 访客 / 400 购买 = 5%，B 是 7,500 / 450 = 6%。相对提升 \(=(6\%-5\%)/5\%=20\%\)；如果未来 20,000 人用 B，额外购买 \(=20{,}000\times(6\%-5\%)=200\)。</p>
+
+<div class="box trap">
+  <span class="label">考场陷阱</span>
+  <p>相对提升的分母是 <strong>control rate</strong>，不是 treatment rate；算“额外购买”时用的是<strong>率的差</strong>，不是相对提升 20%。把 20% 乘到 20,000 上会得到 4,000，错得很远。</p>
+</div>
+
+<h3 class="anchor" id="p1-8">1.8 公式与例题</h3>
+<h4>公式清单</h4>
+<table class="formula-table">
+  <thead><tr><th>名称</th><th>公式</th><th>考场用法</th></tr></thead>
+  <tbody>
+    <tr><td>CTR</td><td>\(\mathrm{CTR}=\dfrac{\text{Clicks}}{\text{Impressions}}\times100\%\)</td><td>合并时先加点击、再加展示</td></tr>
+    <tr><td>Conversion rate</td><td>\(\mathrm{CVR}=\dfrac{\text{Conversions}}{\text{Visitors}}\)</td><td>题目说 among clicks 时分母换 Clicks</td></tr>
+    <tr><td>Pooled rate</td><td>\(\dfrac{\sum\text{numerator}}{\sum\text{denominator}}\)</td><td>combined / overall 都用它</td></tr>
+    <tr><td>Average page views</td><td>\(\dfrac{\text{Total page views}}{\text{Total visits}}\)</td><td>分母是 visits</td></tr>
+    <tr><td>Bounce rate</td><td>\(\dfrac{\text{Single-page-view visits}}{\text{Total visits}}\times100\%\)</td><td>分母是 visits</td></tr>
+    <tr><td>Relative lift</td><td>\(\dfrac{\text{New rate}-\text{Control rate}}{\text{Control rate}}\times100\%\)</td><td>分母是 control</td></tr>
+    <tr><td>A/B 增量</td><td>\(N\times(\mathrm{CVR}_{B}-\mathrm{CVR}_{A})\)</td><td>率的差 × 流量</td></tr>
+    <tr><td>Funnel step rate</td><td>\(\dfrac{\text{Stage}_{k}}{\text{Stage}_{k-1}}\times100\%\)</td><td>除以上一步</td></tr>
+    <tr><td>Exit ratio / Link CTR</td><td>\(\dfrac{\text{Exits}}{\text{Page views}},\ \dfrac{\text{Link clicks}}{\text{Link seen}}\)</td><td>分母分别是该页 views / link seen</td></tr>
+  </tbody>
+</table>
+
+<h4>例题 Q13：两张 campaign 合并</h4>
+<p>Campaign A：60,000 展示、3,600 点击、180 购买；Campaign B：40,000 展示、3,200 点击、128 购买。</p>
+<ol>
+  <li>合并点击：\(3{,}600+3{,}200=6{,}800\)。</li>
+  <li>合并展示：\(60{,}000+40{,}000=100{,}000\)。</li>
+  <li>Combined CTR：\(6{,}800/100{,}000=0.068=6.8\%\)。</li>
+  <li>合并购买：\(180+128=308\)。</li>
+  <li>Conversion among clicks：\(308/6{,}800=0.04529=4.53\%\)。</li>
+</ol>
+<p>如果你把两个 CTR 平均成 \((6\%+8\%)/2=7\%\)，就错了；合并率必须“先加分子、再加分母”。</p>
+
+<h4>例题 Q14：流量与访客识别</h4>
+<p>6 位顾客的访问数是 4、2、1、3、2、1，总访问 \(=13\)；浏览数是 12、5、1、9、3、2，总浏览 \(=32\)。恰好 3 次访问只看了 1 页。</p>
+<ul>
+  <li>平均每次访问浏览页数：\(32/13=2.4615\approx2.46\)。</li>
+  <li>弹跳率：\(3/13=0.23077\approx23.08\%\)。</li>
+</ul>
+<p>两个分母都是 visits（13），不是 customers（6）。</p>
+
+<h4>例题 Q15：A/B 测试</h4>
+<p>A：8,000 访客、400 购买；B：7,500 访客、450 购买。</p>
+<ul>
+  <li>A 转化率：\(400/8{,}000=5\%\)。</li>
+  <li>B 转化率：\(450/7{,}500=6\%\)。</li>
+  <li>相对提升：\((6\%-5\%)/5\%=20\%\)。</li>
+  <li>未来 20,000 人用 B 的额外购买：\(20{,}000\times(6\%-5\%)=200\)。</li>
+</ul>
+
+<h3 class="anchor" id="p1-9">1.9 考场陷阱与总结</h3>
+<div class="box trap">
+  <span class="label">最高频的五个陷阱</span>
+  <p>① 合并率平均两个百分比；② bounce rate 分母写成 visitors；③ 相对提升除以 treatment；④ 额外购买用相对提升乘流量；⑤ 漏斗每一步都除以第一步。</p>
+</div>
+<div class="box tip">
+  <span class="label">一句话总结</span>
+  <p>Web Analytics 的计算只有六个动作：合并率、平均值、弹跳率、相对提升、漏斗、A/B 增量。做每一题先问：<strong>分母是谁？</strong></p>
+</div>
+
+<h4>停下来想一想</h4>
+<details><summary>1. 为什么服务器日志能记录失败请求，而页面埋点不能？</summary><p>因为失败的请求仍然到达了服务器，会被写进日志；页面埋点依赖页面里的脚本执行，页面都没成功加载或脚本没执行，就没有记录。</p></details>
+<details><summary>2. 同一个人用两台设备访问，为什么 cookie 会算成两个 visitor？</summary><p>cookie 存在浏览器里，识别单位是 browser/device，不是 person。没有 User-ID 等跨设备方案时，两个浏览器就是两个 cookie。</p></details>
+<details><summary>3. 高流量、低转化，第一步做什么分析？</summary><p>Funnel analysis：把转化拆成阶段，看哪一步的 step rate 最低，再针对那一步做行为分析。</p></details>
+
+<h2 class="part anchor" id="part2"><span class="part-no">PART 02</span>Platform Economy <span class="en">平台经济</span></h2>
+<p class="part-intro">这部分老师说偏难，但难在“概念判断”，不在算术。计算只有三类：Metcalfe、两侧联立、收费与利润。概念题围绕四组对比：平台 vs 管道、同侧 vs 跨侧、正 vs 负网络效应、冷启动三策略 + 赢家通吃 + 包抄。</p>
+
+<h3 class="anchor" id="p2-1">2.1 平台 vs 管道</h3>
+<p><strong>Pipeline business（管道企业）</strong>：控制内部资源（原材料、机器、生产线），沿着线性供应链创造价值，再把产品或服务卖给消费者。生产者拥有管道，增加价值，控制流程，价值流是线性的。</p>
+<p><strong>Platform（平台）</strong>：一个双边（two-sided）生意。课件给了三个条件：</p>
+<ol>
+  <li>它服务两类不同的消费者（two distinct types of consumers）。</li>
+  <li>它通过帮助这两类消费者互动来创造价值。</li>
+  <li>至少有一侧在乎另一侧的规模（at least one side cares about the size of the other side）。</li>
+</ol>
+<p>注意第三个条件：仅仅“连接两类人”还不够，必须“彼此在乎对方的存在”。这就是为什么一个普通的电商网站不一定是平台，而 eBay、Airbnb、Uber 是平台。</p>
+
+<table>
+  <thead><tr><th></th><th>Pipeline business</th><th>Platform business</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Assets</strong></td><td>有形/无形资产：原材料、制造设施、房地产、知识产权</td><td>生产者与消费者的网络（the network of producers and consumers）</td></tr>
+    <tr><td><strong>Creating value</strong></td><td>控制内部资源来生产和销售</td><td>协调外部生产者与消费者的互动</td></tr>
+    <tr><td><strong>Purpose</strong></td><td>最大化自己产品和服务的总价值</td><td>最大化不断扩大的网络的总价值</td></tr>
+  </tbody>
+</table>
+
+<p>课件用四个例子说明“平台不拥有生产资料”：Uber 是世界上最大的出租车公司，却不拥有车辆；Facebook 是最受欢迎的媒体，却不生产内容；Alibaba 是最有价值的零售商，却没有库存；Airbnb 是全球最大的住宿提供者，却不拥有房产。它们创造的不是“生产的手段”，而是“连接的手段”。</p>
+
+<h4>Digital transformation（数字化转型）</h4>
+<p>很多管道企业尝试采用平台战略，这个转变叫 digital transformation。课件的例子是 Apple：在 iTunes 之前，Apple 更像管道（设备 + 内容）；在 iTunes 之后，它连接用户与内容，变成平台。注意：digital transformation 不是“把业务搬到网上”，而是价值创造方式从“控制内部资源”转向“协调外部互动”。</p>
+
+<div class="box trap">
+  <span class="label">考场陷阱</span>
+  <p>“Platforms must own all products and services exchanged by their users”是错的。平台通常不拥有交换物；拥有交换物反而是管道特征。Practice Exam Q7 的正确答案是“平台通过促进不同参与者之间的互动来创造价值”。</p>
+</div>
+
+<h3 class="anchor" id="p2-2">2.2 网络效应</h3>
+<p>技术的价值有两个来源：</p>
+<ul>
+  <li><strong>Stand-alone value（独立价值）</strong>：技术本身的功能、简单、便利、设计、易用性、风险。</li>
+  <li><strong>Network effect value（网络效应价值）</strong>：随着使用同一技术的人越来越多而上升的价值。</li>
+</ul>
+<p>网络效应的价值来自三个地方：</p>
+<ol>
+  <li><strong>Direct exchange value</strong>：网络里的用户越多，可交换的对象越多，价值越高。</li>
+  <li><strong>Complementary benefits</strong>：互补产品/服务为网络的主产品增加价值，例如 Windows 上的软件。</li>
+  <li><strong>Switching costs</strong>：网络越大，切换成本越高，用户被锁定得越深。</li>
+</ol>
+
+<h4>Metcalfe's law（梅特卡夫定律）</h4>
+<p>网络价值随用户数增长得比线性更快：\(n\) 个用户之间有 \(n(n-1)/2\) 对可能连接，大致与 \(n^2\) 成正比。</p>
+<div class="formula-block">\[ V(n)=\frac{n(n-1)}{2} \]</div>
+<table>
+  <thead><tr><th class="num">Users n</th><th class="num">2</th><th class="num">5</th><th class="num">10</th><th class="num">100</th></tr></thead>
+  <tbody><tr><td>Possible connections</td><td class="num">1</td><td class="num">10</td><td class="num">45</td><td class="num">4,950</td></tr></tbody>
+</table>
+<p>网络效应会自我强化：用户交换信息 → 吸引更多用户 → 吸引互补品厂商 → 更大网络让对手更难挑战 → 网络 dominance。结果是“more users = more value = more users…”的正反馈。</p>
+
+<div class="box why">
+  <span class="label">为什么新增价值不是 V(k)</span>
+  <p>从 \(n\) 增加到 \(n+k\)，新增的连接包括“新人与旧人”的 \(k\times n\) 条，加上“新人彼此之间”的 \(k(k-1)/2\) 条。所以新增价值是 \(V(n+k)-V(n)\)，不是 \(V(k)\)。</p>
+</div>
+
+<h3 class="anchor" id="p2-3">2.3 同侧、跨侧与负网络效应</h3>
+<p><strong>Same-side network effect（同侧网络效应）</strong>：一侧用户增加，使同侧其他用户更有价值。<strong>Cross-side network effect（跨侧网络效应）</strong>：一侧用户增加，使另一侧用户更有价值。</p>
+<p>管道企业通常只有同侧网络效应；平台企业同时有同侧和跨侧。Practice Exam Q8：更多司机让乘客更愿意用 → <strong>positive cross-side network effect</strong>。</p>
+
+<h4>Negative network effect（负网络效应 / 外部性）</h4>
+<p>用户越多，服务对用户越不值。两类典型：</p>
+<ul>
+  <li><strong>Network congestion（拥堵）</strong>：使用量增加，服务质量下降。</li>
+  <li><strong>Network pollution（污染）</strong>：内容或互动质量下降；更糟的是 spam、scam、恶意内容。</li>
+</ul>
+<p>Practice Exam Q9 的正确答案是“更多用户导致拥堵、降低服务质量”。更多卖家带来更多选择是正效应；更多用户吸引互补服务商也是正效应。</p>
+
+<h4>Platform governance（平台治理）</h4>
+<p>平台要建立规则保证参与者质量：Airbnb 验证房东、收集客人评价、帮助解决房东与客人之间的争议。但治理有权衡：严格验证提高信任，却可能吓退一些合法房东；宽松规则吸引更多房东，却增加糟糕体验的风险。</p>
+
+<div class="box tip">
+  <span class="label">一句话记住</span>
+  <p>同侧看“同类人”，跨侧看“另一侧人”；正效应看“更多是否更有价值”，负效应看“更多是否更拥堵/更脏”。</p>
+</div>
+
+<h3 class="anchor" id="p2-4">2.4 冷启动：Chicken-and-egg 与三种策略</h3>
+<p><strong>Chicken-and-egg problem（先有鸡还是先有蛋）</strong>：早期用户来了，发现没有网络可享，只能靠平台的 stand-alone value 决定是否加入。两侧互相等待，平台必须先打破这个僵局。</p>
+<table>
+  <thead><tr><th>策略</th><th>做法</th><th>例子</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Big-bang</strong></td><td>用 push marketing 同时触达两侧，制造高兴趣</td><td>Airbnb 进入新城市：本地推广、说明会、摊位、传单</td></tr>
+    <tr><td><strong>Piggyback</strong></td><td>接入另一个平台的用户基础</td><td>PayPal 搭 eBay；Airbnb 让房东把房源 cross-post 到 Craigslist</td></tr>
+    <tr><td><strong>Seeding</strong></td><td>先拿下关键用户，或最看重 stand-alone 功能的人</td><td>先请一批专家/核心用户，其他想与他们互动的人跟进</td></tr>
+  </tbody>
+</table>
+<p>Practice Exam Q10：把商品 cross-post 到成熟市场 → <strong>Piggyback</strong>。关键词是“借另一个平台的用户”，不是自己同时向两侧大推（Big-bang），也不是先找关键少数（Seeding）。</p>
+
+<h4>Pricing：补贴哪一侧？</h4>
+<p>平台通常补贴“质量敏感、价格敏感”的一侧，向另一侧收钱。补贴侧（subsidy side）是能提升另一侧价值的人；收费侧（money side）是另一组用户。目标是平衡两侧规模。例子：Adobe 让读者免费使用（补贴消费者侧）；Microsoft 和 Nvidia 免费提供开发工具包（补贴供给侧）。</p>
+<p>Access fee 可以为负：对一侧收很低甚至负的接入费，是为了吸引那些“存在本身就能提升另一侧价值”的人。Practice Exam Q11 的答案就是这个逻辑。</p>
+
+<h3 class="anchor" id="p2-5">2.5 定价数学：从正常均衡到交易费、接入费</h3>
+<h4>Normal market equilibrium（无网络效应的基准）</h4>
+<p>没有网络效应时，令需求等于供给：\(Q^D(P)=Q^S(P)\)。课件例子：</p>
+<div class="formula-block">\[ Q^D=120-2P,\qquad Q^S=20+3P \]</div>
+<p>令 \(120-2P=20+3P\)，得 \(100=5P\)，所以 \(P=20\)，\(Q=80\)。如果 \(Q^D&gt;Q^S\)，价格上升；如果 \(Q^D&lt;Q^S\)，价格下降。</p>
+
+<h4>Two-sided participation（两侧参与联立）</h4>
+<p>平台市场的需求里包含另一侧的规模，例如：</p>
+<div class="formula-block">\[ Q^D=120-2P+0.5Q^S,\qquad Q^S=60-P+0.4Q^D \]</div>
+<p>这时不能只解一条方程。必须把一条整条代入另一条，解出唯一均衡。（下面这个示例只用来展示方程形式；具体数字求解用 Q17 的雇主/自由职业者版本。）</p>
+<div class="formula-block">\[ Q^E=100-2p^E+0.4Q^F,\qquad Q^F=80-2p^F+0.25Q^E \]</div>
+<p>代入 \(p^E=20\)、\(p^F=10\)：\(Q^E=60+0.4Q^F\)，\(Q^F=60+0.25Q^E\)。把 \(Q^F\) 代入 \(Q^E\)：</p>
+<div class="formula-block">\[ Q^E=60+0.4(60+0.25Q^E)=84+0.1Q^E \]</div>
+<p>所以 \(0.9Q^E=84\)，\(Q^E=93.33\)；\(Q^F=60+0.25(93.33)=83.33\)。只算到 \(Q^E=60+0.4Q^F\) 就停，是未完成。</p>
+
+<h4>Transaction fee（交易费）</h4>
+<p>平台在买方支付价 \(P^D\) 与卖方收入 \(P^S\) 之间打入一个楔子：</p>
+<div class="formula-block">\[ P^D=P^S+f \]</div>
+<p>均衡时 \(Q^D(P^S+f)=Q^S(P^S)\)。课件例子：\(Q^D=120-2P^D\)，\(Q^S=20+3P^S\)，\(f=10\)。</p>
+<ol>
+  <li>把 \(P^D=P^S+10\) 代入需求：\(Q^D=120-2(P^S+10)=100-2P^S\)。</li>
+  <li>令 \(100-2P^S=20+3P^S\)，得 \(80=5P^S\)，所以 \(P^S=16\)。</li>
+  <li>\(P^D=26\)，\(Q=68\)。</li>
+  <li>没有费时 \(P=20,Q=80\)。买方多付 6，卖方少收 4。</li>
+</ol>
+<p>买方承担 \(6/10=60\%\)，卖方承担 \(4/10=40\%\)。份额由相对斜率决定：需求斜率 \(b=2\)，供给斜率 \(d=3\)，买方份额 \(=d/(b+d)=3/5=60\%\)，卖方份额 \(=b/(b+d)=2/5=40\%\)。不是“向谁收就谁承担”，也不是固定的 50/50。</p>
+
+<h4>Access fee（接入费）</h4>
+<p>Access fee 是只要参与就收费，不论是否成交；可以为负。利润公式：</p>
+<div class="formula-block">\[ \pi=(p^D-c^D)Q^D+(p^S-c^S)Q^S-F \]</div>
+<p>其中 \(c^D,c^S\) 是每侧每名参与者的服务成本，\(F\) 是固定成本。Practice Exam Q18：学生 \(p=12,Q=2{,}000,c=4\)；讲师 \(p=30,Q=300,c=10\)；\(F=8{,}000\)。</p>
+<ul>
+  <li>学生侧贡献：\((12-4)\times2{,}000=16{,}000\)。</li>
+  <li>讲师侧贡献：\((30-10)\times300=6{,}000\)。</li>
+  <li>初始利润：\(16{,}000+6{,}000-8{,}000=14{,}000\)。</li>
+  <li>学生费降到 8、人数升到 2,800：\((8-4)\times2{,}800=11{,}200\)；新利润 \(=11{,}200+6{,}000-8{,}000=9{,}200\)。</li>
+</ul>
+<p>注意：降价带来更多学生，但每人的边际贡献从 8 降到 4，利润反而下降。这就是“降价不一定增利”。</p>
+
+<div class="box trap">
+  <span class="label">考场陷阱</span>
+  <p>Access fee 不是交易费，不乘交易量；要减每侧的服务成本 \(c\)，还要减固定成本 \(F\)。交易费则要在买方价和卖方价之间先做 wedge，不能分别令 \(Q^D=120-2P\)、\(Q^S=20+3P\) 后再加 \(f\)。</p>
+</div>
+
+<h3 class="anchor" id="p2-6">2.6 赢家通吃、Homing 成本与包抄</h3>
+<h4>Winner-takes-all（赢家通吃）</h4>
+<p>少数赢家拿走整个市场，其他竞争者被挤出。三个条件同时满足时更容易发生：</p>
+<ol>
+  <li><strong>Network effects are positive and strong</strong>：网络效应为正且强。</li>
+  <li><strong>Multi-homing costs are high for at least one side</strong>：至少一侧同时使用多个平台的成本很高。</li>
+  <li><strong>Niche specialization is low</strong>：用户需求相对同质，不需要很多细分平台。</li>
+</ol>
+<p>Practice Exam Q12 的正确答案是“强正网络效应 + 高 multi-homing 成本 + 低 niche specialization”。低 multi-homing 成本、需求高度异质，反而支持多平台共存。</p>
+
+<h4>Homing costs（归属成本）</h4>
+<table>
+  <thead><tr><th>行为</th><th>成本构成</th><th>例子</th></tr></thead>
+  <tbody>
+    <tr><td>Mono-homing</td><td>1 setup + 1 ongoing</td><td>只用一部手机</td></tr>
+    <tr><td>Switching</td><td>2 setups + 1 termination + 1 ongoing</td><td>Windows 换 Mac</td></tr>
+    <tr><td>Multi-homing</td><td>2 setups + 2 ongoing</td><td>同时用 WeChat 和 WhatsApp</td></tr>
+  </tbody>
+</table>
+<p>Multi-homing 成本越高，越容易出现一个平台赢家通吃。</p>
+
+<h4>Platform envelopment（平台包抄）</h4>
+<p>一个拥有同一批用户的竞争平台，把你的功能打包进它的产品。例子是 BAT（Baidu、Alibaba、Tencent）。应对方式包括：提高质量或降价、差异化、DTC 渠道、找更大的伙伴、鼓励 multi-homing、法律/监管、收购或退出。</p>
+<p>平台战略的四件事：解决 chicken-and-egg、定对价格、应对赢家通吃、避免包抄。定价时除了补贴，还要争取 marquee users（有影响力、创新的招牌用户）独家加入。</p>
+
+<h4>Welfare 与反垄断</h4>
+<p>消费者剩余 = 总支付意愿 − 支付；生产者剩余 = 收入 − 机会成本。平台福利还要算平台成本和网络外部性：更多卖家可能给买家带来未被卖家收入捕捉的正收益。利润最大化的收费不一定最大化总福利；竞争政策要同时看价格、质量、准入、创新和排斥。</p>
+
+<h3 class="anchor" id="p2-7">2.7 公式与例题</h3>
+<h4>例题 Q16：Metcalfe 增量</h4>
+<p>平台从 40 个用户增加到 50 个，\(V(n)=n(n-1)/2\)。</p>
+<ul>
+  <li>\(V(40)=40\times39/2=780\)。</li>
+  <li>\(V(50)=50\times49/2=1{,}225\)。</li>
+  <li>\(\Delta V=1{,}225-780=445\)。</li>
+  <li>增幅 \(=445/780=0.5705=57.05\%\)。</li>
+</ul>
+<p>新增的 445 条连接 = 新人旧人 \(10\times40=400\) + 新人彼此 \(10\times9/2=45\)。</p>
+
+<h4>例题 Q17：两侧参与</h4>
+<p>见 2.5 的联立过程，答案 \(Q^E=93.33\)，\(Q^F=83.33\)。第二问是“cross-side network effect”。</p>
+
+<h4>例题 Q18：Access fee 利润</h4>
+<p>见 2.5 的计算，初始 \(14{,}000\)，新 \(9{,}200\)。</p>
+
+<h4>补充：交易费例子</h4>
+<p>\(Q^D=120-2P^D\)，\(Q^S=20+3P^S\)，\(f=10\) → \(P^S=16,P^D=26,Q=68\)；买方 60%、卖方 40%。</p>
+
+<h3 class="anchor" id="p2-8">2.8 考场陷阱与总结</h3>
+<div class="box trap">
+  <span class="label">最高频的五个陷阱</span>
+  <p>① 把“平台拥有交换物”当条件；② 把低 multi-homing 成本当成赢家通吃条件；③ 交易费只替换一边价格；④ access fee 漏掉服务成本或固定成本；⑤ 以为“向买方收费”就由买方承担全部费用。</p>
+</div>
+<div class="box tip">
+  <span class="label">一句话总结</span>
+  <p>平台经济先判断题型：定义题用三条件/四组对比，计算题只有 Metcalfe、联立、收费三类。看到“谁承担费用”，先画 wedge，再看斜率。</p>
+</div>
+
+<h4>停下来想一想</h4>
+<details><summary>1. 为什么平台可以对比尔一侧收负的 access fee？</summary><p>因为这一侧的存在会提升另一侧的价值；负价格是获客投资，不是慈善。目标是平衡两侧规模。</p></details>
+<details><summary>2. 交易费由谁承担，取决于什么？</summary><p>取决于相对供需斜率（敏感性），不是法律上向谁收费。线性供需下，买方份额 \(d/(b+d)\)，卖方份额 \(b/(b+d)\)。</p></details>
+<details><summary>3. 什么情况下赢家通吃更可能发生？</summary><p>强正网络效应、至少一侧高 multi-homing 成本、低 niche specialization（需求同质）。</p></details>
+
+<h2 class="part anchor" id="part3"><span class="part-no">PART 03</span>Recommendation Systems <span class="en">推荐系统</span></h2>
+<p class="part-intro">推荐系统的填空只有四个模板：TF-IDF + 余弦、User-based CF、Item-based CF、基线偏差。选择题只考“三种方法各擅长什么、各自的冷启动/稀疏/偏差问题”。</p>
+
+<h3 class="anchor" id="p3-1">3.1 推荐系统在解决什么</h3>
+<p>目录里有几百万个物品，一个人一辈子也看不完。推荐系统的工作是<strong>缩小候选集</strong>：从百万个物品里，挑出几十个最可能适合这个人的。Netflix 上 80% 的观看时长由推荐驱动。</p>
+<p>两种任务框架：</p>
+<ul>
+  <li><strong>Rating prediction（评分预测）</strong>：预测用户会给某个物品打几分。</li>
+  <li><strong>Top-N recommendation（Top-N 推荐）</strong>：推荐分数最高的 N 个物品。</li>
+</ul>
+<p>Top-N 不要求预测绝对评分，只要求排序正确。考试里的填空通常考 rating prediction 的公式。</p>
+
+<h4>Notation（符号）</h4>
+<table>
+  <thead><tr><th>符号</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>\(U,I\)</td><td>用户集合、物品集合；\(m=|U|,n=|I|\)</td></tr>
+    <tr><td>\(R\)</td><td>\(m\times n\) 的评分/交互矩阵</td></tr>
+    <tr><td>\(r(u,i)\)</td><td>用户 \(u\) 对物品 \(i\) 的已观测评分</td></tr>
+    <tr><td>\(\hat{r}(u,i)\)</td><td>预测评分或分数</td></tr>
+    <tr><td>\(\bar{r}(u),\mu\)</td><td>用户 \(u\) 的平均评分；全局平均评分</td></tr>
+    <tr><td>\(K\)</td><td>已观测的 \((u,i)\) 对</td></tr>
+    <tr><td>\(I(u),U(i)\)</td><td>用户 \(u\) 评过的物品；评过物品 \(i\) 的用户</td></tr>
+  </tbody>
+</table>
+
+<h3 class="anchor" id="p3-2">3.2 基线模型</h3>
+<h4>Popularity baseline（热门基线）</h4>
+<p>给所有人推荐最常被互动的物品（总体或本周趋势）。它对所有人都一样，没有个性化，但作为 baseline 很有用：任何复杂模型都应该先打败它。</p>
+
+<h4>Mean / Bias baseline（均值 / 偏差基线）</h4>
+<p>全局平均分 \(\mu\)，加上用户偏差 \(b_u\) 和物品偏差 \(b_i\)：</p>
+<div class="formula-block">\[ \hat{r}(u,i)=\mu+b_u+b_i \]</div>
+<p>\(b_u\) 是“这个用户的平均评分减全局平均”：苛刻的用户 \(b_u\) 为负，宽松的用户为正。\(b_i\) 是“这个物品的平均评分减全局平均”：好片 \(b_i\) 为正，烂片为负。</p>
+<p>课件例子：\(\mu=3.6\)，Sam 的 \(b_u=-0.4\)，Toy Story 的 \(b_i=+0.7\)，预测 \(=3.6-0.4+0.7=3.9\)。</p>
+
+<div class="box tip">
+  <span class="label">一句话记住</span>
+  <p>Baseline = 全局平均 + 用户偏差 + 物品偏差。它用最少的参数抓住“谁苛刻、什么好”。</p>
+</div>
+
+<h3 class="anchor" id="p3-3">3.3 Content-based filtering（基于内容）</h3>
+<p>核心思想：“你喜欢 X，Y 和 X 相似，所以推荐 Y。”它使用物品属性（genre、文本、标签、图像）和<strong>这个用户自己的历史</strong>，不需要其他用户的数据。</p>
+<h4>三步</h4>
+<ol>
+  <li><strong>Build item profiles</strong>：把每个物品变成特征向量。Genre 用 0/1；文本用 TF-IDF；图像/文本也可以用学出来的 embedding。</li>
+  <li><strong>Build user profile</strong>：把用户喜欢过的物品向量按评分加权平均，得到同一特征空间里的用户向量。</li>
+  <li><strong>Score</strong>：用余弦相似度比较用户向量和物品向量，推荐最相似的。</li>
+</ol>
+
+<h4>TF-IDF</h4>
+<p>TF 衡量一个词在这篇文档里出现多少次；IDF 衡量这个词在全库有多稀有。一个词在本文出现越多越重要，但在全库越常见越不值钱。</p>
+<div class="formula-block">\[ \mathrm{TF}(t,d)=\frac{\text{count}(t,d)}{|d|},\qquad \mathrm{IDF}(t)=\log_{10}\!\left(\frac{N}{\mathrm{DF}(t)}\right) \]</div>
+<div class="formula-block">\[ w(t,d)=\mathrm{TF}(t,d)\times\mathrm{IDF}(t) \]</div>
+<p>课件的电影例子：Film 1 = space travel time；Film 2 = space war robots；Film 3 = love story war。\(N=3\)。`space` 出现在 2 部电影里，\(\mathrm{IDF}=\log_{10}(3/2)=0.18\)；`travel` 只出现在 1 部里，\(\mathrm{IDF}=\log_{10}(3/1)=0.48\)。所以 `travel` 比 `space` 更能区分 Film 1。Film 1 和 Film 2 只共享 `space`，余弦约 0.08，是一个很小但非零的匹配。</p>
+
+<h4>Cosine similarity（余弦相似度）</h4>
+<div class="formula-block">\[ \cos(x,y)=\frac{\sum_{k}x_ky_k}{\sqrt{\sum_{k}x_k^2}\,\sqrt{\sum_{k}y_k^2}} \]</div>
+<p>余弦只看两个向量的方向，不看长度。TF-IDF 向量非负，所以余弦在 0 到 1 之间；1 表示方向完全相同。</p>
+
+<h4>Content-based 的强弱</h4>
+<table>
+  <thead><tr><th>Strengths</th><th>Limits</th></tr></thead>
+  <tbody>
+    <tr><td>新物品第一天就能靠属性推荐（item cold start）</td><td>Over-specialisation：只会推越来越像的东西</td></tr>
+    <tr><td>不需要其他用户的数据，适合小众口味</td><td>特征质量决定上限，品味很难编码</td></tr>
+    <tr><td>容易解释：“because you watched Inception”</td><td>新用户仍然没有 profile（user cold start）</td></tr>
+  </tbody>
+</table>
+<p>Practice Exam Q20：content-based 相对 CF 的优势是“能用属性推荐新物品，即使没有历史交互”。它不能消除 user cold start，也不能保证更多样。</p>
+
+<h3 class="anchor" id="p3-4">3.4 Collaborative filtering：User-based</h3>
+<p><strong>Collaborative filtering（协同过滤）</strong>：忽略物品是什么，只学“人做了什么”。核心假设：过去口味相似的人，未来也倾向相似。</p>
+<p>它把数据看成用户 × 物品的矩阵，每个格子是评分或交互，目标是填上 `?`。</p>
+
+<h4>Explicit vs Implicit feedback（显式 / 隐式反馈）</h4>
+<table>
+  <thead><tr><th></th><th>Explicit</th><th>Implicit</th></tr></thead>
+  <tbody>
+    <tr><td>例子</td><td>星级、点赞/点踩、评论</td><td>点击、观看时长、购买、跳过</td></tr>
+    <tr><td>数量</td><td>稀少：多数用户不评分</td><td>丰富：自动记录</td></tr>
+    <tr><td>信号</td><td>清晰的喜欢/不喜欢</td><td>有噪声：是置信度，不是偏好</td></tr>
+    <tr><td>负样本</td><td>低分是真正的负反馈</td><td>没点击 ≠ 不喜欢，可能只是没看到</td></tr>
+  </tbody>
+</table>
+<p>Practice Exam Q21：用户没有点击推荐电影，最合适的解释是“没有点击不一定代表不喜欢，因为用户可能没注意到推荐”。</p>
+
+<h4>User-based CF 的步骤</h4>
+<ol>
+  <li>在“两个人共同评过的物品”上计算相似度。</li>
+  <li>选与目标用户最相似的 \(k\) 个邻居（且评过目标物品）。</li>
+  <li>计算每个邻居的“超额评分”：邻居对目标物品的评分减邻居自己的平均评分。</li>
+  <li>用相似度加权平均这些超额评分，再加回目标用户的平均评分。</li>
+</ol>
+<div class="formula-block">\[ \hat{r}(u,i)=\bar{r}(u)+\frac{\sum_{v}\mathrm{sim}(u,v)\left(r(v,i)-\bar{r}(v)\right)}{\sum_{v}\left|\mathrm{sim}(u,v)\right|} \]</div>
+
+<h4>Cosine vs Pearson</h4>
+<p>Cosine 直接比较评分向量的方向；Pearson 先减去每个用户自己的平均评分，再算余弦。为什么？因为有的人习惯打高分，有的人习惯打低分；不中心化的话，两个都打高分的人会被误判为“相似”。Pearson 比较的是“相对喜欢/不喜欢”的模式，可以为负：负相关表示口味相反。</p>
+<p>Practice Exam Q22：Pearson 更受青睐，是因为它考虑了用户平均评分水平的差异。</p>
+
+<h4>Choosing k</h4>
+<p>\(k\) 太小，预测噪声大；\(k\) 太大，弱相关的邻居会稀释信号。课件建议用验证集调，常用几十个邻居作为起点。Practice Exam Q24 问 \(k\) 太大的问题：弱相关邻居稀释预测。</p>
+
+<h4>Significance weighting（显著性加权）</h4>
+<p>两个用户只共同评了 2 部电影，却给出完全相同的评分，相似度可能是 1；但证据太少，不可信。解决办法是把相似度往 0 拉：</p>
+<div class="formula-block">\[ \mathrm{sim}'=\mathrm{sim}\times\frac{\min(n,50)}{50}\qquad\text{or}\qquad \mathrm{sim}\times\frac{n}{n+\beta} \]</div>
+<p>其中 \(n\) 是共同评分的数量，\(\beta\) 是调出来的常数。不是删除相似度，而是缩小它。</p>
+
+<h3 class="anchor" id="p3-5">3.5 Item-based CF</h3>
+<p>把问题翻过来：不找相似的用户，找相似的物品。两个物品相似，是因为同一批人给它们的评分方式相似。然后，用目标用户对“相似物品”的评分来预测目标物品。</p>
+<div class="formula-block">\[ \hat{r}(u,i)=\frac{\sum_{j}\mathrm{sim}(i,j)\,r(u,j)}{\sum_{j}\left|\mathrm{sim}(i,j)\right|} \]</div>
+<p>注意分子是<strong>目标用户</strong>对邻居物品的评分，不是其他用户的评分；分母仍然是相似度绝对值之和。</p>
+
+<h4>为什么工业界喜欢 Item-based</h4>
+<ul>
+  <li>物品相似度变化慢，可以离线预计算。</li>
+  <li>物品数通常远少于用户数，相似度表更小。</li>
+  <li>解释自然：“customers who bought this also bought…”</li>
+  <li>Amazon 推广了这种做法。</li>
+</ul>
+<p>Practice Exam Q25：item-based 计算高效，是因为物品相似度通常变化较慢、可以预计算。</p>
+
+<h3 class="anchor" id="p3-6">3.6 矩阵分解与 Hybrid</h3>
+<h4>Matrix factorization（矩阵分解）</h4>
+<p>给每个用户一个隐向量 \(p_u\)，每个物品一个隐向量 \(q_i\)，预测评分是它们的点积：</p>
+<div class="formula-block">\[ \hat{r}(u,i)=p_u\cdot q_i \]</div>
+<p>隐因子是学出来的，不能命名；它可能代表“动作片程度”“文艺程度”等，但模型不告诉你。矩阵分解在 Netflix Prize（2006–2009）中走红。</p>
+<p>CF 的三大局限：<strong>Cold start</strong>（新用户/新物品没有交互）、<strong>Sparsity</strong>（重叠评分太少）、<strong>Popularity bias</strong>（热门越推越热）。矩阵分解也有冷启动问题。</p>
+
+<h4>Hybrid recommender（混合推荐）</h4>
+<table>
+  <thead><tr><th>策略</th><th>做法</th></tr></thead>
+  <tbody>
+    <tr><td>Weighted</td><td>混合分数：\(w\cdot\mathrm{CF}+(1-w)\cdot\mathrm{content}\)</td></tr>
+    <tr><td>Switching</td><td>按情境选择一种方法</td></tr>
+    <tr><td>Mixed</td><td>把多种方法的列表并排展示</td></tr>
+    <tr><td>Cascade</td><td>一种方法先过滤，另一种再精排</td></tr>
+    <tr><td>Feature augmentation</td><td>一种方法的输出作为另一种的输入</td></tr>
+  </tbody>
+</table>
+<p>Hybrid 利用互补信息，但不能“消除所有”冷启动和稀疏；只是缓解。Practice Exam Q26 的正确答案是“组合多种推荐方法，利用互补信息”。</p>
+
+<h3 class="anchor" id="p3-7">3.7 公式与例题</h3>
+<h4>例题 Q27：TF-IDF 与余弦</h4>
+<p>四本书：A = data science machine；B = data science statistics；C = machine learning algorithms；D = history politics society。\(N=4\)。用全词表，TF = 出现次数 / 总词数，IDF = \(\log_{10}(N/\mathrm{DF})\)。</p>
+<ol>
+  <li>\(\mathrm{DF}(\text{statistics})=1\)，所以 \(\mathrm{IDF}=\log_{10}(4/1)=0.6021\)。</li>
+  <li>A 的词：data、science、machine 各出现 1 次，总词数 3，TF \(=1/3\)。data/science/machine 的 DF 都是 2，IDF \(=\log_{10}(4/2)=0.3010\)，所以权重 \(=(1/3)\times0.3010=0.1003\)。</li>
+  <li>B 的词：data、science、statistics 各 1 次，总词数 3。data/science 权重 0.1003；statistics 权重 \((1/3)\times0.6021=0.2007\)。</li>
+  <li>A、B 的点积只算共同词：\(0.1003\times0.1003+0.1003\times0.1003=0.02012\)。</li>
+  <li>A 的长度 \(\sqrt{3\times0.1003^2}=0.1737\)；B 的长度 \(\sqrt{0.1003^2+0.1003^2+0.2007^2}=0.2458\)。</li>
+  <li>余弦 \(=0.02012/(0.1737\times0.2458)=0.4714\)。</li>
+</ol>
+<p>如果直接用原始词频，A、B 各 3 个词、共享 2 个，点积 2，长度都是 \(\sqrt3\)，余弦 \(2/3=0.667\)。题目既然给了 TF-IDF 公式，就必须用 TF-IDF 权重。</p>
+
+<h4>例题 Q28：User-based CF</h4>
+<p>Alex 的平均评分 3.8。Ben：相似度 0.8，平均 3.5，给 X 打 5；Chris：0.6，平均 4.0，打 4；Diana：−0.4，平均 3.0，打 1。</p>
+<ol>
+  <li>Ben 的超额评分：\(5-3.5=+1.5\)。</li>
+  <li>Chris 的超额评分：\(4-4.0=0\)。</li>
+  <li>Diana 的超额评分：\(1-3.0=-2.0\)。</li>
+  <li>加权分子：\(0.8(1.5)+0.6(0)+(-0.4)(-2.0)=1.2+0+0.8=2.0\)。</li>
+  <li>分母：\(|0.8|+|0.6|+|-0.4|=1.8\)。</li>
+  <li>预测：\(3.8+2.0/1.8=3.8+1.111=4.91\)。</li>
+</ol>
+<p>Diana 的相似度为负、超额也为负，乘起来是正贡献；分母必须用绝对值。</p>
+
+<h4>例题 Q29：Item-based CF</h4>
+<p>目标电影 X 与 A/B/C/D 的相似度是 0.8/0.6/0.3/−0.2，用户对它们的评分是 5/4/2/1。</p>
+<ul>
+  <li>全用：分子 \(=0.8(5)+0.6(4)+0.3(2)+(-0.2)(1)=4+2.4+0.6-0.2=6.8\)；分母 \(=0.8+0.6+0.3+0.2=1.9\)；预测 \(=6.8/1.9=3.58\)。</li>
+  <li>只用 A、B：分子 \(=0.8(5)+0.6(4)=6.4\)；分母 \(=1.4\)；预测 \(=6.4/1.4=4.57\)。</li>
+</ul>
+
+<h3 class="anchor" id="p3-8">3.8 考场陷阱与总结</h3>
+<div class="box trap">
+  <span class="label">最高频的五个陷阱</span>
+  <p>① TF-IDF 用原始词频算余弦；② User-CF 忘了减邻居均值；③ 分母没用 \(|sim|\) 的绝对值；④ Item-CF 用了其他用户的评分；⑤ 把“没点击”当成“不喜欢”。</p>
+</div>
+<div class="box tip">
+  <span class="label">一句话总结</span>
+  <p>Content-based 用物品属性；User-CF 用“相似的人”，Item-CF 用“相似的物品”；公式的分母永远是相似度绝对值之和。</p>
+</div>
+
+<h4>停下来想一想</h4>
+<details><summary>1. 为什么 content-based 能救新物品，却救不了新用户？</summary><p>新物品有属性，可以立刻建 item profile；新用户没有历史评分，建不出 user profile。所以 item cold start 能缓解，user cold start 仍在。</p></details>
+<details><summary>2. Pearson 为什么能消除“松/紧评分者”的差异？</summary><p>它先把每个用户的评分减去自己的均值，再比较中心化后的向量；这样比较的是相对偏好，而不是绝对分数高低。</p></details>
+<details><summary>3. Item-CF 的分母为什么要取绝对值？</summary><p>相似度可能为负；如果不取绝对值，正负会相互抵消，权重之和不代表“总证据量”。分子保留负号，分母用绝对值。</p></details>
+
+<h2 class="part anchor" id="part4"><span class="part-no">PART 04</span>考场操作手册 <span class="en">Exam playbook</span></h2>
+<p class="part-intro">这一部分不讲新知识，只把前面三部分压缩成“进考场后能执行的动作”。考前两小时只看这里和附录 C。</p>
+
+<h3 class="anchor" id="p4-1">4.1 分数地图：先拿哪 20 分</h3>
+<table>
+  <thead><tr><th>考试</th><th class="num">分值</th><th>选择</th><th>填空</th><th>策略</th></tr></thead>
+  <tbody>
+    <tr><td>Web Analytics + Platform Economy</td><td class="num">25</td><td>12 题 / 12 分</td><td>6 题 / 13 分</td><td>WA 计算 + PE 概念</td></tr>
+    <tr><td>Recommendation Systems</td><td class="num">15</td><td>8 题 / 8 分</td><td>3 题 / 7 分</td><td>四个公式模板</td></tr>
+    <tr><td><strong>合计</strong></td><td class="num">40</td><td><strong>20 分</strong></td><td><strong>20 分</strong></td><td>填空是最确定的分</td></tr>
+  </tbody>
+</table>
+<p>平台经济 12 分（6 选择 + 6 填空），Web Analytics 约 13 分，推荐系统 15 分。平台经济的 6 道概念选择是“偏难”的部分，但它只考四组对比，不考算术。</p>
+
+<h3 class="anchor" id="p4-2">4.2 10 秒决策树</h3>
+<h4>第 1 问：定义还是算数？</h4>
+<p><strong>定义/区别题</strong>：先排除“绝对化”“反因果”“偷换主体”的选项。平台题特别注意“是否拥有交换物”“是否只连接不治理”。<br>
+<strong>算数题</strong>：先写公式，再代数。不要一上来按计算器。</p>
+
+<h4>第 2 问：信号词是什么？</h4>
+<table>
+  <thead><tr><th>题干词</th><th>动作</th></tr></thead>
+  <tbody>
+    <tr><td>combined / overall</td><td>合并分子、合并分母，不要平均两个百分比</td></tr>
+    <tr><td>per visit / bounce rate</td><td>分母是 visits</td></tr>
+    <tr><td>relative / improvement / lift</td><td>除以 control rate</td></tr>
+    <tr><td>additional purchases</td><td>率的差 × 未来流量</td></tr>
+    <tr><td>network value</td><td>\(V(n)=n(n-1)/2\)；新增用 \(V(\text{new})-V(\text{old})\)</td></tr>
+    <tr><td>participation / equilibrium</td><td>两侧方程互相代入</td></tr>
+    <tr><td>fee / profit</td><td>收入 − 服务成本 − 固定成本；交易费先做 wedge</td></tr>
+    <tr><td>similarity / prediction</td><td>点积 ÷ 长度；CF 分母取 \(|sim|\)</td></tr>
+  </tbody>
+</table>
+
+<h4>第 3 问：网络还是收费？</h4>
+<p><strong>network value</strong> → Metcalfe；<strong>participation</strong> → 两侧联立；<strong>fee / profit</strong> → 交易费或接入费；<strong>who bears</strong> → 看斜率。</p>
+
+<h4>第 4 问：相似度怎么算？</h4>
+<p><strong>TF-IDF</strong> → 先乘 IDF 再余弦；<strong>User-CF</strong> → 邻居评分减邻居均值；<strong>Item-CF</strong> → 目标用户对相似物品的评分；分母永远取 \(|sim|\)。</p>
+
+<h3 class="anchor" id="p4-3">4.3 公式总表</h3>
+<h4>Web Analytics</h4>
+<table class="formula-table">
+  <thead><tr><th>名称</th><th>公式</th><th>陷阱</th></tr></thead>
+  <tbody>
+    <tr><td>CTR</td><td>\(\mathrm{CTR}=\dfrac{\text{Clicks}}{\text{Impressions}}\times100\%\)</td><td>合并时先加后除</td></tr>
+    <tr><td>Conversion</td><td>\(\mathrm{CVR}=\dfrac{\text{Conversions}}{\text{Visitors}}\)</td><td>among clicks 换分母</td></tr>
+    <tr><td>Pooled</td><td>\(\dfrac{\sum\text{num}}{\sum\text{den}}\)</td><td>不平均两个百分比</td></tr>
+    <tr><td>Page views / visit</td><td>\(\dfrac{\text{Page views}}{\text{Visits}}\)</td><td>分母 visits</td></tr>
+    <tr><td>Bounce rate</td><td>\(\dfrac{\text{Single-page visits}}{\text{Visits}}\)</td><td>分母 visits</td></tr>
+    <tr><td>Relative lift</td><td>\(\dfrac{\text{New}-\text{Control}}{\text{Control}}\)</td><td>分母 control</td></tr>
+    <tr><td>A/B 增量</td><td>\(N\times(\mathrm{CVR}_B-\mathrm{CVR}_A)\)</td><td>率的差，不是相对提升</td></tr>
+    <tr><td>Step rate</td><td>\(\dfrac{\text{Stage}_k}{\text{Stage}_{k-1}}\)</td><td>除以上一步</td></tr>
+    <tr><td>Exit / Link CTR</td><td>\(\dfrac{\text{Exits}}{\text{Page views}},\ \dfrac{\text{Clicks}}{\text{Link seen}}\)</td><td>分母分别是该页 views / link seen</td></tr>
+  </tbody>
+</table>
+
+<h4>Platform Economy</h4>
+<table class="formula-table">
+  <thead><tr><th>名称</th><th>公式</th><th>陷阱</th></tr></thead>
+  <tbody>
+    <tr><td>Metcalfe</td><td>\(V(n)=\dfrac{n(n-1)}{2}\)</td><td>新增减旧值</td></tr>
+    <tr><td>ΔV</td><td>\(V(n+k)-V(n)\)</td><td>不是 \(V(k)\)</td></tr>
+    <tr><td>Normal equilibrium</td><td>\(Q^D(P)=Q^S(P)\)</td><td>基准</td></tr>
+    <tr><td>Two-sided</td><td>\(Q^E=a-bp^E+cQ^F,\ Q^F=d-ep^F+gQ^E\)</td><td>整条代入</td></tr>
+    <tr><td>Transaction fee</td><td>\(P^D=P^S+f\)</td><td>先替换 \(P^D\)</td></tr>
+    <tr><td>Transaction profit</td><td>\(\pi=(f-F)Q\)</td><td>减 \(F\)</td></tr>
+    <tr><td>Access fee profit</td><td>\(\pi=(p^D-c^D)Q^D+(p^S-c^S)Q^S-F\)</td><td>减 \(c\) 和 \(F\)</td></tr>
+    <tr><td>Fee incidence</td><td>\(\text{Buyer}=\dfrac{d}{b+d},\ \text{Seller}=\dfrac{b}{b+d}\)</td><td>看斜率</td></tr>
+  </tbody>
+</table>
+
+<h4>Recommendation</h4>
+<table class="formula-table">
+  <thead><tr><th>名称</th><th>公式</th><th>陷阱</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline</td><td>\(\hat{r}=\mu+b_u+b_i\)</td><td>偏差符号</td></tr>
+    <tr><td>TF</td><td>\(\mathrm{TF}=\dfrac{\text{count}}{|d|}\)</td><td>除以本文总词数</td></tr>
+    <tr><td>IDF</td><td>\(\mathrm{IDF}=\log_{10}\dfrac{N}{\mathrm{DF}}\)</td><td>\(N\) 是物品总数</td></tr>
+    <tr><td>TF-IDF</td><td>\(\mathrm{TF}\times\mathrm{IDF}\)</td><td>余弦用权重</td></tr>
+    <tr><td>Cosine</td><td>\(\dfrac{\sum xy}{\sqrt{\sum x^2}\sqrt{\sum y^2}}\)</td><td>点积 ÷ 长度</td></tr>
+    <tr><td>Pearson</td><td>中心化后的余弦</td><td>减各自均值</td></tr>
+    <tr><td>User-CF</td><td>\(\bar{r}(u)+\dfrac{\sum\mathrm{sim}(r-\bar{r}(v))}{\sum|\mathrm{sim}|}\)</td><td>减邻居均值；分母绝对值</td></tr>
+    <tr><td>Item-CF</td><td>\(\dfrac{\sum\mathrm{sim}\,r(u,j)}{\sum|\mathrm{sim}|}\)</td><td>目标是目标用户的评分</td></tr>
+  </tbody>
+</table>
+
+<h3 class="anchor" id="p4-4">4.4 48 小时计划</h3>
+<table>
+  <thead><tr><th>时间</th><th>任务</th><th>完成标准</th></tr></thead>
+  <tbody>
+    <tr><td>T−48h 上午</td><td>Web Analytics：六个计算动作 + Q13–Q15</td><td>遮住答案，2 次无提示算对</td></tr>
+    <tr><td>T−48h 下午</td><td>Platform Economy：三条件、四组对比、三类计算</td><td>能说出“同侧/跨侧”“正/负”“三种冷启动”</td></tr>
+    <tr><td>T−48h 晚上</td><td>Recommendation：四个填空模板 + Q27–Q29</td><td>分母绝对值、减均值不再错</td></tr>
+    <tr><td>T−24h 上午</td><td>30 分钟 20 题模拟卷</td><td>不查资料；记录错因</td></tr>
+    <tr><td>T−24h 下午</td><td>只复习错题 + 第二套模拟</td><td>计算题全对；概念错因清零</td></tr>
+    <tr><td>考前 2 小时</td><td>一页纸 + 最后检查清单</td><td>不推导新公式；只看形状和分母</td></tr>
+  </tbody>
+</table>
+
+<h3 class="anchor" id="p4-5">4.5 最后一页检查</h3>
+<div class="two-col">
+  <div class="mini-card">
+    <b>计算题</b>
+    <ul class="tight">
+      <li>百分号写了吗？率是否超过 100%？</li>
+      <li>分母是 visits、visitors 还是 clicks？</li>
+      <li>相对提升是否除以 control？</li>
+      <li>Metcalfe 是否用“新值 − 旧值”？</li>
+      <li>两侧参与是否把另一侧整条代入了？</li>
+      <li>Access fee 是否减了每侧 \(c\) 和固定成本 \(F\)？</li>
+      <li>CF 分母是否用了 \(|sim|\) 之和？</li>
+      <li>TF-IDF 是否乘了 IDF？</li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <b>概念题</b>
+    <ul class="tight">
+      <li>平台是否“拥有交换物”？——不是，排除。</li>
+      <li>同侧还是跨侧？看“谁增加、谁受益”。</li>
+      <li>正效应还是负效应？看“更多”是否降低质量。</li>
+      <li>Piggyback 是否借了另一个平台的用户？</li>
+      <li>Winner-takes-all 是否三个条件都满足？</li>
+      <li>Content-based 是否只能救新物品、救不了新用户？</li>
+      <li>“没点击”是否被误读成“不喜欢”？</li>
+    </ul>
+  </div>
+</div>
+<div class="box trap">
+  <span class="label">考试后勤</span>
+  <p>闭卷、无电子设备（除非课程允许非图形计算器）；带铅笔、橡皮、学生证；提前到考场确认座位；考试期间不能去洗手间。具体以 SIS 和老师最后一课的通知为准。</p>
+</div>
+
+<h2 class="part anchor" id="appA"><span class="part-no">APPENDIX A</span>搜索 / 数字营销保底 <span class="en">Search &amp; digital marketing</span></h2>
+<p class="part-intro">推荐系统那场仍然要求熟悉搜索与数字营销基础。这一部分只保留“会认、会选”的层级，不展开成另一门课；时间不够时优先看 GSP、Quality Score、四种付费模式。</p>
+
+<h3>A.1 互联网基础</h3>
+<p><strong>Internet</strong> 是由 TCP/IP 协议连接起来的全球网络。三个基础概念：<strong>packet switching（分组交换）</strong>把消息切成 packet，沿不同路径发送再重组；<strong>TCP</strong> 保证包按顺序到达、不丢失；<strong>IP</strong> 负责地址与投递。IP 地址是数字地址，<strong>DNS</strong> 把域名映射成 IP，<strong>URL</strong> 是浏览器定位内容的地址。应用层协议：HTTP（浏览器与服务器）、SMTP（邮件）、FTP（文件传输）。</p>
+
+<h3>A.2 搜索引擎的四步</h3>
+<ol>
+  <li><strong>Crawling</strong>：爬虫（spider/bot）发现新页面、更新、死链。</li>
+  <li><strong>Indexing</strong>：把页面里的词和位置编成巨大索引。</li>
+  <li><strong>Processing queries</strong>：用户输入关键词，搜索引擎在索引里找匹配页面。</li>
+  <li><strong>Returning ranked results</strong>：给候选页面打分，按分数排序展示。</li>
+</ol>
+<p><strong>PageRank</strong> 的核心是“链接即投票”：一个页面被越多、越重要的页面链接，它越重要。课件提到 85% 的阻尼（damping）：用户有 85% 概率沿当前页面的链接走，15% 概率随机跳到任意页面。Google 现在不再只用 PageRank，但“链接结构”仍然重要。算法演进：Panda 看内容质量、Penguin 看链接作弊、Pigeon 看本地搜索、Hummingbird 看自然语言、RankBrain 理解复杂/新查询的意图。</p>
+
+<h3>A.3 SEM、SEO、PPC</h3>
+<p><strong>SEM（Search Engine Marketing）</strong>是通过提高网站在搜索结果页（SERP）的可见度来推广网站。SERP 通常有两类结果，所以 SEM 包含两部分：</p>
+<ul>
+  <li><strong>SEO（Search Engine Optimization）</strong>：提高自然/有机（organic）排名。</li>
+  <li><strong>PPC（Pay-Per-Click）</strong>：竞标付费位，按实际点击付费。</li>
+</ul>
+<p>SEO 的五个主要领域：① 研究过的关键词列表；② 针对关键词优化 on-page 内容；③ 搜索引擎友好的网站结构；④ 通过链接 popularity 提升排名；⑤ 用 user insights 评估页面表现。</p>
+<p>选关键词时看四件事：<strong>search volume</strong>（有多少人搜）、<strong>competition</strong>（多少网站在抢）、<strong>propensity to convert</strong>（搜这个词的人多可能转化）、<strong>value per lead</strong>（一个 lead 值多少钱）。</p>
+<p><strong>On-page optimization</strong> 改 HTML、内容、结构；<strong>off-page optimization</strong> 建外链，覆盖社交和数字 PR。Outbound links 是从你的网站连到别人；inbound links 是别人连到你。Anchor text 应包含目标关键词；<code>nofollow</code> 链接不计入排名。Google 的 <strong>E-E-A-T</strong>：Experience、Expertise、Authoritativeness、Trustworthiness。</p>
+<p>User insights 看 page views、time on site、bounce rate；Google 也会评估速度、移动友好度。黑帽做法（隐藏文字/链接、cloaking、sneaky redirects、自动查询、无关关键词、重复内容、恶意内容）可能被移出索引。</p>
+
+<h3>A.4 拍卖理论与 GSP</h3>
+<table>
+  <thead><tr><th>拍卖形式</th><th>规则</th></tr></thead>
+  <tbody>
+    <tr><td>English</td><td>价格上升，直到只剩一个出价者；约等于 second-price</td></tr>
+    <tr><td>Dutch</td><td>价格下降，直到有人接受；约等于 first-price</td></tr>
+    <tr><td>First-price sealed bid</td><td>最高出价者赢，付自己的出价</td></tr>
+    <tr><td>Second-price sealed bid</td><td>最高出价者赢，付第二高出价（+$0.01）</td></tr>
+  </tbody>
+</table>
+<p>二价拍卖里，<strong>truthful bidding（按真实价值出价）是优势策略</strong>：你的出价只决定“是否赢”，价格由对手决定。一价拍卖里要 <strong>bid shading（压价）</strong>：报低于价值，平衡“赢的概率”和“赢时赚多少”。</p>
+<p>搜索广告卖的是多个位置，叫 position auction。位置 \(k\) 的点击率 \(\alpha_k\) 满足 \(\alpha_1&gt;\alpha_2&gt;\dots\)。GSP（Generalized Second Price）：</p>
+<div class="formula-block">\[ \text{Ad Rank}=\text{Bid}\times\text{Quality Score} \]</div>
+<p>按 Ad Rank 从高到低排，第 \(k\) 名拿第 \(k\) 个位置。扣费：</p>
+<div class="formula-block">\[ \mathrm{CPC}_k=\frac{\text{下一名 Ad Rank}}{\text{自己的 Quality Score}}+\$0.01 \]</div>
+<p>最后一名没有下一名时，用 ad rank threshold。Quality Score 由四部分组成：关键词与搜索词的相关性、广告文案相关性、落地页相关性、预期 CTR。</p>
+<table>
+  <thead><tr><th>Advertiser</th><th class="num">Bid</th><th class="num">QS</th><th class="num">Ad Rank</th><th class="num">Position</th><th class="num">CPC</th></tr></thead>
+  <tbody>
+    <tr><td>B</td><td class="num">$1.50</td><td class="num">9</td><td class="num">13.5</td><td class="num">1</td><td class="num">$1.34</td></tr>
+    <tr><td>A</td><td class="num">$2.00</td><td class="num">6</td><td class="num">12.0</td><td class="num">2</td><td class="num">$1.61</td></tr>
+    <tr><td>D</td><td class="num">$1.20</td><td class="num">8</td><td class="num">9.6</td><td class="num">3</td><td class="num">$1.14</td></tr>
+    <tr><td>C</td><td class="num">$3.00</td><td class="num">3</td><td class="num">9.0</td><td class="num">4</td><td class="num">$1.01</td></tr>
+  </tbody>
+</table>
+<p>注意：出价最高的 C 只排第四，因为 QS 太低；A 排第二却比 B 付得多，因为 QS 更低。Reserve price 是最低可接受出价；ad rank threshold 是每个查询的最低调价门槛。Target CPA 的出价：</p>
+<div class="formula-block">\[ \text{bid}=\mathrm{pCVR}\times\text{target CPA} \]</div>
+<p>例如 pCVR=2%、target CPA=$50，出价 \(=0.02\times50=\$1.00\)。</p>
+
+<h3>A.5 展示广告</h3>
+<p>五种常见格式：<strong>Banner</strong>（固定位置）、<strong>Floating</strong>（浮层，几秒后落回 banner）、<strong>Pop-up</strong>（新窗口）、<strong>Interstitial</strong>（页面/屏幕之间）、<strong>Map</strong>（地图上，适合本地商家）。</p>
+<p>两种购买方式：<strong>Direct buying</strong>（提前批量买 impression，价格固定，控制强）vs <strong>RTB</strong>（实时、逐次 impression 竞价，覆盖多站，控制受众/时机）。生态角色：广告主/广告服务器/代理/ATD；发布商/广告位/发布商广告服务器；中间方有 ad network（聚合未售库存）、ad exchange（撮合 DSP 与 SSP）、DSP（买方接口）、SSP（卖方接口）、DMP/data broker（数据）。</p>
+<p>四种付费模式：<strong>CPT</strong>（按时间占位）、<strong>CPM</strong>（每千次展示）、<strong>CPC</strong>（每次点击）、<strong>CPA</strong>（每次行动）。从 CPT 到 CPA，风险从广告主逐渐转移到发布商，所以单位价格通常更高。</p>
+
+<h3>A.6 Email 营销</h3>
+<p>优点：高度定向、成本低、可大规模定制、完全可测。三种类型：<strong>Promotional</strong>（促购买/下载/咨询）、<strong>Newsletter</strong>（长期关系）、<strong>Triggered</strong>（ abandoned cart、receipt、review、past purchase 等）。</p>
+<p>七步：database → design → content → segmenting → deploying → measuring → testing。Database 是最有价值的资产；sign-up form 要显眼、说明用途、反垃圾、给好处、校验邮箱。设计看 sender、subject line、preheader、header、personalized greeting、body、footer、unsubscribe。内容按 F 形阅读，重要信息放前面；图片不能承载关键信息，要有 alt text。</p>
+<p>指标：delivered、bounce（hard：地址不存在；soft：邮箱满/服务器故障）、unique opens、unsubscribes、forwards；open rate、CTR、conversion。A/B 测试主题行、发送时间、链接数量、文案风格、图文比例。</p>
+
+<h3>A.7 社交媒体</h3>
+<p>三种媒体：<strong>Paid</strong>（买广告位）、<strong>Owned</strong>（品牌自己控制的数字资产）、<strong>Earned</strong>（第三方自然曝光/口碑）。声誉管理要回应正面和负面评论；social monitoring 分析对话数据，social listening 更广。Facebook 的 News Feed 按相关性排序；Facebook Pixel 追踪网站行为并重定向；Instagram 有 photo/video、Stories、Carousel、Collection、Explore ads。风险：失去控制、冒犯风险、负面传播。</p>
+
+<h3>A.8 Web Design 与 UX</h3>
+<p><strong>UX</strong> 是用户与数字工具交互时的全部体验（physical、sensory、emotional、mental）；<strong>UI</strong> 是用户实际看到和操作的部分。好 UX 能降低 bounce、区分品牌、提高转化、促进留存。</p>
+<p><strong>Usefulness = Utility + Usability</strong>。UX 的四个质量维度：<strong>Accessibility</strong>（能不能用、移动/慢网/残障）、<strong>Usability</strong>（好不好用、直不直观）、<strong>Findability</strong>（找不找得到）、<strong>Credibility</strong>（信不信）。</p>
+<p>结构：Information Architecture（内容/功能及其关系）→ sitemap → navigation（我在哪、怎么来的、下一步去哪、怎么回家）。布局：F 形阅读、重要信息在上、标题最大最粗；页面四区 header / central content / sidebar / footer；above the fold 放重要信息；responsive design 三件套 flexible grid、media queries、flexible images；wireframe 是骨架，prototype 是可点击的连线。视觉：CTA、一致性、空间、颜色（红警告、绿成功、蓝链接）。测试：usability testing 用真实外部用户，客观、可 moderated/remote，目标是完成任务、评估表现/心理、发现严重问题。</p>
+
+<h2 class="part anchor" id="appB"><span class="part-no">APPENDIX B</span>中英术语表 <span class="en">Glossary</span></h2>
+<p class="part-intro">先记中文，再记英文。考场题干是英文，看到英文要能立刻反应出中文和公式。</p>
+
+<div class="three-col">
+  <div class="mini-card">
+    <b>Web Analytics</b>
+    <ul class="tight glossary-list">
+      <li><b>Web Analytics</b><span class="en-term">Web analytics</span></li>
+      <li><b>服务器日志</b><span class="en-term">Server-based tracking (server logs)</span></li>
+      <li><b>页面埋点</b><span class="en-term">Page tagging (cookie-based)</span></li>
+      <li><b>第一方 / 第三方 Cookie</b><span class="en-term">First-party vs third-party cookies</span></li>
+      <li><b>Cookie 的识别边界</b><span class="en-term">Cookie identity boundary (browser, not person)</span></li>
+      <li><b>User-ID / Google Signals</b><span class="en-term">User-ID / Google Signals</span></li>
+      <li><b>第三方 Cookie 的现状</b><span class="en-term">Third-party cookie phase-out</span></li>
+      <li><b>第三方 Cookie 的替代</b><span class="en-term">Alternatives to third-party cookies</span></li>
+      <li><b>Objective / Goal / KPI</b><span class="en-term">Objective / Goal / KPI</span></li>
+      <li><b>点击率</b><span class="en-term">Click-through rate (CTR)</span></li>
+      <li><b>转化率</b><span class="en-term">Conversion rate (CVR)</span></li>
+      <li><b>会话 / 访问</b><span class="en-term">Session / visit</span></li>
+      <li><b>流量指标</b><span class="en-term">Traffic KPIs</span></li>
+      <li><b>弹跳率</b><span class="en-term">Bounce rate</span></li>
+      <li><b>入口 / 落地 / 退出页</b><span class="en-term">Entry / landing / exit page</span></li>
+      <li><b>页面退出率</b><span class="en-term">Page exit ratio</span></li>
+      <li><b>链接点击率</b><span class="en-term">Link click-through rate</span></li>
+      <li><b>漏斗 / 微转化</b><span class="en-term">Funnel / micro-conversion</span></li>
+      <li><b>点击密度 vs 注意力密度</b><span class="en-term">Click density vs attention density</span></li>
+      <li><b>分群</b><span class="en-term">Segmentation</span></li>
+      <li><b>A/B vs 多变量</b><span class="en-term">A/B vs multivariate testing</span></li>
+      <li><b>GA4 报告</b><span class="en-term">GA4 reports</span></li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <b>Platform Economy</b>
+    <ul class="tight glossary-list">
+      <li><b>平台三条件</b><span class="en-term">Three conditions of a platform</span></li>
+      <li><b>管道 vs 平台</b><span class="en-term">Pipeline vs platform</span></li>
+      <li><b>平台不拥有生产资料</b><span class="en-term">Platforms own little of the means of production</span></li>
+      <li><b>数字化转型</b><span class="en-term">Digital transformation (pipeline to platform)</span></li>
+      <li><b>正常市场均衡</b><span class="en-term">Normal market equilibrium</span></li>
+      <li><b>独立价值 vs 网络价值</b><span class="en-term">Stand-alone vs network-effect value</span></li>
+      <li><b>网络价值三来源</b><span class="en-term">Three sources of network value</span></li>
+      <li><b>同侧 vs 跨侧</b><span class="en-term">Same-side vs cross-side network effects</span></li>
+      <li><b>负网络效应</b><span class="en-term">Negative network effect (externality)</span></li>
+      <li><b>平台治理</b><span class="en-term">Platform governance</span></li>
+      <li><b>先有鸡还是先有蛋</b><span class="en-term">Chicken-and-egg problem</span></li>
+      <li><b>同时引爆</b><span class="en-term">Big-bang</span></li>
+      <li><b>搭便车</b><span class="en-term">Piggyback</span></li>
+      <li><b>种子用户</b><span class="en-term">Seeding</span></li>
+      <li><b>补贴侧 vs 收费侧</b><span class="en-term">Subsidy side vs money side</span></li>
+      <li><b>交易费</b><span class="en-term">Transaction fee</span></li>
+      <li><b>接入费</b><span class="en-term">Access fee</span></li>
+      <li><b>费用归属</b><span class="en-term">Fee incidence</span></li>
+      <li><b>赢家通吃</b><span class="en-term">Winner-takes-all</span></li>
+      <li><b>归属成本</b><span class="en-term">Homing / switching costs</span></li>
+      <li><b>平台包抄</b><span class="en-term">Platform envelopment</span></li>
+      <li><b>应对包抄</b><span class="en-term">Responses to envelopment</span></li>
+      <li><b>平台福利与反垄断</b><span class="en-term">Platform welfare &amp; antitrust</span></li>
+      <li><b>招牌用户</b><span class="en-term">Marquee users</span></li>
+      <li><b>梅特卡夫定律</b><span class="en-term">Metcalfe's law</span></li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <b>Recommendation</b>
+    <ul class="tight glossary-list">
+      <li><b>评分预测 vs Top-N</b><span class="en-term">Rating prediction vs Top-N</span></li>
+      <li><b>热门基线</b><span class="en-term">Popularity baseline</span></li>
+      <li><b>均值 / 偏差基线</b><span class="en-term">Mean / bias baseline</span></li>
+      <li><b>基于内容</b><span class="en-term">Content-based filtering</span></li>
+      <li><b>TF-IDF</b><span class="en-term">TF-IDF</span></li>
+      <li><b>余弦相似度</b><span class="en-term">Cosine similarity</span></li>
+      <li><b>用户画像</b><span class="en-term">User profile</span></li>
+      <li><b>Content-based 的强弱</b><span class="en-term">Content-based: strengths &amp; limits</span></li>
+      <li><b>协同过滤</b><span class="en-term">Collaborative filtering</span></li>
+      <li><b>显式 / 隐式反馈</b><span class="en-term">Explicit vs implicit feedback</span></li>
+      <li><b>基于用户的 CF</b><span class="en-term">User-based collaborative filtering</span></li>
+      <li><b>皮尔逊相关</b><span class="en-term">Pearson correlation</span></li>
+      <li><b>基于物品的 CF</b><span class="en-term">Item-based collaborative filtering</span></li>
+      <li><b>邻居数 k</b><span class="en-term">Choosing the number of neighbors k</span></li>
+      <li><b>显著性加权</b><span class="en-term">Significance weighting</span></li>
+      <li><b>矩阵分解</b><span class="en-term">Matrix factorization</span></li>
+      <li><b>混合推荐</b><span class="en-term">Hybrid recommender</span></li>
+      <li><b>CF 的三大局限</b><span class="en-term">CF limits: cold start, sparsity, popularity bias</span></li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="part anchor" id="appC"><span class="part-no">APPENDIX C</span>Practice Final Exam 答案 <span class="en">Answer key</span></h2>
+<p class="part-intro">先遮住答案自己做，再对这张表。错题回到对应小节，不要只背答案。</p>
+
+<h3>Part A：Web Analytics + Platform Economy（12 选择 + 6 填空）</h3>
+<table>
+  <thead><tr><th>题</th><th>答案</th><th>一句话解析</th></tr></thead>
+  <tbody>
+    <tr><td>Q1</td><td><strong>B</strong></td><td>服务器日志能记录失败请求（错误 URL）；A 是页面埋点的优势。</td></tr>
+    <tr><td>Q2</td><td><strong>C</strong></td><td>只用 cookie 时，同一人换 Chrome/Safari 会被算成两个 visitor。</td></tr>
+    <tr><td>Q3</td><td><strong>A</strong></td><td>Objective 概念成就 → Goal 用户行动 → KPI 可测指标。</td></tr>
+    <tr><td>Q4</td><td><strong>B</strong></td><td>高流量低转化，先用 funnel analysis 找哪一步流失。</td></tr>
+    <tr><td>Q5</td><td><strong>C</strong></td><td>反复点非链接图片，用 click density/heatmap。</td></tr>
+    <tr><td>Q6</td><td><strong>B</strong></td><td>A/B 一次一个变量；multivariate 同时多个变量。</td></tr>
+    <tr><td>Q7</td><td><strong>C</strong></td><td>平台通过促进不同参与者互动创造价值；不拥有交换物。</td></tr>
+    <tr><td>Q8</td><td><strong>B</strong></td><td>更多司机让乘客更愿意用 → positive cross-side network effect。</td></tr>
+    <tr><td>Q9</td><td><strong>C</strong></td><td>更多用户导致拥堵、降低服务质量 → 负网络效应。</td></tr>
+    <tr><td>Q10</td><td><strong>C</strong></td><td>把商品 cross-post 到成熟市场 → piggyback。</td></tr>
+    <tr><td>Q11</td><td><strong>B</strong></td><td>低/负 access fee 是为了吸引能提升另一侧价值的人。</td></tr>
+    <tr><td>Q12</td><td><strong>D</strong></td><td>强正网络效应 + 高 multi-homing 成本 + 低 niche specialization。</td></tr>
+    <tr><td>Q13</td><td><strong>6.8%；4.53%</strong></td><td>CTR \(=(3{,}600+3{,}200)/(60{,}000+40{,}000)=6.8\%\)；CVR \(=308/6{,}800=4.53\%\)。</td></tr>
+    <tr><td>Q14</td><td><strong>2.46；23.08%</strong></td><td>平均 \(=32/13=2.46\)；弹跳 \(=3/13=23.08\%\)。分母都是 visits。</td></tr>
+    <tr><td>Q15</td><td><strong>20%；200</strong></td><td>相对提升 \(=(6\%-5\%)/5\%=20\%\)；增量 \(=20{,}000\times1\%=200\)。</td></tr>
+    <tr><td>Q16</td><td><strong>445；57.05%</strong></td><td>\(V(40)=780\)，\(V(50)=1{,}225\)，\(\Delta=445\)；\(445/780=57.05\%\)。</td></tr>
+    <tr><td>Q17</td><td><strong>93.33；cross-side</strong></td><td>\(Q^E=60+0.4Q^F\)，\(Q^F=60+0.25Q^E\) → \(0.9Q^E=84\)；另一侧是 cross-side。</td></tr>
+    <tr><td>Q18</td><td><strong>$14,000；$9,200</strong></td><td>初始 \(=(12-4)2{,}000+(30-10)300-8{,}000=14{,}000\)；新 \(=(8-4)2{,}800+6{,}000-8{,}000=9{,}200\)。</td></tr>
+  </tbody>
+</table>
+
+<h3>Part B：Recommendation Systems（8 选择 + 3 填空）</h3>
+<table>
+  <thead><tr><th>题</th><th>答案</th><th>一句话解析</th></tr></thead>
+  <tbody>
+    <tr><td>Q19</td><td><strong>B</strong></td><td>CF 用用户-物品交互矩阵中的模式，不需要物品内容。</td></tr>
+    <tr><td>Q20</td><td><strong>A</strong></td><td>content-based 能用属性推荐新物品，即使没有历史交互。</td></tr>
+    <tr><td>Q21</td><td><strong>C</strong></td><td>没点击不代表不喜欢，可能只是没注意到推荐。</td></tr>
+    <tr><td>Q22</td><td><strong>B</strong></td><td>Pearson 先减各自均值，处理用户平均评分水平差异。</td></tr>
+    <tr><td>Q23</td><td><strong>C</strong></td><td>item-CF 用目标用户对相似物品的评分，按物品相似度加权。</td></tr>
+    <tr><td>Q24</td><td><strong>B</strong></td><td>k 太大，弱相关邻居会稀释预测。</td></tr>
+    <tr><td>Q25</td><td><strong>B</strong></td><td>物品相似度变化慢，可以离线预计算，所以高效。</td></tr>
+    <tr><td>Q26</td><td><strong>C</strong></td><td>hybrid 组合多种方法，利用互补信息。</td></tr>
+    <tr><td>Q27</td><td><strong>0.6021；0.4714</strong></td><td>IDF \(=\log_{10}(4/1)=0.6021\)；A、B 的 TF-IDF 点积 0.02012，长度 0.1737/0.2458，余弦 0.4714。</td></tr>
+    <tr><td>Q28</td><td><strong>4.91</strong></td><td>分子 \(=0.8(1.5)+0.6(0)+(-0.4)(-2)=2.0\)；分母 1.8；\(3.8+2.0/1.8=4.91\)。</td></tr>
+    <tr><td>Q29</td><td><strong>3.58；4.57</strong></td><td>全用 \(=6.8/1.9=3.58\)；只用 A、B \(=6.4/1.4=4.57\)。</td></tr>
+  </tbody>
+</table>
+
+<div class="box tip">
+  <span class="label">怎么用答案表</span>
+  <p>错的选择题，回到对应小节看“为什么错”；错的填空题，把公式和分母重新写一遍，再找一道同结构变式题做。不要只把答案背下来。</p>
+</div>
+
+<div class="footer-note">
+  ISOM3310 期末讲稿 · 依据课件 10 / 11 / 12 与 Practice Final Exam 整理 · 公式由 KaTeX 渲染
+</div>
+
+</main>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false,
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  });
+</script>
+</body>
+</html>

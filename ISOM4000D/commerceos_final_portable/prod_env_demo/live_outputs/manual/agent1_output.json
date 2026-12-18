@@ -1,0 +1,1007 @@
+{
+  "run_id": "website_manual",
+  "agent": "Agent1_InventoryScreening",
+  "candidates": [
+    {
+      "SKU": "SKU0",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.29, trend=1.12",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 1.4264382960035134,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU1",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.5570570570570571,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU2",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.38888888888888895,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU3",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 3.47638326585695,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU4",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.12",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.123866401238664,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU5",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 4.869565217391305,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU6",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.7855072463768118,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU7",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 2.8366013071895426,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU8",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.4223227752639518,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU9",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "quality warning, needs attention; low health ratio=0.12",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.12444444444444444,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU10",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.8350877192982457,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU11",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.65, trend=1.05",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.44170096021947874,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU12",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 2.3362536503963285,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU13",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 4.504776269482153,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU14",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.92, trend=1.05",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.6375711574952563,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU15",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.34461538461538466,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU16",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.28",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.2828282828282828,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU17",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 3.8009049773755654,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU18",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.23",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.2254428341384863,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU19",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 4.266666666666667,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU20",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.037037037037037,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU21",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.8840082361015784,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU22",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.8255280073461893,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU23",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 4.751515151515152,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU24",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "quality warning, needs attention; low health ratio=0.15",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.14640522875816994,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU25",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 12.148148148148149,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU26",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 2.447407407407407,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU27",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.8431372549019607,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU28",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.5461604831751508,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU29",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 4.0,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU30",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.3309566250742721,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU31",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.41025641025641024,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU32",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.54, trend=1.10",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 1.4477850399419028,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU33",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.06",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.060458839406207825,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU34",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.01",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.011313131313131313,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU35",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.6892307692307692,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU36",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.17",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.17463617463617462,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU37",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.3635891442669784,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU38",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 3.548209366391185,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU39",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 3.25,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU40",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.7643312101910829,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU41",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.0534979423868314,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU42",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.2043010752688172,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU43",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.40653357531760426,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU44",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.13",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.13206349206349208,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU45",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 33.38461538461539,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU46",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.7547059254376328,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU47",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.04",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.04320987654320988,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU48",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 7.36842105263158,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU49",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 10.05925925925926,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU50",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.3472347234723472,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU51",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 29.866666666666667,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU52",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.3637747336377473,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU53",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 3.3684210526315788,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU54",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.5080412371134021,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU55",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.9344729344729346,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU56",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.30, trend=1.07",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 2.0833333333333335,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU57",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.28",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.2807017543859649,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU58",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.19",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.18970189701897022,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU59",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 2.2235457613658927,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU60",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.7288888888888889,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU61",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 2.8444444444444446,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU62",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 7.432098765432098,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU63",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 2.2474916387959865,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU64",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 3.5906895037329822,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU65",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.0230769230769232,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU66",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.18",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.18488888888888888,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU67",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.33185185185185184,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU68",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered; low health ratio=0.00",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.0,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU69",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 11.223628691983123,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU70",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 2.916666666666667,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU71",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 3.546666666666667,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU72",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.7567567567567568,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU73",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.34681238615664844,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU74",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.9530925695309258,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU75",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "high margin/trend: margin=0.46, trend=1.05",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 1.106172839506173,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU76",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 3.485667485667486,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU77",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 2.1132075471698113,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU78",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "quality warning, needs attention; low health ratio=0.14",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.1391996022868506,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU79",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.5349248452696727,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU80",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.6408450704225352,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU81",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.3805855161787366,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU82",
+      "Candidate_Type": "Profit Opportunity",
+      "Candidate_Reason": "quality warning, needs attention; high margin/trend: margin=0.46, trend=1.06",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 1.4,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU83",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.7087227414330218,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU84",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.8140183193946633,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU85",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 3.5,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU86",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.7568627450980392,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU87",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 0.8446455505279036,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU88",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.6945736434108527,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU89",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 16.96969696969697,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU90",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.9711999999999998,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU91",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.8641158872618485,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU92",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 2.545454545454545,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU93",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 7.259259259259258,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU94",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 0.5587301587301587,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU95",
+      "Candidate_Type": "Replenishment Risk",
+      "Candidate_Reason": "low health ratio=0.23",
+      "Severity": "Medium",
+      "Stock_Health_Ratio": 0.22544283413848634,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": true,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU96",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "quality warning, needs attention",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 9.095757575757576,
+      "Quality_Status": "Warning",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU97",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 7.666666666666667,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    },
+    {
+      "SKU": "SKU98",
+      "Candidate_Type": "None",
+      "Candidate_Reason": "no purchase candidate this cycle",
+      "Severity": "Low",
+      "Stock_Health_Ratio": 1.648888888888889,
+      "Quality_Status": "Pass",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": false
+    },
+    {
+      "SKU": "SKU99",
+      "Candidate_Type": "Quality Block",
+      "Candidate_Reason": "quality guardrail triggered",
+      "Severity": "High",
+      "Stock_Health_Ratio": 1.4666666666666666,
+      "Quality_Status": "Fail",
+      "Send_To_Agent2": false,
+      "HITL_Agent1": true
+    }
+  ],
+  "cycle_route": "continue_to_agent2"
+}

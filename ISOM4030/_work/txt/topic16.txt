@@ -1,0 +1,599 @@
+               ISOM 4030
+
+Deep Learning for Business Applications
+
+                 Topic 16 LLM - Based Agents
+LLM- Based Agents
+How Capable Are Current Agents?
+
+                    Sixteen agents built a 100,000- line C compiler in two weeks -- able to compile the Linux kernel.
+
+Source: Building a C compiler with a teamofparallel Claudes · Carlini, Anthropic2026
+How Reliable Are Current Agents?
+
+Source: Summer Yue(@summeryue0)· X, February 2026
+Recap: Language Models
+
+· Next- token prediction                              · Chain of thought
+
+     · At each step, predict a distribution over the       · Generate intermediate reasoning tokens
+         next token.                                           before the answer.
+
+     · Append the generated token to the prfiex and        · Those tokens become context for later
+         predict again.                                        predictions.
+
+2 × (3 +4)       Model Reasoning tokens                   14
+
+  prompt tokens                                       answer tokens
+
+  Prompt                                              Answer
+Knowledge Cutoff & Context Window
+
+Screenshot of OpenAI'sGPT- 6 model card
+Tool Use -- Web Search
+
+  User prompt, e.g.,           Final answer
+
+"Who is the current U.S.
+       president?"
+
+Search query              LLM
+
+ Internet Search results  User prompt+ Search results
+search tool
+                                  ...
+LLMs Act as Tool Use Planners
+
+                                           Agentic loop
+
+"Who is the current  1. Thought: Do I need to use a tool?          Web search
+  U.S. president?"   2. Action: Tool name I want to use          Code executor
+                     3. Action Input: The input of the tool.
+                     4. Observation: The results from the tool.
+
+                                                 Tool call
+
+                                                                 Other AI models
+
+"Donald Trump"       LLM  Tool response    Toolset
+
+                     Reasoning & Planning                        ...
+
+                                                                 LLM- based Agent System
+
+· Offload specialized tasks (e.g., Web queries, Pyth-obnased calculations, etc.) todedicated tool.s
+· LLMs focus onhigher- level planning and synthesi.s
+What Are Tools?
+
+· An LM- used tool is afunction interface to a
+  computer programthat runs externally to the LM,
+  where the LM generates the function calls and
+  input arguments in order to use the tool.
+
+    Extend
+
+      Access information or actions unavailable in the model's
+      parameters.
+
+    Facilitate
+
+      Delegate operations external programs perform more
+      reliably or efficiently.
+
+Source: What Are Tools Anyway? A Survey from the Language Model Perspective · Wang et al., 2024
+Too-l Use Scenarios
+
+Search Calculator Browser Python          API
+
+Need                Example tool          Benefit
+Currentinformation  Search                Fresh evidence
+Exactcomputation    Calculator or Python  Reliable execution
+Privatestate        Account API           Authorized application data
+Externalaction      Browser or API        Changes the environment
+
+Call tools only when their benfiet outweighs latency, cost, failure, and risk.
+From LLMs to Agents: Actions as Tokens
+
+· Next- token prediction                              · Harness
+
+     · At each step, predict a distribution over the       · Parses, validates, and executes the call.
+         next token.                                       · Returns the result as observation tokens.
+
+     · Append the generated token to the prfiex and
+         predict again.
+
+Model Reasoning tokens  read_file                     Execute  def add(a, b): ...
+
+                        path: "test.py"                          Observation
+
+                        Tool call
+
+The model proposesT; heagent harnessdecides whether and how to execute.
+Building ChatGPT
+
+                                    What sorts of things can you help me do?  What calls are necessary?
+
+I can answer questions, find information, run code,                           Start from the abilities we want, then dfiene
+create images, and complete specific workflows.                               a narrow interface for each kind of
+                                                                              interaction.
+Textual Responses
+
+        Harness
+
+finish(text)                                                                           What is the capital of Ghana?
+
+Return thefinal text and stop the      CONTROL finish("Accra is the capital of Ghana.")
+agent loop. This is a harness control
+action, not an external program.       CALL
+                                       Accra is the capital of Ghana.
+Information Retrieval
+
+       Harness                                                                    What did UST announce today?
+
+search_web(query)                   CCAALLL TTOOOOLL search_web("site:ust.hk announced today")
+
+Retrieve information from the web.  TOOL Three matching news items...
+                                    RESULT
+
+                                    UST announced three items today...
+Code Execution                                                            What is the mean of 18, 23, 41, and 54?
+
+        Harness                      TOOL CALL execute_code("sum([18,23,41,54])/4")
+
+ execute_code(code)                  TOOL 34.0
+                                     RESULT
+ Run a program in an isolated
+ environment and return its output.  The mean is 34.
+Image Generation
+
+       Harness                                              Create a watercolor robot studying in a library.
+
+generate_image(query)             TOOL generate_image("watercolor robot studying
+                                  CALL in a library")
+Generate an image from a textual
+description.                      TOOL generated_image.png
+                                  RESULT
+
+                                  Here is the generated image.
+Custom Functions
+
+       Harness                                 Make a cart with bananas, milk, and coffee.
+
+ create_grocery_cart                TTOOOOL L  create_grocery_cart(["bananas","milk",
+ (items)                            CCAALLL    "coffee"])
+
+Expose an application- specific     TOOL Cart C17· 3 items · $31.42
+capability through one typed call.  RESULT
+
+                                    I created a three-item cart totaling $31.42.
+Recap: Formatting Messages
+
+Conversation messages                          Qwen input sequence
+
+system Be concise.              chat template    <|im_start|>system
+                                                 Be concise.<|im_end|>
+user  Weather today?                             <|im_start|>user
+                                                 Weather today?<|im_end|>
+assistant I need current data.                   <|im_start|>assistant
+                                                 I need current data.<|im_end|>
+
+The chat template combines messages and role markers into a single token sequence.
+Chat Request Flow                                                          Step 3:
+                                                                           The serving software applies the chat template.
+Step 1:              Conversation messages
+User submits                                                                        def apply_chat_template(messages):
+messages in the      user  Weather today?                                            text = ""
+chat, and the chat                                                                   if not messages or messages[0]["role"] != "system":
+backend assembles    messages =                                                        text += "<|im_start|>system\nBe concise.<|im_end|>\n"
+the conversation.      [ { "role": "user",
+                            "content": "Weather today?" } ]                          for message in messages:
+                                                                                       text += f'<|im_start|>{message["role"]}\n'
+Step 2:              API request                                                       text += message["content"] + "<|im_end|>\n"
+An API request
+sends the              response =                                                    text += "<|im_start|>assistant\n"
+conversation to the    client.chat.completions.create(                               return text
+model- serving end.
+                          model=model,                                                                      tokenized
+                          messages=messages)
+                                                             { "role": "assistant",
+                                                               "content": "The weather today is ..." }
+
+                                                                                   Step 4:
+                                                                                   The model generates a response,
+                                                                                   which is returned and displayed
+Tool Calling Is Injected via the Chat Template
+
+If no tools                                                                     If tools are provided
+
+   {%- if messages[0]['role'] == 'system' %}                                       {{- '<|im_start|>system\n' }}
+       {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' }}     {%- if messages[0]['role'] == 'system' %}
+
+   {%- else %}                                                                         {{- messages[0]['content'] }}
+       {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You        {%- else %}
+       are a helpful assistant.<|im_end|>\n' }}
+                                                                                       {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful
+   {%- endif %}                                                                        assistant.' }}
+                                                                                   {%- endif %}
+ This is a Jinja template.                                                         {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the
+ Jinja is a templating language that allows us to write                            user query.\n\nYou are provided with function signatures within
+ simple code that generates text                                                   <tools></tools> XML tags:\n<tools>" }}
+                                                                                   {%- for tool in tools %}
+                                                                                       {{- "\n" }}
+                                                                                       {{- tool | tojson }}
+                                                                                   {%- endfor %}
+                                                                                   {{- "\n</tools>\n\nFor each function call, return a json object with
+                                                                                   function name and arguments within <tool_call></tool_call> XML
+                                                                                   tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-
+                                                                                   json-object>}\n</tool_call><|im_end|>\n" }}
+
+Source: Qwen2.5- 7B- Instruct chat_templatein HuggingFace
+Anatomy of a Too- Cl alling Chat Template
+
+                      {{- '<|im_start|>system\n' }}
+                      {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}
+                      {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the user
+                      query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n" }}
+
+             Injects  {{- "<tools>" }}
+     available tool   {%- for tool in tools %}
+
+         definitions     {{- "\n" }}
+          (<tools>)      {{- tool | tojson }}
+                      {%- endfor %}
+Specifies the JSON    {{- "\n</tools>\n"}}
+      output format
+      (<tool_call>)   {{- "\nFor each function call, return a json object with function name and arguments within
+                      <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>,
+                      \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+
+Source: Qwen2.5- 7B- Instruct chat_templatein HuggingFace
+How to Define Tools for the Model?
+
+· A typed interface exposed to {
+
+the model.                        "name": "get_weather",
+
+· Name and description            "description": "Get current weather.",
+                                  "parameters": {
+· JSON Schema for
+    arguments                         "type": "object",
+                                      "properties": { "city": { "type": "string" } },
+
+· The chat template renders            "required": ["city"]
+    it as text, and inserts it     }
+    into the system message     }
+
+                                After apply_chat_template
+
+                                  <tools>
+                                  {"name":"get_weather","description":"Get current weather.",
+                                   "parameters":{"type":"object","properties":{"city":{"type":"string"}},
+                                   "required":["city"]}}
+                                  </tools>
+Tools Add Structure to the Request
+
+Tool definition                                            API request
+
+     {                                                           response =
+        "type": "function",                                      client.chat.completions.create(
+        "function": {
+           "name": "get_weather",                                      model = model,
+           "parameters": {                                             messages = messages,
+              "type": "object",                                        tools = tool_schemas,
+              "properties": {"city": {"type": "string"}},        )
+           "required": ["city"]
+           }
+        }
+
+     }
+
+Theharness sends messages and tool schemas; the template exposes both to the model.
+The Model Proposes; the Harness Executes
+
+          LLM                                        Harness                                          External API
+                                                                                                            24°C
+ <tool_call>                            def parse_tool_call(text):
+ {"name":"get_weather",                  return ...                                                                 Cloudy
+ "arguments":{"city":"Hong Kong"}}
+ </tool_call>                           available_tools = {"get_weather": get_weather}                GET /weather
+                                                                                                        city=Hong Kong
+after apply_chat_template               tool_call = parse_tool_call(model_output)                       units=C
+
+<tool_response>                         name = tool_call["name"]            # "get_weather"            Header: X-API-Key
+{"city":"Hong Kong", "temperature":24,  arguments = tool_call["arguments"]  # {"city": "Hong Kong"}    Response: Weather as JSON
+"unit":"C","condition":"Cloudy"}
+</tool_response>                        result = available_tools[name](**arguments)                  Invocation:
+                                                                                                     HTTP verb + path + parameters
+                                        # add the result to messages
+
+                                        response = client.chat.completions.create(
+                                         model=model, messages=messages, tools=tool_shemas
+
+                                        )
+Tool Calls & Responses                       Tool Result
+
+  Tool Call                                   {"role":"tool",
+                                               "tool_call_id":"call_7",
+    {"role":"assistant", "tool_calls":[{       "name":"get_weather",
+           "id":"call_7",                      "content":"Hong Kong: 22°C, cloudy"
+           "name":"get_weather",
+           "arguments":{"city":"Hong Kong"}   }
+
+    }]}
+
+after apply_chat_template                    after apply_chat_template
+
+ <tool_call>                                   <tool_response>
+ {"name":"get_weather",                        Hong Kong: 22°C, cloudy
+                                               </tool_response>
+  "arguments":{"city":"Hong Kong"}}
+ </tool_call>
+
+       Not necessarily explain every tag in system message.
+A model can often infer the intended meaning from the tag's name,
+
+                  or recognize the tag from training.
+How to Dispatch a Tool Call?
+
+1 Register at initialization
+
+Tool spec                       Resolve+ configure            Name definition
+
+Bash Tool                     resolve_tool(spec, state)        tools_map[name]
+                                                         ToolDefinition: schema · action ·
+
+                                                                      executor
+
+2 Dispatch each model call
+
+   Parse            Lookup          Validate                 Execute            Return
+
+{name, args }  tools_map[name]    action_from_           executor(action)  ObservationEvent
+                                arguments(args)                                  (call_id)
+An Agent Is a Model in a LoopRe(Act)
+
+Context                                                                                read_file("test.py")
+
+Task                        Model Reasoning tokens                                     Tool call
+
+What does test.py contain?  def add(a, b): ...                                                               Execute
+                                Result
+Tool
+
+read_file(path)
+
+History
+
+Source: ReAct: Synergizing Reasoning and Acting in Language Models · Yao et al., 2023
+An Agent Is a Model in a LoopRe(Act)
+
+Context                     Model Reasoning tokens                                     se nd _m essa ge
+
+Task                                                                                   to: user
+                                                                                       "test.py defines add(a, b)"
+What does test.py contain?
+                                                                                              Tool call
+Tool
+
+read_file(path)
+
+History
+
+Source: ReAct: Synergizing Reasoning and Acting in Language Models · Yao et al., 2023
+A MinimalReAct Loop                                             Browse the full source:Loop  Templates
+
+mini- swe- agent  def run(self, task: str = "", **kwargs) -> dict:
+                     self.messages = []
+                     self.add_messages(
+                        self.model.format_message(role="system", content=self._render_template(self.config.system_template)),
+                        self.model.format_message(role="user", content=self._render_template(self.config.instance_template)),
+                     )
+                     while True:
+                         self.step()
+
+                  def step(self) -> list[dict]:
+                     return self.execute_actions(self.query())
+
+                  def query(self) -> dict:
+                     message = self.model.query(self.messages)
+                     self.add_messages(message)
+                     return message
+
+                  def execute_actions(self, message: dict) -> list[dict]:
+                     """Execute actions in message, add observation messages, return them."""
+Example Agent Trajectory
+
+                          swebench.com
+Agent Capabilities
+
+1. Accurate tool calling                    2. Coherence over long context
+3. Customizability                          4. Complex task management
+5. Environment understanding                6. Safety
+
+Training                                 +  Harness
+
+                              Model
+
+Capabilities emerge from the mode-lharness combination.
+Two Ways to Build These Capabilities
+
+· LLM training                                           · Harness engineering
+
+      · Change the model'sbehaviorthrough                      · Change the system around the model:
+         pretraining, SFT, or RL.                                 prompts, tools, memory, and controflol w.
+
+      · Teach reusable patterns for reasoning, tool            · Provide context, validation, retries, and
+         use, and recovery.                                       safety boundaries.
+
+      · Capabilities become part of the learned policy.        · Capabilities emerge from the model
+                                                                  harness combination.
+
+Training              +                                  Harness
+
+          Model
+Harness Engineering                                    · Coherence over long context
+
+· Accurate tool calling                                     · Context compression/compaction
+                                                            · Dynamic memory lookup
+     · Grammar- constrained decoding                        · Sub- agent delegation
+
+Select tool     read_file            Validate Execute  History  Summary  Memory Retrieval
+
+                 path: "t est .py "
+
+             Arguments
+Harness Engineering    · Complex task management
+
+· Customizability           · Provide planning/decomposition tools
+                            · Sub- agent delegation
+     · Agent memory
+     · Skills
+     · Custom tools
+
+Memory  Skills  Tools  Plan  Delegate  Verify  Goal
+Harness Engineering                          · Safety
+
+· Environment understanding                       · Sandboxing tools.
+                                                  · Limit access to credentials.
+     · Learn skills corresponding to domain       · Monitor trajectories.
+         knowledge.
+
+Interface  Observe  Act                      Credential  Guardrail  Sandbox       Monitor
+Agent Skills
+Shared Task Structure
+
+                        SHARED SEARCH PROCEDURE                                  TASK- SPECIFIC FINISH
+
+TASK 1                  go to    find    fill("sony  click                       open Sony               Add to
+                        store   search        headphones")        search           result               Wish List
+Add Sony headphones to
+my wish list                     box
+
+TASK 2                  go to find               fill("wireless    click search  read result  report
+                        store  search            keyboards")                      prices                min-max
+Find thewireless
+keyboard price range                     box
+
+                                        Lots of structure recurs in agent tasks.
+
+REPRESENTATION                  INDUCTION                         LIFECYCLE
+
+Should the shared structure be  How can the agent induce it from  When should a skill be retrieved, checked,
+text or code?                   experience?                       revised, or forgotten?
+Methods of Updating the Agent
+
+LOCATION        PROS                            CONS
+
+Context window  high fidelity to what happened  costly, noisy,does not decide what matters
+
+External artifacts inspectable, editable, retrievable, portablemust be induced, selected, and maintained
+
+Model weights   faster inference, broadbehaviorchange slower updates, opaque, mod-eslpecific
+
+                What experience is worth turning into an external artifact?
+Types of Experience
+
+Episode                               Fact                                 Skill
+
+A full trace, every observation and   "This store shows prices only on     fill the search box click search
+action                                the product page."                    open a result
+
+Useful if the exact product, prices,  Useful if the fact recurs in future  Useful if later tasks will repeat
+or sequence will matter again.        tasks, or can be updated.            the same pattern.
+Memory vs. Skill
+
+         Memory             induced skill               Skill
+
+           saved from the  e.g., a skill the agent       reusable
+             agent's own   induced from its own     knowledge about
+              interaction  successful searches      how to act. Code,
+
+e.g., a previous product                              text, or both.
+        purchased
+                                                    e.g., a release checklist a
+                                                           person wrote
+Skill Creation Pathways
+
+Author       SKILLS AS INSTRUCTIONS                    SKILLS AS LEARNING
+Source
+Strength     a person or organization                  the agent
+Main burden  existing expertise, policy,documentation  its own episodes and outcomes
+             known intent and provenance               works where the skill must be discovered
+             expert time to write and maintain         judging outcomes, verfiication, curation
+What Is a Skill?
+
+ THE SAME REQUEST, TYPED INTO EVERY P-URLLEQUEST CONVERSATION
+
+ Please check this Python code using:
+ - Black formatting with 88- char line limit
+ - Ruff linting with our custom rules
+ - Type hints for all public APIs
+ - Google- style docstrings
+ - Pytest for all new functions
+
+· When you want to do something repeatedly followifinxgead spec.e.g. adding tests, reviewing pull
+   requests, upgrading dependencies
+
+· Here a person wrote itT.he agent can also be asked to notice the repetition and write the skill itself
+· Implemented using a collection ofifles. Documentation, scripts, and resources that provide guidance
+
+   and automation
+
+Source:OpenHands· Michelini &Neubig,"HowtoCreateEffectiveAgentSkills", 2026
+Example of an Authored Skill
+
+PACKAGE                                              SKILL .MD
+
+python-review/  # Required: instructions + metadata  ---
+                # Optional: executable code          name: python-review
+SKILL.md        # Optional: documentation            description: This skill should be used when the user asks to "review Python
+scripts/        # Optional: templates, resources
+references/                                             code", "check Python style", "lint Python", or mentions code quality.
+assets/                                              triggers:
+
+                                                       - python review
+                                                       - code review
+                                                       - lint python
+                                                     ---
+                                                     # Python Code Review
+                                                     Review Python code using company standards . . .
+
+LEVEL FILE                              CONTEXT WINDOW                            Progressive disclosure:
+                                                                                  Names and descriptions
+  1 SKILL.md metadata (YAML)            Always loaded                             load up front; the rest is
+  2 SKILL.md body (Markdown)            Loaded when the agent triggers the skill  read only when the agent
+  3 Bundledfiles (text, scripts, data)  Loaded when the agent reads thefiles      calls for it.
+Progressive Disclosure: Indexing Skills
+
+  SYSTEM PROMPT
+
+   ## Skills
+   Before replying, scan the skills below. If a skill matches or is even partially relevant to your task, you MUST load it with
+   skill_view(name) and follow its instructions. ...
+
+   <available_skills>
+      code-quality:
+         - python-review: This skill should be used when the user asks to "review Python code", "check
+           Python style", "lint Python", or mentions code quality.
+      workflow:
+          - submit-task: When the task is complete, take the required steps to submit the solution. DO NOT submit without
+           invoking this skill.
+          - release-notes: . . .
+
+   </available_skills>
+
+   Only proceed without loading a skill if genuinely none are relevant.
+Progressive Disclosure: Loading Skills with Tools
+
+TURN                                                        WHAT ENTERS THE CONTEXT
+
+1 System Prompt                                             the index of skills: names and descriptions only
+2 skill_view('python-review')                               the SKILL.md body, as a tool result: the review
+                                                            steps, as text
+3 TERMINALpython scripts/run_checks.py                      the script's output: Black and Rffufindings
+4 skill_view('python-review',
+                                                            the docstring rules
+          'references/docstring-style.md')
+
+HermesAgent· tools/skills_tool.py  Anthropic, Agent Skills
+

@@ -1,0 +1,3 @@
+cycle,status,output_dir,budget_used,expected_profit,num_hitl,num_auto_execute
+1,completed,/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/use_case_2_scheduled_auto_retailer/cycle_1,6737.191355572689,7794.393242106559,7,2
+2,completed,/mnt/data/commerceos_final_portable/prod_env_demo/live_outputs/expected_outputs/use_case_2_scheduled_auto_retailer/cycle_2,6748.557112720081,6044.189040797488,4,8

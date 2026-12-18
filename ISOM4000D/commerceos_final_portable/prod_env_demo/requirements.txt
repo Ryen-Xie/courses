@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+langchain
+langchain-openai
+openai
+python-dotenv
+reportlab
